@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "hotel",
+  "title": "Гостиница",
+  "language": "ru",
+  "currency": "KGS",
+  "timezone": "Asia/Bishkek",
+  "adapter": "exely",
+  "hours": {
+    "open": "09:00",
+    "close": "18:00"
+  },
+  "handoff": "sales",
+  "discounts": "disabled",
+  "fields": [
+    {
+      "id": "check_in",
+      "title": "Заезд",
+      "type": "date",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ]
+    },
+    {
+      "id": "check_out",
+      "title": "Выезд",
+      "type": "date",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ]
+    },
+    {
+      "id": "adults",
+      "title": "Взрослые",
+      "type": "number",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ],
+      "min": 1,
+      "max": 12
+    },
+    {
+      "id": "children_ages",
+      "title": "Возраст детей",
+      "type": "text",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ],
+      "max_length": 23
+    },
+    {
+      "id": "rooms",
+      "title": "Номера",
+      "type": "number",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ],
+      "min": 1,
+      "max": 6
+    },
+    {
+      "id": "category",
+      "title": "Категория",
+      "type": "choice",
+      "required": [],
+      "values": [
+        "Twin",
+        "Double",
+        "Family"
+      ]
+    },
+    {
+      "id": "guest_count",
+      "title": "Всего гостей",
+      "type": "number",
+      "required": [],
+      "min": 1,
+      "max": 20
+    },
+    {
+      "id": "contact",
+      "title": "Способ связи",
+      "type": "text",
+      "required": [
+        "request"
+      ],
+      "max_length": 100
+    }
+  ],
+  "stages": [
+    {
+      "id": "intake",
+      "title": "Уточнение запроса",
+      "operations": [
+        "search",
+        "quote",
+        "handoff"
+      ]
+    },
+    {
+      "id": "offered",
+      "title": "Предложение",
+      "operations": [
+        "request",
+        "handoff"
+      ]
+    },
+    {
+      "id": "requested",
+      "title": "Заявка на рассмотрении",
+      "operations": [
+        "status",
+        "handoff"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "intake",
+      "event": "offer_verified",
+      "to": "offered"
+    },
+    {
+      "from": "offered",
+      "event": "facts_changed",
+      "to": "intake"
+    },
+    {
+      "from": "offered",
+      "event": "request_saved",
+      "to": "requested"
+    }
+  ]
+}
+

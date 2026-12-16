@@ -1,0 +1,17 @@
+{
+  "profile": {
+    "schema_version": 2,
+    "id": "desk",
+    "title": "Техподдержка",
+    "fields": [
+      {"id": "problem", "type": "choice", "title": "Раздел", "values": ["Сеть", "Печать"]},
+      {"id": "devices", "type": "number", "title": "Устройств", "min": 1, "max": 25},
+      {"id": "model", "type": "text", "title": "Модель", "max_length": 80}
+    ],
+    "private": [],
+    "steps": [
+      {"id": "triage", "fields": ["problem", "devices"], "when": null},
+      {"id": "printer", "fields": ["model"], "when": {"field": "problem", "equals": "Печать"}}
+    ]
+  }
+}

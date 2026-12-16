@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "sport",
+  "title": "Спортивный клуб",
+  "language": "ru",
+  "currency": "KGS",
+  "timezone": "Asia/Bishkek",
+  "adapter": "sport",
+  "hours": {
+    "open": "09:00",
+    "close": "18:00"
+  },
+  "handoff": "sales",
+  "discounts": "disabled",
+  "fields": [
+    {
+      "id": "service",
+      "title": "Услуга",
+      "type": "choice",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ],
+      "values": [
+        "yoga",
+        "swimming"
+      ]
+    },
+    {
+      "id": "kind",
+      "title": "Вид услуги",
+      "type": "choice",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ],
+      "values": [
+        "class",
+        "membership"
+      ]
+    },
+    {
+      "id": "session_id",
+      "title": "Код занятия",
+      "type": "text",
+      "required": [],
+      "max_length": 64
+    },
+    {
+      "id": "participants",
+      "title": "Число участников",
+      "type": "number",
+      "required": [
+        "search",
+        "quote",
+        "request"
+      ],
+      "min": 1,
+      "max": 8
+    },
+    {
+      "id": "contact",
+      "title": "Способ связи",
+      "type": "text",
+      "required": [
+        "request"
+      ],
+      "max_length": 100
+    }
+  ],
+  "stages": [
+    {
+      "id": "intake",
+      "title": "Уточнение запроса",
+      "operations": [
+        "search",
+        "quote",
+        "handoff"
+      ]
+    },
+    {
+      "id": "offered",
+      "title": "Предложение",
+      "operations": [
+        "request",
+        "handoff"
+      ]
+    },
+    {
+      "id": "requested",
+      "title": "Заявка на рассмотрении",
+      "operations": [
+        "status",
+        "handoff"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "intake",
+      "event": "offer_verified",
+      "to": "offered"
+    },
+    {
+      "from": "offered",
+      "event": "facts_changed",
+      "to": "intake"
+    },
+    {
+      "from": "offered",
+      "event": "request_saved",
+      "to": "requested"
+    }
+  ]
+}
+

@@ -1,0 +1,17 @@
+{
+  "initial": "lead",
+  "stages": [
+    {"id": "lead", "title": "Новое обращение", "kind": "open"},
+    {"id": "review", "title": "На рассмотрении", "kind": "open"},
+    {"id": "processed", "title": "Заявка обработана", "kind": "completed"},
+    {"id": "declined", "title": "Отказ", "kind": "lost"}
+  ],
+  "transitions": [
+    {"from": "lead", "to": "review", "roles": ["employee", "admin"], "fields": [], "evidence": "none", "reason_required": false},
+    {"from": "review", "to": "processed", "roles": ["employee", "admin"], "fields": [], "evidence": "submitted", "reason_required": false},
+    {"from": "lead", "to": "declined", "roles": ["employee", "admin"], "fields": [], "evidence": "none", "reason_required": true},
+    {"from": "review", "to": "declined", "roles": ["employee", "admin"], "fields": [], "evidence": "none", "reason_required": true},
+    {"from": "declined", "to": "lead", "roles": ["admin"], "fields": [], "evidence": "none", "reason_required": true},
+    {"from": "processed", "to": "review", "roles": ["admin"], "fields": [], "evidence": "none", "reason_required": true}
+  ]
+}

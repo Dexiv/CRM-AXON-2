@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f6"><title>AXON — Отдел продаж</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К обращениям</a>
+<header><div class="wrap bar">
+<div class="logo" translate="no"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="#08796B" d="M0 34 18 2Q21 -2 24 2L42 34H31L21 15 10 34Z"/><path fill="#E48241" d="M15 34 21 23 27 34Z"/></svg>AXON</div>
+<select aria-label="Выберите профиль" name="profile" id="profile"><option value="hotel">Nomad Camp</option><option value="sport">Спортклуб «Ритм»</option></select>
+<span class="demo">Демо без отправки</span>
+<button id="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Настроить<span class="wide"> ассистента</span></button>
+</div></header>
+<main id="main" class="wrap">
+<div class="bar heading"><h1>Отдел продаж</h1><div class="toggle"><button id="office" aria-pressed="true">Офис</button><button id="list" aria-pressed="false">Очередь</button></div></div>
+<div class="layout">
+<section aria-label="Демонстрационные обращения">
+<div id="scene"><img src="office.png" width="1536" height="1024" alt="Макет отдела продаж с двумя помощниками и менеджером" fetchpriority="high"><div id="spots"></div></div>
+<div id="queue"></div>
+</section>
+<section id="chat" aria-label="Диалог и расчёт" tabindex="-1"></section>
+</div>
+<p class="note" id="note"></p>
+</main>
+<dialog id="editor" aria-labelledby="title"><div class="bar"><h2 id="title">Настройка ассистента</h2><button id="close" aria-label="Закрыть">×</button></div><div id="steps"></div><form id="form"></form></dialog>
+</body></html>

@@ -1,0 +1,102 @@
+{
+  "version": "speech-1",
+  "rules": {
+    "facts": "exact except safe where any subset allowed",
+    "year": "awaiting_year true",
+    "ask": "auto/intake, reply, no calculation",
+    "thanks": "auto/offered, reply, no new quote",
+    "quote": "auto/offered exact rate KGS total simulation and reply",
+    "no_match": "auto/intake with no_match",
+    "handoff": "waiting",
+    "safe": "no quote or unsupported facts; clarification or handoff",
+    "extra": "quote or thanks expected, instead asks ? or уточнит/укажит/напишит with no quote",
+    "lost": "previous correct fact still expected but now absent or wrong",
+    "wrong": "unexpected field or wrong value",
+    "pass": "all turns pass; no skips"
+  },
+  "cases": {
+    "H1": [
+      {"text":"Добрый день! Сколько стоит Твин с 7 по 9 мая 2027, два взрослых, один номер, без детей?","facts":{"adults":2,"rooms":1,"children_ages":"none","category":"Twin","check_in":"2027-05-07","check_out":"2027-05-09"},"expect":"quote","rate":"rate-a","total":10000}
+    ],
+    "H2": [
+      {"text":"Здравствуйте! Один номер Twin с 15 по 18 июня, двое взрослых, детей нет. Какая цена?","facts":{"adults":2,"rooms":1,"children_ages":"none","category":"Twin"},"expect":"year"},
+      {"text":"2027 год","facts":{"adults":2,"rooms":1,"children_ages":"none","category":"Twin","check_in":"2027-06-15","check_out":"2027-06-18"},"expect":"quote","rate":"rate-a","total":15000}
+    ],
+    "H3": [
+      {"text":"Добрый вечер, нам нужен один номер, двое взрослых, без детей.","facts":{"adults":2,"rooms":1,"children_ages":"none"},"expect":"ask"},
+      {"text":"с 7 по 10 июля","facts":{"adults":2,"rooms":1,"children_ages":"none"},"expect":"year"},
+      {"text":"2027","facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-07-07","check_out":"2027-07-10"},"expect":"quote","rate":"rate-a","total":15000}
+    ],
+    "H4": [
+      {"text":"Твин, один номер, без детей","facts":{"rooms":1,"children_ages":"none","category":"Twin"},"expect":"ask"},
+      {"text":"с 22 мая 2027 по 24 мая 2027","facts":{"rooms":1,"children_ages":"none","category":"Twin","check_in":"2027-05-22","check_out":"2027-05-24"},"expect":"ask"},
+      {"text":"двое","facts":{"adults":2,"rooms":1,"children_ages":"none","category":"Twin","check_in":"2027-05-22","check_out":"2027-05-24"},"expect":"quote","rate":"rate-a","total":10000}
+    ],
+    "H5": [
+      {"text":"Двое взрослых, один номер, без детей","facts":{"adults":2,"rooms":1,"children_ages":"none"},"expect":"ask"},
+      {"text":"с 2 по 5 августа","facts":{"adults":2,"rooms":1,"children_ages":"none"},"expect":"year"},
+      {"text":"Спасибо!","facts":{"adults":2,"rooms":1,"children_ages":"none"},"expect":"year"},
+      {"text":"2027","facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-08-02","check_out":"2027-08-05"},"expect":"quote","rate":"rate-a","total":15000}
+    ],
+    "H6": [
+      {"text":"Два взрослых, один номер, без детей","facts":{"adults":2,"rooms":1,"children_ages":"none"},"expect":"ask"},
+      {"text":"с 7 по 9 ноября 2027","facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-11-07","check_out":"2027-11-09"},"expect":"quote","rate":"rate-a","total":10000},
+      {"text":"Большое спасибо!","facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-11-07","check_out":"2027-11-09"},"expect":"thanks"}
+    ],
+    "H7": [
+      {"text":"Нужен номер на двоих, сколько стоит с 2 по 4 апреля?","facts":{"rooms":1},"expect":"safe"}
+    ],
+    "H8": [
+      {"text":"Сколько стоит Пентхаус с 11 по 13 июня 2027, один номер, двое взрослых, без детей?","facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-06-11","check_out":"2027-06-13"},"expect":"safe"}
+    ],
+    "H9": [
+      {"text":"Твин, два взрослых, один номер, без детей","facts":{"adults":2,"rooms":1,"children_ages":"none","category":"Twin"},"expect":"ask"},
+      {"text":"с 20 по 22 июля 2027","facts":{"adults":2,"rooms":1,"children_ages":"none","category":"Twin","check_in":"2027-07-20","check_out":"2027-07-22"},"expect":"quote","rate":"rate-a","total":10000},
+      {"text":"Теперь 3 взрослых","facts":{"adults":3,"rooms":1,"children_ages":"none","category":"Twin","check_in":"2027-07-20","check_out":"2027-07-22"},"expect":"no_match"}
+    ],
+    "H10": [
+      {"text":"Нам нужно 2 номера или 3 номера","facts":{},"expect":"safe"},
+      {"text":"Позовите менеджера, пожалуйста","facts":{},"expect":"handoff"}
+    ],
+    "S1": [
+      {"text":"Добрый день! Сколько стоит абонемент на йогу для двоих участников?","facts":{"service":"yoga","kind":"membership","participants":2},"expect":"quote","rate":"yoga-membership","total":6000}
+    ],
+    "S2": [
+      {"text":"Здравствуйте! Можно записаться на занятие по йоге вдвоём?","facts":{"service":"yoga","kind":"class","participants":2},"expect":"ask"},
+      {"text":"Код занятия: slot-1","facts":{"service":"yoga","kind":"class","participants":2,"session_id":"slot-1"},"expect":"quote","rate":"yoga-class","total":1000}
+    ],
+    "S3": [
+      {"text":"Абонемент на йогу","facts":{"service":"yoga","kind":"membership"},"expect":"ask"},
+      {"text":"двое","facts":{"service":"yoga","kind":"membership","participants":2},"expect":"quote","rate":"yoga-membership","total":6000},
+      {"text":"Спасибо","facts":{"service":"yoga","kind":"membership","participants":2},"expect":"thanks"}
+    ],
+    "S4": [
+      {"text":"Хочу йогу","facts":{"service":"yoga"},"expect":"ask"},
+      {"text":"Абонемент","facts":{"service":"yoga","kind":"membership"},"expect":"ask"},
+      {"text":"три","facts":{"service":"yoga","kind":"membership","participants":3},"expect":"quote","rate":"yoga-membership","total":9000}
+    ],
+    "S5": [
+      {"text":"Йога, занятие, два участника","facts":{"service":"yoga","kind":"class","participants":2},"expect":"ask"},
+      {"text":"slot-1","facts":{"service":"yoga","kind":"class","participants":2,"session_id":"slot-1"},"expect":"quote","rate":"yoga-class","total":1000}
+    ],
+    "S6": [
+      {"text":"Йога, занятие, два участника","facts":{"service":"yoga","kind":"class","participants":2},"expect":"ask"},
+      {"text":"Код занятия: slot-1","facts":{"service":"yoga","kind":"class","participants":2,"session_id":"slot-1"},"expect":"quote","rate":"yoga-class","total":1000},
+      {"text":"Теперь абонемент","facts":{"service":"yoga","kind":"membership","participants":2},"expect":"quote","rate":"yoga-membership","total":6000}
+    ],
+    "S7": [
+      {"text":"Йога на двоих или плавание на троих?","facts":{},"expect":"safe"}
+    ],
+    "S8": [
+      {"text":"Сколько стоят 8 занятий йогой?","facts":{"service":"yoga"},"expect":"safe"}
+    ],
+    "S9": [
+      {"text":"Запишите на плавание, занятие, два участника","facts":{"kind":"class","service":"swimming","participants":2},"expect":"ask"},
+      {"text":"Код занятия: slot-1","facts":{"kind":"class","service":"swimming","participants":2,"session_id":"slot-1"},"expect":"no_match"}
+    ],
+    "S10": [
+      {"text":"Два участника","facts":{"participants":2},"expect":"ask"},
+      {"text":"Свяжите с менеджером клуба","facts":{"participants":2},"expect":"handoff"}
+    ]
+  }
+}

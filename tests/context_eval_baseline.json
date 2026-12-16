@@ -1,0 +1,162 @@
+{
+  "version": "0.5",
+  "date": "2026-12-13",
+  "data_sha256": "50f02cfdac3cd5ee1556a894d21ee885348773718021d803596c5c5de73d9efa",
+  "code": "fb7e17e5f53660ac97cc3555b19f6bea4b51c4b8d76a859c6f28a082a9250f3e",
+  "sha256": {
+    "axon/core/assistant.py": "641f697bd903de1271c1771610b13a5153a47c149f7f370a9c8547d2c695f1c1",
+    "axon/core/clarification.py": "e667cca47cba34c30ad88a80bfebe1ebf9c70475fe655c04bae51a096ea8f4a4",
+    "axon/core/date_hints.py": "bbf017387640103961e398b8316b8dde7b8716299ddf2339d494cf9d18b021c2",
+    "axon/core/language.py": "3f4f5f07abbb0bd4412b471081574aa453e7eab3dc6709383f2c1c54d8acf26c",
+    "axon/extensions/sales_flow.py": "91852233fe24e7c120137f643718d7407de020aaab610a0a1dae11aed29620d9",
+    "axon/extensions/vocabulary.py": "d11e5397a6e06aaa72afa6a92e3fea88f2f6c15785a1bab8888a78b05ea667d4",
+    "axon/workflow.py": "d899369c2412878fb8d519a0c99f5821a901aa61e6fa8428ce54c8c92370348a",
+    "axon/rehearsal.py": "ce066e9b3596e34bd9b98738137c0b7f51b9df042334750e9c3c838ec55676aa",
+    "axon/supply.py": "b43d66cc00e1f9c5e9d92599dc83f1057ef45a811bf9e960be7eb4eb18fc7552",
+    "architecture/profiles/hotel.json": "0eaa9cd3b0652de25b33df6f9c8db900c203c8c6d734645c29ebebf004e47c5a",
+    "architecture/profiles/sport.json": "3aec9166de8d8570d86d32376d7f03e83a90a3423df31e70ac8709cb9a62b621"
+  },
+  "clock": "2027-02-01T10:00:00+06:00",
+  "python": "3.12.10",
+  "django": "5.2.20",
+  "pg": 18,
+  "faq": {
+    "key": "rack",
+    "questions": [
+      "Где оставить велосипед?"
+    ],
+    "answer": "Велопарковка у главного входа.",
+    "source": "Учебная схема",
+    "valid_from": "2026-12-01",
+    "valid_until": "2027-12-31"
+  },
+  "profiles": {
+    "hotel": "c9c415e0d814190ec3a0aeb5be7a18006cbf395b7886e34fa295c62227194d91",
+    "sport": "a7936ac43367842f5bdb8c0e3dedfd0837c9418d2dd57baef92f977f8fe8795f",
+    "general": "3a40cc78a2174c8c06138f8174d65df48a55813a41aa7d5b22d50a16a504deab"
+  },
+  "end": "fb7e17e5f53660ac97cc3555b19f6bea4b51c4b8d76a859c6f28a082a9250f3e",
+  "same": true,
+  "calls": 0,
+  "results": {
+    "q_year": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Какой период вы имели в виду (10.02–12.02)? Напишите обе даты с годом через тире.","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":"yearless_range"},
+      {"fields":{},"mode":"waiting","stage":"intake","reason":"repeated_ambiguity","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "q_faq": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Какой период вы имели в виду (11.04–14.04)? Напишите обе даты с годом через тире.","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":"yearless_range"},
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Велопарковка у главного входа.","calculation":null,"knowledge":{"key":"rack","number":1},"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":null},
+      {"fields":{},"mode":"waiting","stage":"intake","reason":"repeated_ambiguity","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "q_follow": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Какой период вы имели в виду (17.05–20.05)? Напишите обе даты с годом через тире.","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":"yearless_range"},
+      {"fields":{"adults":2},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out","children_ages","rooms"],"date_hint":null},
+      {"fields":{"adults":2,"rooms":1,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"adults":2,"rooms":1,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null}
+    ],
+    "separate": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"На какой год вы планируете даты с 08.06 по 11.06?","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":null},
+      {"fields":{"adults":2},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"Уточните год для этих дат.","calculation":null,"knowledge":null,"missing":["check_in","check_out","children_ages","rooms"],"date_hint":null},
+      {"fields":{"adults":2},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"Велопарковка у главного входа.","calculation":null,"knowledge":{"key":"rack","number":1},"missing":["check_in","check_out","children_ages","rooms"],"date_hint":null},
+      {"fields":{"adults":2,"check_in":"2027-06-08","check_out":"2027-06-11"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Возраст детей» и «Номера».","calculation":null,"knowledge":null,"missing":["children_ages","rooms"],"date_hint":null},
+      {"fields":{"adults":2,"check_in":"2027-06-08","check_out":"2027-06-11","rooms":1,"children_ages":"none"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Twin. Итого 15000.00 KGS. За номер за ночь, два взрослых Можно отправить заявку на проверку.","calculation":{"total":"15000.00","currency":"KGS","rate_id":"rate-a","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "change_dates": [
+      {"fields":{"adults":2,"rooms":1,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"На какой год вы планируете даты с 01.07 по 03.07?","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"На какой год вы планируете даты с 06.07 по 09.07?","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none","check_in":"2027-07-06","check_out":"2027-07-09"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Twin. Итого 15000.00 KGS. За номер за ночь, два взрослых Можно отправить заявку на проверку.","calculation":{"total":"15000.00","currency":"KGS","rate_id":"rate-a","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "change_guests": [
+      {"fields":{"rooms":1,"adults":3,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":3,"children_ages":"none","check_in":"2027-04-17","check_out":"2027-04-19"},"mode":"auto","stage":"intake","reason":"no_match","awaiting_year":false,"reply":"Подтверждённого варианта нет. Уточним запрос или позовём сотрудника?","calculation":null,"knowledge":null,"missing":[],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none","check_in":"2027-04-17","check_out":"2027-04-19"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Twin. Итого 10000.00 KGS. За номер за ночь, два взрослых Можно отправить заявку на проверку.","calculation":{"total":"10000.00","currency":"KGS","rate_id":"rate-a","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":3,"children_ages":"none","check_in":"2027-04-17","check_out":"2027-04-19"},"mode":"auto","stage":"intake","reason":"no_match","awaiting_year":false,"reply":"Подтверждённого варианта нет. Уточним запрос или позовём сотрудника?","calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "unavailable": [
+      {"fields":{"adults":2,"rooms":1,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"На какой год вы планируете даты с 14.03 по 17.03?","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none","check_in":"2027-03-14","check_out":"2027-03-17"},"mode":"auto","stage":"intake","reason":"no_match","awaiting_year":false,"reply":"Подтверждённого варианта нет. Уточним запрос или позовём сотрудника?","calculation":null,"knowledge":null,"missing":[],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none","check_in":"2027-03-14","check_out":"2027-03-15"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Twin. Итого 5000.00 KGS. За номер за ночь, два взрослых Можно отправить заявку на проверку.","calculation":{"total":"5000.00","currency":"KGS","rate_id":"rate-a","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "unknown_category": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Какой период вы имели в виду (06.06–08.06)? Напишите обе даты с годом через тире.","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":"yearless_range"},
+      {"fields":{},"mode":"waiting","stage":"intake","reason":"repeated_ambiguity","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "competing": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Какой период нужно проверить? Напишите обе даты с годом через тире.","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":"ambiguous_dates"},
+      {"fields":{},"mode":"waiting","stage":"intake","reason":"repeated_ambiguity","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "ambiguous_count": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"На какой год вы планируете даты с 20.05 по 23.05?","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":null},
+      {"fields":{"rooms":1,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"Уточните год для этих дат.","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults"],"date_hint":null},
+      {"fields":{"rooms":1,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults"],"date_hint":null},
+      {"fields":{"rooms":1,"children_ages":"none"},"mode":"waiting","stage":"intake","reason":"repeated_ambiguity","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "leap": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"На какой год вы планируете даты с 27.02 по 29.02?","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"Уточните год для этих дат.","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Такой даты в этом году нет. Укажите обе даты с годом.","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null}
+    ],
+    "protect": [
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none","check_in":"2027-04-07","check_out":"2027-04-10"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Twin. Итого 15000.00 KGS. За номер за ночь, два взрослых Можно отправить заявку на проверку.","calculation":{"total":"15000.00","currency":"KGS","rate_id":"rate-a","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none","check_in":"2027-04-07","check_out":"2027-04-10"},"mode":"waiting","stage":"offered","reason":"free_text","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "decline": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"На какой год вы планируете даты с 13.06 по 15.06?","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":null},
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"Продолжим здесь. Что хотите уточнить?","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages","rooms"],"date_hint":null},
+      {"fields":{"adults":2,"rooms":1,"children_ages":"none"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":true,"reply":"Уточните год для этих дат.","calculation":null,"knowledge":null,"missing":["check_in","check_out"],"date_hint":null},
+      {"fields":{"rooms":1,"adults":2,"children_ages":"none","check_in":"2027-06-13","check_out":"2027-06-15"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Twin. Итого 10000.00 KGS. За номер за ночь, два взрослых Можно отправить заявку на проверку.","calculation":{"total":"10000.00","currency":"KGS","rate_id":"rate-a","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "transfer": [
+      {"fields":{"rooms":2},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Заезд» и «Выезд».","calculation":null,"knowledge":null,"missing":["check_in","check_out","adults","children_ages"],"date_hint":null},
+      {"fields":{"rooms":2},"mode":"waiting","stage":"intake","reason":"human_requested","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "sport_switch": [
+      {"fields":{"service":"yoga"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Вид услуги» и «Число участников».","calculation":null,"knowledge":null,"missing":["kind","participants"],"date_hint":null},
+      {"fields":{"service":"yoga","kind":"class"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Число участников» и «Код занятия».","calculation":null,"knowledge":null,"missing":["participants","session_id"],"date_hint":null},
+      {"fields":{"service":"yoga","kind":"class","participants":3},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Код занятия».","calculation":null,"knowledge":null,"missing":["session_id"],"date_hint":null},
+      {"fields":{"service":"yoga","kind":"class","participants":3,"session_id":"slot-1"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Йога. Итого 1500.00 KGS. Одно занятие на участника Можно отправить заявку на проверку.","calculation":{"total":"1500.00","currency":"KGS","rate_id":"yoga-class","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null},
+      {"fields":{"service":"yoga","kind":"membership","participants":3},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Абонемент на йогу. Итого 9000.00 KGS. 8 занятий на участника Можно отправить заявку на проверку.","calculation":{"total":"9000.00","currency":"KGS","rate_id":"yoga-membership","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "sport_count": [
+      {"fields":{"service":"yoga","participants":2},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Вид услуги».","calculation":null,"knowledge":null,"missing":["kind"],"date_hint":null},
+      {"fields":{"service":"yoga","participants":2,"kind":"class"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Код занятия».","calculation":null,"knowledge":null,"missing":["session_id"],"date_hint":null},
+      {"fields":{"service":"yoga","participants":2,"kind":"class","session_id":"slot-1"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Йога. Итого 1000.00 KGS. Одно занятие на участника Можно отправить заявку на проверку.","calculation":{"total":"1000.00","currency":"KGS","rate_id":"yoga-class","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null},
+      {"fields":{"service":"yoga","participants":5,"kind":"class","session_id":"slot-1"},"mode":"auto","stage":"intake","reason":"no_match","awaiting_year":false,"reply":"Подтверждённого варианта нет. Уточним запрос или позовём сотрудника?","calculation":null,"knowledge":null,"missing":[],"date_hint":null},
+      {"fields":{"service":"yoga","participants":1,"kind":"class","session_id":"slot-1"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Йога. Итого 500.00 KGS. Одно занятие на участника Можно отправить заявку на проверку.","calculation":{"total":"500.00","currency":"KGS","rate_id":"yoga-class","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "sport_date": [
+      {"fields":{"service":"yoga","participants":2},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Вид услуги».","calculation":null,"knowledge":null,"missing":["kind"],"date_hint":null},
+      {"fields":{"service":"yoga","participants":2,"kind":"class"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Код занятия».","calculation":null,"knowledge":null,"missing":["session_id"],"date_hint":null},
+      {"fields":{"service":"yoga","participants":2,"kind":"class","session_id":"slot-1"},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Йога. Итого 1000.00 KGS. Одно занятие на участника Можно отправить заявку на проверку.","calculation":{"total":"1000.00","currency":"KGS","rate_id":"yoga-class","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "sport_conflict": [
+      {"fields":{},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Услуга» и «Вид услуги».","calculation":null,"knowledge":null,"missing":["service","kind","participants"],"date_hint":null},
+      {"fields":{},"mode":"waiting","stage":"intake","reason":"repeated_ambiguity","awaiting_year":false,"reply":null,"calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "sport_faq": [
+      {"fields":{"kind":"membership","service":"yoga"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Число участников».","calculation":null,"knowledge":null,"missing":["participants"],"date_hint":null},
+      {"fields":{"kind":"membership","service":"yoga"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Велопарковка у главного входа.","calculation":null,"knowledge":{"key":"rack","number":1},"missing":["participants"],"date_hint":null},
+      {"fields":{"kind":"membership","service":"yoga","participants":3},"mode":"auto","stage":"offered","reason":null,"awaiting_year":false,"reply":"Тестовый расчёт. Демо · Абонемент на йогу. Итого 9000.00 KGS. 8 занятий на участника Можно отправить заявку на проверку.","calculation":{"total":"9000.00","currency":"KGS","rate_id":"yoga-membership","simulation":true},"knowledge":null,"missing":["contact"],"date_hint":null}
+    ],
+    "sport_no_guess": [
+      {"fields":{"service":"swimming","kind":"class","participants":1},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, «Код занятия».","calculation":null,"knowledge":null,"missing":["session_id"],"date_hint":null},
+      {"fields":{"kind":"class","service":"swimming","participants":1,"session_id":"slot-1"},"mode":"auto","stage":"intake","reason":"no_match","awaiting_year":false,"reply":"Подтверждённого варианта нет. Уточним запрос или позовём сотрудника?","calculation":null,"knowledge":null,"missing":[],"date_hint":null},
+      {"fields":{"kind":"class","service":"swimming","participants":1,"session_id":"slot-1"},"mode":"auto","stage":"intake","reason":null,"awaiting_year":false,"reply":"Что именно вы хотели бы уточнить?","calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "general": [
+      {"fields":{"subject":"Упаковка"},"mode":"auto","stage":"details","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, Перезвонить.","calculation":null,"knowledge":null,"missing":["callback"],"date_hint":null},
+      {"fields":{"subject":"Упаковка","callback":true},"mode":"auto","stage":"connection","reason":null,"awaiting_year":false,"reply":"Заполните поле «Телефон» в форме.","calculation":null,"knowledge":null,"missing":["phone"],"date_hint":null},
+      {"fields":{"subject":"Упаковка","callback":false},"mode":"auto","stage":"review","reason":null,"awaiting_year":false,"reply":"Проверьте заполненные данные. После вашего подтверждения отправлю заявку.","calculation":null,"knowledge":null,"missing":[],"date_hint":null},
+      {"fields":{"subject":"Упаковка подарка","callback":false},"mode":"auto","stage":"review","reason":null,"awaiting_year":false,"reply":"Проверьте заполненные данные. После вашего подтверждения отправлю заявку.","calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ],
+    "general_private": [
+      {"fields":{"subject":"Обмен"},"mode":"auto","stage":"details","reason":null,"awaiting_year":false,"reply":"Уточните, пожалуйста, Перезвонить.","calculation":null,"knowledge":null,"missing":["callback"],"date_hint":null},
+      {"fields":{"subject":"Обмен","callback":true},"mode":"auto","stage":"connection","reason":null,"awaiting_year":false,"reply":"Заполните поле «Телефон» в форме.","calculation":null,"knowledge":null,"missing":["phone"],"date_hint":null},
+      {"fields":{"subject":"Обмен","callback":true},"mode":"auto","stage":"connection","reason":null,"awaiting_year":false,"reply":"Не удалось однозначно понять ответ. Уточните значение или исправьте поле в форме.","calculation":null,"knowledge":null,"missing":["phone"],"date_hint":null},
+      {"fields":{"subject":"Обмен","callback":false},"mode":"auto","stage":"review","reason":null,"awaiting_year":false,"reply":"Проверьте заполненные данные. После вашего подтверждения отправлю заявку.","calculation":null,"knowledge":null,"missing":[],"date_hint":null}
+    ]
+  }
+}

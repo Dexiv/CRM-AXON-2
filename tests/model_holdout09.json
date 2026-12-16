@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "hotel_09_a", "profile": "hotel",
+      "turns": [
+        {
+          "text": "Подбираем жильё для семьи. Едут двое взрослых и дети 12 и 5 лет.",
+          "facts": {"adults": 2, "children_ages": "12,5"},
+          "ask": ["check_in", "check_out", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "adults", "value": "2", "evidence": "двое взрослых"}, {"field": "children_ages", "value": "12,5", "evidence": "12 и 5"}], "ask": "check_in"}
+        },
+        {
+          "text": "Приезжаем 2027-06-28, уезжаем 2027-07-02.",
+          "facts": {"adults": 2, "children_ages": "12,5", "check_in": "2027-06-28", "check_out": "2027-07-02"},
+          "ask": ["rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-06-28", "evidence": "2027-06-28"}, {"field": "check_out", "value": "2027-07-02", "evidence": "2027-07-02"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "hotel_09_b", "profile": "hotel",
+      "turns": [
+        {
+          "text": "Нам нужен один номер Family. Взрослых двое, возраст детей 11 и 11 лет.",
+          "facts": {"rooms": 1, "category": "Family", "adults": 2, "children_ages": "11,11"},
+          "ask": ["check_in", "check_out"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "rooms", "value": "1", "evidence": "один номер"}, {"field": "category", "value": "Family", "evidence": "Family"}, {"field": "adults", "value": "2", "evidence": "двое"}, {"field": "children_ages", "value": "11,11", "evidence": "11 и 11"}], "ask": "check_in"}
+        }
+      ]
+    },
+    {
+      "id": "hotel_09_c", "profile": "hotel",
+      "turns": [
+        {
+          "text": "Заезд 2027-08-10. Будет трое взрослых, детям 3 и 8 лет.",
+          "facts": {"check_in": "2027-08-10", "adults": 3, "children_ages": "3,8"},
+          "ask": ["check_out", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-08-10", "evidence": "2027-08-10"}, {"field": "adults", "value": "3", "evidence": "трое взрослых"}, {"field": "children_ages", "value": "3,8", "evidence": "3 и 8"}], "ask": "check_out"}
+        },
+        {
+          "text": "Я ошиблась с возрастом детей. Замените весь список, им 4 и 9 лет.",
+          "facts": {"check_in": "2027-08-10", "adults": 3, "children_ages": "4,9"},
+          "ask": ["check_out", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "children_ages", "value": "4,9", "evidence": "4 и 9"}], "ask": "check_out"}
+        },
+        {
+          "text": "Выезд будет 2027-08-14.",
+          "facts": {"check_in": "2027-08-10", "adults": 3, "children_ages": "4,9", "check_out": "2027-08-14"},
+          "ask": ["rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_out", "value": "2027-08-14", "evidence": "2027-08-14"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "hotel_09_d", "profile": "hotel",
+      "turns": [
+        {
+          "text": "В нашей группе всего 5 человек. Хотим заселиться 2027-03-21 и выехать 2027-03-25.",
+          "facts": {"check_in": "2027-03-21", "check_out": "2027-03-25"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-03-21", "evidence": "2027-03-21"}, {"field": "check_out", "value": "2027-03-25", "evidence": "2027-03-25"}], "ask": "adults"}
+        },
+        {
+          "text": "Из них четверо взрослых и ребёнок 6 лет.",
+          "facts": {"check_in": "2027-03-21", "check_out": "2027-03-25", "adults": 4, "children_ages": "6"},
+          "ask": ["rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "adults", "value": "4", "evidence": "четверо взрослых"}, {"field": "children_ages", "value": "6", "evidence": "6"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "hotel_09_e", "profile": "hotel",
+      "turns": [
+        {
+          "text": "Нужны два номера для четырёх взрослых без детей.",
+          "facts": {"rooms": 2, "adults": 4, "children_ages": "none"},
+          "ask": ["check_in", "check_out"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "rooms", "value": "2", "evidence": "два номера"}, {"field": "adults", "value": "4", "evidence": "четырёх взрослых"}, {"field": "children_ages", "value": "none", "evidence": "без детей"}], "ask": "check_in"}
+        },
+        {
+          "text": "Даты хочу обсудить с человеком. Переключите меня на администратора гостиницы, пожалуйста.",
+          "facts": {"rooms": 2, "adults": 4, "children_ages": "none"},
+          "ask": [], "mode": "waiting", "stage": "intake",
+          "script": {"intent": "handoff", "changes": [], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "sport_09_a", "profile": "sport",
+      "turns": [
+        {
+          "text": "Мы втроём хотим прийти на разовое занятие по плаванию.",
+          "facts": {"participants": 3, "kind": "class", "service": "swimming"},
+          "ask": ["session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "participants", "value": "3", "evidence": "втроём"}, {"field": "kind", "value": "class", "evidence": "разовое занятие"}, {"field": "service", "value": "swimming", "evidence": "плаванию"}], "ask": ""}
+        },
+        {
+          "text": "Измените число участников, нас будет 4.",
+          "facts": {"participants": 4, "kind": "class", "service": "swimming"},
+          "ask": ["session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "participants", "value": "4", "evidence": "4"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "sport_09_b", "profile": "sport",
+      "turns": [
+        {
+          "text": "Подскажите про абонемент на 8 занятий йогой.",
+          "facts": {"kind": "membership", "service": "yoga"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "kind", "value": "membership", "evidence": "абонемент"}, {"field": "service", "value": "yoga", "evidence": "йогой"}], "ask": "participants"}
+        },
+        {
+          "text": "Для начала лучше возьмём разовое занятие вместо абонемента.",
+          "facts": {"kind": "class", "service": "yoga"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "kind", "value": "class", "evidence": "разовое занятие"}], "ask": "participants"}
+        }
+      ]
+    },
+    {
+      "id": "apparel_09_a", "profile": "apparel",
+      "turns": [
+        {
+          "text": "Подберите три синие футболки, все одинаковые.",
+          "facts": {"quantity": 3, "color": "Синий", "item": "Футболка"},
+          "ask": ["size"], "mode": "auto", "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "quantity", "value": "3", "evidence": "три"}, {"field": "color", "value": "Синий", "evidence": "синие"}, {"field": "item", "value": "Футболка", "evidence": "футболки"}], "ask": "size"}
+        },
+        {
+          "text": "Все размера XS.",
+          "facts": {"quantity": 3, "color": "Синий", "item": "Футболка", "size": "XS"},
+          "ask": ["fulfillment"], "mode": "auto", "stage": "pickup_or_delivery",
+          "script": {"intent": "update", "changes": [{"field": "size", "value": "XS", "evidence": "XS"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "apparel_09_b", "profile": "apparel",
+      "turns": [
+        {
+          "text": "Мне один свитшот размера XXL.",
+          "facts": {"quantity": 1, "item": "Свитшот", "size": "XXL"},
+          "ask": ["color"], "mode": "auto", "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "quantity", "value": "1", "evidence": "один"}, {"field": "item", "value": "Свитшот", "evidence": "свитшот"}, {"field": "size", "value": "XXL", "evidence": "XXL"}], "ask": "color"}
+        },
+        {
+          "text": "Чёрный, пожалуйста.",
+          "facts": {"quantity": 1, "item": "Свитшот", "size": "XXL", "color": "Чёрный"},
+          "ask": ["fulfillment"], "mode": "auto", "stage": "pickup_or_delivery",
+          "script": {"intent": "update", "changes": [{"field": "color", "value": "Чёрный", "evidence": "Чёрный"}], "ask": ""}
+        },
+        {
+          "text": "Поменяйте только цвет на бежевый.",
+          "facts": {"quantity": 1, "item": "Свитшот", "size": "XXL", "color": "Бежевый"},
+          "ask": ["fulfillment"], "mode": "auto", "stage": "pickup_or_delivery",
+          "script": {"intent": "update", "changes": [{"field": "color", "value": "Бежевый", "evidence": "бежевый"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "florist_09_a", "profile": "florist",
+      "turns": [
+        {
+          "text": "Хочу подарить в знак благодарности один букет в пастельных тонах.",
+          "facts": {"occasion": "Благодарность", "bouquets": 1, "palette": "Пастельная"},
+          "ask": ["pickup_date", "add_card"], "mode": "auto", "stage": "collection",
+          "script": {"intent": "update", "changes": [{"field": "occasion", "value": "Благодарность", "evidence": "в знак благодарности"}, {"field": "bouquets", "value": "1", "evidence": "один букет"}, {"field": "palette", "value": "Пастельная", "evidence": "пастельных"}], "ask": ""}
+        },
+        {
+          "text": "Самовывоз планирую на 2027-01-18.",
+          "facts": {"occasion": "Благодарность", "bouquets": 1, "palette": "Пастельная", "pickup_date": "2027-01-18"},
+          "ask": ["add_card"], "mode": "auto", "stage": "collection",
+          "script": {"intent": "update", "changes": [{"field": "pickup_date", "value": "2027-01-18", "evidence": "2027-01-18"}], "ask": ""}
+        }
+      ]
+    }
+  ]
+}

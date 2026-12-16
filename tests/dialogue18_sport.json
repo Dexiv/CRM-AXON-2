@@ -1,0 +1,180 @@
+{"version": 1, "cases": [
+  {
+    "id": "sport_18_number_conflict", "profile": "sport",
+    "turns": [
+      {
+        "text": "Видела у вас йогу, хочу узнать про неё.",
+        "facts": {"service":"yoga"},
+        "ask": ["kind","participants"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"service","value":"yoga","evidence":"йогу"}],"ask":"kind"}
+      },
+      {
+        "text": "Интересует абонемент на 8 занятий.",
+        "facts": {"service":"yoga","kind":"membership"},
+        "ask": ["participants"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"kind","value":"membership","evidence":"абонемент"}],"ask":"participants"}
+      },
+      {
+        "text": "Нас то ли двое, то ли трое, пока не разобрались.",
+        "facts": {"service":"yoga","kind":"membership"},
+        "ask": [], "mode": "auto", "stage": "intake",
+        "reaction": "pause",
+        "script": {"intent":"pause","changes":[],"ask":""}
+      },
+      {
+        "text": "Точно двое, третья не идёт.",
+        "facts": {"service":"yoga","kind":"membership","participants":2},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "6000.00",
+        "script": {"intent":"update","changes":[{"field":"participants","value":"2","evidence":"Точно двое"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "sport_18_change_service", "profile": "sport",
+    "turns": [
+      {
+        "text": "Хотим разово на плавание.",
+        "facts": {"kind":"class","service":"swimming"},
+        "ask": ["participants","session_id"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"kind","value":"class","evidence":"разово"},{"field":"service","value":"swimming","evidence":"плавание"}],"ask":"participants"}
+      },
+      {
+        "text": "Увидели в расписании код pool-3.",
+        "facts": {"kind":"class","service":"swimming","session_id":"pool-3"},
+        "ask": ["participants"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"session_id","value":"pool-3","evidence":"pool-3"}],"ask":"participants"}
+      },
+      {
+        "text": "Отбой с плаванием, вместо него йога. Формат пока тот же.",
+        "facts": {"kind":"class","service":"yoga"},
+        "ask": ["participants","session_id"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"service","value":"yoga","evidence":"йога"}],"ask":"participants"}
+      },
+      {
+        "text": "Пока думали, решили сразу купить абонемент. Нас двое.",
+        "facts": {"kind":"membership","service":"yoga","participants":2},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "6000.00",
+        "script": {"intent":"update","changes":[{"field":"kind","value":"membership","evidence":"абонемент"},{"field":"participants","value":"2","evidence":"Нас двое"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "sport_18_release_slot", "profile": "sport",
+    "turns": [
+      {
+        "text": "Yoga, just a single class for now.",
+        "facts": {"service":"yoga","kind":"class"},
+        "ask": ["session_id","participants"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"service","value":"yoga","evidence":"Yoga"},{"field":"kind","value":"class","evidence":"single class"}],"ask":"participants"}
+      },
+      {
+        "text": "I'll take slot-1.",
+        "facts": {"service":"yoga","kind":"class","session_id":"slot-1"},
+        "ask": ["participants"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"session_id","value":"slot-1","evidence":"slot-1"}],"ask":"participants"}
+      },
+      {
+        "text": "Please drop my time slot preference. I still want yoga.",
+        "facts": {"service":"yoga","kind":"class"},
+        "ask": ["participants","session_id"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"session_id","value":null,"evidence":"Please drop my time slot preference"}],"ask":"participants"}
+      },
+      {
+        "text": "Hang on, I need to check with my friend.",
+        "facts": {"service":"yoga","kind":"class"},
+        "ask": [], "mode": "auto", "stage": "intake",
+        "reaction": "pause",
+        "script": {"intent":"pause","changes":[],"ask":""}
+      },
+      {
+        "text": "Actually, we'd both like memberships. Two people in total.",
+        "facts": {"service":"yoga","kind":"membership","participants":2},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "6000.00",
+        "script": {"intent":"update","changes":[{"field":"kind","value":"membership","evidence":"memberships"},{"field":"participants","value":"2","evidence":"Two people in total"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "sport_18_unrelated_booking", "profile": "sport",
+    "turns": [
+      {
+        "text": "Можно абонементы на двоих?",
+        "facts": {"kind":"membership","participants":2},
+        "ask": ["service"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"kind","value":"membership","evidence":"абонементы"},{"field":"participants","value":"2","evidence":"на двоих"}],"ask":"service"}
+      },
+      {
+        "text": "Сейчас, подруга ответит.",
+        "facts": {"kind":"membership","participants":2},
+        "ask": [], "mode": "auto", "stage": "intake",
+        "reaction": "pause",
+        "script": {"intent":"pause","changes":[],"ask":""}
+      },
+      {
+        "text": "Для нас йога, а сыну ещё отдельно одно занятие по плаванию.",
+        "facts": {"kind":"membership","participants":2},
+        "ask": [], "mode": "waiting", "stage": "intake",
+        "handoff_reason": "case_scope_review",
+        "script": {"intent":"scope_review","changes":[],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "sport_18_number_withdrawal", "profile": "sport",
+    "turns": [
+      {
+        "text": "Йогага абонемент керек.",
+        "facts": {"service":"yoga","kind":"membership"},
+        "ask": ["participants"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"service","value":"yoga","evidence":"Йогага"},{"field":"kind","value":"membership","evidence":"абонемент"}],"ask":"participants"}
+      },
+      {
+        "text": "Экөөбүз барабыз.",
+        "facts": {"service":"yoga","kind":"membership","participants":2},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "6000.00",
+        "script": {"intent":"update","changes":[{"field":"participants","value":"2","evidence":"Экөөбүз"}],"ask":""}
+      },
+      {
+        "text": "Снимите пока число участников, компания меняется.",
+        "facts": {"service":"yoga","kind":"membership"},
+        "ask": ["participants"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"participants","value":null,"evidence":"Снимите пока число участников"}],"ask":""}
+      },
+      {
+        "text": "Уточнили, всё-таки двое участников. Пересчитайте.",
+        "facts": {"service":"yoga","kind":"membership","participants":2},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "6000.00",
+        "script": {"intent":"update","changes":[{"field":"participants","value":"2","evidence":"двое участников"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "sport_18_human_priority", "profile": "sport",
+    "turns": [
+      {
+        "text": "Занятия йогой ещё есть? Хочу разово.",
+        "facts": {"service":"yoga","kind":"class"},
+        "ask": ["participants","session_id"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"service","value":"yoga","evidence":"йогой"},{"field":"kind","value":"class","evidence":"разово"}],"ask":"participants"}
+      },
+      {
+        "text": "Я с мужем, всего два человека.",
+        "facts": {"service":"yoga","kind":"class","participants":2},
+        "ask": ["session_id"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"participants","value":"2","evidence":"два человека"}],"ask":"session_id"}
+      },
+      {
+        "text": "Вроде slot-1, хотя нет, лучше позовите администратора. Мне нужно перенести оплаченное занятие.",
+        "facts": {"service":"yoga","kind":"class","participants":2},
+        "ask": [], "mode": "waiting", "stage": "intake",
+        "handoff_reason": "model_handoff",
+        "script": {"intent":"handoff","changes":[],"ask":""}
+      }
+    ]
+  }
+]}

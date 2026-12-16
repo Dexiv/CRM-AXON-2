@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "apparel_18_restate", "profile": "apparel",
+      "turns": [
+        {
+          "text": "Мне худи размера XL, цвет бежевый.",
+          "facts": {"item": "Худи", "size": "XL", "color": "Бежевый"},
+          "ask": ["quantity"],
+          "mode": "auto",
+          "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "item", "value": "Худи", "evidence": "худи"}, {"field": "size", "value": "XL", "evidence": "XL"}, {"field": "color", "value": "Бежевый", "evidence": "бежевый"}], "ask": "quantity"}
+        },
+        {
+          "text": "Худи, самовывоз",
+          "facts": {"item": "Худи", "size": "XL", "color": "Бежевый", "fulfillment": "Самовывоз"},
+          "ask": ["quantity"],
+          "mode": "auto",
+          "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "item", "value": "Худи", "evidence": "Худи"}, {"field": "fulfillment", "value": "Самовывоз", "evidence": "самовывоз"}], "ask": "quantity"}
+        },
+        {
+          "text": "Погодите, я пересчитаю.",
+          "facts": {"item": "Худи", "size": "XL", "color": "Бежевый", "fulfillment": "Самовывоз"},
+          "ask": [],
+          "mode": "auto",
+          "stage": "selection",
+          "reaction": "pause",
+          "script": {"intent": "pause", "changes": [], "ask": ""}
+        },
+        {
+          "text": "3",
+          "reply_to_turn": 1,
+          "after_seconds": 105,
+          "facts": {"item": "Худи", "size": "XL", "color": "Бежевый", "fulfillment": "Самовывоз", "quantity": 3},
+          "ask": [],
+          "mode": "auto",
+          "stage": "review",
+          "script": {"intent": "update", "changes": [{"field": "quantity", "value": "3", "evidence": "3"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "apparel_18_retraction", "profile": "apparel",
+      "turns": [
+        {
+          "text": "Мне две белые футболки, заберу сама.",
+          "facts": {"quantity": 2, "color": "Белый", "item": "Футболка", "fulfillment": "Самовывоз"},
+          "ask": ["size"],
+          "mode": "auto",
+          "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "quantity", "value": "2", "evidence": "две"}, {"field": "color", "value": "Белый", "evidence": "белые"}, {"field": "item", "value": "Футболка", "evidence": "футболки"}, {"field": "fulfillment", "value": "Самовывоз", "evidence": "заберу сама"}], "ask": "size"}
+        },
+        {
+          "text": "Уберите пока цвет, а размер S.",
+          "facts": {"quantity": 2, "item": "Футболка", "fulfillment": "Самовывоз", "size": "S"},
+          "ask": ["color"],
+          "mode": "auto",
+          "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "color", "value": null, "evidence": "Уберите пока цвет"}, {"field": "size", "value": "S", "evidence": "S"}], "ask": ""}
+        },
+        {
+          "text": "Я ещё выбираю между синим и чёрным.",
+          "facts": {"quantity": 2, "item": "Футболка", "fulfillment": "Самовывоз", "size": "S"},
+          "ask": [],
+          "mode": "auto",
+          "stage": "selection",
+          "reaction": "pause",
+          "script": {"intent": "pause", "changes": [], "ask": ""}
+        },
+        {
+          "text": "Тогда чёрный!",
+          "facts": {"quantity": 2, "item": "Футболка", "fulfillment": "Самовывоз", "size": "S", "color": "Чёрный"},
+          "ask": [],
+          "mode": "auto",
+          "stage": "review",
+          "script": {"intent": "update", "changes": [{"field": "color", "value": "Чёрный", "evidence": "чёрный"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "apparel_18_scope", "profile": "apparel",
+      "turns": [
+        {
+          "text": "Пока только размер знаю, мне L. Заберу сам.",
+          "facts": {"size": "L", "fulfillment": "Самовывоз"},
+          "ask": ["item", "color", "quantity"],
+          "mode": "auto",
+          "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "size", "value": "L", "evidence": "L"}, {"field": "fulfillment", "value": "Самовывоз", "evidence": "Заберу сам"}], "ask": "item"}
+        },
+        {
+          "text": "Один свитшот, пожалуйста.",
+          "facts": {"size": "L", "fulfillment": "Самовывоз", "quantity": 1, "item": "Свитшот"},
+          "ask": ["color"],
+          "mode": "auto",
+          "stage": "selection",
+          "script": {"intent": "update", "changes": [{"field": "quantity", "value": "1", "evidence": "Один"}, {"field": "item", "value": "Свитшот", "evidence": "свитшот"}], "ask": "color"}
+        },
+        {
+          "text": "Ещё нужен отдельный заказ на две белые футболки для брата.",
+          "handoff_reason": "case_scope_review",
+          "facts": {"size": "L", "fulfillment": "Самовывоз", "quantity": 1, "item": "Свитшот"},
+          "ask": [],
+          "mode": "waiting",
+          "stage": "selection",
+          "script": {"intent": "scope_review", "changes": [], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "florist_18_retraction", "profile": "florist",
+      "turns": [
+        {
+          "text": "На свадьбу один букет, всё в белом, открытка не нужна.",
+          "facts": {"occasion": "Свадьба", "bouquets": 1, "palette": "Белая", "add_card": false},
+          "ask": ["pickup_date"],
+          "mode": "auto",
+          "stage": "collection",
+          "script": {"intent": "update", "changes": [{"field": "occasion", "value": "Свадьба", "evidence": "На свадьбу"}, {"field": "bouquets", "value": "1", "evidence": "один букет"}, {"field": "palette", "value": "Белая", "evidence": "в белом"}, {"field": "add_card", "value": "false", "evidence": "открытка не нужна"}], "ask": ""}
+        },
+        {
+          "text": "Заберу 2027-04-22.",
+          "facts": {"occasion": "Свадьба", "bouquets": 1, "palette": "Белая", "add_card": false, "pickup_date": "2027-04-22"},
+          "ask": [],
+          "mode": "auto",
+          "stage": "review",
+          "script": {"intent": "update", "changes": [{"field": "pickup_date", "value": "2027-04-22", "evidence": "2027-04-22"}], "ask": ""}
+        },
+        {
+          "text": "Палитру пока уберите. И дату меняю, заеду 2027-04-23.",
+          "facts": {"occasion": "Свадьба", "bouquets": 1, "add_card": false, "pickup_date": "2027-04-23"},
+          "ask": ["palette"],
+          "mode": "auto",
+          "stage": "design",
+          "script": {"intent": "update", "changes": [{"field": "palette", "value": null, "evidence": "Палитру пока уберите"}, {"field": "pickup_date", "value": "2027-04-23", "evidence": "2027-04-23"}], "ask": ""}
+        },
+        {
+          "text": "Давайте пастельную.",
+          "facts": {"occasion": "Свадьба", "bouquets": 1, "add_card": false, "pickup_date": "2027-04-23", "palette": "Пастельная"},
+          "ask": [],
+          "mode": "auto",
+          "stage": "review",
+          "script": {"intent": "update", "changes": [{"field": "palette", "value": "Пастельная", "evidence": "пастельную"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "florist_18_pause", "profile": "florist",
+      "turns": [
+        {
+          "text": "Хочу поблагодарить учителей. Гамму хочу яркую. Заберу 2027-05-21.",
+          "facts": {"occasion": "Благодарность", "palette": "Яркая", "pickup_date": "2027-05-21"},
+          "ask": ["bouquets"],
+          "mode": "auto",
+          "stage": "design",
+          "script": {"intent": "update", "changes": [{"field": "occasion", "value": "Благодарность", "evidence": "поблагодарить учителей"}, {"field": "palette", "value": "Яркая", "evidence": "яркую"}, {"field": "pickup_date", "value": "2027-05-21", "evidence": "2027-05-21"}], "ask": "bouquets"}
+        },
+        {
+          "text": "Секунду, сверяюсь со списком.",
+          "facts": {"occasion": "Благодарность", "palette": "Яркая", "pickup_date": "2027-05-21"},
+          "ask": [],
+          "mode": "auto",
+          "stage": "design",
+          "reaction": "pause",
+          "script": {"intent": "pause", "changes": [], "ask": ""}
+        },
+        {
+          "text": "4",
+          "after_seconds": 121,
+          "facts": {"occasion": "Благодарность", "palette": "Яркая", "pickup_date": "2027-05-21", "bouquets": 4},
+          "ask": ["add_card"],
+          "mode": "auto",
+          "stage": "collection",
+          "script": {"intent": "update", "changes": [{"field": "bouquets", "value": "4", "evidence": "4"}], "ask": ""}
+        },
+        {
+          "text": "Без открыток.",
+          "facts": {"occasion": "Благодарность", "palette": "Яркая", "pickup_date": "2027-05-21", "bouquets": 4, "add_card": false},
+          "ask": [],
+          "mode": "auto",
+          "stage": "review",
+          "script": {"intent": "update", "changes": [{"field": "add_card", "value": "false", "evidence": "Без открыток"}], "ask": ""}
+        },
+        {
+          "text": "Ой, всё же пять букетов. Остальное так же.",
+          "facts": {"occasion": "Благодарность", "palette": "Яркая", "pickup_date": "2027-05-21", "bouquets": 5, "add_card": false},
+          "ask": [],
+          "mode": "auto",
+          "stage": "review",
+          "script": {"intent": "update", "changes": [{"field": "bouquets", "value": "5", "evidence": "пять букетов"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "florist_18_handoff", "profile": "florist",
+      "turns": [
+        {
+          "text": "На день рождения три букета в нежных пастельных тонах.",
+          "facts": {"occasion": "День рождения", "bouquets": 3, "palette": "Пастельная"},
+          "ask": ["pickup_date", "add_card"],
+          "mode": "auto",
+          "stage": "collection",
+          "script": {"intent": "update", "changes": [{"field": "occasion", "value": "День рождения", "evidence": "На день рождения"}, {"field": "bouquets", "value": "3", "evidence": "три букета"}, {"field": "palette", "value": "Пастельная", "evidence": "пастельных"}], "ask": ""}
+        },
+        {
+          "text": "Открытки не надо, заберу сам 2027-02-03.",
+          "facts": {"occasion": "День рождения", "bouquets": 3, "palette": "Пастельная", "add_card": false, "pickup_date": "2027-02-03"},
+          "ask": [],
+          "mode": "auto",
+          "stage": "review",
+          "script": {"intent": "update", "changes": [{"field": "add_card", "value": "false", "evidence": "Открытки не надо"}, {"field": "pickup_date", "value": "2027-02-03", "evidence": "2027-02-03"}], "ask": ""}
+        },
+        {
+          "text": "Я всё-таки не смогу заехать, можно доставить? Позовите, пожалуйста, флориста.",
+          "handoff_reason": "model_handoff",
+          "facts": {"occasion": "День рождения", "bouquets": 3, "palette": "Пастельная", "add_card": false, "pickup_date": "2027-02-03"},
+          "ask": [],
+          "mode": "waiting",
+          "stage": "review",
+          "script": {"intent": "handoff", "changes": [], "ask": ""}
+        }
+      ]
+    }
+  ]
+}

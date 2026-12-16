@@ -1,0 +1,42 @@
+from django.urls import path
+
+from . import views, editor, builder, customers, deals
+from .channels import deliveries, http, review, routing
+
+urlpatterns = [
+    path("studio/<slug:slug>/", editor.shell),
+    path("studio-assets/editor.js", editor.shell, {"asset": "editor.js"}),
+    path("studio-assets/builder.js", editor.shell, {"asset": "builder.js"}),
+    path("studio-assets/builder.css", editor.shell, {"asset": "builder.css"}),
+    path("api/<slug:slug>/builder", builder.create),
+    path("api/<slug:slug>/builder/<slug:code>", builder.build),
+    path("studio-assets/editor.css", editor.shell, {"asset": "editor.css"}),
+    path("api/<slug:slug>/editor", editor.profiles),
+    path("api/<slug:slug>/editor/<slug:code>", editor.dialogue),
+    path("api/csrf", views.csrf),
+    path("api/login", views.login),
+    path("api/logout", views.logout),
+    path("api/<slug:slug>/profiles/<slug:code>", views.profile),
+    path("api/<slug:slug>/profiles/<slug:code>/knowledge", views.knowledge),
+    path("api/<slug:slug>/chats", views.chats),
+    path("api/<slug:slug>/chats/<uuid:chat_id>", views.chat),
+    path("api/<slug:slug>/cases", views.cases),
+    path("api/<slug:slug>/cases/<uuid:case_id>/deal", deals.detail),
+    path("api/<slug:slug>/customers/<uuid:customer_id>", customers.detail),
+    path("api/<slug:slug>/diagnostics", views.summary),
+    path("api/<slug:slug>/channels", http.channels),
+    path("api/<slug:slug>/channels/<uuid:channel_id>", http.toggle),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/sources", http.sources),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/media", http.preview_media),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/inbox", http.inbox),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/review", review.queue),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/inbox/<uuid:input_id>/handoff", review.handoff),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/threads/<uuid:thread_id>/cases", routing.open_case),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/inbox/<uuid:input_id>/route", routing.route),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/deliveries", deliveries.deliveries),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/deliveries/<uuid:delivery_id>/mark-unknown",
+         deliveries.mark_unknown),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/deliveries/<uuid:delivery_id>/reconcile",
+         deliveries.reconcile),
+    path("hooks/<slug:slug>/<uuid:channel_id>", http.hook, name="channel_hook"),
+]

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "sport_20_a",
+      "profile": "sport",
+      "language": "ky",
+      "style": "neutral",
+      "turns": [
+        {
+          "text": "Саламатсызбы! Бир кишиге абонемент алгым келет.",
+          "facts": {"kind": "membership", "participants": 1},
+          "ask": ["service"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Планыбыз өзгөрдү, эми эки киши болобуз.",
+          "facts": {"kind": "membership", "participants": 2},
+          "ask": ["service"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Йоганы тандадык. Жалпы баасын айтып коёсузбу?",
+          "facts": {"kind": "membership", "participants": 2, "service": "yoga"},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "6000.00"
+        }
+      ]
+    },
+    {
+      "id": "sport_20_b",
+      "profile": "sport",
+      "language": "en",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Hey, how much do you folks charge for drop-in yoga?",
+          "facts": {"service": "yoga", "kind": "class"},
+          "ask": ["session_id", "participants"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "The timetable says slot-1 for the session I want.",
+          "facts": {"service": "yoga", "kind": "class", "session_id": "slot-1"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "On second thought, let's go for the membership instead.",
+          "facts": {"service": "yoga", "kind": "membership"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "We're a party of two. What's that come to altogether?",
+          "facts": {"service": "yoga", "kind": "membership", "participants": 2},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "6000.00"
+        }
+      ]
+    },
+    {
+      "id": "sport_20_c",
+      "profile": "sport",
+      "language": "ru",
+      "style": "neutral",
+      "turns": [
+        {
+          "text": "Здравствуйте, интересует разовое посещение бассейна для нашей группы.",
+          "facts": {"service": "swimming", "kind": "class"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Уточнила состав группы. Придут пять человек.",
+          "facts": {"service": "swimming", "kind": "class", "participants": 5},
+          "ask": ["session_id"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Прошу соединить меня с сотрудником, обсудим перенос ранее оплаченного занятия.",
+          "facts": {"service": "swimming", "kind": "class", "participants": 5},
+          "ask": [], "mode": "waiting", "stage": "intake", "handoff_reason": "model_handoff"
+        }
+      ]
+    },
+    {
+      "id": "sport_20_d",
+      "profile": "sport",
+      "language": "mixed",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Салам, нас будет трое.",
+          "facts": {"participants": 3},
+          "ask": ["service", "kind"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Ой, санын оңдоп коюңузчу. Four people in total.",
+          "facts": {"participants": 4},
+          "ask": ["service", "kind"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Секунду, let me check with the group.",
+          "facts": {"participants": 4},
+          "ask": [], "mode": "auto", "stage": "intake", "reaction": "pause"
+        },
+        {
+          "text": "Решили! Йогага барабыз, just a drop-in.",
+          "facts": {"participants": 4, "service": "yoga", "kind": "class"},
+          "ask": ["session_id"], "mode": "auto", "stage": "intake"
+        }
+      ]
+    }
+  ]
+}

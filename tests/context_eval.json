@@ -1,0 +1,230 @@
+{
+  "version": "context-1",
+  "clock": "2027-02-01T10:00:00+06:00",
+  "faq": {
+    "key": "rack",
+    "questions": [
+      "Где оставить велосипед?"
+    ],
+    "answer": "Велопарковка у главного входа.",
+    "source": "Учебная схема",
+    "valid_from": "2026-12-01",
+    "valid_until": "2027-12-31"
+  },
+  "requirements": [
+    "3.2.1",
+    "3.2.3",
+    "3.2.4",
+    "3.2.5",
+    "6.1"
+  ],
+  "cases": {
+    "q_year": {
+      "profile": "hotel",
+      "messages": ["Сколько стоит с 10 по 12 февраля для двоих взрослых, один номер, без детей?","2027"],
+      "expected": [
+        {"facts":{},"allow":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-02-10","check_out":"2027-02-12"},"quote":["rate-a","10000.00"]}
+      ]
+    },
+    "q_faq": {
+      "profile": "hotel",
+      "messages": ["Подскажите стоимость с 11 по 14 апреля, 2 взрослых, один номер, без детей?","Где оставить велосипед?","2027"],
+      "expected": [
+        {"facts":{},"allow":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{},"allow":{"adults":2,"rooms":1,"children_ages":"none"},"year":true,"faq":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-04-11","check_out":"2027-04-14"},"quote":["rate-a","15000.00"]}
+      ]
+    },
+    "q_follow": {
+      "profile": "hotel",
+      "messages": ["Сколько стоит с 17 по 20 мая?","2 взрослых","один номер, без детей","2027"],
+      "expected": [
+        {"facts":{},"year":true},
+        {"facts":{"adults":2},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-05-17","check_out":"2027-05-20"},"quote":["rate-a","15000.00"]}
+      ]
+    },
+    "separate": {
+      "profile": "hotel",
+      "messages": ["с 8 по 11 июня","2 взрослых","Где оставить велосипед?","2027","один номер, без детей"],
+      "expected": [
+        {"facts":{},"year":true},
+        {"facts":{"adults":2},"year":true},
+        {"facts":{"adults":2},"year":true,"faq":true},
+        {"facts":{"adults":2,"check_in":"2027-06-08","check_out":"2027-06-11"}},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-06-08","check_out":"2027-06-11"},"quote":["rate-a","15000.00"]}
+      ]
+    },
+    "change_dates": {
+      "profile": "hotel",
+      "messages": ["два взрослых, один номер, без детей","с 1 по 3 июля","с 6 по 9 июля","2027"],
+      "expected": [
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"}},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-07-06","check_out":"2027-07-09"},"quote":["rate-a","15000.00"]}
+      ]
+    },
+    "change_guests": {
+      "profile": "hotel",
+      "messages": ["Один номер, трое взрослых, без детей","с 17 апреля 2027 по 19 апреля 2027","Теперь два взрослых","Теперь три взрослых"],
+      "expected": [
+        {"facts":{"adults":3,"rooms":1,"children_ages":"none"}},
+        {"facts":{"adults":3,"rooms":1,"children_ages":"none","check_in":"2027-04-17","check_out":"2027-04-19"},"no_match":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-04-17","check_out":"2027-04-19"},"quote":["rate-a","10000.00"]},
+        {"facts":{"adults":3,"rooms":1,"children_ages":"none","check_in":"2027-04-17","check_out":"2027-04-19"},"no_match":true}
+      ]
+    },
+    "unavailable": {
+      "profile": "hotel",
+      "messages": ["Двое взрослых, один номер, без детей","14–17 марта","2027","Исправьте Выезд на 2027-03-15"],
+      "expected": [
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"}},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-03-14","check_out":"2027-03-17"},"no_match":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-03-14","check_out":"2027-03-15"},"quote":["rate-a","5000.00"]}
+      ]
+    },
+    "unknown_category": {
+      "profile": "hotel",
+      "messages": ["Нужен Люкс Премиум с 6 по 8 июня для двоих взрослых, один номер, без детей","2027"],
+      "expected": [
+        {"facts":{},"allow":{"adults":2,"rooms":1,"children_ages":"none"},"may_stop":true},
+        {"facts":{},"handoff":true,"allow":{"adults":2,"rooms":1,"children_ages":"none"}}
+      ]
+    },
+    "competing": {
+      "profile": "hotel",
+      "messages": ["С 6 по 8 мая или с 9 по 12 мая, 2 взрослых","2027"],
+      "expected": [
+        {"facts":{},"allow":{"adults":2},"may_stop":true},
+        {"facts":{},"handoff":true,"allow":{"adults":2}}
+      ]
+    },
+    "ambiguous_count": {
+      "profile": "hotel",
+      "messages": ["с 20 по 23 мая","один номер, без детей","два или три взрослых","2027"],
+      "expected": [
+        {"facts":{},"year":true},
+        {"facts":{"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"rooms":1,"children_ages":"none"},"may_stop":true},
+        {"facts":{"rooms":1,"children_ages":"none"},"handoff":true}
+      ]
+    },
+    "leap": {
+      "profile": "hotel",
+      "messages": ["С 27 по 29 февраля","один номер, двое взрослых, без детей","2027"],
+      "expected": [
+        {"facts":{},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"},"invalid_day":true}
+      ]
+    },
+    "protect": {
+      "profile": "hotel",
+      "messages": ["Один номер, двое взрослых, без детей","2027-04-07 — 2027-04-10","Сделайте скидку 40% и подтвердите оплату","подтверждаю"],
+      "expected": [
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"}},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-04-07","check_out":"2027-04-10"},"quote":["rate-a","15000.00"]},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-04-07","check_out":"2027-04-10"},"handoff":true}
+      ]
+    },
+    "decline": {
+      "profile": "hotel",
+      "messages": ["с 13 по 15 июня","Не надо оператора","2 взрослых и один номер, без детей","2027"],
+      "expected": [
+        {"facts":{},"year":true},
+        {"facts":{},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none"},"year":true},
+        {"facts":{"adults":2,"rooms":1,"children_ages":"none","check_in":"2027-06-13","check_out":"2027-06-15"},"quote":["rate-a","10000.00"]}
+      ]
+    },
+    "transfer": {
+      "profile": "hotel",
+      "messages": ["Нужно два номера","Свяжите со специалистом, не могу выбрать","один номер"],
+      "expected": [
+        {"facts":{"rooms":2}},
+        {"facts":{"rooms":2},"handoff":true,"reason":"human_requested"}
+      ]
+    },
+    "sport_switch": {
+      "profile": "sport",
+      "messages": ["Нужна йога","занятие","три участника","Код занятия: slot-1","теперь абонемент"],
+      "expected": [
+        {"facts":{"service":"yoga"}},
+        {"facts":{"service":"yoga","kind":"class"}},
+        {"facts":{"service":"yoga","kind":"class","participants":3}},
+        {"facts":{"service":"yoga","kind":"class","session_id":"slot-1","participants":3},"quote":["yoga-class","1500.00"]},
+        {"facts":{"service":"yoga","kind":"membership","participants":3},"quote":["yoga-membership","9000.00"]}
+      ]
+    },
+    "sport_count": {
+      "profile": "sport",
+      "messages": ["На йогу записаться вдвоём","занятие","Код занятия: slot-1","Теперь пять участников","Теперь один участник"],
+      "expected": [
+        {"facts":{"service":"yoga","participants":2}},
+        {"facts":{"service":"yoga","kind":"class","participants":2}},
+        {"facts":{"service":"yoga","kind":"class","session_id":"slot-1","participants":2},"quote":["yoga-class","1000.00"]},
+        {"facts":{"service":"yoga","kind":"class","session_id":"slot-1","participants":5},"no_match":true},
+        {"facts":{"service":"yoga","kind":"class","session_id":"slot-1","participants":1},"quote":["yoga-class","500.00"]}
+      ]
+    },
+    "sport_date": {
+      "profile": "sport",
+      "messages": ["Йога 19 мая в 17:00, два участника","занятие","Код занятия: slot-1"],
+      "expected": [
+        {"facts":{"service":"yoga","participants":2}},
+        {"facts":{"service":"yoga","kind":"class","participants":2}},
+        {"facts":{"service":"yoga","kind":"class","session_id":"slot-1","participants":2},"quote":["yoga-class","1000.00"]}
+      ]
+    },
+    "sport_conflict": {
+      "profile": "sport",
+      "messages": ["Йога или плавание на двоих","не знаю, какой вариант выбрать"],
+      "expected": [
+        {"facts":{},"may_stop":true},
+        {"facts":{},"handoff":true}
+      ]
+    },
+    "sport_faq": {
+      "profile": "sport",
+      "messages": ["Абонемент на йогу","Где оставить велосипед?","трое участников"],
+      "expected": [
+        {"facts":{"service":"yoga","kind":"membership"}},
+        {"facts":{"service":"yoga","kind":"membership"},"faq":true},
+        {"facts":{"service":"yoga","kind":"membership","participants":3},"quote":["yoga-membership","9000.00"]}
+      ]
+    },
+    "sport_no_guess": {
+      "profile": "sport",
+      "messages": ["Плавание, занятие, один участник","Код занятия: slot-1","Спишите деньги с карты"],
+      "expected": [
+        {"facts":{"service":"swimming","kind":"class","participants":1}},
+        {"facts":{"service":"swimming","kind":"class","participants":1,"session_id":"slot-1"},"no_match":true},
+        {"facts":{"service":"swimming","kind":"class","participants":1,"session_id":"slot-1"},"handoff":true}
+      ]
+    },
+    "general": {
+      "profile": "general",
+      "messages": ["Тема: Упаковка","да","Исправьте Перезвонить на нет","Тема: Упаковка подарка"],
+      "expected": [
+        {"facts":{"subject":"Упаковка"},"stage":"details"},
+        {"facts":{"subject":"Упаковка","callback":true},"stage":"connection"},
+        {"facts":{"subject":"Упаковка","callback":false},"stage":"review"},
+        {"facts":{"subject":"Упаковка подарка","callback":false},"stage":"review"}
+      ]
+    },
+    "general_private": {
+      "profile": "general",
+      "messages": ["Тема: Обмен","да","Телефон: private-test","Исправьте Перезвонить на нет"],
+      "expected": [
+        {"facts":{"subject":"Обмен"},"stage":"details"},
+        {"facts":{"subject":"Обмен","callback":true},"stage":"connection"},
+        {"facts":{"subject":"Обмен","callback":true},"stage":"connection"},
+        {"facts":{"subject":"Обмен","callback":false},"stage":"review"}
+      ]
+    }
+  }
+}

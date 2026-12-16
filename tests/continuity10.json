@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "hotel_10_ru", "profile": "hotel",
+      "turns": [
+        {
+          "text": "Здравствуйте! Планируем заехать 2027-10-08 и выехать 2027-10-12.",
+          "facts": {"check_in": "2027-10-08", "check_out": "2027-10-12"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-10-08", "evidence": "2027-10-08"}, {"field": "check_out", "value": "2027-10-12", "evidence": "2027-10-12"}], "ask": "adults"}
+        },
+        {
+          "text": "Билеты поменяли. Исправьте только дату заезда на 2027-10-09.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-10-09", "evidence": "2027-10-09"}], "ask": "adults"}
+        },
+        {
+          "text": "Нам нужен один номер Twin. Едем без детей.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none"},
+          "ask": ["adults"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "rooms", "value": "1", "evidence": "один номер"}, {"field": "category", "value": "Twin", "evidence": "Twin"}, {"field": "children_ages", "value": "none", "evidence": "без детей"}], "ask": "adults"}
+        },
+        {
+          "text": "Секунду, я ещё уточняю, кто поедет.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none"},
+          "ask": [], "mode": "auto", "stage": "intake",
+          "script": {"intent": "pause", "changes": [], "ask": ""}
+        },
+        {
+          "text": "2",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "15000.00",
+          "script": {"intent": "update", "changes": [{"field": "adults", "value": "2", "evidence": "2"}], "ask": ""}
+        },
+        {
+          "text": "Уедем пораньше, 2027-10-11. Сколько тогда выйдет за всё проживание?",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-11", "rooms": 1, "category": "Twin", "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "10000.00",
+          "script": {"intent": "update", "changes": [{"field": "check_out", "value": "2027-10-11", "evidence": "2027-10-11"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "hotel_10_en", "profile": "hotel",
+      "turns": [
+        {
+          "text": "Hi! We plan to check in on 2027-10-08 and check out on 2027-10-12.",
+          "facts": {"check_in": "2027-10-08", "check_out": "2027-10-12"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-10-08", "evidence": "2027-10-08"}, {"field": "check_out", "value": "2027-10-12", "evidence": "2027-10-12"}], "ask": "adults"}
+        },
+        {
+          "text": "We changed our tickets. Please move just the check-in date to 2027-10-09.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-10-09", "evidence": "2027-10-09"}], "ask": "adults"}
+        },
+        {
+          "text": "We'll need one Twin room. No children are coming.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none"},
+          "ask": ["adults"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "rooms", "value": "1", "evidence": "one"}, {"field": "category", "value": "Twin", "evidence": "Twin"}, {"field": "children_ages", "value": "none", "evidence": "No children"}], "ask": "adults"}
+        },
+        {
+          "text": "Give me a moment, I'm still checking who's coming.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none"},
+          "ask": [], "mode": "auto", "stage": "intake",
+          "script": {"intent": "pause", "changes": [], "ask": ""}
+        },
+        {
+          "text": "2",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "15000.00",
+          "script": {"intent": "update", "changes": [{"field": "adults", "value": "2", "evidence": "2"}], "ask": ""}
+        },
+        {
+          "text": "We'll check out earlier, on 2027-10-11. How much would the whole stay cost then?",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-11", "rooms": 1, "category": "Twin", "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "10000.00",
+          "script": {"intent": "update", "changes": [{"field": "check_out", "value": "2027-10-11", "evidence": "2027-10-11"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "hotel_10_ky", "profile": "hotel",
+      "turns": [
+        {
+          "text": "Саламатсызбы! 2027-10-08 күнү келип, 2027-10-12 күнү кетели деп жатабыз.",
+          "facts": {"check_in": "2027-10-08", "check_out": "2027-10-12"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-10-08", "evidence": "2027-10-08"}, {"field": "check_out", "value": "2027-10-12", "evidence": "2027-10-12"}], "ask": "adults"}
+        },
+        {
+          "text": "Билеттерди алмаштырдык. Келчү күнүбүздү эле 2027-10-09 деп өзгөртүп коюңузчу.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "check_in", "value": "2027-10-09", "evidence": "2027-10-09"}], "ask": "adults"}
+        },
+        {
+          "text": "Бизге Twin түрүндөгү бир номер керек. Балдар келбейт.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none"},
+          "ask": ["adults"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "rooms", "value": "1", "evidence": "бир номер"}, {"field": "category", "value": "Twin", "evidence": "Twin"}, {"field": "children_ages", "value": "none", "evidence": "Балдар келбейт"}], "ask": "adults"}
+        },
+        {
+          "text": "Бир аз күтө туруңузчу, кимдер барарын тактап жатам.",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none"},
+          "ask": [], "mode": "auto", "stage": "intake",
+          "script": {"intent": "pause", "changes": [], "ask": ""}
+        },
+        {
+          "text": "2",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-12", "rooms": 1, "category": "Twin", "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "15000.00",
+          "script": {"intent": "update", "changes": [{"field": "adults", "value": "2", "evidence": "2"}], "ask": ""}
+        },
+        {
+          "text": "Эртерээк, 2027-10-11 күнү кетебиз. Анда жашаган күндөрүбүз үчүн жалпы канча төлөйбүз?",
+          "facts": {"check_in": "2027-10-09", "check_out": "2027-10-11", "rooms": 1, "category": "Twin", "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "10000.00",
+          "script": {"intent": "update", "changes": [{"field": "check_out", "value": "2027-10-11", "evidence": "2027-10-11"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "sport_10_ru", "profile": "sport",
+      "turns": [
+        {
+          "text": "Подскажите, сколько стоит разовое занятие по плаванию?",
+          "facts": {"service": "swimming", "kind": "class"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "service", "value": "swimming", "evidence": "плаванию"}, {"field": "kind", "value": "class", "evidence": "разовое занятие"}], "ask": "participants"}
+        },
+        {
+          "text": "Поменяйте, пожалуйста, плавание на йогу.",
+          "facts": {"service": "yoga", "kind": "class"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "service", "value": "yoga", "evidence": "йогу"}], "ask": "participants"}
+        },
+        {
+          "text": "Нашли подходящее занятие с кодом slot-1.",
+          "facts": {"service": "yoga", "kind": "class", "session_id": "slot-1"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "session_id", "value": "slot-1", "evidence": "slot-1"}], "ask": "participants"}
+        },
+        {
+          "text": "Всё-таки хотим абонемент на 8 занятий вместо разового посещения.",
+          "facts": {"service": "yoga", "kind": "membership"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "kind", "value": "membership", "evidence": "абонемент"}], "ask": "participants"}
+        },
+        {
+          "text": "Участников двое. Сколько заплатим за обоих?",
+          "facts": {"service": "yoga", "kind": "membership", "participants": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "6000.00",
+          "script": {"intent": "update", "changes": [{"field": "participants", "value": "2", "evidence": "двое"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "sport_10_en", "profile": "sport",
+      "turns": [
+        {
+          "text": "How much would a single swimming class cost?",
+          "facts": {"service": "swimming", "kind": "class"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "service", "value": "swimming", "evidence": "swimming"}, {"field": "kind", "value": "class", "evidence": "single"}], "ask": "participants"}
+        },
+        {
+          "text": "Could we switch from swimming to yoga, please?",
+          "facts": {"service": "yoga", "kind": "class"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "service", "value": "yoga", "evidence": "yoga"}], "ask": "participants"}
+        },
+        {
+          "text": "We found a session that works for us. Its code is slot-1.",
+          "facts": {"service": "yoga", "kind": "class", "session_id": "slot-1"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "session_id", "value": "slot-1", "evidence": "slot-1"}], "ask": "participants"}
+        },
+        {
+          "text": "Actually, we'd like an 8-class membership instead of a single visit.",
+          "facts": {"service": "yoga", "kind": "membership"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "kind", "value": "membership", "evidence": "membership"}], "ask": "participants"}
+        },
+        {
+          "text": "There are two of us. What's the total for both of us?",
+          "facts": {"service": "yoga", "kind": "membership", "participants": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "6000.00",
+          "script": {"intent": "update", "changes": [{"field": "participants", "value": "2", "evidence": "two"}], "ask": ""}
+        }
+      ]
+    },
+    {
+      "id": "sport_10_ky", "profile": "sport",
+      "turns": [
+        {
+          "text": "Сууда сүзүү боюнча бир жолку сабак канча турат?",
+          "facts": {"service": "swimming", "kind": "class"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "service", "value": "swimming", "evidence": "Сууда сүзүү"}, {"field": "kind", "value": "class", "evidence": "бир жолку сабак"}], "ask": "participants"}
+        },
+        {
+          "text": "Сууда сүзүүнүн ордуна йоганы тандайлычы.",
+          "facts": {"service": "yoga", "kind": "class"},
+          "ask": ["participants", "session_id"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "service", "value": "yoga", "evidence": "йоганы"}], "ask": "participants"}
+        },
+        {
+          "text": "Бизге ылайыктуу сабакты таптык. Коду slot-1.",
+          "facts": {"service": "yoga", "kind": "class", "session_id": "slot-1"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "session_id", "value": "slot-1", "evidence": "slot-1"}], "ask": "participants"}
+        },
+        {
+          "text": "Бир жолу баргандын ордуна 8 сабакка абонемент алалы деп чечтик.",
+          "facts": {"service": "yoga", "kind": "membership"},
+          "ask": ["participants"], "mode": "auto", "stage": "intake",
+          "script": {"intent": "update", "changes": [{"field": "kind", "value": "membership", "evidence": "абонемент"}], "ask": "participants"}
+        },
+        {
+          "text": "Экөөбүз барабыз. Жалпы канча төлөйбүз?",
+          "facts": {"service": "yoga", "kind": "membership", "participants": 2},
+          "ask": [], "mode": "auto", "stage": "offered",
+          "quote_kgs": "6000.00",
+          "script": {"intent": "update", "changes": [{"field": "participants", "value": "2", "evidence": "Экөөбүз"}], "ask": ""}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{"version": 1, "cases": [
+  {
+    "id": "hotel_18_date_detour", "profile": "hotel",
+    "turns": [
+      {
+        "text": "Добрый день, с 17 по 19 мая к вам хотим.",
+        "facts": {},
+        "ask": ["check_in"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"clarify","changes":[],"ask":"check_in"}
+      },
+      {
+        "text": "Двое взрослых, без детей.",
+        "facts": {"adults":2,"children_ages":"none"},
+        "ask": ["check_in"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"adults","value":"2","evidence":"Двое взрослых"},{"field":"children_ages","value":"none","evidence":"без детей"}],"ask":"check_in"}
+      },
+      {
+        "text": "Секунду, в билете гляну.",
+        "facts": {"adults":2,"children_ages":"none"},
+        "ask": [], "mode": "auto", "stage": "intake",
+        "reaction": "pause",
+        "script": {"intent":"pause","changes":[],"ask":""}
+      },
+      {
+        "text": "2027",
+        "facts": {"adults":2,"children_ages":"none","check_in":"2027-05-17","check_out":"2027-05-19"},
+        "ask": ["rooms"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"check_in","value":"2027-05-17","evidence":"2027"},{"field":"check_out","value":"2027-05-19","evidence":"2027"}],"ask":"rooms"}
+      },
+      {
+        "text": "Да, один номер нам обоим. Twin, пожалуйста.",
+        "facts": {"adults":2,"children_ages":"none","check_in":"2027-05-17","check_out":"2027-05-19","rooms":1,"category":"Twin"},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "10000.00",
+        "script": {"intent":"update","changes":[{"field":"rooms","value":"1","evidence":"один номер"},{"field":"category","value":"Twin","evidence":"Twin"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "hotel_18_shortened_trip", "profile": "hotel",
+    "turns": [
+      {
+        "text": "Twin на двоих взрослых, один номер, детей не будет.",
+        "facts": {"category":"Twin","adults":2,"rooms":1,"children_ages":"none"},
+        "ask": ["check_in","check_out"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"category","value":"Twin","evidence":"Twin"},{"field":"adults","value":"2","evidence":"двоих взрослых"},{"field":"rooms","value":"1","evidence":"один номер"},{"field":"children_ages","value":"none","evidence":"детей не будет"}],"ask":"check_in"}
+      },
+      {
+        "text": "Заезд 2027-04-06, выезд 2027-04-10.",
+        "facts": {"category":"Twin","adults":2,"rooms":1,"children_ages":"none","check_in":"2027-04-06","check_out":"2027-04-10"},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "20000.00",
+        "script": {"intent":"update","changes":[{"field":"check_in","value":"2027-04-06","evidence":"2027-04-06"},{"field":"check_out","value":"2027-04-10","evidence":"2027-04-10"}],"ask":""}
+      },
+      {
+        "text": "Снимите прежнюю дату выезда, с обратным рейсом пока неясно.",
+        "facts": {"category":"Twin","adults":2,"rooms":1,"children_ages":"none","check_in":"2027-04-06"},
+        "ask": ["check_out"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"check_out","value":null,"evidence":"Снимите прежнюю дату выезда"}],"ask":""}
+      },
+      {
+        "text": "Выезжаем 8 апреля 2027, остальное по-прежнему.",
+        "facts": {"category":"Twin","adults":2,"rooms":1,"children_ages":"none","check_in":"2027-04-06","check_out":"2027-04-08"},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "10000.00",
+        "script": {"intent":"update","changes":[{"field":"check_out","value":"2027-04-08","evidence":"8 апреля 2027"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "hotel_18_separate_party", "profile": "hotel",
+    "turns": [
+      {
+        "text": "Хотим заехать 2027-09-02 и уехать 2027-09-05.",
+        "facts": {"check_in":"2027-09-02","check_out":"2027-09-05"},
+        "ask": ["adults","rooms","children_ages"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"check_in","value":"2027-09-02","evidence":"2027-09-02"},{"field":"check_out","value":"2027-09-05","evidence":"2027-09-05"}],"ask":"adults"}
+      },
+      {
+        "text": "У нас двое взрослых и сын, ему 7 лет.",
+        "facts": {"check_in":"2027-09-02","check_out":"2027-09-05","adults":2,"children_ages":"7"},
+        "ask": ["rooms"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"adults","value":"2","evidence":"двое взрослых"},{"field":"children_ages","value":"7","evidence":"7 лет"}],"ask":"rooms"}
+      },
+      {
+        "text": "Мой запрос оставьте как есть. А родителям отдельно подберите номер на неделю позже.",
+        "facts": {"check_in":"2027-09-02","check_out":"2027-09-05","adults":2,"children_ages":"7"},
+        "ask": [], "mode": "waiting", "stage": "intake",
+        "handoff_reason": "case_scope_review",
+        "script": {"intent":"scope_review","changes":[],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "hotel_18_family_review", "profile": "hotel",
+    "turns": [
+      {
+        "text": "На июль нужен один номер для семьи.",
+        "facts": {"rooms":1},
+        "ask": ["adults","children_ages","check_in","check_out"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"rooms","value":"1","evidence":"один номер"}],"ask":"adults"}
+      },
+      {
+        "text": "Двое взрослых, детям 4 и 9 лет.",
+        "facts": {"rooms":1,"adults":2,"children_ages":"4,9"},
+        "ask": ["check_in","check_out"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"adults","value":"2","evidence":"Двое взрослых"},{"field":"children_ages","value":"4,9","evidence":"4 и 9 лет"}],"ask":"check_in"}
+      },
+      {
+        "text": "Уточнили состав, едем только с младшим, ему 4 года.",
+        "facts": {"rooms":1,"adults":2,"children_ages":"4,9"},
+        "ask": [], "mode": "waiting", "stage": "intake",
+        "handoff_reason": "profile_review",
+        "script": {"intent":"update","changes":[{"field":"children_ages","value":"4","evidence":"4 года"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "hotel_18_switch_language", "profile": "hotel",
+    "turns": [
+      {
+        "text": "Саламатсызбы! Эки чоң киши барабыз, балдар жок.",
+        "facts": {"adults":2,"children_ages":"none"},
+        "ask": ["check_in","check_out","rooms"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"adults","value":"2","evidence":"Эки чоң киши"},{"field":"children_ages","value":"none","evidence":"балдар жок"}],"ask":"check_in"}
+      },
+      {
+        "text": "Заезд 2027-06-04, а выезд 2027-06-07. Номер хотим Double.",
+        "facts": {"adults":2,"children_ages":"none","check_in":"2027-06-04","check_out":"2027-06-07","category":"Double"},
+        "ask": ["rooms"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"check_in","value":"2027-06-04","evidence":"2027-06-04"},{"field":"check_out","value":"2027-06-07","evidence":"2027-06-07"},{"field":"category","value":"Double","evidence":"Double"}],"ask":"rooms"}
+      },
+      {
+        "text": "А, нужен Twin вместо Double. Один номер на нас обоих.",
+        "facts": {"adults":2,"children_ages":"none","check_in":"2027-06-04","check_out":"2027-06-07","category":"Twin","rooms":1},
+        "ask": [], "mode": "auto", "stage": "offered",
+        "quote_kgs": "15000.00",
+        "script": {"intent":"update","changes":[{"field":"category","value":"Twin","evidence":"Twin"},{"field":"rooms","value":"1","evidence":"Один номер"}],"ask":""}
+      }
+    ]
+  },
+  {
+    "id": "hotel_18_unsupported_condition", "profile": "hotel",
+    "turns": [
+      {
+        "text": "Взрослых будет 2, поедем без детей.",
+        "facts": {"adults":2,"children_ages":"none"},
+        "ask": ["rooms","check_in","check_out"], "mode": "auto", "stage": "intake",
+        "script": {"intent":"update","changes":[{"field":"adults","value":"2","evidence":"Взрослых будет 2"},{"field":"children_ages","value":"none","evidence":"без детей"}],"ask":"rooms"}
+      },
+      {
+        "text": "Так, секунду, проверю отпуск.",
+        "facts": {"adults":2,"children_ages":"none"},
+        "ask": [], "mode": "auto", "stage": "intake",
+        "reaction": "pause",
+        "script": {"intent":"pause","changes":[],"ask":""}
+      },
+      {
+        "text": "С 2027-08-05 до 2027-08-07, один номер, но только если письменно гарантируете смежную дверь к друзьям.",
+        "facts": {"adults":2,"children_ages":"none"},
+        "ask": [], "mode": "waiting", "stage": "intake",
+        "handoff_reason": "model_handoff",
+        "script": {"intent":"handoff","changes":[],"ask":""}
+      }
+    ]
+  }
+]}

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "hotel_20_h01",
+      "profile": "hotel",
+      "language": "mixed",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Салам, у вас пожить хотим. Check-in 2027-04-28, check-out 2027-04-30.",
+          "facts": {"check_in": "2027-04-28", "check_out": "2027-04-30"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Ой, выезд сдвиньте на 2027-05-01. Категориясын Twin деп коюңузчу.",
+          "facts": {"check_in": "2027-04-28", "check_out": "2027-05-01", "category": "Twin"},
+          "ask": ["adults", "children_ages", "rooms"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Балдар келбейт. Two adults.",
+          "facts": {"check_in": "2027-04-28", "check_out": "2027-05-01", "category": "Twin", "children_ages": "none", "adults": 2},
+          "ask": ["rooms"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Бир номер жетет. Сколько с нас за весь срок?",
+          "facts": {"check_in": "2027-04-28", "check_out": "2027-05-01", "category": "Twin", "children_ages": "none", "adults": 2, "rooms": 1},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "15000.00"
+        }
+      ]
+    },
+    {
+      "id": "hotel_20_h02",
+      "profile": "hotel",
+      "language": "ky",
+      "style": "neutral",
+      "turns": [
+        {
+          "text": "Саламатсызбы. Бизге бир бөлмө керек. Кете турган күнүбүз 2027-жылдын 19-сентябры.",
+          "facts": {"rooms": 1, "check_out": "2027-09-19"},
+          "ask": ["check_in", "adults", "children_ages"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Эки чоң киши болобуз. Баласыз келебиз. Бөлмөнүн түрү Twin болсун.",
+          "facts": {"rooms": 1, "check_out": "2027-09-19", "adults": 2, "children_ages": "none", "category": "Twin"},
+          "ask": ["check_in"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "2027-жылдын 17-сентябрында келебиз. Жалпы баасын айтып коёсузбу?",
+          "facts": {"rooms": 1, "check_out": "2027-09-19", "adults": 2, "children_ages": "none", "category": "Twin", "check_in": "2027-09-17"},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "10000.00"
+        }
+      ]
+    },
+    {
+      "id": "hotel_20_h03",
+      "profile": "hotel",
+      "language": "en",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Hiya, looking for a quote for two adults. No kids. One room please, category Twin.",
+          "facts": {"adults": 2, "children_ages": "none", "rooms": 1, "category": "Twin"},
+          "ask": ["check_in", "check_out"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Arriving June 7, 2027 and leaving June 12, 2027.",
+          "facts": {"adults": 2, "children_ages": "none", "rooms": 1, "category": "Twin", "check_in": "2027-06-07", "check_out": "2027-06-12"},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "25000.00"
+        },
+        {
+          "text": "Ah, gotta head back sooner. Change checkout to June 8, 2027. Everything else stays the same. New total?",
+          "facts": {"adults": 2, "children_ages": "none", "rooms": 1, "category": "Twin", "check_in": "2027-06-07", "check_out": "2027-06-08"},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "5000.00"
+        }
+      ]
+    },
+    {
+      "id": "hotel_20_h04",
+      "profile": "hotel",
+      "language": "ru",
+      "style": "neutral",
+      "turns": [
+        {
+          "text": "Здравствуйте, подбираем размещение для семьи. Взрослых двое. Возраст детей — 7 и 7 лет.",
+          "facts": {"adults": 2, "children_ages": "7,7"},
+          "ask": ["check_in", "check_out", "rooms"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Нас интересует категория Family. Планируем заехать 21 октября 2027 года.",
+          "facts": {"adults": 2, "children_ages": "7,7", "category": "Family", "check_in": "2027-10-21"},
+          "ask": ["check_out", "rooms"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Переключите меня, пожалуйста, на сотрудника гостиницы. Хочу обсудить размещение детей.",
+          "facts": {"adults": 2, "children_ages": "7,7", "category": "Family", "check_in": "2027-10-21"},
+          "ask": [], "mode": "waiting", "stage": "intake", "handoff_reason": "model_handoff"
+        }
+      ]
+    }
+  ]
+}

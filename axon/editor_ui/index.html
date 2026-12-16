@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f5f7">
+<title>Диалог с клиентом · AXON</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio-assets/editor.css">
+<link rel="stylesheet" href="/studio-assets/builder.css">
+<script src="/studio-assets/editor.js" defer></script>
+<script src="/studio-assets/builder.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">К настройкам</a>
+<header><div class="bar">
+<div class="brand" translate="no"><svg width="34" height="32" viewBox="0 0 34 32" fill="none" aria-hidden="true">
+<path d="M3 27 15 5Q17 1 19 5L31 27M9 17H25" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="17" cy="25" r="3" fill="currentColor"/></svg>AXON</div>
+<span id="company">Настройка ассистента</span>
+<select aria-label="Профиль бизнеса" id="profiles" name="profile" hidden></select>
+<button id="create" class="text" hidden>+ Новый профиль</button>
+<button id="exit" class="text" hidden>Выйти</button>
+</div></header>
+<main id="main">
+<form id="login" hidden>
+<h1>Вход в AXON</h1><p>Используйте учётную запись администратора организации.</p>
+<label>Имя пользователя<input name="username" autocomplete="username" spellcheck="false" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Войти</button>
+</form>
+<div role="alert" tabindex="-1" id="error" hidden></div>
+<div id="startup" role="status">Загрузка профиля…</div>
+<div id="workspace" hidden>
+<div class="headline">
+<div><h1>Диалог с клиентом</h1><span class="meta" id="revision" role="status"></span></div>
+<div class="actions"><button id="save">Сохранить черновик</button>
+<button id="publish" class="primary">Опубликовать</button></div>
+</div>
+<p id="blocked" hidden>Проверка, сохранение и публикация недоступны. Сначала проверьте изменения в полном профиле.</p>
+<div class="views" role="group" aria-label="Настройка диалога">
+<button id="showFlow" aria-controls="flowPanel">Этапы заявки</button>
+<button id="showQuestions" aria-controls="questionPanel">Вопросы и ответы</button>
+</div>
+<a class="jump" href="#preview">Проверить вопрос на примере ↓</a>
+<div class="columns">
+<section class="paper" id="flowPanel">
+<div class="sectionTitle"><h2 id="flowTitle">Этапы заявки</h2><button class="text" id="rename">Изменить название</button></div>
+<p id="flowHelp"></p>
+<div id="flowList"></div>
+<button id="addStep">+ Добавить этап</button>
+<div id="unassigned"></div>
+<details id="history"><summary>История публикаций</summary>
+<p>Последние 25 версий. Открытие меняет только настройки на экране. Для применения сохраните и опубликуйте черновик.</p>
+<ol id="versions"></ol></details>
+</section>
+<section class="paper" id="questionPanel" hidden>
+<details id="guide"><summary>Инструкция ассистенту</summary>
+<label>Как работать с обращениями<textarea id="rules" name="rules" autocomplete="off" rows="6" maxlength="2000" required></textarea></label>
+<p>Опишите цель и ограничения. Не включайте пароли, контакты и данные клиентов.</p></details>
+<div class="sectionTitle"><h2>Порядок вопросов</h2><button class="text" id="reset">Снять приоритеты</button></div>
+<p>Поднимите важные поля вверх. Приоритет действует внутри этапа и не делает поле обязательным.</p>
+<div id="priorities"></div>
+<h3>По ситуации</h3>
+<p id="autoHelp">Здесь следующий вопрос может предложить ИИ.</p>
+<div id="other"></div>
+</section>
+<aside id="preview" aria-labelledby="simTitle">
+<div class="demoTitle"><h2 id="simTitle">Проверка диалога</h2><span class="badge">Без вызова ИИ</span></div>
+<p>Укажите вымышленные данные для одной заявки. Проверка показывает следующий вопрос без расчёта цены.</p>
+<div class="thread">
+<div class="speaker">Ассистент AXON</div>
+<div id="reply" role="status" aria-live="polite">Проверяем…</div>
+<div id="why"></div>
+</div>
+<div class="sectionTitle"><h3>Клиент уже сообщил</h3><button id="clear" class="text">Очистить</button></div>
+<form id="facts" autocomplete="off"></form>
+<label id="hintLabel">Предложение ИИ для проверки<select name="suggested" id="suggested"></select></label>
+<p>Противоречия и закрытые поля требуют отдельной проверки. Передача при исправлении действует в переписке после первого заполнения.</p>
+<button id="retry" hidden>Повторить проверку</button>
+<a class="jump" href="#main">К настройкам ↑</a>
+</aside>
+</div>
+</div>
+</main>
+<dialog id="confirmation" aria-labelledby="confirmTitle"><form method="dialog">
+<h2 id="confirmTitle">Опубликовать настройки?</h2>
+<p id="confirmCopy"></p>
+<div class="actions"><button value="cancel" autofocus>Отмена</button><button class="primary" value="yes">Опубликовать</button></div>
+</form></dialog>
+<dialog id="designer" aria-labelledby="designTitle">
+<form id="designForm" autocomplete="off">
+<h2 id="designTitle"></h2>
+<div id="controls"></div>
+<p id="problem" role="alert" hidden></p>
+<div class="actions"><button type="button" id="remove" class="text">Удалить</button>
+<button type="button" id="cancel">Отмена</button><button id="apply" class="primary">Применить</button></div>
+</form></dialog>
+</body></html>

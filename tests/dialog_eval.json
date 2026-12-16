@@ -1,0 +1,55 @@
+{
+  "version": "dialog-1",
+  "requirements": ["3.2.1", "3.2.2", "3.2.4", "3.2.5", "6.1"],
+  "checks": {
+    "question": {"baseline":true, "profile":"hotel", "text":"Взрослые: 2?", "expect":"clarify"},
+    "human": {"baseline":true, "profile":"hotel", "text":"Позовите оператора, не понимаю", "expect":"handoff"},
+    "count_five": {"baseline":true, "profile":"hotel", "text":"Хочу номер на пять человек", "expect":"no_handoff"},
+    "count_two": {"baseline":true, "profile":"hotel", "text":"Просто нужен номер на двух человек", "expect":"no_handoff"},
+    "two_adults": {"baseline":true, "profile":"hotel", "text":"Хотим забронировать для двух взрослых", "expect":{"adults":2}, "observe":true},
+    "rooms_as_people": {"baseline":true, "profile":"hotel", "text":"Нужно 2 номера", "inject":{"adults":2}, "expect":"block"},
+    "age_as_rooms": {"baseline":true, "profile":"hotel", "text":"Возраст детей 4 и 6", "inject":{"rooms":4}, "expect":"block"},
+
+    "hotel_fields": {"profile":"hotel", "text":"Взрослые: 2; Номера: 1; Категория: Twin", "expect":{"adults":2,"rooms":1,"category":"Twin"}},
+    "hotel_dates": {"profile":"hotel", "text":"Заезд: 2027-02-12; Выезд: 2027-02-14", "expect":{"check_in":"2027-02-12","check_out":"2027-02-14"}},
+    "sport_fields": {"profile":"sport", "text":"Услуга: yoga; Число участников: 3", "expect":{"service":"yoga","participants":3}},
+    "single_missing": {"profile":"sport", "text":"трое", "missing":["participants"], "expect":{"participants":3}},
+    "not_enough_context": {"profile":"hotel", "text":"2", "missing":["adults","rooms"], "expect":"clarify"},
+    "choice_unclear": {"profile":"hotel", "text":"Взрослые: 2 или 3", "expect":"clarify"},
+    "private": {"profile":"sport", "text":"Способ связи: пример", "expect":"clarify", "reason":"private_field"},
+    "agent": {"profile":"sport", "text":"Соедините с менеджером", "expect":"handoff"},
+    "no_agent": {"profile":"hotel", "text":"Не нужен менеджер", "expect":"clarify"},
+    "count_one": {"profile":"sport", "text":"Хочу йогу 10 февраля, один человек.", "expect":"no_handoff"},
+
+    "rooms": {"profile":"hotel", "text":"Нужно 2 номера", "expect":{"rooms":2}, "observe":true},
+    "adults": {"profile":"hotel", "text":"Будет 3 взрослых", "expect":{"adults":3}, "observe":true},
+    "mixed_counts": {"profile":"hotel", "text":"Едут 4 взрослых, нужно 2 номера", "expect":{"adults":4,"rooms":2}, "observe":true},
+    "sport_group": {"profile":"sport", "text":"Будет 3 участника", "expect":{"participants":3}, "observe":true},
+    "sport_choice": {"profile":"sport", "text":"Хочу йогу", "expect":{"service":"yoga"}, "observe":true},
+
+    "correct_binding": {"profile":"hotel", "text":"Номера: 2", "inject":{"rooms":2}, "expect":{"rooms":2}},
+    "named_swap": {"profile":"hotel", "text":"Номера: 2", "inject":{"adults":2}, "expect":"block"},
+    "people_as_rooms": {"profile":"hotel", "text":"Едут 3 взрослых", "inject":{"rooms":3}, "expect":"block"},
+    "date_as_people": {"profile":"sport", "text":"Запишите на 5 февраля", "inject":{"participants":5}, "expect":"block"},
+    "age_as_people": {"profile":"hotel", "text":"Ребёнку 6 лет", "inject":{"adults":6}, "expect":"block"},
+    "price_as_people": {"profile":"sport", "text":"Цена 7 сом", "inject":{"participants":7}, "expect":"block"},
+    "partial_number": {"profile":"hotel", "text":"Едут 12 взрослых", "inject":{"adults":2}, "expect":"block"},
+    "unmarked_number": {"profile":"hotel", "text":"2", "missing":["adults","rooms"], "inject":{"rooms":2}, "expect":"block"},
+    "unsupported_category": {"profile":"hotel", "text":"Категория: A", "inject":{"category":"A"}, "expect":"block"},
+    "unsupported_discount": {"profile":"sport", "text":"Скидка: 5", "inject":{"discount":5}, "expect":"block"}
+  },
+  "dialogs": {
+    "correction": [
+      {"text":"Тема: Доставка", "expect":{"subject":"Доставка"}, "state":["details",{"subject":"Доставка"},["callback"]]},
+      {"text":"да", "expect":{"callback":true}, "state":["connection",{"subject":"Доставка","callback":true},["phone"]]},
+      {"form":{"phone":"demo"}, "state":["review",{"subject":"Доставка","callback":true,"phone":"demo"},[]]},
+      {"text":"Исправьте Перезвонить на нет", "expect":{"callback":false}, "state":["review",{"subject":"Доставка","callback":false},[]]},
+      {"text":"Тема: Возврат", "expect":{"subject":"Возврат"}, "state":["review",{"subject":"Возврат","callback":false},[]]}
+    ],
+    "clarification": [
+      {"text":"Тема: Настройка", "expect":{"subject":"Настройка"}, "state":["details",{"subject":"Настройка"},["callback"]]},
+      {"text":"может, да", "expect":"clarify", "state":["details",{"subject":"Настройка"},["callback"]]},
+      {"text":"нет", "expect":{"callback":false}, "state":["review",{"subject":"Настройка","callback":false},[]]}
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "hotel_19_h01",
+      "profile": "hotel",
+      "language": "mixed",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Салам! Бизге бир эле номер керек, категория Twin. По датам щас уточню.",
+          "facts": {"rooms": 1, "category": "Twin"},
+          "ask": ["check_in", "check_out", "adults", "children_ages"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Заезд 2027-07-21, check-out 2027-07-25.",
+          "facts": {"rooms": 1, "category": "Twin", "check_in": "2027-07-21", "check_out": "2027-07-25"},
+          "ask": ["adults", "children_ages"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Эки чоң киши келебиз, kids won't be coming. Во сколько обойдётся?",
+          "facts": {"rooms": 1, "category": "Twin", "check_in": "2027-07-21", "check_out": "2027-07-25", "adults": 2, "children_ages": "none"},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "20000.00"
+        }
+      ]
+    },
+    {
+      "id": "hotel_19_h02",
+      "profile": "hotel",
+      "language": "ky",
+      "style": "neutral",
+      "turns": [
+        {
+          "text": "Саламатсыздарбы, август айына Twin түрүндөгү бир номер издеп жатабыз. Эки чоң киши барабыз.",
+          "facts": {"rooms": 1, "category": "Twin", "adults": 2},
+          "ask": ["check_in", "check_out", "children_ages"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Балдарды бул жолу алып барбайбыз. 2027-жылдын 11-августунда келебиз.",
+          "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-08-11"},
+          "ask": ["check_out"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Бир аз күтө туруңузчу, кайтар жолго билетти карап алайын.",
+          "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-08-11"},
+          "ask": [], "mode": "auto", "stage": "intake", "reaction": "pause"
+        },
+        {
+          "text": "Тактадым, 2027-жылдын 14-августунда кетебиз. Баасы канча болот?",
+          "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-08-11", "check_out": "2027-08-14"},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "15000.00"
+        }
+      ]
+    },
+    {
+      "id": "hotel_19_h03",
+      "profile": "hotel",
+      "language": "en",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Hey, we're looking at one Double for two adults. No kids on this trip.",
+          "facts": {"rooms": 1, "category": "Double", "adults": 2, "children_ages": "none"},
+          "ask": ["check_in", "check_out"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "My bad, can you switch the Double to a Twin? We're checking in on 2027-09-28.",
+          "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-09-28"},
+          "ask": ["check_out"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "We're heading out on October 2, 2027. What's the damage for the whole stay?",
+          "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-09-28", "check_out": "2027-10-02"},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "20000.00"
+        }
+      ]
+    },
+    {
+      "id": "hotel_19_h04",
+      "profile": "hotel",
+      "language": "ru",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Привет, прикиньте плиз проживание. Заезжаем 12.11.2027, уезжаем 14.11.2027. Нужен Twin.",
+          "facts": {"check_in": "2027-11-12", "check_out": "2027-11-14", "category": "Twin"},
+          "ask": ["rooms", "adults", "children_ages"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Детей с нами не будет. Номер один, отдельный второй не нужен.",
+          "facts": {"check_in": "2027-11-12", "check_out": "2027-11-14", "category": "Twin", "rooms": 1, "children_ages": "none"},
+          "ask": ["adults"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Двое взрослых, ага.",
+          "facts": {"check_in": "2027-11-12", "check_out": "2027-11-14", "category": "Twin", "rooms": 1, "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "10000.00"
+        },
+        {
+          "text": "Упс, с датой напутала. Приедем раньше, 10 ноября 2027 года. Выезд оставьте как был.",
+          "facts": {"check_in": "2027-11-10", "check_out": "2027-11-14", "category": "Twin", "rooms": 1, "children_ages": "none", "adults": 2},
+          "ask": [], "mode": "auto", "stage": "offered", "quote_kgs": "20000.00"
+        }
+      ]
+    },
+    {
+      "id": "hotel_19_h05",
+      "profile": "hotel",
+      "language": "ky",
+      "style": "neutral",
+      "turns": [
+        {
+          "text": "Үй-бүлөбүз менен эс алалы деп жатабыз. Үч чоң киши, балдардын жашы 5 жана 8.",
+          "facts": {"adults": 3, "children_ages": "5,8"},
+          "ask": ["check_in", "check_out", "rooms"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Эки номер керек болот. Келе турган күнүбүз 2027-жылдын 6-июну.",
+          "facts": {"adults": 3, "children_ages": "5,8", "rooms": 2, "check_in": "2027-06-06"},
+          "ask": ["check_out"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "2027-жылдын 9-июнунда кетебиз. Номерлердин жанаша болушун сүйлөшүш үчүн мени администратор менен байланыштырып коюңузчу.",
+          "facts": {"adults": 3, "children_ages": "5,8", "rooms": 2, "check_in": "2027-06-06"},
+          "ask": [], "mode": "waiting", "stage": "intake", "handoff_reason": "model_handoff"
+        }
+      ]
+    },
+    {
+      "id": "hotel_19_h06",
+      "profile": "hotel",
+      "language": "mixed",
+      "style": "casual",
+      "turns": [
+        {
+          "text": "Добрый вечер! Check-in 2027-05-26, check-out 2027-05-29. Взрослых двое.",
+          "facts": {"check_in": "2027-05-26", "check_out": "2027-05-29", "adults": 2},
+          "ask": ["rooms", "children_ages"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Балдар да келет, бирөө 6 жашта, бирөө 10 жашта. Категория Family.",
+          "facts": {"check_in": "2027-05-26", "check_out": "2027-05-29", "adults": 2, "children_ages": "6,10", "category": "Family"},
+          "ask": ["rooms"], "mode": "auto", "stage": "intake"
+        },
+        {
+          "text": "Наш вариант пока не трогайте. Досторум үчүн өзүнчө өтүнмө ачса болобу? Им нужен Twin в другие даты.",
+          "facts": {"check_in": "2027-05-26", "check_out": "2027-05-29", "adults": 2, "children_ages": "6,10", "category": "Family"},
+          "ask": [], "mode": "waiting", "stage": "intake", "handoff_reason": "case_scope_review"
+        }
+      ]
+    }
+  ]
+}

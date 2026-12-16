@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "schema_version": 2,
+    "id": "jartash_softs",
+    "title": "Jartash Softs",
+    "fields": [
+      {"id": "subject", "title": "Тема", "type": "text", "max_length": 300},
+      {"id": "topic", "title": "Тип обращения", "type": "choice", "values": ["Новый проект", "Поддержка"]},
+      {"id": "meeting_day", "title": "Желаемая дата", "type": "date"}
+    ],
+    "private": [],
+    "steps": [
+      {"id": "details", "title": "Заявка", "fields": ["subject", "topic"], "when": null},
+      {"id": "consultation", "title": "Первая консультация", "fields": ["meeting_day"],
+       "when": {"field": "topic", "equals": "Новый проект"}},
+      {"id": "support", "title": "Техническая поддержка", "action": "handoff", "fields": [],
+       "when": {"field": "topic", "equals": "Поддержка"}}
+    ]
+  },
+  "assistant": {
+    "instructions": "Уточни задачу и тип обращения. Для нового проекта узнай удобную дату обсуждения. Не обещай согласованную встречу.",
+    "field_guidance": {
+      "topic": "Определи, просит ли клиент создать что-то новое или нужна помощь с существующим проектом.",
+      "meeting_day": "Желаемый день для первой консультации. Не путай со сроком сдачи проекта."
+    },
+    "questions": {
+      "subject": "С чем вам помочь?",
+      "topic": "Хотите обсудить новый проект или нужна поддержка?",
+      "meeting_day": "В какой день вам удобно обсудить проект?"
+    },
+    "question_order": [],
+    "review_changes": {}
+  }
+}
