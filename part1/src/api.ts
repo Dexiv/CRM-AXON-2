@@ -87,3 +87,8 @@ export type Versions = {active:number|null,versions:VersionInfo[]}
 export type Note = {id:string,author:string|null,created_at:string,text:string}
 export type CaseService = {case_id:string,due:string|null,due_version:number,due_by:string|null,overdue:boolean,notes:Note[]}
 export type Notifications = {assigned:number,overdue:number,handed:{chat_id:string,cases:number,by:string|null,created_at:string}[]}
+/** E05: one conversation of a transfer and its result. */
+export type TransferCase = {id:string,case_number:number}
+export type Conversation = {chat_id:string,mode:string,owner:string|null,owner_name:string|null,owner_epoch:number,cases:TransferCase[]}
+export type TransferResult = Partial<Conversation> & {chat_id:string,ok:boolean,error?:string,duplicate?:boolean,cancelled?:number}
+export type Member = {id:string,name:string,role:Role}

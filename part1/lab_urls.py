@@ -24,6 +24,7 @@ from funnel import check_boundary, contract_fields, diagnose, public_fields
 from general import profile_entries
 from case_form import case_form
 import service
+import transfer
 
 DIST = Path(__file__).parent / "dist"
 
@@ -238,6 +239,27 @@ def notifications(request, data, tenant):
     return service.notifications(request, tenant)
 
 
+@views.endpoint("GET", "POST")
+def transfers(request, data, tenant):
+    """E05: GET previews conversations (?chat=…), POST hands them to an enabled colleague: see transfer."""
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
+    actor = views.member(request, tenant)
+    if request.method == "GET":
+        require(set(request.GET) <= {"chat"}, "query")
+        return transfer.preview(tenant, actor, request.GET.getlist("chat"))
+    return transfer.batch(tenant, actor, data)
+
+
+@views.endpoint("GET")
+def team(request, data, tenant):
+    """E05: enabled colleagues as transfer targets."""
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
+    views.member(request, tenant)
+    return transfer.team(tenant)
+
+
 @never_cache
 def index(request):
     return FileResponse((DIST / "index.html").open("rb"), content_type="text/html")
@@ -255,6 +277,8 @@ urlpatterns = [
     path("api/<slug:slug>/part1/chats/<uuid:chat_id>/form", chat_form),
     path("api/<slug:slug>/part1/cases/<uuid:case_id>/service", case_service),
     path("api/<slug:slug>/part1/notifications", notifications),
+    path("api/<slug:slug>/part1/transfers", transfers),
+    path("api/<slug:slug>/part1/team", team),
     path("api/<slug:slug>/part1/<slug:code>/export", export_profile),
     path("api/<slug:slug>/part1/<slug:code>/import", import_profile),
     path("api/csrf", views.csrf),

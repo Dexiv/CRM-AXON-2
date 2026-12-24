@@ -9,6 +9,7 @@ import type {Form} from './caseCard'
 import type {Props} from './shared'
 import {CaseService} from './CaseService'
 import {Notifications} from './Notifications'
+import {Transfer} from './Transfer'
 import {dueLabel} from './serviceRecords'
 
 type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number, due_at?: string | null, overdue?: boolean | null}
@@ -33,6 +34,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   const [customer, showCustomer] = useState<string>()
   const [loaded, setLoaded] = useState(false)
   const [overdue, setOverdue] = useState(false)
+  const [picked, pick] = useState<string[]>([])
   const [stamp, touch] = useState(0)
   const last = useRef<{body: string, id: string} | null>(null)
 
@@ -109,6 +111,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   }
 
   const data = rows
+  // E05: an administrator hands over any conversation with an owner; an employee only their own.
+  const movable = (r: QueueRow) => r.mode === 'human' && !r.closed_at && (user.role === 'admin' || r.assignee === user.member)
   const contact = selected && contactLine(selected.chat.contacts, selected.chat.contact_source)
   const take = (r: QueueRow) => <button className="primary" onClick={() => run(() => command(r, {action: 'take'}))}>Взять диалог</button>
   const card = (r: QueueRow) => <div className="line" key={r.id} draggable={view === 'board'}
@@ -117,7 +121,9 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
       <small>{r.stage_title ?? ''}{r.deal_review ? ' · Нужен пересмотр' : ''}</small>
       <small className="next">Дальше: {r.next}</small>
       {r.cases_in_chat > 1 && <small>Заявок в разговоре: {r.cases_in_chat}</small>}
-      {r.due_at && <small className={r.overdue ? 'overdue' : undefined}>{dueLabel(r.due_at, !!r.overdue)}</small>}</div>
+      {r.due_at && <small className={r.overdue ? 'overdue' : undefined}>{dueLabel(r.due_at, !!r.overdue)}</small>}
+      {movable(r) && <label className="inline row"><input type="checkbox" checked={picked.includes(r.chat_id)}
+        onChange={() => pick(list => list.includes(r.chat_id) ? list.filter(c => c !== r.chat_id) : [...list, r.chat_id])}/>Передать разговор</label>}</div>
     {r.mode === 'waiting' && user.role === 'employee' && !r.assignee ? take(r)
       : view === 'board' ? <button onClick={() => openToMove(r)}>Открыть и перевести</button>
       : <button aria-pressed={selected?.row.id === r.id} onClick={() => run(async () => { why(''); text(''); await read(r) })}>Открыть</button>}
@@ -139,6 +145,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         <option value="all">Все</option><option value="0">Открытые</option><option value="1">Закрытые</option></select></label>
     </div>
     <Notifications fetch={fetch} stamp={String(stamp)} overdueOnly={overdue} toggleOverdue={() => setOverdue(o => !o)}/>
+    {picked.length > 0 && <Transfer chats={picked} me={user.member} run={run} fetch={fetch} note={note} clear={() => pick([])}
+      done={async () => { await load(); if (selected) await read(selected.row).catch(() => select(undefined)) }}/>}
     <p>Подпись этапа берётся из версии разговора. Взятие диалога назначает вам все его заявки, этап каждой меняется отдельно.</p>
     {view === 'board' ? <div className="board">{stages.map(s =>
       <section key={s.id} className="panel column" aria-label={'Колонка ' + s.title}

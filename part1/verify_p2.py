@@ -379,6 +379,7 @@ def run_p2(s):
     check_login_field(s)
     chat = check_service(s)
     check_service_closed_to_others(s, chat)
+    check_transfer(s)
     print("PASS: E03 note leaves submission_verified and the deal revision unchanged, never reaches the guest, due date, "
           "stale due, overdue filter and notifications, completed and closed cases not overdue, closed to another employee "
-          "and tenant; C02 login field", flush=True)
+          "and tenant; E05 refusals, batch with one stale item, retry of the failed one only, new and old owner; C02 login field", flush=True)

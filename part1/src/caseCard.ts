@@ -92,7 +92,7 @@ export const expired = (offer: {expires_at: string}, now: number) => now > Date.
 
 const ACTIONS: Record<string, string> = {quote: 'Расчёт', accept: 'Подтверждение гостя', handoff: 'Передача сотруднику', take: 'Сотрудник принял диалог',
   reply: 'Ответ сотрудника', update: 'Гость уточнил данные', submit: 'Гость отправил заявку', message: 'Сообщение гостя', new_case: 'Новая заявка',
-  open_channel_case: 'Новая заявка из канала', recover_owner: 'Администратор забрал диалог', close: 'Разговор закрыт', grant: 'Право гостя'}
+  open_channel_case: 'Новая заявка из канала', recover_owner: 'Администратор забрал диалог', transfer: 'Диалог передан коллеге', close: 'Разговор закрыт', grant: 'Право гостя'}
 
 /** One line of the case's action history. Conversation-wide entries never carry another case's content. */
 export function changeLine(change: Change, stageName: (id: string) => string) {
