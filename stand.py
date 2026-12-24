@@ -131,6 +131,8 @@ def main():
     if not (HERE / "dist/index.html").is_file():
         raise SystemExit("Missing frontend. Run npm ci and npm run build.")
     settings = experiment_settings()
+    for key in [k for k in os.environ if k.startswith("LAB_")]:
+        del os.environ[key]  # only this run's flags decide the mode
     print("Starting isolated PostgreSQL and AXON...", flush=True)
     pin = secrets.token_hex(6)
     with local.cluster(local.WIN_BIN) as owner:

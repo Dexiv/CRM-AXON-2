@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 import {explain} from './api'
 import type {Comparison, Field, Graph, Result, Role, Scenario, ScenarioSet, Trace} from './api'
 import {labels, roles, title} from './shared'
@@ -25,10 +25,12 @@ function FactInput({f, value, onChange}: {f: Field, value: string | number | boo
 }
 
 /** The administrator's required scenarios: fixed states with the outcome that must hold. */
-export function ScenariosPanel({set, fields, onSave}: {set: ScenarioSet, fields: Field[], onSave: (s: Scenario[]) => void}) {
+export function ScenariosPanel({set, fields, run, save, onEdited}: {set: ScenarioSet, fields: Field[], run: (job: () => Promise<void>) => void,
+  save: (s: Scenario[]) => Promise<void>, onEdited: (edited: boolean) => void}) {
   const [items, setItems] = useState<Scenario[]>(set.scenarios)
   const [edited, setEdited] = useState(false)
   const put = (next: Scenario[]) => { setItems(next); setEdited(true) }
+  useEffect(() => { onEdited(edited) }, [edited])
   const patch = (i: number, p: Partial<Scenario>) => put(items.map((s, j) => i === j ? {...s, ...p} : s))
   function fact(i: number, id: string, v: string | number | boolean | undefined) {
     const facts = {...items[i].facts}
@@ -65,7 +67,7 @@ export function ScenariosPanel({set, fields, onSave}: {set: ScenarioSet, fields:
     </section>)}
     <div className="row">
       <button type="button" disabled={items.length >= 64} onClick={add}>Добавить сценарий</button>
-      <button type="button" className="primary" disabled={set.confirmed && !edited} onClick={() => { onSave(items); setEdited(false) }}>
+      <button type="button" className="primary" disabled={set.confirmed && !edited} onClick={() => run(async () => { await save(items); setEdited(false) })}>
         {set.confirmed ? 'Сохранить набор' : 'Подтвердить набор'}</button>
     </div>
   </details>

@@ -2,10 +2,12 @@ import {useState} from 'react'
 import type {Graph, Versions} from './api'
 import {Changes} from './Changes'
 import {diff} from './graph'
+import {fieldChanges} from './terms'
+import type {FieldSpec} from './terms'
 
 /** Version log with comparison against the active version and rollback of script and workflow. */
-export function HistoryPanel({versions, active, onRollback}: {
-  versions: Versions, active: Graph | null, onRollback: (number: number, reason: string) => void
+export function HistoryPanel({versions, active, activeFields, onRollback}: {
+  versions: Versions, active: Graph | null, activeFields: FieldSpec[], onRollback: (number: number, reason: string) => void
 }) {
   const [open, setOpen] = useState<number | null>(null)
   const [pending, setPending] = useState<number | null>(null)
@@ -23,16 +25,20 @@ export function HistoryPanel({versions, active, onRollback}: {
         {!current && v.composition.pipeline && <div className="row">
           <button type="button" aria-expanded={open === v.number} onClick={() => setOpen(open === v.number ? null : v.number)}>
             Сравнить v{v.number} с действующей</button>
-          <button type="button" onClick={() => { setPending(v.number); setReason('') }}>Вернуть сценарий и воронку v{v.number}</button>
+          <button type="button" onClick={() => { setPending(v.number); setReason('') }}>Вернуть сценарий, поля и воронку v{v.number}</button>
         </div>}
         {open === v.number && v.composition.pipeline && <div className="confirm">
           <small>Что изменится в процессе при откате к v{v.number}:</small>
           <Changes d={diff(active, v.composition.pipeline)} before={active} after={v.composition.pipeline}/>
+          {(() => { const f = fieldChanges(activeFields, v.composition.fields)
+            return f.added.length + f.removed.length + f.changed.length > 0 || f.orderChanged
+              ? <small>Поля вернутся к v{v.number}: новых {f.added.length}, удалённых {f.removed.length}, изменённых {f.changed.length}.</small>
+              : <small>Поля в этих версиях совпадают.</small> })()}
           <small>Каталог, цены и остатки при откате не меняются.</small>
         </div>}
         {pending === v.number && <div className="confirm" role="alertdialog" aria-label={'Откат к v' + v.number}
           onKeyDown={e => { if (e.key === 'Escape') setPending(null) }}>
-          <b>Будет опубликована v{next} со сценарием и воронкой v{v.number}.</b>
+          <b>Будет опубликована v{next} со сценарием, полями и воронкой v{v.number}.</b>
           <small>Текущие каталог, цены и остатки сохранятся: они относятся к условиям продаж.</small>
           <small className="bad">Сохранённый черновик будет заменён конфигурацией отката.</small>
           <small>Открытые диалоги останутся на своих версиях. Сервер проверит обязательные сценарии.</small>

@@ -49,3 +49,12 @@ class Exchange(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StrictTypes(unittest.TestCase):
+    def test_refuses_non_integer_versions(self):
+        snap = export_snapshot("hotel", 3, CONFIG)
+        for bad in ({**snap, "version": True}, {**snap, "version": 1.0}, {**snap, "source_version": {"x": 1}},
+                    {**snap, "source_version": "3"}, {**snap, "source_version": True}):
+            with self.subTest(bad={k: bad[k] for k in ("version", "source_version")}), self.assertRaises(ValueError):
+                parse_import(bad, "hotel")

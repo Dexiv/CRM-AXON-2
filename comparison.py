@@ -88,7 +88,8 @@ def compare(active, draft, role, state):
     elif not old["path"] and new["path"]:
         status = "gained"
     elif not new["path"]:
-        status = "blocked"
+        # Still blocked, but the reachable part may have grown or shrunk: that is a change too.
+        status = "blocked" if sorted(old["steps"]) == sorted(new["steps"]) else "access_changed"
     elif old["path"] != new["path"]:
         status = "rerouted"
     elif sorted(old["steps"]) != sorted(new["steps"]):

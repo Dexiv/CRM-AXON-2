@@ -81,6 +81,8 @@ def verify(url, pin, owner_sql):
             expect(page.locator("article h2")).to_have_text("Каталог")
             price.fill("4800")
             price.press("Enter")
+            click("Вернуть опубликованный процесс")
+            expect(page.get_by_label("Цена за ночь, KGS").first).to_have_value("5000.00")
             click("Далее")
             expect(page.locator("article h2")).to_have_text("Поля")
             category = page.get_by_role("region", name="Поле Категория")
@@ -199,6 +201,7 @@ def verify(url, pin, owner_sql):
             click("Опубликовать")
             has("Действует v3")
             has("Пробное обращение")
+            has("v3 · действует")
             second = context.new_page()
             second.goto(url)
             second.get_by_role("button", name="Прямой редактор", exact=True).click()
@@ -295,7 +298,7 @@ def verify(url, pin, owner_sql):
             has("История версий")
             page.get_by_role("button", name="Сравнить v2 с действующей").click()
             has("Изменённые переходы")
-            page.get_by_role("button", name="Вернуть сценарий и воронку v2").click()
+            page.get_by_role("button", name="Вернуть сценарий, поля и воронку v2").click()
             has("Текущие каталог, цены и остатки сохранятся")
             has("Сохранённый черновик будет заменён")
             page.get_by_label("Причина отката").fill("Возврат прямого завершения сотрудником")
@@ -305,6 +308,8 @@ def verify(url, pin, owner_sql):
             v2 = next(v for v in history["versions"] if v["number"] == 2)["composition"]
             assert after["published"] == v2["pipeline"], "pipeline of v4 must equal v2"
             assert after["published_config"]["catalog"] == terms_before, "catalog must stay current"
+            to_v1 = post("profiles/hotel", {"action": "rollback", "revision": after["revision"], "number": 1, "note": "без воронки"})
+            assert to_v1.status == 409 and to_v1.json()["error"] == "required_route", to_v1.text()
             created = [post("chats", {"profile": "sport"}).json()["case_id"] for _ in range(150)]
             seen, cursor = [], None
             while True:

@@ -64,7 +64,7 @@ export function App(){
  },[dirty])
  const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['cases','Заявки']]:[['cases','Заявки']]
  return <><header><b className="brand">AXON</b><span>Часть 1 · Учебный стенд</span>
- {user&&<>{orgs.length>1?<select className="right" aria-label="Организация" value={org} onChange={e=>switchOrganization(e.target.value)}>
+ {user&&<>{orgs.length>1?<select className="right" aria-label="Организация" disabled={busy} value={org} onChange={e=>switchOrganization(e.target.value)}>
   {orgs.map(m=><option key={m.slug} value={m.slug}>{m.name} · {roles[m.role]}</option>)}</select>:<span className="right">{user.organization}</span>}
  <span>{roles[user.role]}</span><button disabled={busy} onClick={()=>canLeave()&&run(async()=>{await api('/api/logout',{});abortPending();setOrganization('');setOrgs([]);setOrg('');setDirty(false);setUser(null)})}>Выйти</button></>}</header>
  <main><div role="status">{busy?'Выполняем запрос…':note}</div>{error&&<p className="error" role="alert">{error}</p>}

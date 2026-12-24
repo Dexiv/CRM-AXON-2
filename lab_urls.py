@@ -42,7 +42,8 @@ def guard_publication(obj, tenant, note, candidate):
     state = latest(tenant, obj.code)
     if not state["confirmed"]:
         raise studio.Conflict("scenarios_unconfirmed")
-    outcome = evaluate(obj.active.config.get("pipeline"), candidate["pipeline"], state["scenarios"],
+    # A version without a workflow fails the required success scenarios instead of crashing.
+    outcome = evaluate(obj.active.config.get("pipeline"), candidate.get("pipeline"), state["scenarios"],
                        compatible=compatibility(candidate))
     if outcome["failures"]:
         raise studio.Conflict("required_route")

@@ -80,10 +80,11 @@ def evaluate(active, draft, scenarios, compatible=None):
 def latest(tenant, code):
     """The current set of a profile. Before the first save the default set applies, unconfirmed."""
     from axon.models import Audit
-    rows = Audit.objects.filter(tenant=tenant, topic=TOPIC, payload__code=code).values_list("payload", flat=True)
-    if not rows:
+    # Saves are serialized under the profile row lock, so the newest record is the current set.
+    payload = (Audit.objects.filter(tenant=tenant, topic=TOPIC, payload__code=code)
+               .order_by("-created_at").values_list("payload", flat=True).first())
+    if payload is None:
         return {"version": 0, "scenarios": default_set(code), "confirmed": False}
-    payload = max(rows, key=lambda p: p["version"])
     return {"version": payload["version"], "scenarios": payload["scenarios"], "confirmed": True}
 
 

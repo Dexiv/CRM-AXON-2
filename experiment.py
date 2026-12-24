@@ -174,6 +174,15 @@ def reference(task, config):
     return c
 
 
+def _append(path, row):
+    new = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8-sig", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=list(row))
+        if new:
+            writer.writeheader()
+        writer.writerow(row)
+
+
 def record():
     """Run by the stand at shutdown, as the database owner: append one participant's row."""
     from axon.models import Audit, Organization, Profile
@@ -183,7 +192,7 @@ def record():
     code = TASKS[task]["code"]
     profile = Profile.objects.select_related("active").get(tenant=tenant, code=code)
     log = Audit.objects.filter(tenant=tenant, created_at__gte=started)
-    publishes = list(log.filter(topic="profile.publish", payload__code=code).order_by("created_at"))
+    publishes = list(log.filter(topic__in=("profile.publish", "profile.rollback"), payload__code=code).order_by("created_at"))
     checks = log.filter(topic="part1.check", payload__code=code)
     result = score(task, profile.active.config) if publishes else {"passed": 0, "total": len(TASKS[task]["checks"]), "share": 0.0, "checks": []}
     row = {
@@ -197,10 +206,10 @@ def record():
         **{c["id"]: int(c["ok"]) for c in result["checks"]},
     }
     path = os.environ["LAB_RESULTS"]
-    new = not os.path.exists(path)
-    with open(path, "a", encoding="utf-8-sig", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=list(row))
-        if new:
-            writer.writeheader()
-        writer.writerow(row)
+    try:
+        _append(path, row)
+    except PermissionError:
+        # The table is open elsewhere (Excel): keep the row in its own file rather than lose it with the database.
+        path = path.replace(".csv", f"-{row['participant']}-{datetime.now():%Y%m%d-%H%M%S}.csv")
+        _append(path, row)
     print(f"Recorded {row['participant']}: {row['passed']}/{row['total']} checks, {row['publishes']} publications", flush=True)

@@ -130,6 +130,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); dropOn(e.dataTransfer.getData('text/plain'), s.id) }}>
         <h3>{s.title}</h3>{data.filter(r => r.deal_stage === s.id).map(card)}
       </section>)}</div> : null}
+    {view === 'board' && cursor && <button onClick={() => run(more)}>Показать ещё</button>}
     <div className="columns">
       {view === 'list' && <div className="panel">
         <input aria-label="Поиск по загруженным заявкам" placeholder="Имя, код, этап или следующее действие" value={filter} onChange={e => search(e.target.value)}/>

@@ -161,5 +161,19 @@ class ExtraRegression(unittest.TestCase):
         self.assertEqual(compare(BASE, g, "employee", STATE)["links"]["removed"], [["work", "done"]])
 
 
+class BlockedButChanged(unittest.TestCase):
+    def test_an_expected_block_that_lets_the_employee_go_further_is_a_change(self):
+        unsent = dict(STATE, submitted=False)
+        g = deepcopy(BASE)
+        g["stages"].insert(2, {"id": "check", "title": "Проверка", "kind": "open"})
+        g["transitions"] += [edge("work", "check"), edge("check", "done"), edge("check", "lost")]
+        result = compare(BASE, g, "employee", unsent)
+        self.assertEqual(result["status"], "access_changed")
+        self.assertIn(["work", "check"], result["links"]["added"])
+
+    def test_an_unchanged_block_stays_blocked(self):
+        self.assertEqual(compare(BASE, BASE, "employee", dict(STATE, submitted=False))["status"], "blocked")
+
+
 if __name__=='__main__':
     unittest.main()

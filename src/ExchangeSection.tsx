@@ -23,8 +23,8 @@ function explainFile(p: Preview, draft: Config): string {
 }
 
 /** Export of the published snapshot and a checked import into this profile's draft. */
-export function ExchangePanel({code, draft, revision, published, run, onImported}: {
-  code: string, draft: Config, revision: number, published: number | null,
+export function ExchangePanel({code, draft, revision, published, run, onImported, dirty = false}: {
+  code: string, draft: Config, revision: number, published: number | null, dirty?: boolean,
   run: (job: () => Promise<void>) => void, onImported: () => Promise<void>
 }) {
   const [file, setFile] = useState<unknown>()
@@ -43,6 +43,7 @@ export function ExchangePanel({code, draft, revision, published, run, onImported
     setPreview(await api<Preview>(url + '/import', {revision, file: content, apply: false}))
   }
   async function apply() {
+    if (dirty && !confirm('Несохранённые правки будут заменены импортом. Продолжить?')) return
     await api<Preview>(url + '/import', {revision, file, apply: true})
     setFile(undefined); setPreview(undefined)
     await onImported()

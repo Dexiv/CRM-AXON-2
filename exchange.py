@@ -20,7 +20,8 @@ def parse_import(data, code):
     """Strict schema: any extra key, a foreign tenant id included, refuses the file."""
     require(type(data) is dict, "exchange")
     keys(data, {"format", "version", "code", "source_version", "editable"}, "exchange")
-    require(data["format"] == FORMAT and data["version"] == 1, "exchange.format")
+    require(data["format"] == FORMAT and type(data["version"]) is int and data["version"] == 1, "exchange.format")
+    require(type(data["source_version"]) is int and 0 < data["source_version"] < 2**31, "exchange.source_version")
     require(data["code"] == code, "exchange.code")
     editable = data["editable"]
     require(type(editable) is dict, "exchange.editable")

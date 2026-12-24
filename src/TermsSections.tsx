@@ -34,10 +34,10 @@ function RateCard({id, row, catalog, onChange, changed}: {id: string, row: Rate,
         onChange={e => set({stock: e.target.value === '' ? 0 : Math.trunc(+e.target.value)})}/></label>
     </div>
     <label>Условия<input value={row.terms} maxLength={256} onChange={e => set({terms: e.target.value})}/></label>
-    {sport && <PriceInput label="Цена за участника, KGS" value={row.unit!} onCommit={v => set({unit: v})}/>}
-    {!sport && row.nightly !== undefined && <PriceInput label="Цена за ночь, KGS" value={row.nightly} onCommit={v => set({nightly: v})}/>}
+    {sport && <PriceInput key={id + row.unit} label="Цена за участника, KGS" value={row.unit!} onCommit={v => set({unit: v})}/>}
+    {!sport && row.nightly !== undefined && <PriceInput key={id + row.nightly} label="Цена за ночь, KGS" value={row.nightly} onCommit={v => set({nightly: v})}/>}
     {!sport && row.packages && <div className="row">{Object.entries(row.packages).map(([nights, amount]) =>
-      <PriceInput key={nights} label={'Пакет на ' + nights + ' ноч., KGS'} value={amount}
+      <PriceInput key={nights + amount} label={'Пакет на ' + nights + ' ноч., KGS'} value={amount}
         onCommit={v => onChange(setPackagePrice(catalog, id, nights, v))}/>)}</div>}
     {!sport && <>
       <b>Продажи остановлены</b>

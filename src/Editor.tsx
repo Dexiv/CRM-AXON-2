@@ -45,6 +45,7 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
   const [reason, setReason] = useState('')
   const [conflict, setConflict] = useState<Profile | null>(null)
   const [versions, setVersions] = useState<Versions>()
+  const [scenarioEdits, setScenarioEdits] = useState(false)
   const url = root + '/profiles/' + code
 
   function accept(p: Profile) {
@@ -136,13 +137,14 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
     const p = await guarded(() => api<Profile>(url, {action: 'publish', revision: profile!.revision, ...(reason.trim() ? {note: reason.trim()} : {})}))
     if (p === null) return
     accept(p); setStep(0); setReached(0); setPublished(p.active); setReason('')
+    setVersions(await api<Versions>(root + '/part1/' + code + '/versions'))
     note('Опубликована v' + p.active + '. Новые обращения пойдут по этим правилам, старые сохранят свою версию.')
   }
   async function rollback(number: number, why: string) {
     const p = await guarded(() => api<Profile>(url, {action: 'rollback', revision: profile!.revision, number, note: why}))
     if (p === null) return
     accept(p); setVersions(await api<Versions>(root + '/part1/' + code + '/versions'))
-    note('Опубликована v' + p.active + ': сценарий и воронка v' + number + ' на текущих условиях.')
+    note('Опубликована v' + p.active + ': сценарий, поля и воронка v' + number + ' на текущих условиях.')
   }
   function editRule(from: string, to: string, reason: string) {
     const index = g.transitions.findIndex(e => e.from === from && e.to === to)
@@ -161,7 +163,7 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
   const section = {g, onChange: change, issue, marks}
 
   const checkPanel = <>
-    {scenarioSet && <ScenariosPanel key={scenarioSet.version} set={scenarioSet} fields={fields} onSave={items => run(() => saveScenarios(items))}/>}
+    {scenarioSet && <ScenariosPanel key={scenarioSet.version} set={scenarioSet} fields={fields} run={run} save={saveScenarios} onEdited={setScenarioEdits}/>}
     {result && <CheckResults result={result} g={g} onRule={editRule}/>}
     {result && (!different ? <p>Процесс совпадает с опубликованным.</p>
       : !result.confirmed ? <p className="bad">Подтвердите набор сценариев перед публикацией.</p>
@@ -183,7 +185,8 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
       <textarea maxLength={500} value={reason} required={needsReason} onChange={e => setReason(e.target.value)}
         placeholder={needsReason ? 'Почему изменилось поведение: ' + result!.warnings.join(', ') : 'Необязательно'}/></label>
   </>
-  const publishButton = <button className="primary" disabled={!ready || !different || (needsReason && !reason.trim())} onClick={() => run(publish)}>Опубликовать</button>
+  const publishButton = <>{scenarioEdits && <small className="bad">Сохраните изменения набора сценариев перед публикацией.</small>}
+    <button className="primary" disabled={!ready || !different || scenarioEdits || (needsReason && !reason.trim())} onClick={() => run(publish)}>Опубликовать</button></>
 
   const status = <p>{profile.config.profile.title} · Действует v{profile.active} · Черновик № {profile.revision} ·
     {dirty ? ' Правки не сохранены' : ' Изменения сохранены'}</p>
@@ -205,6 +208,9 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
       <small>Ваши правки не потеряны и остаются на этой странице. Отличия ваших правок от черновика другой вкладки:</small>
       <Changes d={diff(conflict.config.pipeline, g)} before={conflict.config.pipeline} after={g}/>
       {catalogChanges(conflict.config.catalog, draft.catalog).length > 0 && <small>Отличаются тарифы: {catalogChanges(conflict.config.catalog, draft.catalog).map(k => draft.catalog[k].label).join(', ')}</small>}
+      {(() => { const f = fieldChanges(conflict.config.profile.fields, draft.profile.fields)
+        return f.added.length + f.removed.length + f.changed.length > 0 || f.orderChanged
+          ? <small>Отличаются поля: новых {f.added.length}, удалённых {f.removed.length}, изменённых {f.changed.length}{f.orderChanged ? ', порядок' : ''}.</small> : null })()}
       <div className="row">
         <button className="primary" autoFocus onClick={() => { setProfile(conflict); setConflict(null); setDirty(true)
           note('Сохраните ещё раз: ваши правки заменят черновик из другой вкладки.') }}>Оставить мои правки</button>
@@ -220,10 +226,9 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
       <article className="panel">
         <h2>{STEPS[step]}</h2>
         {step === 0 && <><ProfileSummary profile={profile} code={code}/>
-          {versions && <HistoryPanel versions={versions} active={profile.published} onRollback={(n, why) => run(() => rollback(n, why))}/>}
+          {versions && <HistoryPanel versions={versions} active={profile.published} activeFields={profile.published_config?.profile.fields ?? []} onRollback={(n, why) => run(() => rollback(n, why))}/>}
           <ExchangePanel code={code} draft={draft} revision={profile.revision} published={profile.active} run={run}
-            onImported={async () => { if (dirty && !confirm('Несохранённые правки будут заменены импортом. Продолжить?')) return
-              await load(); note('Черновик заменён импортом. Проверьте процесс и опубликуйте.') }}/></>}
+            dirty={dirty} onImported={async () => { await load(); note('Черновик заменён импортом. Проверьте процесс и опубликуйте.') }}/></>}
         {step === EDIT_STEP.catalog && <CatalogSection catalog={draft.catalog} onChange={changeCatalog} changed={new Set(rates)} issue={issue}/>}
         {step === EDIT_STEP.fields && <FieldsSection fields={draft.profile.fields} contract={profile.contract} catalog={draft.catalog}
           onChange={changeFields} changed={changedFields} issue={issue}/>}
@@ -245,7 +250,7 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
           <button key={id} onClick={() => document.getElementById('direct-' + id)?.scrollIntoView()}>{name}</button>)}
           <small>Все разделы на одной странице. Проверка выполняется при сохранении.</small></aside>
         <div className="stack">
-          {versions && <article className="panel" id="direct-history"><HistoryPanel versions={versions} active={profile.published}
+          {versions && <article className="panel" id="direct-history"><HistoryPanel versions={versions} active={profile.published} activeFields={profile.published_config?.profile.fields ?? []}
             onRollback={(n, why) => run(() => rollback(n, why))}/></article>}
           <article className="panel" id="direct-catalog"><h2>Каталог</h2><CatalogSection catalog={draft.catalog} onChange={changeCatalog} changed={new Set(rates)} issue={issue}/></article>
           <article className="panel" id="direct-fields"><h2>Поля</h2><FieldsSection fields={draft.profile.fields} contract={profile.contract} catalog={draft.catalog}
