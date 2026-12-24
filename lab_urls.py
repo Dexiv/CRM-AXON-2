@@ -13,7 +13,7 @@ from axon import deals, studio, views
 from axon.core import pipeline
 from axon.models import Profile
 from comparison import compare, snapshot, trace
-from funnel import check_boundary
+from funnel import check_boundary, diagnose, public_fields
 
 DIST = Path(__file__).parent / "dist"
 
@@ -50,12 +50,15 @@ def profile_editor(request, data, tenant, code):
                 guard_publication(obj)
             else:
                 keys(data, {"action", "revision", "config"}, "body")
-                check_boundary(obj.draft, data["config"])
                 if data["action"] == "check":
                     # Dry run: the same validation as save, nothing is written.
-                    studio.validate(code, data["config"])
-                    return {"ok": True, "revision": obj.draft_revision}
-        return views.edit(request, data, tenant, actor, code)
+                    return {**diagnose(code, obj.draft, data["config"], studio.validate),
+                            "revision": obj.draft_revision}
+                check_boundary(obj.draft, data["config"])
+        result = views.edit(request, data, tenant, actor, code)
+        obj = Profile.objects.select_related("active").get(tenant=tenant, code=code)
+        return {**result, "public_fields": public_fields(obj.draft["profile"]),
+                "published": obj.active.config.get("pipeline") if obj.active_id else None}
     except ValueError as error:
         raise views.ProfileError(str(error)[:160]) from None
 

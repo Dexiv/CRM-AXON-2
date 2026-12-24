@@ -71,8 +71,16 @@ def verify(url, pin):
             assert dry.status == 200 and dry.json()["ok"] is True, dry.text()
             loop = deepcopy(profile["config"])
             loop["pipeline"]["transitions"][0]["to"] = loop["pipeline"]["transitions"][0]["from"]
-            refused = post("profiles/hotel", {**command, "action": "check", "config": loop})
-            assert refused.status == 400 and "pipeline.transitions[0]" in refused.json()["detail"], refused.text()
+            refused = post("profiles/hotel", {**command, "action": "check", "config": loop}).json()
+            assert refused["ok"] is False and refused["error"].startswith("pipeline.transitions[0]"), refused
+            orphan = deepcopy(profile["config"])
+            orphan["pipeline"]["stages"].append({"id": "orphan", "title": "Сирота", "kind": "open"})
+            stranded = post("profiles/hotel", {**command, "action": "check", "config": orphan}).json()
+            assert stranded == {"ok": False, "error": "pipeline.unreachable", "stages": ["orphan"],
+                                "revision": profile["revision"]}, stranded
+            assert {f["id"] for f in profile["public_fields"]} >= {"category", "adults"}
+            assert "contact" not in {f["id"] for f in profile["public_fields"]}
+            assert profile["published"]["initial"] == "new"
             hidden = deepcopy(profile["config"])
             hidden["profile"]["title"] = "Другая отрасль"
             outside = post("profiles/hotel", {**command, "action": "save", "config": hidden})
