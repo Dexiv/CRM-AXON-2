@@ -431,8 +431,110 @@ def verify(url, pin, owner_sql):
             assert other.status == 404 and shared_mark not in other.text(), other.text()
             assert page.request.get(steppe + "part1/queue?closed=all&q=shared-d04").json()["cases"] == []
             assert shared_mark not in page.request.get(steppe + "part1/hotel/export").text()
+            # D05: channel settings and the review queue: route, new case, handoff that spends nothing.
+            click("Выйти")
+            login("demo")
+            expect(page.get_by_role("button", name="Выйти")).to_be_visible()
+            click("Каналы")
+            page.get_by_label("Аккаунт").fill("1000001")
+            # The stand runs AXON with LOCAL fixtures, where the allowed-accounts list (AXON_ACCOUNTS_<org>) is skipped.
+            click("Подключить канал")
+            has("/hooks/nomad-lab/")
+            channel = page.request.get(api_url + "channels").json()["channels"][0]
+            assert channel["enabled"] is False and channel["callback"].startswith("/hooks/nomad-lab/"), channel
+            settings_panel = page.get_by_role("region", name="Канал instagram 1000001")
+            settings_panel.get_by_label("Окно сборки сообщений, с").fill("7")
+            expect(settings_panel.get_by_role("button", name="Сохранить настройки")).to_be_disabled()
+            settings_panel.get_by_label("Окно сборки сообщений, с").fill("3")
+            settings_panel.get_by_label("Включён").check()
+            settings_panel.get_by_role("button", name="Сохранить настройки").click()
+            has("не задан секрет подписи")
+            hexid = channel["id"].replace("-", "").upper()
+            os.environ[f"AXON_CHANNEL_{hexid}_SECRET"] = "synthetic-secret-0001"
+            os.environ[f"AXON_CHANNEL_{hexid}_VERIFY"] = "synthetic-verify-0002"
+            settings_panel.get_by_label("Сообщения на разбор администратору").check()
+            settings_panel.get_by_role("button", name="Сохранить настройки").click()
+            has("Настройки канала сохранены")
+            channel = page.request.get(api_url + "channels").json()["channels"][0]
+            assert (channel["enabled"], channel["collect_seconds"], channel["review_topics"]) == (True, 3, True), channel
+            assert post(f"channels/{channel['id']}", {"enabled": True, "collect_seconds": 6}).status == 400
+            groups = {}
+            for letter in "ABC":
+                web = post("chats", {"profile": "hotel"}).json()
+                owner_sql(
+                    "WITH t AS (INSERT INTO axon_channelthread (id, tenant_id, channel_id, sender, conversation_id) "
+                    f"SELECT gen_random_uuid(), tenant_id, id, 'guest-{letter}', '{web['id']}' FROM axon_channel WHERE id = '{channel['id']}' "
+                    "RETURNING id, tenant_id, channel_id) "
+                    "INSERT INTO axon_channelinput (id, tenant_id, channel_id, arrival, plain_text, review_followup, external_id, sender, "
+                    "body, kind, refs, public, state, thread_id, created_at, updated_at, occurred_at) "
+                    f"SELECT gen_random_uuid(), tenant_id, channel_id, 0, true, false, 'mid-{letter}', 'guest-{letter}', 'Вход {letter}', "
+                    "'message', '[]'::jsonb, false, 'review', id, now(), now(), now() FROM t")
+                groups[letter] = web
+            click("Обновить очередь")
+            for letter in "ABC":
+                has("Вход " + letter)
+            review = page.get_by_role("region", name="Очередь разбора")
+            item = lambda letter: review.locator(".line").filter(has_text="Вход " + letter)
+            item("A").get_by_role("button", name="Направить в заявку № 1").click()
+            page.get_by_label("Причина решения").fill("Продолжение той же поездки")
+            click("Подтвердить решение")
+            has("Сообщение направлено в заявку № 1")
+            item("B").get_by_role("button", name="Открыть новую заявку").click()
+            page.get_by_label("Причина решения").fill("Вторая поездка")
+            click("Подтвердить решение")
+            has("Открыта заявка № 2")
+            chat_b = page.request.get(api_url + f"chats/{groups['B']['id']}").json()
+            assert len(chat_b["cases"]) == 2, chat_b
+            item("C").get_by_role("button", name="Передать сотруднику").click()
+            page.get_by_label("Причина решения").fill("Нужен человек")
+            click("Подтвердить решение")
+            has("Диалог передан сотруднику")
+            left = page.request.get(api_url + f"channels/{channel['id']}/review").json()["groups"]
+            assert [g["input"]["body"] for g in left] == ["Вход C"] and left[0]["mode"] == "waiting", left
+            expect(item("C").get_by_role("button", name="Передать сотруднику")).to_have_count(0)
+            expect(item("C").get_by_text("Диалог уже ведёт сотрудник")).to_be_visible()
+            stale = post(f"channels/{channel['id']}/inbox/{left[0]['input']['id']}/route",
+                         {"event_id": str(uuid4()), "expected_seq": left[0]["expected_seq"] + 1, "case_id": groups["C"]["case_id"], "reason": "x"})
+            assert stale.status == 409 and stale.json()["error"] == "stale_history", stale.text()
+            numbers = dict(owner_sql("SELECT i.external_id, k.number FROM axon_channelinput i JOIN axon_case k ON k.id = i.case_id "
+                                     "WHERE i.external_id IN ('mid-A', 'mid-B')"))
+            assert numbers == {"mid-A": 1, "mid-B": 2}, numbers
+
+            def seed_after_b(external, body, state):
+                owner_sql("INSERT INTO axon_channelinput (id, tenant_id, channel_id, arrival, plain_text, review_followup, external_id, "
+                          "sender, body, kind, refs, public, state, thread_id, created_at, updated_at, occurred_at) "
+                          f"SELECT gen_random_uuid(), tenant_id, channel_id, 0, true, false, '{external}', sender, '{body}', 'message', "
+                          f"'[]'::jsonb, false, '{state}', thread_id, now(), now(), now() FROM axon_channelinput WHERE external_id = 'mid-B'")
+            # Two cases, a history and a follow-up from the same guest: the decision must carry the queue digest.
+            seed_after_b("mid-B2", "Вход B2", "review")
+            seed_after_b("mid-B3", "Вход B3", "queued")
+            click("Обновить очередь")
+            expect(item("B2").get_by_text("Следом от гостя: «Вход B3»")).to_be_visible()
+            item("B2").get_by_role("button", name="Направить в заявку № 2").click()
+            page.get_by_label("Причина решения").fill("Уточнение ко второй поездке")
+            seed_after_b("mid-B4", "Вход B4", "queued")
+            click("Подтвердить решение")
+            has("Очередь обновлена")
+            expect(page.get_by_label("Причина решения")).to_have_count(0)
+            item("B2").get_by_role("button", name="Направить в заявку № 2").click()
+            page.get_by_label("Причина решения").fill("Уточнение ко второй поездке")
+            click("Подтвердить решение")
+            has("Сообщение направлено в заявку № 2")
+            routed = owner_sql("SELECT k.number FROM axon_channelinput i JOIN axon_case k ON k.id = i.case_id WHERE i.external_id = 'mid-B2'")
+            assert routed == [(2,)], routed
+            click("Выйти")
+            login("employee_b")
+            expect(page.get_by_role("button", name="Выйти")).to_be_visible()
+            assert page.locator("nav").get_by_text("Каналы").count() == 0
+            assert page.request.get(api_url + "channels").status == 403
+            assert page.request.get(api_url + f"channels/{channel['id']}/review").status == 403
+            click("Выйти")
+            login("admin2")
+            has("Действует v2")
+            assert page.request.get(api_url + "channels").status == 403
+            assert page.request.get(steppe + f"channels/{channel['id']}/review").status == 404
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, guest categories from profile + no-offer, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals, customer card with case/shared contact, server search, no contact in export, search/URL closed to another employee and tenant")
+            print("PASS: Django, CSRF, PostgreSQL, guest categories from profile + no-offer, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals, customer card with case/shared contact, server search, no contact in export, search/URL closed to another employee and tenant, channel connect with secrets check, collect window 0-5, review queue route / new case / handoff without spending the input, two-case routing with a queued follow-up and a queue change refused then retried, stale history, channels closed to employee and other tenant")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)

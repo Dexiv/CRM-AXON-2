@@ -8,4 +8,4 @@ export const modeName:Record<string,string>={waiting:'Ждёт сотрудни�
 export const title=(g:Graph,id:string)=>g.stages.find(s=>s.id===id)?.title||id
 export type Run=(job:()=>Promise<void>)=>void
 export type Props={code:Code,run:Run,fetch?:Run}
-export type Tab='process'|'guest'|'cases'
+export type Tab='process'|'guest'|'cases'|'channels'

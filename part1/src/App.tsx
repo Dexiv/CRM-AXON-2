@@ -6,6 +6,7 @@ import type {Run,Tab} from './shared'
 import {Editor} from './Editor'
 import {GuestForm} from './GuestForm'
 import {Cases} from './Cases'
+import {Channels} from './Channels'
 
 export function App(){
  const [user,setUser]=useState<User|null>(null)
@@ -62,7 +63,7 @@ export function App(){
   function warn(e:BeforeUnloadEvent){if(dirty){e.preventDefault();e.returnValue=''}}
   window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)
  },[dirty])
- const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['cases','Заявки']]:[['cases','Заявки']]
+ const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['cases','Заявки'],['channels','Каналы']]:[['cases','Заявки']]
  return <><header><b className="brand">AXON</b><span>Часть 1 · Учебный стенд</span>
  {user&&<>{orgs.length>1?<select className="right" aria-label="Организация" disabled={busy} value={org} onChange={e=>switchOrganization(e.target.value)}>
   {orgs.map(m=><option key={m.slug} value={m.slug}>{m.name} · {roles[m.role]}</option>)}</select>:<span className="right">{user.organization}</span>}
@@ -84,7 +85,7 @@ export function App(){
  <select className="right" aria-label="Профиль" value={code} onChange={e=>go(tab,e.target.value as Code)}>
   {user.profiles.map(p=><option key={p.code} value={p.code}>{p.title}</option>)}</select></nav>
  <section key={org+tab+code}>
- {tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
+ {tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:tab==='channels'?<Channels code={code} run={run} fetch={fetchScreen} note={setNote}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
  </section></>}
  </fieldset></main></>
 }

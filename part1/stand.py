@@ -163,7 +163,8 @@ def main():
                     worker.start()
                     def owner_sql(query):
                         with local.connect(owner) as db:
-                            db.execute(query)
+                            cursor = db.execute(query)
+                            return cursor.fetchall() if cursor.description else None
                     try:
                         verify(url, pin, owner_sql)
                     finally:

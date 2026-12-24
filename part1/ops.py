@@ -13,7 +13,8 @@ from pathlib import Path
 from tools import local
 
 SCOPED = ("profile", "profileversion", "customer", "conversation", "case", "message",
-          "caseevent", "offer", "operation", "audit", "outbox")
+          "caseevent", "offer", "operation", "audit", "outbox",
+          "channel", "channelthread", "channelinput", "channelsource", "channeldelivery")
 APPEND_ONLY = ("profileversion", "message", "caseevent", "offer", "audit")
 
 

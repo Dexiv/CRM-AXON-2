@@ -12,6 +12,7 @@ from django.views.static import serve
 from architecture.profiles.validator import keys, require
 from axon import customers, deals, studio, views
 from axon.core import pipeline
+from axon.channels import http as channel_http, review, routing
 from axon.models import Audit, Membership, Profile, ProfileVersion
 from django.core.exceptions import PermissionDenied
 from comparison import snapshot
@@ -242,4 +243,12 @@ urlpatterns = [
     path("api/<slug:slug>/cases", views.cases),
     path("api/<slug:slug>/cases/<uuid:case_id>/deal", deals.detail),
     path("api/<slug:slug>/customers/<uuid:customer_id>", customers.detail),
+    path("api/<slug:slug>/channels", channel_http.channels),
+    path("api/<slug:slug>/channels/<uuid:channel_id>", channel_http.toggle),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/review", review.queue),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/inbox/<uuid:input_id>/handoff", review.handoff),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/threads/<uuid:thread_id>/cases", routing.open_case),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/inbox/<uuid:input_id>/route", routing.route),
+    # The callback address shown to the administrator is reversed from this name, as in axon.urls.
+    path("hooks/<slug:slug>/<uuid:channel_id>", channel_http.hook, name="channel_hook"),
 ]
