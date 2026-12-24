@@ -84,7 +84,7 @@ export function App(){
  <select className="right" aria-label="Профиль" value={code} onChange={e=>go(tab,e.target.value as Code)}>
   {user.profiles.map(p=><option key={p.code} value={p.code}>{p.title}</option>)}</select></nav>
  <section key={org+tab+code}>
- {tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} go={go}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
+ {tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
  </section></>}
  </fieldset></main></>
 }
