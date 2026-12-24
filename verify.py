@@ -1,0 +1,127 @@
+"""Browser smoke test for a fresh disposable instance only."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+
+def verify(url, pin):
+    out = Path(__file__).resolve().parent / "checks"
+    out.mkdir(exist_ok=True)
+    exe = next((Path(os.environ["LOCALAPPDATA"]) / "ms-playwright").glob(
+        "chromium_headless_shell-*/*/chrome-headless-shell.exe"))
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=str(exe))
+        page = browser.new_page(viewport={"width": 1366, "height": 850}, locale="ru-RU")
+        page.set_default_timeout(4500)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url)
+        api_url = url.split("/part1/")[0] + "/api/nomad-lab/"
+
+        def post(path, body):
+            token = next(c['value'] for c in page.context.cookies()
+                         if c['name'] == 'axon_part1_csrf')
+            return page.request.post(api_url + path, data=body, headers={'X-CSRFToken': token})
+
+        def click(text):
+            page.get_by_role("button", name=text, exact=True).click()
+
+        def has(text):
+            expect(page.get_by_text(text, exact=False).first).to_be_visible(timeout=5000)
+
+        def login(username):
+            page.locator("select[name=username]").select_option(username)
+            page.locator("input[type=password]").fill(pin)
+            click("Войти")
+
+        def guest():
+            click("Путь гостя")
+            click("Получить расчёт")
+            has("Предложение действует")
+            click("Подтвердить заявку")
+            click("Позвать сотрудника")
+            has("Диалог передан")
+
+        try:
+            login("demo")
+            has("Действует v2")
+            guest()
+            click("Бизнес-процесс")
+            has("Действует v2")
+            page.get_by_label("Права на переход в Обработаны").select_option("admin")
+            click("Сохранить черновик")
+            click("Проверить маршруты")
+            has("Другой маршрут")
+            click("К правилам")
+            click("Ожидание")
+            page.get_by_label("Права на переход в Обработаны").select_option("admin")
+            click("Сохранить черновик")
+            click("Проверить маршруты")
+            has("Путь потерян")
+            assert page.get_by_role("button", name="К публикации").is_disabled()
+            profile = page.request.get(api_url+"profiles/hotel").json()
+            command = {"action": "publish", "revision": profile["revision"]}
+            rejected = post("profiles/hotel", command)
+            assert rejected.status == 409 and rejected.json()["error"] == "required_route"
+            assert page.request.get(api_url+"profiles/hotel").json()["active"] == 2
+            bad = profile["config"]
+            bad["pipeline"]["stages"][0]["title"] = "Изменённый этап"
+            assert post("profiles/hotel", {**command, "action": "save", "config": bad}).status == 400
+            old = post("profiles/hotel", {**command, "revision": command["revision"]-1})
+            assert old.status == 409 and old.json()["error"] == "stale_draft"
+            print("PASS: server refuses invalid publication, wrong section, stale revision")
+            page.screenshot(path=out / "blocked.png", full_page=True)
+            click("К правилам")
+            page.get_by_label("Права на переход в Обработаны").select_option("both")
+            click("Сохранить черновик")
+            click("Проверить маршруты")
+            has("Другой маршрут")
+            click("К публикации")
+            click("Опубликовать")
+            has("Действует v3")
+            page.screenshot(path=out / "editor.png")
+            guest()
+            page.get_by_label("Профиль").select_option("sport")
+            guest()
+            click("Выйти")
+            login("employee")
+            has("Свободный диалог")
+            assert page.locator("nav").get_by_text("Бизнес-процесс").count() == 0
+            assert page.request.get(url.split("/part1/")[0]+"/api/nomad-lab/profiles/hotel").status == 403
+            assert post("part1/hotel/compare", {}).status == 403
+            page.get_by_label("Профиль").select_option("hotel")
+            has("v3")
+            has("v2")
+            page.locator(".line").filter(has_text="v3").get_by_role("button", name="Взять диалог").click()
+            has("Подача подтверждена")
+            for dest in ("В работе", "Ожидание", "Обработаны"):
+                click(dest)
+                click("Подтвердить переход")
+                expect(page.locator("article h2")).to_have_text(dest)
+                if dest == "В работе":
+                    assert page.get_by_role("button", name="Обработаны", exact=True).count() == 0
+            page.get_by_placeholder("Ответ гостю").fill("Заявка обработана")
+            click("Ответить")
+            expect(page.get_by_placeholder("Ответ гостю")).to_have_value("")
+            page.screenshot(path=out / "hotel.png", full_page=True)
+            page.get_by_label("Профиль").select_option("sport")
+            click("Взять диалог")
+            has("Подача подтверждена")
+            for dest in ("В работе", "Обработаны"):
+                click(dest)
+                click("Подтвердить переход")
+                expect(page.locator("article h2")).to_have_text(dest)
+            page.set_viewport_size({"width": 390, "height": 844})
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            page.screenshot(path=out / "sport.png", full_page=True)
+            page.reload()
+            page.get_by_label("Профиль").select_option("sport")
+            has("Обработаны")
+            assert not errors, errors
+            print("PASS: Django, CSRF, PostgreSQL, admin/employee, detour, lost, publish, pinned v2/v3, hotel + sport, reply, reload")
+        except Exception:
+            print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
+            page.screenshot(path=out / "diagnostic.png", full_page=True)
+            raise
+        finally:
+            browser.close()
