@@ -1,0 +1,82 @@
+# nginx in front of AXON. The official image renders this template with envsubst into
+# /etc/nginx/conf.d/axon.conf, inside the http block; only ${AXON_DOMAIN} is substituted.
+
+# The query string is left out of the log: queue search text (q) may contain a guest's name or contact.
+log_format axon '$remote_addr [$time_local] "$request_method $uri" $status $body_bytes_sent $request_time';
+access_log /var/log/nginx/access.log axon;
+server_tokens off;
+
+# AXON accepts JSON bodies up to 300 000 bytes (DATA_UPLOAD_MAX_MEMORY_SIZE).
+client_max_body_size 1m;
+
+# AXON itself has no rate limits: password guessing, open web chat creation, webhook floods.
+limit_req_zone $binary_remote_addr zone=axon_login:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=axon_chats:10m rate=30r/m;
+limit_req_zone $binary_remote_addr zone=axon_hooks:10m rate=20r/s;
+limit_req_status 429;
+
+upstream axon_app {
+    server app:8000;
+    keepalive 16;
+}
+
+server {
+    listen 80;
+    server_name ${AXON_DOMAIN};
+    # HTTP-01 challenge for Let's Encrypt, if certificates are issued with a webroot.
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${AXON_DOMAIN};
+
+    ssl_certificate     /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:axon_tls:10m;
+    ssl_session_timeout 1d;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header Referrer-Policy "same-origin" always;
+
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    # Fixed value, never the client's header: Django trusts it (SECURE_PROXY_SSL_HEADER).
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_read_timeout 35s;
+
+    location = / { return 302 /part1/; }
+
+    # Built UI assets are copied into the proxy image (Dockerfile, target proxy); file names carry a hash.
+    location /part1/assets/ {
+        alias /usr/share/nginx/axon/assets/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    location = /api/login {
+        limit_req zone=axon_login burst=5 nodelay;
+        proxy_pass http://axon_app;
+    }
+
+    location ~ ^/api/[^/]+/chats$ {
+        limit_req zone=axon_chats burst=10 nodelay;
+        proxy_pass http://axon_app;
+    }
+
+    # Webhooks: the body is passed unchanged, AXON verifies its signature (X-Hub-Signature-256).
+    location /hooks/ {
+        limit_req zone=axon_hooks burst=40;
+        proxy_pass http://axon_app;
+    }
+
+    location / {
+        proxy_pass http://axon_app;
+    }
+}
