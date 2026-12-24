@@ -349,8 +349,18 @@ def verify(url, pin, owner_sql):
             assert after["owner"] == me and after["owner_unavailable"] is False, after
             stale = post(f"chats/{owned['chat_id']}", {**recover, "event_id": str(uuid4())})
             assert stale.status == 409 and stale.json()["error"] == "stale_owner", stale.text()
+            deal = page.request.get(api_url + f"cases/{owned['id']}/deal").json()
+            moved = post(f"cases/{owned['id']}/deal", {"to": "work", "expected_revision": deal["revision"],
+                         "expected_case_revision": deal["case_revision"], "reason": "Повторная работа", "event_id": str(uuid4())})
+            assert moved.status == 200, moved.text()
+            page.locator(".transitions").get_by_role("button", name="В работе").click()
+            page.get_by_label("Причина").fill("Возврат в работу")
+            click("Подтвердить переход")
+            has("Карточка обновлена")
+            expect(page.locator("article h2")).to_have_text("В работе")
+            assert all(int(c["cases_in_chat"]) >= 1 for c in page.request.get(api_url + "part1/queue?closed=all&limit=20").json()["cases"])
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, profile export/import with tamper, wrong code and dead-end refusals")
+            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)

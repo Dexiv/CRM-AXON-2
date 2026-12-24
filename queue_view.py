@@ -7,7 +7,7 @@ so cases created on top during a traversal do not shift the pages.
 from datetime import datetime
 from uuid import UUID
 
-from django.db.models import Q
+from django.db.models import Count, OuterRef, Q, Subquery
 
 from architecture.profiles.validator import ID, require, string
 
@@ -53,7 +53,11 @@ def page(request, tenant):
     query = request.GET
     for name in ("profile", "version", "closed", "mode", "deal_stage", "cursor", "limit"):
         require(len(query.getlist(name)) <= 1, name)
-    rows = with_deal_stage(views.accessible(tenant, actor, queue=True)).select_related(
+    from axon.models import Case
+    # The number of cases in the conversation, never their content (spec C02).
+    siblings = (Case.objects.filter(tenant_id=OuterRef("tenant_id"), conversation_id=OuterRef("conversation_id"))
+                .values("conversation_id").annotate(n=Count("id")).values("n"))
+    rows = with_deal_stage(views.accessible(tenant, actor, queue=True)).annotate(cases_in_chat=Subquery(siblings)).select_related(
         "conversation__customer", "conversation__channel_thread", "conversation__version__profile"
     ).defer("conversation__version__config", "conversation__version__profile__draft")
     code = query.get("profile")
@@ -98,7 +102,7 @@ def page(request, tenant):
             "mode": r.conversation.mode, "assignee": r.assignee_id, "closed_at": closed_at,
             "customer": r.conversation.customer.name if own else None,
             "deal_stage": r.deal_stage if own else None, "deal_review": r.deal_review if own else None,
-            "stage_title": stage["title"] if stage else None, "updated_at": r.updated_at,
+            "stage_title": stage["title"] if stage else None, "updated_at": r.updated_at, "cases_in_chat": r.cases_in_chat,
             "next": next_step(mode=r.conversation.mode, assignee=r.assignee_id, me=actor.pk, role=actor.role,
                               closed=closed_at is not None, review=bool(r.deal_review) and own,
                               kind=stage["kind"] if stage else "open"),

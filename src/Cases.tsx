@@ -1,10 +1,10 @@
 import {useState, useRef, useEffect} from 'react'
-import {api, root, explain} from './api'
+import {api, ApiError, root, explain} from './api'
 import type {User, Row, Deal, Chat, Option, Stage} from './api'
 import {modeName, stageNames} from './shared'
 import type {Props} from './shared'
 
-type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null}
+type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number}
 type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
 type Selected = {row: QueueRow, chat: Chat, deal: Deal}
 const FIELDS: Record<string, string> = {adults: 'Взрослых', rooms: 'Номеров', contact: 'Контакт', children_ages: 'Дети', category: 'Категория',
@@ -61,7 +61,17 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     const key = JSON.stringify([row.id, body])
     if (last.current?.body !== key) last.current = {body: key, id: crypto.randomUUID()}
     const url = move ? '/cases/' + row.id + '/deal' : '/chats/' + row.chat_id
-    await api(root + url, {...body, ...(move || whole ? {} : {case_id: row.id}), event_id: last.current.id})
+    try {
+      await api(root + url, {...body, ...(move || whole ? {} : {case_id: row.id}), event_id: last.current.id})
+    } catch (e) {
+      // A stale decision: show the new state and ask for a new decision with a new key.
+      if (e instanceof ApiError && (e.code === 'stale_revision' || e.code === 'stale_owner')) {
+        last.current = null; why(''); choose(undefined)
+        await load(); await read(row)
+        throw Error(e.message + ' Карточка обновлена — проверьте новое состояние.')
+      }
+      throw e
+    }
     last.current = null; why(''); text(''); choose(undefined)
     note(move ? 'Этап изменён. Решение записано в историю.' : 'Действие выполнено.')
     await load()
@@ -92,7 +102,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     onDragStart={e => e.dataTransfer.setData('text/plain', r.id)}>
     <div><b>{r.customer || 'Свободный диалог'}</b><small>{r.id.slice(0, 8)} · v{r.version} · {modeName[r.mode]}</small>
       <small>{r.stage_title ?? ''}{r.deal_review ? ' · Нужен пересмотр' : ''}</small>
-      <small className="next">Дальше: {r.next}</small></div>
+      <small className="next">Дальше: {r.next}</small>
+      {r.cases_in_chat > 1 && <small>Заявок в разговоре: {r.cases_in_chat}</small>}</div>
     {r.mode === 'waiting' && user.role === 'employee' && !r.assignee ? take(r)
       : view === 'board' ? <button onClick={() => openToMove(r)}>Открыть и перевести</button>
       : <button aria-pressed={selected?.row.id === r.id} onClick={() => run(async () => { why(''); text(''); await read(r) })}>Открыть</button>}
@@ -129,6 +140,10 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
       {selected ? <article className="panel">
         <div className="spread"><h2>{selected.deal.title || 'Без воронки'}</h2><small>v{selected.row.version} · {selected.row.id.slice(0, 8)}</small></div>
         <b>{modeName[selected.chat.mode]} · {selected.deal.submission_verified ? 'Подача подтверждена' : 'Нет подтверждения'}</b>
+        {rows.filter(r => r.chat_id === selected.row.chat_id && r.id !== selected.row.id).length > 0 && <div className="row">
+          <small>Другие заявки этого разговора:</small>
+          {rows.filter(r => r.chat_id === selected.row.chat_id && r.id !== selected.row.id).map(r =>
+            <button key={r.id} onClick={() => run(async () => { await read(r) })}>№ {r.case_number} · {r.stage_title ?? 'без этапа'}</button>)}</div>}
         {selected.chat.mode === 'waiting' && take(selected.row)}
         {user.role === 'admin' && selected.chat.owner_unavailable && <div className="confirm" role="alert">
           <b>Владелец недоступен</b>
