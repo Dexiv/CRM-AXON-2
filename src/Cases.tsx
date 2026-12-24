@@ -2,6 +2,8 @@ import {useState, useRef, useEffect} from 'react'
 import {api, ApiError, root, explain} from './api'
 import type {User, Row, Deal, Chat, Option, Stage} from './api'
 import {modeName, stageNames} from './shared'
+import {contactLine} from './contacts'
+import {CustomerCard} from './CustomerCard'
 import type {Props} from './shared'
 
 type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number}
@@ -23,7 +25,9 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   const [reason, why] = useState('')
   const [reply, text] = useState('')
   const [intent, choose] = useState<Option>()
-  const [filter, search] = useState('')
+  const [draft, type] = useState('')
+  const [search, setSearch] = useState('')
+  const [customer, showCustomer] = useState<string>()
   const [loaded, setLoaded] = useState(false)
   const last = useRef<{body: string, id: string} | null>(null)
 
@@ -31,6 +35,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     const p = new URLSearchParams({profile: code, closed, limit: '50'})
     if (version) p.set('version', version)
     if (mode) p.set('mode', mode)
+    if (search) p.set('q', search)
     if (after) p.set('cursor', after)
     return root + '/part1/queue?' + p
   }
@@ -46,14 +51,14 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     const page = await api<Page>(query(cursor))
     setRows(r => [...r, ...page.cases]); setCursor(page.next); remember(page.cases)
   }
-  useEffect(() => { fetch(load) }, [code, version, mode, closed])
+  useEffect(() => { fetch(load) }, [code, version, mode, closed, search])
   useEffect(() => { if (!version) setView('list') }, [version])
 
   async function read(row: QueueRow): Promise<Deal> {
     const chat = await api<Chat>(root + '/chats/' + row.chat_id + '?case_id=' + row.id)
     const deal = await api<Deal>(root + '/cases/' + row.id + '/deal')
     if (deal.enabled && deal.case_revision !== chat.revision) throw Error('Данные изменились при открытии. Обновите карточку.')
-    select({row, chat, deal}); choose(undefined)
+    select({row, chat, deal}); choose(undefined); showCustomer(c => c === chat.customer ? c : undefined)
     return deal
   }
   /** move: a deal transition; whole: a command about the whole dialogue, sent without case_id. */
@@ -96,7 +101,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     })
   }
 
-  const data = rows.filter(r => [r.id, r.customer, r.stage_title, r.next].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
+  const data = rows
+  const contact = selected && contactLine(selected.chat.contacts, selected.chat.contact_source)
   const take = (r: QueueRow) => <button className="primary" onClick={() => run(() => command(r, {action: 'take'}))}>Взять диалог</button>
   const card = (r: QueueRow) => <div className="line" key={r.id} draggable={view === 'board'}
     onDragStart={e => e.dataTransfer.setData('text/plain', r.id)}>
@@ -130,14 +136,17 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); dropOn(e.dataTransfer.getData('text/plain'), s.id) }}>
         <h3>{s.title}</h3>{data.filter(r => r.deal_stage === s.id).map(card)}
       </section>)}</div> : null}
+    {view === 'board' && search && <div className="row"><small>Доска показывает результаты поиска «{search}».</small><button onClick={() => { type(''); setSearch('') }}>Сбросить поиск</button></div>}
     {view === 'board' && cursor && <button onClick={() => run(more)}>Показать ещё</button>}
     <div className="columns">
-      {view === 'list' && <div className="panel">
-        <input aria-label="Поиск по загруженным заявкам" placeholder="Имя, код, этап или следующее действие" value={filter} onChange={e => search(e.target.value)}/>
-        {loaded && !data.length && <p>{filter ? 'Совпадений нет. Очистите поиск.' : 'Пока нет доступных обращений. Для создания пройдите путь гостя под администратором.'}</p>}
+      {view === 'list' && <section className="panel" aria-label="Очередь">
+        <form className="row" onSubmit={e => { e.preventDefault(); setSearch(draft.trim()) }}>
+          <input aria-label="Поиск по клиентам и контактам" placeholder="Имя клиента или контакт" maxLength={100} value={draft} onChange={e => type(e.target.value)}/>
+          <button>Найти</button>{search && <button type="button" onClick={() => { type(''); setSearch('') }}>Сбросить</button>}</form>
+        {loaded && !data.length && <p>{search ? 'Совпадений нет. Сбросьте поиск.' : 'Пока нет доступных обращений. Для создания пройдите путь гостя под администратором.'}</p>}
         {data.map(card)}
         {cursor && <button onClick={() => run(more)}>Показать ещё</button>}
-      </div>}
+      </section>}
       {selected ? <article className="panel">
         <div className="spread"><h2>{selected.deal.title || 'Без воронки'}</h2><small>v{selected.row.version} · {selected.row.id.slice(0, 8)}</small></div>
         <b>{modeName[selected.chat.mode]} · {selected.deal.submission_verified ? 'Подача подтверждена' : 'Нет подтверждения'}</b>
@@ -145,6 +154,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
           <small>Другие заявки этого разговора:</small>
           {rows.filter(r => r.chat_id === selected.row.chat_id && r.id !== selected.row.id).map(r =>
             <button key={r.id} onClick={() => run(async () => { await read(r) })}>№ {r.case_number} · {r.stage_title ?? 'без этапа'}</button>)}</div>}
+        {search && selected.row.cases_in_chat > 1 + rows.filter(r => r.chat_id === selected.row.chat_id && r.id !== selected.row.id).length &&
+          <small>Часть заявок этого разговора скрыта поиском. Сбросьте поиск, чтобы увидеть все.</small>}
         {selected.chat.mode === 'waiting' && take(selected.row)}
         {user.role === 'admin' && selected.chat.owner_unavailable && <div className="confirm" role="alert">
           <b>Владелец недоступен</b>
@@ -154,8 +165,13 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
             await command(selected.row, {action: 'recover_owner', expected_owner: selected.chat.owner, expected_epoch: selected.chat.owner_epoch}, false, true)
             note('Диалог теперь у вас.')
           })}>Забрать диалог себе</button></div>}
+        {contact && <div className="line">{contact.label}<b>{contact.value}</b></div>}
+        {selected.chat.customer && <button onClick={() => showCustomer(selected.chat.customer)}>Карточка клиента</button>}
+        {customer && <CustomerCard id={customer} stamp={[selected.chat.revision, selected.chat.mode, selected.deal.revision].join(':')}
+          fetch={fetch} run={run} close={() => showCustomer(undefined)}
+          open={async row => { showCustomer(undefined); why(''); text(''); await read(row) }}/>}
         <details><summary>Данные заявки</summary>
-          {Object.entries(selected.chat.fields).map(([k, v]) => <div key={k} className="line">{FIELDS[k] || k}<b>{String(v)}</b></div>)}</details>
+          {Object.entries(selected.chat.fields).filter(([k]) => !(k === 'contact' && selected.chat.contact_source === 'case')).map(([k, v]) => <div key={k} className="line">{k === 'contact' ? 'Неподтверждённый контакт' : FIELDS[k] || k}<b>{String(v)}</b></div>)}</details>
         {selected.deal.enabled && <>
           <h3>Куда можно перевести</h3>
           <div className="row transitions">{selected.deal.available.map(x => <button key={x.to} aria-pressed={intent?.to === x.to} onClick={() => { choose(x); why('') }}>{x.title}</button>)}</div>

@@ -371,8 +371,68 @@ def verify(url, pin, owner_sql):
             has("Карточка обновлена")
             expect(page.locator("article h2")).to_have_text("В работе")
             assert all(int(c["cases_in_chat"]) >= 1 for c in page.request.get(api_url + "part1/queue?closed=all&limit=20").json()["cases"])
+            # D04: customer card, where a contact came from, search and export without another tenant's data.
+            shared_mark = "shared-d04@example.invalid"
+            owner_sql("UPDATE axon_customer SET contacts = '{\"contact\": \"" + shared_mark + "\"}'::jsonb WHERE id = "
+                      "(SELECT c.customer_id FROM axon_conversation c JOIN axon_case k ON k.conversation_id = c.id "
+                      f"WHERE k.id = '{created[0]}')")
+            own_chat = page.request.get(api_url + f"chats/{owned['chat_id']}?case_id={owned['id']}").json()
+            assert own_chat["contact_source"] == "case" and own_chat["contacts"]["contact"] == "guest@example.invalid", own_chat
+            click("Заявки")
+            page.get_by_label("Профиль").select_option("hotel")
+            page.locator(".line").filter(has_text=owned["id"][:8]).get_by_role("button", name="Открыть").click()
+            has("Контакт из заявки")
+            has("guest@example.invalid")
+            click("Карточка клиента")
+            card = page.get_by_role("region", name="Карточка клиента")
+            expect(card.get_by_text("Контакт из заявки")).to_have_count(0)
+            expect(card.get_by_text("Общий контакт клиента")).to_be_visible()
+            expect(card.locator(".line").filter(has_text="№ " + str(owned["case_number"]))).to_be_visible()
+            card.get_by_role("button", name="Открыть").first.click()
+            expect(page.get_by_role("region", name="Карточка клиента")).to_have_count(0)
+            expect(page.locator("article small").filter(has_text=owned["id"][:8]).first).to_be_visible()
+            assert page.locator(".error").count() == 0
+            found = page.request.get(api_url + "part1/queue?closed=all&q=shared-d04").json()["cases"]
+            assert [c["id"] for c in found] == [created[0]], found
+            assert page.request.get(api_url + "part1/queue?q=" + "x" * 101).status == 400
+            assert page.request.get(api_url + "part1/queue?q=a%00b").status == 400
+            page.get_by_label("Профиль").select_option("sport")
+            page.get_by_label("Поиск по клиентам и контактам").fill("shared-d04")
+            page.get_by_label("Поиск по клиентам и контактам").press("Enter")
+            expect(page.get_by_role("region", name="Очередь").locator(".line")).to_have_count(1)
+            page.locator(".line").filter(has_text=created[0][:8]).get_by_role("button", name="Открыть").click()
+            has("Общий контакт клиента")
+            has(shared_mark)
+            shared_chat = page.request.get(api_url + f"chats/{page.request.get(api_url + 'part1/queue?closed=all&q=shared-d04').json()['cases'][0]['chat_id']}?case_id={created[0]}").json()
+            assert shared_chat["contact_source"] == "customer", shared_chat
+            customer_id = shared_chat["customer"]
+            for code in ("hotel", "sport"):
+                exported_now = page.request.get(api_url + f"part1/{code}/export")
+                assert exported_now.status == 200 and shared_mark not in exported_now.text()
+            click("Выйти")
+            login("employee_b")
+            expect(page.get_by_role("button", name="Выйти")).to_be_visible()
+            has("Заявки")
+            assert page.request.get(api_url + "part1/queue?closed=all&q=shared-d04").json()["cases"] == []
+            assert page.request.get(api_url + f"customers/{customer_id}").status == 404
+            # Positive control: once the case is hers, the same search and card open, so the empty result above is the policy.
+            owner_sql("UPDATE axon_case SET assignee_id = (SELECT m.id FROM axon_membership m JOIN auth_user u ON u.id = m.user_id "
+                      "JOIN axon_organization o ON o.id = m.tenant_id WHERE u.username = 'employee_b' AND o.slug = 'nomad-lab') "
+                      f"WHERE id = '{created[0]}'")
+            assert [c["id"] for c in page.request.get(api_url + "part1/queue?closed=all&q=shared-d04").json()["cases"]] == [created[0]]
+            mine_card = page.request.get(api_url + f"customers/{customer_id}").json()
+            assert mine_card["contacts"] == {"contact": shared_mark}, mine_card
+            click("Выйти")
+            login("admin2")
+            has("Действует v2")
+            steppe = base + "/api/steppe-hostel/"
+            assert page.request.get(base + f"/api/nomad-lab/customers/{customer_id}").status == 403
+            other = page.request.get(steppe + f"customers/{customer_id}")
+            assert other.status == 404 and shared_mark not in other.text(), other.text()
+            assert page.request.get(steppe + "part1/queue?closed=all&q=shared-d04").json()["cases"] == []
+            assert shared_mark not in page.request.get(steppe + "part1/hotel/export").text()
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, guest categories from profile + no-offer, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals")
+            print("PASS: Django, CSRF, PostgreSQL, guest categories from profile + no-offer, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals, customer card with case/shared contact, server search, no contact in export, search/URL closed to another employee and tenant")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)

@@ -51,7 +51,7 @@ def page(request, tenant):
     from axon.models import ProfileVersion
     actor = views.member(request, tenant)
     query = request.GET
-    for name in ("profile", "version", "closed", "mode", "deal_stage", "cursor", "limit"):
+    for name in ("profile", "version", "closed", "mode", "deal_stage", "q", "cursor", "limit"):
         require(len(query.getlist(name)) <= 1, name)
     from axon.models import Case
     # The number of cases in the conversation, never their content (spec C02).
@@ -80,6 +80,13 @@ def page(request, tenant):
         if actor.role != "admin":
             rows = rows.filter(assignee=actor)
         rows = rows.filter(deal_stage=stage)
+    if search := query.get("q"):
+        # The same contact policy as axon.views.cases: a shared contact only through visible customers.
+        from axon.customers import search_cases
+        require(len(search) <= 100 and "\x00" not in search, "q")
+        if actor.role != "admin":
+            rows = rows.filter(assignee=actor)
+        rows = search_cases(tenant, actor, rows, search)
     limit = int(query.get("limit", 50))
     require(1 <= limit <= 100, "limit")
     if "cursor" in query:

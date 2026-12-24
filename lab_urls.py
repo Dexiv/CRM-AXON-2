@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.static import serve
 
 from architecture.profiles.validator import keys, require
-from axon import deals, studio, views
+from axon import customers, deals, studio, views
 from axon.core import pipeline
 from axon.models import Audit, Membership, Profile, ProfileVersion
 from django.core.exceptions import PermissionDenied
@@ -241,4 +241,5 @@ urlpatterns = [
     path("api/<slug:slug>/chats/<uuid:chat_id>", views.chat),
     path("api/<slug:slug>/cases", views.cases),
     path("api/<slug:slug>/cases/<uuid:case_id>/deal", deals.detail),
+    path("api/<slug:slug>/customers/<uuid:customer_id>", customers.detail),
 ]
