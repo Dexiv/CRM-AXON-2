@@ -158,8 +158,11 @@ def main():
                     from verify import verify
                     worker = threading.Thread(target=http.serve_forever, daemon=True)
                     worker.start()
+                    def owner_sql(query):
+                        with local.connect(owner) as db:
+                            db.execute(query)
                     try:
-                        verify(url, pin)
+                        verify(url, pin, owner_sql)
                     finally:
                         http.shutdown()
                         worker.join()

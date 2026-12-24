@@ -15,7 +15,7 @@ export type Check = {ok:boolean,error?:string,stages?:string[],revision:number,p
 export type Row = {id:string, chat_id:string, case_number:number, customer:string|null,version:number, mode:string,assignee:string|null,deal_stage:string|null,deal_review:boolean}
 export type Option = {to:string,title:string,kind:string,reason_required:boolean,blocked_by?:string}
 export type Deal = {stage:string,title:string,revision:number,case_revision:number,enabled:boolean,available:Option[],unavailable:Option[],submission_verified:boolean,history:{source:string,target:string,reason:string,revision:number}[]}
-export type Chat = {id:string,owner:string,mode:string,revision:number,fields:Record<string,unknown>,messages:{seq:number,body:string,author:string}[],closed_at?:string}
+export type Chat = {id:string,owner:string,mode:string,revision:number,fields:Record<string,unknown>,messages:{seq:number,body:string,author:string}[],closed_at?:string,owner_epoch?:number,owner_unavailable?:boolean}
 export type Guest = {id:string,case_id:string,token:string,version:number}
 export type Offer = {id:string,total:string,currency:string,expires_at:string}
 export type Trace = {path:string[]|null,enabled:boolean,structural?:boolean,stops:{from:string,to:string,reason:string}[]}
@@ -35,7 +35,7 @@ export const explain:Record<string,string> = {
  interpretation_pending:'Идёт обработка входящего сообщения.',condition_not_met:'Условие перехода не выполнено.',
  missing_fields:'Данные отсутствуют или требуют уточнения.', role_excluded:'Нет права на переход.',
  automation_stopped:'Расчёт остановлен после передачи диалога.',offer_expired_or_replaced:'Предложение устарело. Запросите новое.',
- not_waiting:'Этот разговор больше не ожидает сотрудника.',event_collision:'Это действие уже использовано с другими данными.',
+ not_waiting:'Этот разговор больше не ожидает сотрудника.',owner_available:'Владелец диалога доступен: забирать диалог не нужно.',stale_owner:'Владелец диалога уже сменился. Обновите карточку.',not_human:'Диалог сейчас не у сотрудника.',event_collision:'Это действие уже использовано с другими данными.',
  invalid_profile:'Проверьте правила процесса.',funnel_hidden:'Изменения затрагивают не только процесс.',invalid_input:'Проверьте введённые данные.',
 }
 /** A refused request: the server's error code, its Russian explanation and optional detail. */

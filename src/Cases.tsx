@@ -56,11 +56,12 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     select({row, chat, deal}); choose(undefined)
     return deal
   }
-  async function command(row: QueueRow, body: object, move = false) {
+  /** move: a deal transition; whole: a command about the whole dialogue, sent without case_id. */
+  async function command(row: QueueRow, body: object, move = false, whole = false) {
     const key = JSON.stringify([row.id, body])
     if (last.current?.body !== key) last.current = {body: key, id: crypto.randomUUID()}
     const url = move ? '/cases/' + row.id + '/deal' : '/chats/' + row.chat_id
-    await api(root + url, {...body, ...(move ? {} : {case_id: row.id}), event_id: last.current.id})
+    await api(root + url, {...body, ...(move || whole ? {} : {case_id: row.id}), event_id: last.current.id})
     last.current = null; why(''); text(''); choose(undefined)
     note(move ? 'Этап изменён. Решение записано в историю.' : 'Действие выполнено.')
     await load()
@@ -129,6 +130,14 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         <div className="spread"><h2>{selected.deal.title || 'Без воронки'}</h2><small>v{selected.row.version} · {selected.row.id.slice(0, 8)}</small></div>
         <b>{modeName[selected.chat.mode]} · {selected.deal.submission_verified ? 'Подача подтверждена' : 'Нет подтверждения'}</b>
         {selected.chat.mode === 'waiting' && take(selected.row)}
+        {user.role === 'admin' && selected.chat.owner_unavailable && <div className="confirm" role="alert">
+          <b>Владелец недоступен</b>
+          <small>Сотрудник, у которого этот диалог, отключён. Заберите диалог себе, чтобы гость не остался без ответа.
+            Сервер проверит, что владелец за это время не сменился.</small>
+          <button className="primary" onClick={() => run(async () => {
+            await command(selected.row, {action: 'recover_owner', expected_owner: selected.chat.owner, expected_epoch: selected.chat.owner_epoch}, false, true)
+            note('Диалог теперь у вас.')
+          })}>Забрать диалог себе</button></div>}
         <details><summary>Данные заявки</summary>
           {Object.entries(selected.chat.fields).map(([k, v]) => <div key={k} className="line">{FIELDS[k] || k}<b>{String(v)}</b></div>)}</details>
         {selected.deal.enabled && <>

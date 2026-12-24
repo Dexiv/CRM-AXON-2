@@ -2,11 +2,12 @@
 import os
 from copy import deepcopy
 from urllib.parse import quote
+from uuid import uuid4
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 
-def verify(url, pin):
+def verify(url, pin, owner_sql):
     out = Path(__file__).resolve().parent / "checks"
     out.mkdir(exist_ok=True)
     exe = next((Path(os.environ["LOCALAPPDATA"]) / "ms-playwright").glob(
@@ -307,8 +308,26 @@ def verify(url, pin):
             click("Доска")
             for column in ("Новые", "В работе", "Ожидание", "Обработаны", "Отказ"):
                 expect(page.get_by_role("region", name="Колонка " + column)).to_be_visible()
+            hotel = page.request.get(api_url + "part1/queue?profile=hotel&closed=all&limit=100").json()["cases"]
+            owned = next(c for c in hotel if c["mode"] == "human" and c["assignee"] and c["version"] == 3)
+            chat = page.request.get(api_url + f"chats/{owned['chat_id']}?case_id={owned['id']}").json()
+            assert chat["owner_unavailable"] is False, chat
+            recover = {"action": "recover_owner", "expected_owner": chat["owner"], "expected_epoch": chat["owner_epoch"]}
+            early = post(f"chats/{owned['chat_id']}", {**recover, "event_id": str(uuid4())})
+            assert early.status == 409 and early.json()["error"] == "owner_available", early.text()
+            owner_sql("UPDATE axon_membership SET enabled = false WHERE user_id = (SELECT id FROM auth_user WHERE username = 'employee')")
+            page.get_by_label("Профиль").select_option("hotel")
+            page.locator(".line").filter(has_text=owned["id"][:8]).get_by_role("button", name="Открыть").click()
+            has("Владелец недоступен")
+            click("Забрать диалог себе")
+            has("Диалог теперь у вас")
+            me = page.request.get(api_url + "part1/me").json()["member"]
+            after = page.request.get(api_url + f"chats/{owned['chat_id']}?case_id={owned['id']}").json()
+            assert after["owner"] == me and after["owner_unavailable"] is False, after
+            stale = post(f"chats/{owned['chat_id']}", {**recover, "event_id": str(uuid4())})
+            assert stale.status == 409 and stale.json()["error"] == "stale_owner", stale.text()
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board")
+            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)
