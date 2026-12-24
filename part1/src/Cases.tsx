@@ -4,13 +4,13 @@ import type {User, Row, Deal, Chat, Option, Stage} from './api'
 import {modeName, stageNames} from './shared'
 import {contactLine} from './contacts'
 import {CustomerCard} from './CustomerCard'
+import {CaseLog, CaseSummary} from './CaseDetails'
+import type {Form} from './caseCard'
 import type {Props} from './shared'
 
 type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number}
 type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
-type Selected = {row: QueueRow, chat: Chat, deal: Deal}
-const FIELDS: Record<string, string> = {adults: 'Взрослых', rooms: 'Номеров', contact: 'Контакт', children_ages: 'Дети', category: 'Категория',
-  check_in: 'Заезд', check_out: 'Выезд', kind: 'Тип услуги', service: 'Услуга', participants: 'Участников', session_id: 'Занятие'}
+type Selected = {row: QueueRow, chat: Chat, deal: Deal, form?: Form}
 
 export function Cases({code, run, fetch = run, user, note}: Props & {user: User, note: (s: string) => void}) {
   const [rows, setRows] = useState<QueueRow[]>([])
@@ -58,7 +58,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     const chat = await api<Chat>(root + '/chats/' + row.chat_id + '?case_id=' + row.id)
     const deal = await api<Deal>(root + '/cases/' + row.id + '/deal')
     if (deal.enabled && deal.case_revision !== chat.revision) throw Error('Данные изменились при открытии. Обновите карточку.')
-    select({row, chat, deal}); choose(undefined); showCustomer(c => c === chat.customer ? c : undefined)
+    const form = await api<Form>(root + '/part1/chats/' + row.chat_id + '/form')
+    select({row, chat, deal, form}); choose(undefined); showCustomer(c => c === chat.customer ? c : undefined)
     return deal
   }
   /** move: a deal transition; whole: a command about the whole dialogue, sent without case_id. */
@@ -149,7 +150,6 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
       </section>}
       {selected ? <article className="panel">
         <div className="spread"><h2>{selected.deal.title || 'Без воронки'}</h2><small>v{selected.row.version} · {selected.row.id.slice(0, 8)}</small></div>
-        <b>{modeName[selected.chat.mode]} · {selected.deal.submission_verified ? 'Подача подтверждена' : 'Нет подтверждения'}</b>
         {rows.filter(r => r.chat_id === selected.row.chat_id && r.id !== selected.row.id).length > 0 && <div className="row">
           <small>Другие заявки этого разговора:</small>
           {rows.filter(r => r.chat_id === selected.row.chat_id && r.id !== selected.row.id).map(r =>
@@ -170,8 +170,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         {customer && <CustomerCard id={customer} stamp={[selected.chat.revision, selected.chat.mode, selected.deal.revision].join(':')}
           fetch={fetch} run={run} close={() => showCustomer(undefined)}
           open={async row => { showCustomer(undefined); why(''); text(''); await read(row) }}/>}
-        <details><summary>Данные заявки</summary>
-          {Object.entries(selected.chat.fields).filter(([k]) => !(k === 'contact' && selected.chat.contact_source === 'case')).map(([k, v]) => <div key={k} className="line">{k === 'contact' ? 'Неподтверждённый контакт' : FIELDS[k] || k}<b>{String(v)}</b></div>)}</details>
+        <CaseSummary chat={selected.chat} deal={selected.deal} form={selected.form} version={selected.row.version} me={user.member} role={user.role}/>
         {selected.deal.enabled && <>
           <h3>Куда можно перевести</h3>
           <div className="row transitions">{selected.deal.available.map(x => <button key={x.to} aria-pressed={intent?.to === x.to} onClick={() => { choose(x); why('') }}>{x.title}</button>)}</div>
@@ -182,7 +181,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
             {intent.reason_required && <label>Причина<textarea required maxLength={500} value={reason} onChange={e => why(e.target.value)}/></label>}
             <button className="primary" disabled={intent.reason_required && !reason.trim()}>Подтвердить переход</button></form>}
           <details><summary>История переходов · {selected.deal.history.length}</summary>{selected.deal.history.map(h => <p key={h.revision}>{stages.find(x => x.id === h.source)?.title ?? stageNames[h.source] ?? h.source} → {stages.find(x => x.id === h.target)?.title ?? stageNames[h.target] ?? h.target} {h.reason}</p>)}</details></>}
-        <details><summary>Переписка · {selected.chat.messages.length}</summary>{selected.chat.messages.map(m => <p key={m.seq}><b>{m.author}</b> · {m.body}</p>)}</details>
+        <CaseLog chat={selected.chat} form={selected.form}/>
         {selected.chat.mode === 'human' && selected.chat.owner === user.member && !selected.chat.closed_at && <form className="row" onSubmit={e => { e.preventDefault(); run(() => command(selected.row, {action: 'reply', text: reply.trim()})) }}>
           <input aria-label="Ответ гостю" placeholder="Ответ гостю" required value={reply} onChange={e => text(e.target.value)}/><button disabled={!reply.trim()}>Ответить</button></form>}
       </article> : view === 'list' && <div className="placeholder">Выберите обращение в очереди</div>}

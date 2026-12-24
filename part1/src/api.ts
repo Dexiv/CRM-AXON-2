@@ -1,4 +1,5 @@
 import type {Catalog, ContractMap, FieldSpec} from './terms'
+import type {Change, Message, OfferRecord, Operation} from './caseCard'
 export type Role = 'employee' | 'admin'
 export type Experiment = {task:'A'|'B',interface:'wizard'|'direct',code:Code}
 export type User = {role: Role, member:string, name:string, arrival:string, organization:string, profiles:{code:Code,title:string,schema:1|2}[], experiment:Experiment|null}
@@ -15,8 +16,9 @@ export type Profile = {active:number,revision:number,config:Config,versions:Vers
 export type Check = {ok:boolean,error?:string,stages?:string[],revision:number,public_fields?:Field[]}
 export type Row = {id:string, chat_id:string, case_number:number, customer:string|null,version:number, mode:string,assignee:string|null,deal_stage:string|null,deal_review:boolean}
 export type Option = {to:string,title:string,kind:string,reason_required:boolean,blocked_by?:string}
-export type Deal = {stage:string,title:string,revision:number,case_revision:number,enabled:boolean,available:Option[],unavailable:Option[],submission_verified:boolean,history:{source:string,target:string,reason:string,revision:number}[]}
-export type Chat = {id:string,owner:string,mode:string,revision:number,fields:Record<string,unknown>,customer?:string,contacts?:{contact?:string},contact_source?:'case'|'customer'|null,messages:{seq:number,body:string,author:string}[],closed_at?:string,owner_epoch?:number,owner_unavailable?:boolean}
+export type Deal = {stage:string,title:string,revision:number,review_required?:string|null,case_revision:number,enabled:boolean,available:Option[],unavailable:Option[],submission_verified:boolean,history:{source:string,target:string,reason:string,revision:number}[]}
+export type Chat = {id:string,owner:string|null,mode:string,stage:string,version:number,revision:number,fields:Record<string,unknown>,customer?:string,contacts?:{contact?:string},contact_source?:'case'|'customer'|null,messages:Message[],closed_at?:string,owner_epoch?:number,owner_unavailable?:boolean,
+ submission?:string|null,offer?:{id:string,expires_at:string}|null,offer_history?:OfferRecord[],operations?:Operation[],changes?:Change[]}
 export type Guest = {id:string,case_id:string,token:string,version:number}
 export type Offer = {id:string,total:string,currency:string,expires_at:string}
 export type Trace = {path:string[]|null,enabled:boolean,structural?:boolean,stops:{from:string,to:string,reason:string}[]}
@@ -35,9 +37,11 @@ export const explain:Record<string,string> = {
  operation_unresolved:'Сначала сверьте результат операции.',submission_required:'Нужно подтверждение гостя.',
  interpretation_pending:'Идёт обработка входящего сообщения.',condition_not_met:'Условие перехода не выполнено.',
  missing_fields:'Данные отсутствуют или требуют уточнения.', role_excluded:'Нет права на переход.',
- automation_stopped:'Расчёт остановлен после передачи диалога.',offer_expired_or_replaced:'Предложение устарело. Запросите новое.',
+ automation_stopped:'Диалог передан сотруднику, автоматические действия остановлены: гость не может сам запросить расчёт, подтвердить или изменить заявку, новую заявку открыть нельзя.',offer_expired_or_replaced:'Предложение устарело. Запросите новое.',
  not_waiting:'Этот разговор больше не ожидает сотрудника.',owner_available:'Владелец диалога доступен: забирать диалог не нужно.',stale_owner:'Владелец диалога уже сменился. Обновите карточку.',not_human:'Диалог сейчас не у сотрудника.',event_collision:'Это действие уже использовано с другими данными.',
  missing_credentials:'Канал нельзя включить: на сервере не заданы секреты проверки подписи.',verify_token:'Канал нельзя включить: не задан отдельный токен подтверждения адреса.',telegram_secret:'Секрет Telegram должен состоять из 16–256 латинских букв, цифр, _ или -.',account_unavailable:'Этот аккаунт уже подключён.',queue_changed:'Пока вы смотрели, у гостя появились новые сообщения. Обновите очередь.',stale_history:'Переписка изменилась. Обновите очередь.',input_not_awaiting_review:'Сообщение уже разобрано.',already_transferred:'Диалог уже передан сотруднику.',delivery_unresolved:'Результат отправки гостю не подтверждён. Сначала сверьте доставку.',channel_unavailable:'Канал выключен или разговор закрыт.',input_pending:'У гостя есть неразобранные сообщения. Сначала разберите их.',stale_cases:'Число заявок разговора изменилось. Обновите очередь.',case_limit:'В разговоре уже максимальное число заявок.',
+ delivery_not_stale:'Отправка ещё идёт меньше двух минут: её нельзя считать зависшей.',delivery_not_unknown:'Доставка уже сверена или не требует сверки. Обновите список.',delivery_in_progress:'В этом разговоре идёт другая отправка. Дождитесь её завершения.',receipt_conflict:'Этот номер квитанции уже привязан к другой доставке.',
+ already_submitted:'Заявка уже отправлена.',not_ready:'Заполните все обязательные поля перед отправкой.',handoff_required:'На этом шаге нужен сотрудник: позовите его.',transition_not_allowed:'Из текущего этапа такого перехода нет.',
  invalid_profile:'Проверьте правила процесса.',funnel_hidden:'Изменения затрагивают не только процесс.',invalid_input:'Проверьте введённые данные.',
 }
 /** A refused request: the server's error code, its Russian explanation and optional detail. */

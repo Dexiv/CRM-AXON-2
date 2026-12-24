@@ -18,6 +18,8 @@ export function GuestForm({run,fetch=run,code,go,arrival}:Props&{go:(tab:Tab)=>v
  const [session,setSession]=useState('slot-1')
  const [choices,setChoices]=useState<Record<string,string[]>>({})
  const [now,setNow]=useState(Date.now())
+ const [quoted,setQuoted]=useState<object>()
+ const [mode,setMode]=useState('auto')
  // Values come from the profile's public fields, not from the code.
  useEffect(()=>{fetch(async()=>{const p=await api<Profile>(root+'/profiles/'+code)
   setChoices(Object.fromEntries(p.public_fields.filter(f=>f.values).map(f=>[f.id,f.values!])))})},[code])
@@ -34,6 +36,7 @@ export function GuestForm({run,fetch=run,code,go,arrival}:Props&{go:(tab:Tab)=>v
     setChat(c)
     const fields=hotel?{category,adults:count,rooms:1,children_ages:children.trim()||'none',check_in:start,check_out:end}:
       {kind,participants:count,service,...(kind==='class'?{session_id:session.trim()}:{})}
+    setQuoted(fields)
     const reply=await send<{offer?:Offer,reason?:string}>(c,{action:'quote',fields})
     if(reply.reason==='package_dates')throw Error('На эти даты действует пакет. Выберите другие даты заезда и выезда.')
     if(reply.reason==='sales_closed')throw Error('Продажи пакета закрыты. Измените даты.')
@@ -45,8 +48,16 @@ export function GuestForm({run,fetch=run,code,go,arrival}:Props&{go:(tab:Tab)=>v
     catch(e){if(e instanceof ApiError&&e.code==='offer_expired_or_replaced'){setOffer(undefined);setPhase('start')}throw e}
     setPhase('submitted')
   }else if(chat&&phase==='submitted'){
-    await send(chat,{action:'handoff'});setPhase('waiting')
+    await send(chat,{action:'handoff'});setPhase('waiting');setMode('waiting')
   }
+ }
+ /** After a takeover the server refuses guest quote and accept (automation_stopped); the page shows that refusal. */
+ async function checkMode(){if(chat)setMode((await api<{mode:string}>(root+'/chats/'+chat.id,undefined,chat.token)).mode)}
+ async function requote(){
+  if(!chat)return
+  try{await send(chat,{action:'quote',fields:quoted})}
+  catch(e){await checkMode().catch(()=>undefined);throw e}
+  throw Error('Сервер принял расчёт: диалог снова ведёт ассистент.')
  }
  return <><h1>Путь гостя</h1><p>Оформите учебное обращение и позовите сотрудника. После ухода со страницы гостевая сессия завершится.</p>
  <div className="split"><aside>{['Расчёт','Подтверждение','Передача','Очередь'].map((x,i)=><div key={x} className={['start','offered','submitted','waiting'][i]===phase?'selected':''}>{i+1}. {x}</div>)}</aside>
@@ -67,6 +78,9 @@ export function GuestForm({run,fetch=run,code,go,arrival}:Props&{go:(tab:Tab)=>v
  <label>Вымышленный контакт<input required value={contact} onChange={e=>setContact(e.target.value)}/></label>
  <div className="row"><button className="primary" disabled={expired}>Подтвердить заявку</button><button type="button" onClick={()=>setPhase('start')}>Пересчитать</button></div></>:phase==='submitted'?<><b>Подача подтверждена</b><button className="primary">Позвать сотрудника</button></>:<><b>Диалог передан в очередь</b>
  <p>Выйдите и войдите как сотрудник либо примите заявку от лица администратора.</p>
+ <p role="note">{mode==='human'?'Диалог ведёт сотрудник. Новый расчёт и подтверждение от гостя сервер не принимает.':mode==='waiting'?'Диалог ждёт сотрудника. Расчёт и подтверждение от гостя уже закрыты.':'Диалог снова ведёт ассистент.'}</p>
+ <div className="row"><button type="button" onClick={()=>run(checkMode)}>Проверить состояние диалога</button>
+ <button type="button" onClick={()=>run(requote)}>Запросить новый расчёт</button></div>
  <button type="button" className="primary" onClick={()=>go('cases')}>Открыть очередь</button></>}</>}
  </form></div></>
 }
