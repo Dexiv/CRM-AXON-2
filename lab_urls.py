@@ -18,6 +18,7 @@ from comparison import snapshot
 from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
 from experiment import TASKS
 from queue_view import page as queue_page
+from exchange import apply_import, export_snapshot, parse_import
 from funnel import check_boundary, contract_fields, diagnose, public_fields
 
 DIST = Path(__file__).parent / "dist"
@@ -146,6 +147,39 @@ def comparison(request, data, tenant, code):
 
 
 @views.endpoint("GET")
+def export_profile(request, data, tenant, code):
+    """The published snapshot's editable parts, for another organization."""
+    views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    obj = Profile.objects.select_related("active").get(tenant=tenant, code=code, active__isnull=False)
+    return export_snapshot(code, obj.active.number, obj.active.config)
+
+
+@views.endpoint("POST")
+def import_profile(request, data, tenant, code):
+    """Preview by default; with apply the checked file replaces the editable parts of the draft."""
+    actor = views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    keys(data, {"revision", "file", "apply"}, "body")
+    require(type(data["apply"]) is bool, "apply")
+    obj = Profile.objects.select_for_update().get(tenant=tenant, code=code)
+    if type(data["revision"]) is not int or data["revision"] != obj.draft_revision:
+        raise studio.Conflict("stale_draft")
+    try:
+        editable = parse_import(data["file"], code)
+    except ValueError as error:
+        return {"ok": False, "error": str(error)[:160], "stages": [], "applied": False, "revision": obj.draft_revision}
+    outcome = diagnose(code, obj.draft, apply_import(obj.draft, editable), studio.validate)
+    if not data["apply"] or not outcome["ok"]:
+        return {**outcome, "editable": editable, "applied": False, "revision": obj.draft_revision}
+    saved = studio.change(tenant, actor, code, {"action": "save", "revision": obj.draft_revision,
+                                                "config": apply_import(obj.draft, editable)})
+    Audit.objects.create(tenant=tenant, actor=actor, topic="part1.import",
+                         payload={"code": code, "source_version": data["file"]["source_version"]})
+    return {"ok": True, "applied": True, "revision": saved.draft_revision}
+
+
+@views.endpoint("GET")
 def queue(request, data, tenant):
     """Keyset-paginated work queue: see queue_view."""
     return queue_page(request, tenant)
@@ -196,6 +230,8 @@ urlpatterns = [
     path("api/<slug:slug>/part1/<slug:code>/scenarios", scenario_set),
     path("api/<slug:slug>/part1/<slug:code>/versions", versions),
     path("api/<slug:slug>/part1/queue", queue),
+    path("api/<slug:slug>/part1/<slug:code>/export", export_profile),
+    path("api/<slug:slug>/part1/<slug:code>/import", import_profile),
     path("api/csrf", views.csrf),
     path("api/login", views.login),
     path("api/logout", views.logout),

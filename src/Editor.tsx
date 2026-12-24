@@ -9,6 +9,7 @@ import {ProfileSummary, RightsSection, StagesSection, TransitionsSection} from '
 import type {Marks} from './ProcessSections'
 import {Changes} from './Changes'
 import {HistoryPanel} from './HistorySection'
+import {ExchangePanel} from './ExchangeSection'
 import {CheckResults, ScenariosPanel} from './CheckSections'
 import {CatalogSection, FieldsSection} from './TermsSections'
 import {catalogChanges, fieldChanges} from './terms'
@@ -219,7 +220,10 @@ export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locke
       <article className="panel">
         <h2>{STEPS[step]}</h2>
         {step === 0 && <><ProfileSummary profile={profile} code={code}/>
-          {versions && <HistoryPanel versions={versions} active={profile.published} onRollback={(n, why) => run(() => rollback(n, why))}/>}</>}
+          {versions && <HistoryPanel versions={versions} active={profile.published} onRollback={(n, why) => run(() => rollback(n, why))}/>}
+          <ExchangePanel code={code} draft={draft} revision={profile.revision} published={profile.active} run={run}
+            onImported={async () => { if (dirty && !confirm('Несохранённые правки будут заменены импортом. Продолжить?')) return
+              await load(); note('Черновик заменён импортом. Проверьте процесс и опубликуйте.') }}/></>}
         {step === EDIT_STEP.catalog && <CatalogSection catalog={draft.catalog} onChange={changeCatalog} changed={new Set(rates)} issue={issue}/>}
         {step === EDIT_STEP.fields && <FieldsSection fields={draft.profile.fields} contract={profile.contract} catalog={draft.catalog}
           onChange={changeFields} changed={changedFields} issue={issue}/>}

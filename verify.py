@@ -1,4 +1,5 @@
 """Browser smoke test for a fresh disposable instance only."""
+import json
 import os
 from copy import deepcopy
 from urllib.parse import quote
@@ -208,6 +209,10 @@ def verify(url, pin, owner_sql):
             click("Сохранить черновик")
             has("Черновик сохранён")
             click("Пошаговый мастер")
+            exported = page.request.get(api_url + "part1/hotel/export").json()
+            assert exported["source_version"] == 3 and "assistant" not in json.dumps(exported)
+            exported_file = out / "exported-hotel.json"
+            exported_file.write_text(json.dumps(exported, ensure_ascii=False), encoding="utf-8")
             page.screenshot(path=out / "editor.png")
             guest()
             page.get_by_label("Профиль").select_option("sport")
@@ -255,6 +260,24 @@ def verify(url, pin, owner_sql):
             assert page.get_by_label("Организация").count() == 0
             for path in ("/api/nomad-lab/profiles/hotel", "/api/nomad-lab/cases", "/api/nomad-lab/part1/hotel/versions"):
                 assert page.request.get(base + path).status == 403, path
+            steppe = base + "/api/steppe-hostel/"
+            target = page.request.get(steppe + "profiles/hotel").json()
+
+            def preview(content):
+                token = next(c["value"] for c in page.context.cookies() if c["name"] == "axon_part1_csrf")
+                return page.request.post(steppe + "part1/hotel/import", headers={"X-CSRFToken": token},
+                                         data={"revision": target["revision"], "file": content, "apply": False}).json()
+            assert preview({**exported, "tenant_id": "x"})["error"].startswith("exchange")
+            assert preview({**exported, "code": "sport"})["error"] == "exchange.code"
+            orphan = deepcopy(exported)
+            orphan["editable"]["pipeline"]["stages"].append({"id": "orphan", "title": "Сирота", "kind": "open"})
+            assert preview(orphan)["error"] == "pipeline.unreachable"
+            page.get_by_label("Файл профиля").set_input_files(str(exported_file))
+            has("Проверка пройдена")
+            click("Импортировать в черновик")
+            has("Черновик заменён импортом")
+            imported = page.request.get(steppe + "profiles/hotel").json()
+            assert imported["config"]["pipeline"] == exported["editable"]["pipeline"], "draft must hold the imported workflow"
             click("Выйти")
             login("demo")
             has("Действует v3")
@@ -327,7 +350,7 @@ def verify(url, pin, owner_sql):
             stale = post(f"chats/{owned['chat_id']}", {**recover, "event_id": str(uuid4())})
             assert stale.status == 409 and stale.json()["error"] == "stale_owner", stale.text()
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch")
+            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, profile export/import with tamper, wrong code and dead-end refusals")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)
