@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react'
-import {api, root} from './api'
+import {api, ApiError, root} from './api'
 import type {Check, Comparison, Config, Field, Graph, Profile, Scenario, ScenarioSet} from './api'
 import {diff, explainError, fixStep} from './graph'
 import type {Diff, Explained, Step} from './graph'
@@ -57,6 +57,7 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
   const [published, setPublished] = useState<number | null>(null)
   const [scenarioSet, setScenarioSet] = useState<ScenarioSet>()
   const [reason, setReason] = useState('')
+  const [conflict, setConflict] = useState<Profile | null>(null)
   const url = root + '/profiles/' + code
 
   function accept(p: Profile) {
@@ -91,9 +92,18 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
     if (!before) return
     update({...current, pipeline: before.pipeline, catalog: before.catalog, profile: {...current.profile, fields: before.profile.fields}})
   }
+  /** A stale draft keeps the user's edits on the page and asks what to do with them. */
+  async function guarded<T>(job: () => Promise<T>): Promise<T | null> {
+    try { return await job() } catch (e) {
+      if (!(e instanceof ApiError && e.code === 'stale_draft')) throw e
+      setConflict(await api<Profile>(url))
+      return null
+    }
+  }
   /** Server dry run. Errors that must be fixed on a step up to `limit` stop the user. */
   async function validate(limit: number): Promise<boolean> {
-    const r = await api<Check>(url, {action: 'check', revision: profile!.revision, config})
+    const r = await guarded(() => api<Check>(url, {action: 'check', revision: profile!.revision, config}))
+    if (r === null) return false
     if (r.ok) { setIssue(null); setFields(r.public_fields ?? fields); return true }
     const explained = explainError({error: r.error!, stages: r.stages ?? []}, g)
     setIssue(explained)
@@ -104,8 +114,9 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
     if (mode === 'wizard') setStep(fix)
     return false
   }
-  async function persist(): Promise<Profile> {
-    const p = await api<Profile>(url, {action: 'save', revision: profile!.revision, config})
+  async function persist(): Promise<Profile | null> {
+    const p = await guarded(() => api<Profile>(url, {action: 'save', revision: profile!.revision, config}))
+    if (p === null) return null
     accept(p)
     note('Черновик сохранён. Действующие правила остались прежними.')
     return p
@@ -125,14 +136,17 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
     if (step < EDIT_STEP.rights) { if (await validate(step)) advance(); return }
     if (step === EDIT_STEP.rights) {
       if (!await validate(step)) return
-      await compareWith(dirty ? await persist() : profile!)
+      const saved = dirty ? await persist() : profile!
+      if (!saved) return
+      await compareWith(saved)
       return advance()
     }
     advance()
   }
   async function saveDirect() { if (await validate(EDIT_STEP.rights)) await persist() }
   async function publish() {
-    const p = await api<Profile>(url, {action: 'publish', revision: profile!.revision, ...(reason.trim() ? {note: reason.trim()} : {})})
+    const p = await guarded(() => api<Profile>(url, {action: 'publish', revision: profile!.revision, ...(reason.trim() ? {note: reason.trim()} : {})}))
+    if (p === null) return
     accept(p); setStep(0); setReached(0); setPublished(p.active); setReason('')
     note('Опубликована v' + p.active + '. Новые обращения пойдут по этим правилам, старые сохранят свою версию.')
   }
@@ -192,6 +206,16 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
     </div>
     {published !== null && <div className="confirm"><b>Опубликована v{published}</b>
       <button className="primary" onClick={() => go('guest')}>Пробное обращение</button></div>}
+    {conflict && <div className="confirm" role="alertdialog" aria-label="Черновик изменён в другой вкладке">
+      <b>Черновик изменён в другой вкладке</b>
+      <small>Ваши правки не потеряны и остаются на этой странице. Отличия ваших правок от черновика другой вкладки:</small>
+      <Changes d={diff(conflict.config.pipeline, g)} before={conflict.config.pipeline} after={g}/>
+      {catalogChanges(conflict.config.catalog, draft.catalog).length > 0 && <small>Отличаются тарифы: {catalogChanges(conflict.config.catalog, draft.catalog).map(k => draft.catalog[k].label).join(', ')}</small>}
+      <div className="row">
+        <button className="primary" autoFocus onClick={() => { setProfile(conflict); setConflict(null); setDirty(true)
+          note('Сохраните ещё раз: ваши правки заменят черновик из другой вкладки.') }}>Оставить мои правки</button>
+        <button onClick={() => { accept(conflict); setConflict(null) }}>Загрузить черновик другой вкладки</button>
+      </div></div>}
     {issue && <p className="error" role="alert">Что исправить: {issue.text}</p>}
 
     {mode === 'wizard' ? <div className="split">

@@ -36,6 +36,15 @@ export const explain:Record<string,string> = {
  not_waiting:'Этот разговор больше не ожидает сотрудника.',event_collision:'Это действие уже использовано с другими данными.',
  invalid_profile:'Проверьте правила процесса.',funnel_hidden:'Изменения затрагивают не только процесс.',invalid_input:'Проверьте введённые данные.',
 }
+/** A refused request: the server's error code, its Russian explanation and optional detail. */
+export class ApiError extends Error {
+ code:string
+ detail?:string
+ constructor(code:string,detail?:string){
+  super([explain[code]||code,detail].filter(Boolean).join(' '))
+  this.code=code;this.detail=detail
+ }
+}
 let csrf=''
 export const root='/api/nomad-lab'
 export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
@@ -52,7 +61,7 @@ export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
    throw Error('Сервер не вернул данные. Проверьте запуск стенда и обновите страницу.')
  }
  const payload=await r.json()
- if(!r.ok)throw Error([explain[payload.error]||payload.error,payload.detail].filter(Boolean).join(' '))
+ if(!r.ok)throw new ApiError(payload.error,payload.detail)
  if(payload.csrf)csrf=payload.csrf
  return payload as T
 }
