@@ -16,12 +16,15 @@ export type Deal = {stage:string,title:string,revision:number,case_revision:numb
 export type Chat = {id:string,owner:string,mode:string,revision:number,fields:Record<string,unknown>,messages:{seq:number,body:string,author:string}[],closed_at?:string}
 export type Guest = {id:string,case_id:string,token:string,version:number}
 export type Offer = {id:string,total:string,currency:string,expires_at:string}
-export type Example = {role:Role,submitted:boolean,unresolved:boolean,pending:boolean,disputed:string[],facts:Record<string,string>}
 export type Trace = {path:string[]|null,enabled:boolean,stops:{from:string,to:string,reason:string}[]}
-export type Comparison = {active:number,revision:number,previous:Graph,results:{status:string,before?:Trace,after?:Trace}[]}
+export type Expect = 'success'|'blocked'
+export type Scenario = {name:string,role:Role,facts:Record<string,string|number|boolean>,submitted:boolean,pending:boolean,unresolved:boolean,disputed:string[],expect:Expect,required:boolean}
+export type ScenarioSet = {version:number,confirmed:boolean,scenarios:Scenario[]}
+export type Result = {name:string,required:boolean,expect:Expect,ok:boolean,status:string,before?:Trace,after?:Trace}
+export type Comparison = {active:number,revision:number,version:number,confirmed:boolean,previous:Graph|null,results:Result[],failures:string[],warnings:string[]}
 
 export const explain:Record<string,string> = {
- required_route:'Не пройдены обязательные примеры. Проверьте права на переходы.',
+ required_route:'Нарушен обязательный сценарий. Проверьте правила процесса.',scenarios_unconfirmed:'Сначала подтвердите набор обязательных сценариев.',reason_required:'Изменилось поведение процесса: укажите обоснование.',stale_scenarios:'Набор сценариев изменён в другой вкладке. Загрузите его заново.',
  unchanged:'Черновик совпадает с действующей версией.',
  denied:'Недостаточно прав или неверный пароль.', not_found:'Объект больше недоступен.',
  stale_revision:'Заявка уже изменилась. Обновите карточку перед повторным решением.',
@@ -54,8 +57,3 @@ export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
  return payload as T
 }
 
-export function examples(code:Code):Example[]{
- const facts:Record<string,string>=code==='hotel'?{category:'Twin'}:{kind:'class'}
- const employee:Example={role:'employee',facts,submitted:true,unresolved:false,pending:false,disputed:[]}
- return [employee,{...employee,role:'admin'},{...employee,submitted:false},{...employee,pending:true},{...employee,unresolved:true}]
-}

@@ -11,28 +11,36 @@ from django.views.static import serve
 from architecture.profiles.validator import keys, require
 from axon import deals, studio, views
 from axon.core import pipeline
-from axon.models import Profile
-from comparison import compare, snapshot, trace
+from axon.models import Audit, Profile
+from comparison import snapshot
+from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
 from funnel import check_boundary, contract_fields, diagnose, public_fields
 
 DIST = Path(__file__).parent / "dist"
 
 
-def guard_publication(obj):
-    """The two positive and three negative examples are owned by the server."""
+def compatibility(config):
+    """A scenario must still be expressible with the draft profile's public inputs."""
+    valid = studio.service(config).valid
+    def check(item):
+        snapshot({k: item[k] for k in ("role",) + STATE}, config["profile"], valid)
+    return check
+
+
+def guard_publication(obj, tenant, note):
+    """Server-side re-check of the saved scenario set, inside the publishing transaction."""
     if obj.draft == obj.active.config:
         raise studio.Conflict("unchanged")
-    graph = obj.draft["pipeline"]
-    facts = {"category": "Twin"} if obj.code == "hotel" else {"kind": "class"}
-    state = dict(facts=facts, submitted=True, pending=False, unresolved=False, disputed=[])
-    checks = [("employee", {}, True), ("admin", {}, True),
-              ("employee", {"submitted": False}, False),
-              ("employee", {"pending": True}, False),
-              ("employee", {"unresolved": True}, False)]
-    for role, patch, required in checks:
-        result = trace(graph, role, {**state, **patch})
-        if bool(result["path"]) != required:
-            raise studio.Conflict("required_route")
+    state = latest(tenant, obj.code)
+    if not state["confirmed"]:
+        raise studio.Conflict("scenarios_unconfirmed")
+    outcome = evaluate(obj.active.config.get("pipeline"), obj.draft["pipeline"], state["scenarios"],
+                       compatible=compatibility(obj.draft))
+    if outcome["failures"]:
+        raise studio.Conflict("required_route")
+    if outcome["warnings"] and not note:
+        raise studio.Conflict("reason_required")
+    return state, outcome
 
 
 
@@ -41,13 +49,18 @@ def profile_editor(request, data, tenant, code):
     actor = views.member(request, tenant, admin=True)
     require(code in ("hotel", "sport"), "code")
     try:
+        published = None
         if request.method == "POST":
             require(data.get("action") in ("save", "publish", "check"), "action")
             obj = Profile.objects.select_for_update().get(tenant=tenant, code=code)
             if type(data.get("revision")) is not int or data["revision"] != obj.draft_revision:
                 raise studio.Conflict("stale_draft")
             if data["action"] == "publish":
-                guard_publication(obj)
+                require(data.keys() <= {"action", "revision", "note"}, "body")
+                note = data.get("note")
+                require(note is None or (type(note) is str and 0 < len(note.strip()) <= 500), "note")
+                published = (note.strip() if note else None, *guard_publication(obj, tenant, note))
+                data = {"action": "publish", "revision": data["revision"]}
             else:
                 keys(data, {"action", "revision", "config"}, "body")
                 if data["action"] == "check":
@@ -57,6 +70,11 @@ def profile_editor(request, data, tenant, code):
                 check_boundary(obj.draft, data["config"])
         result = views.edit(request, data, tenant, actor, code)
         obj = Profile.objects.select_related("active").get(tenant=tenant, code=code)
+        if published:
+            note, state, outcome = published
+            Audit.objects.create(tenant=tenant, actor=actor, topic=NOTE, payload={
+                "code": code, "version": obj.active.number, "note": note,
+                "warnings": outcome["warnings"], "scenarios_version": state["version"]})
         return {**result, "public_fields": public_fields(obj.draft["profile"]),
                 "contract": contract_fields(obj.draft["profile"]),
                 "published": obj.active.config.get("pipeline") if obj.active_id else None,
@@ -76,30 +94,35 @@ def context(request, data, tenant):
 @views.endpoint("POST")
 def comparison(request, data, tenant, code):
     views.member(request, tenant, admin=True)
-    keys(data, {"revision", "active", "examples"}, "body")
+    keys(data, {"revision", "active", "version"}, "body")
     profile = Profile.objects.select_related("active").get(
         tenant=tenant, code=code, active__isnull=False)
-    require(type(data["active"]) is int and type(data["revision"]) is int, "revision")
+    require(all(type(data[k]) is int for k in ("active", "revision", "version")), "revision")
     if data["revision"] != profile.draft_revision or data["active"] != profile.active.number:
         raise studio.Conflict("stale_draft")
-    samples = data["examples"]
-    require(type(samples) is list and 1 <= len(samples) <= 64, "examples")
+    state = latest(tenant, code)
+    if data["version"] != state["version"]:
+        raise studio.Conflict("stale_scenarios")
     base, candidate = profile.active.config, profile.draft
     graph = candidate.get("pipeline")
     require(graph is not None, "pipeline")
     pipeline.validate(candidate["profile"], graph)
-    rows = []
-    for example in samples:
-        state = snapshot(example, candidate["profile"], studio.service(candidate).valid)
-        # An old field can be absent, private or have different accepted values.
-        try:
-            snapshot(example, base["profile"], studio.service(base).valid)
-        except ValueError:
-            rows.append({"status": "incompatible"})
-            continue
-        rows.append(compare(base.get("pipeline"), graph, example["role"], state))
-    return {"revision": profile.draft_revision, "active": profile.active.number,
-            "previous": base.get("pipeline"), "results": rows}
+    outcome = evaluate(base.get("pipeline"), graph, state["scenarios"], compatible=compatibility(candidate))
+    return {"revision": profile.draft_revision, "active": profile.active.number, "version": state["version"],
+            "confirmed": state["confirmed"], "previous": base.get("pipeline"), **outcome}
+
+
+@views.endpoint("GET", "POST")
+def scenario_set(request, data, tenant, code):
+    actor = views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    if request.method == "GET":
+        return latest(tenant, code)
+    obj = Profile.objects.get(tenant=tenant, code=code)
+    try:
+        return save_scenarios(tenant, actor, code, data, studio.service(obj.draft).valid)
+    except ValueError as error:
+        raise views.ProfileError(str(error)[:160]) from None
 
 
 @never_cache
@@ -112,6 +135,7 @@ urlpatterns = [
     path("part1/assets/<str:path>", serve, {"document_root": DIST / "assets"}),
     path("api/<slug:slug>/part1/me", context),
     path("api/<slug:slug>/part1/<slug:code>/compare", comparison),
+    path("api/<slug:slug>/part1/<slug:code>/scenarios", scenario_set),
     path("api/csrf", views.csrf),
     path("api/login", views.login),
     path("api/logout", views.logout),

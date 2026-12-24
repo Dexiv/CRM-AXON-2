@@ -1,12 +1,13 @@
 import {useState, useEffect} from 'react'
-import {api, root, examples, explain} from './api'
-import type {Check, Comparison, Config, Field, Graph, Profile, Trace} from './api'
+import {api, root} from './api'
+import type {Check, Comparison, Config, Field, Graph, Profile, Scenario, ScenarioSet} from './api'
 import {diff, explainError, fixStep} from './graph'
 import type {Diff, Explained, Step} from './graph'
-import {labels, samples, title} from './shared'
+import {title} from './shared'
 import type {Props, Tab} from './shared'
 import {ProfileSummary, RightsSection, StagesSection, TransitionsSection} from './ProcessSections'
 import type {Marks} from './ProcessSections'
+import {CheckResults, ScenariosPanel} from './CheckSections'
 import {CatalogSection, FieldsSection} from './TermsSections'
 import {catalogChanges, fieldChanges} from './terms'
 import type {Catalog, FieldSpec} from './terms'
@@ -25,11 +26,6 @@ function marksOf(d: Diff): Marks {
     stages: new Set([...d.stagesAdded.map(s => s.id), ...d.stagesRenamed.map(s => s.id), ...d.kindsChanged.map(s => s.id)]),
     edges: new Set([...d.transitionsAdded.map(edgeKey), ...d.transitionsChanged.map(edgeKey)]),
   }
-}
-
-function Route({trace, g}: {trace?: Trace, g: Graph}) {
-  if (!trace?.enabled) return <small>Нет сравнимого графа</small>
-  return <span>{trace.path ? trace.path.map(k => title(g, k)).join(' → ') : 'Завершение недоступно'}</span>
 }
 
 function Changes({d, before, after}: {d: Diff, before: Graph | null, after: Graph}) {
@@ -59,12 +55,17 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
   const [issue, setIssue] = useState<Explained | null>(null)
   const [result, setResult] = useState<Comparison>()
   const [published, setPublished] = useState<number | null>(null)
+  const [scenarioSet, setScenarioSet] = useState<ScenarioSet>()
+  const [reason, setReason] = useState('')
   const url = root + '/profiles/' + code
 
   function accept(p: Profile) {
     setProfile(p); setDraft(p.config); setFields(p.public_fields); setDirty(false); setIssue(null); setResult(undefined)
   }
-  async function load() { accept(await api<Profile>(url)) }
+  async function load() {
+    const [p, s] = await Promise.all([api<Profile>(url), api<ScenarioSet>(root + '/part1/' + code + '/scenarios')])
+    accept(p); setScenarioSet(s)
+  }
   // New screens mount during a navigation event after the previous command completes.
   useEffect(() => { run(load) }, [code])
   if (!profile || !draft) return <button onClick={() => run(load)}>Загрузить процесс</button>
@@ -109,9 +110,14 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
     note('Черновик сохранён. Действующие правила остались прежними.')
     return p
   }
-  async function compareWith(p: Profile) {
-    setResult(await api<Comparison>(root + '/part1/' + code + '/compare',
-      {revision: p.revision, active: p.active, examples: examples(code)}))
+  async function compareWith(p: Profile, version = scenarioSet!.version) {
+    setResult(await api<Comparison>(root + '/part1/' + code + '/compare', {revision: p.revision, active: p.active, version}))
+  }
+  async function saveScenarios(items: Scenario[]) {
+    const s = await api<ScenarioSet>(root + '/part1/' + code + '/scenarios', {version: scenarioSet!.version, scenarios: items})
+    setScenarioSet(s)
+    note('Набор сценариев сохранён, версия ' + s.version + '.')
+    if (!dirty) await compareWith(profile!, s.version)
   }
   function advance() { const n = step + 1; setStep(n); setReached(r => Math.max(r, n)) }
   async function next() {
@@ -126,8 +132,8 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
   }
   async function saveDirect() { if (await validate(EDIT_STEP.rights)) await persist() }
   async function publish() {
-    const p = await api<Profile>(url, {action: 'publish', revision: profile!.revision})
-    accept(p); setStep(0); setReached(0); setPublished(p.active)
+    const p = await api<Profile>(url, {action: 'publish', revision: profile!.revision, ...(reason.trim() ? {note: reason.trim()} : {})})
+    accept(p); setStep(0); setReached(0); setPublished(p.active); setReason('')
     note('Опубликована v' + p.active + '. Новые обращения пойдут по этим правилам, старые сохранят свою версию.')
   }
   function editRule(from: string, to: string, reason: string) {
@@ -141,29 +147,17 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
     })
   }
 
-  const ready = !!result && !dirty && result.results.slice(0, 2).every(x => !!x.after?.path)
-    && result.results.slice(2).every(x => !x.after?.path)
+  const ready = !!result && !dirty && result.confirmed && result.failures.length === 0
   const different = !changes.empty || rates.length > 0 || fieldDiff.added.length + fieldDiff.removed.length + fieldDiff.changed.length > 0 || fieldDiff.orderChanged
-  const stuck = result ? (['employee', 'admin'] as const).filter((_, i) => !result.results[i]?.after?.path) : []
+  const needsReason = !!result && result.warnings.length > 0
   const section = {g, onChange: change, issue, marks}
 
-  const checkPanel = result && <>
-    <p>Действует v{result.active} → черновик № {result.revision}. Первые два примера должны завершаться,
-      в остальных трёх завершение должно оставаться закрытым.</p>
-    {stuck.length > 0 && <p className="bad" role="alert">{stuck.map(r => r === 'employee' ? 'Сотрудник' : 'Администратор').join(' и ')} не
-      может завершить заявку даже после подачи гостя.</p>}
-    {result.results.map((item, i) => {
-      // Stops explain a wrong outcome only; an expected block needs no fixing.
-      const wrong = item.status === 'incompatible' || (i < 2 ? !item.after?.path : !!item.after?.path)
-      return <section className="check" key={i}>
-      <div className="spread"><strong>{samples[i]}</strong>
-        <b className={wrong ? 'bad' : 'ok'}>{labels[item.status]}</b></div>
-      <small>Сейчас · <Route trace={item.before} g={result.previous}/></small>
-      <small>Черновик · <Route trace={item.after} g={g}/></small>
-      {wrong && item.after?.stops.map(b => <button type="button" key={b.from + b.to} className="rule" onClick={() => editRule(b.from, b.to, b.reason)}>
-        {title(g, b.from)} → {title(g, b.to)} · {explain[b.reason]} Изменить</button>)}
-    </section>})}
-    {!different ? <p>Процесс совпадает с опубликованным.</p> : !ready ? <p className="bad">Исправьте обязательные примеры перед публикацией.</p> : null}
+  const checkPanel = <>
+    {scenarioSet && <ScenariosPanel key={scenarioSet.version} set={scenarioSet} fields={fields} onSave={items => run(() => saveScenarios(items))}/>}
+    {result && <CheckResults result={result} g={g} onRule={editRule}/>}
+    {result && (!different ? <p>Процесс совпадает с опубликованным.</p>
+      : !result.confirmed ? <p className="bad">Подтвердите набор сценариев перед публикацией.</p>
+      : !ready ? <p className="bad">Исправьте нарушенные обязательные сценарии перед публикацией.</p> : null)}
   </>
 
   const publishPanel = <>
@@ -176,9 +170,12 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
       <div className="check"><b>Поля</b><small>{[fieldDiff.added.length ? 'новых ' + fieldDiff.added.length : '',
         fieldDiff.removed.length ? 'удалено ' + fieldDiff.removed.length : '', fieldDiff.changed.length ? 'изменено ' + fieldDiff.changed.length : '',
         fieldDiff.orderChanged ? 'изменён порядок' : ''].filter(Boolean).join(' · ')}. Новые поля увидят только новые диалоги.</small></div>}
-    <p>У старых диалогов сохранится их версия. Перед публикацией сервер ещё раз проверит ревизию и пять примеров.</p>
+    <p>У старых диалогов сохранится их версия. Перед публикацией сервер ещё раз проверит ревизию и обязательные сценарии.</p>
+    <label>{needsReason ? 'Обоснование изменений (обязательно)' : 'Комментарий к версии'}
+      <textarea maxLength={500} value={reason} required={needsReason} onChange={e => setReason(e.target.value)}
+        placeholder={needsReason ? 'Почему изменилось поведение: ' + result!.warnings.join(', ') : 'Необязательно'}/></label>
   </>
-  const publishButton = <button className="primary" disabled={!ready || !different} onClick={() => run(publish)}>Опубликовать</button>
+  const publishButton = <button className="primary" disabled={!ready || !different || (needsReason && !reason.trim())} onClick={() => run(publish)}>Опубликовать</button>
 
   const status = <p>{profile.config.profile.title} · Действует v{profile.active} · Черновик № {profile.revision} ·
     {dirty ? ' Правки не сохранены' : ' Изменения сохранены'}</p>
