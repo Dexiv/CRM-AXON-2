@@ -16,6 +16,8 @@ os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 
 from tools import local
 
+RUNTIME = None
+
 
 def prepare():
     """Two organizations for the isolation stand: each has an administrator and two employees.
@@ -80,6 +82,10 @@ def initialize(owner, pin):
     local.manage(dict(owner, LAB_PIN=pin, **extra), "shell", "--verbosity=0", "-c",
                  f"import sys;sys.path.insert(0,{str(HERE)!r});from stand import prepare;prepare()")
     runtime = local.runtime_role(owner)
+    import ops
+    ops.check_runtime(runtime)
+    global RUNTIME
+    RUNTIME = runtime
     app = local.load_runtime(runtime)
     from django.conf import settings
     from django.urls import clear_url_caches
@@ -131,6 +137,8 @@ def main():
         if settings:
             os.environ.update(settings)
         app = initialize(owner, pin)
+        if "--ops-check" in sys.argv:
+            return ops_check(owner)
         from datetime import datetime, timezone
         started = datetime.now(timezone.utc).isoformat()
         from django.db import connections
@@ -166,6 +174,30 @@ def main():
             connections.close_all()
             if settings:
                 record(owner, settings, started)
+
+
+def ops_check(owner):
+    """Runtime role, RLS report and a restore into a fresh instance (main specification, 2.5 and 4.2)."""
+    import tempfile
+    import ops
+    try:
+        ops.check_runtime(owner)
+    except RuntimeError as refused:
+        print("Owner refused as expected:", refused, flush=True)
+    else:
+        raise AssertionError("the superuser owner must not be accepted as a runtime role")
+    rep = ops.report(owner)
+    ops.write(HERE / "results" / "ops-report.json", rep)
+    assert not rep["findings"], rep["findings"]
+    with tempfile.TemporaryDirectory(prefix="axon-dump-") as folder:
+        restore = ops.restore_check(owner, folder)
+    ops.write(HERE / "results" / "restore-report.json", restore)
+    assert restore["counts_equal"] and restore["digests_equal"] and restore["report_equal"], restore
+    assert not restore["runtime_problems"], restore
+    print(f"RLS report: RLS and a policy on all {len(rep['tables'])} tenant tables, append-only triggers on "
+          f"{len(ops.APPEND_ONLY)}; {len(rep['notes'])} tables use ENABLE without FORCE (owner bypass, see report)", flush=True)
+    print(f"PASS: runtime role check, RLS report, restore into a clean instance in "
+          f"{restore['dump_s'] + restore['restore_s']:.1f} s with equal rows, version digests and policies, isolation on the copy", flush=True)
 
 
 def check_recorded():
