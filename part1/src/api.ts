@@ -1,0 +1,77 @@
+import type {Catalog, ContractMap, FieldSpec} from './terms'
+export type Role = 'employee' | 'admin'
+export type Experiment = {task:'A'|'B',interface:'wizard'|'direct',code:Code}
+export type User = {role: Role, member:string, name:string, arrival:string, organization:string, profiles:{code:Code,title:string}[], experiment:Experiment|null}
+export type Membership = {slug:string,name:string,role:Role}
+export type Code = 'hotel'|'sport'
+export type Stage = {id:string, title:string, kind:'open'|'lost'|'completed'}
+export type Edge = {from:string,to:string,roles:Role[],reason_required:boolean,fields:string[],evidence:'none'|'submitted',when?:{field:string,equals:string|boolean}}
+export type Graph = {initial:string,stages:Stage[],transitions:Edge[]}
+export type Field = {id:string,title:string,type:string,values?:string[]}
+export type Config = {profile:{id:string,title:string,adapter:string,schema_version:number,fields:FieldSpec[],[key:string]:unknown},pipeline:Graph,catalog:Catalog,[section:string]:unknown}
+export type Version = {number:number,digest:string,created_at?:string,published_by_id?:string|null}
+export type Profile = {active:number,revision:number,config:Config,versions:Version[],published:Graph|null,published_config:Config|null,public_fields:Field[],contract:ContractMap}
+export type Check = {ok:boolean,error?:string,stages?:string[],revision:number,public_fields?:Field[]}
+export type Row = {id:string, chat_id:string, case_number:number, customer:string|null,version:number, mode:string,assignee:string|null,deal_stage:string|null,deal_review:boolean}
+export type Option = {to:string,title:string,kind:string,reason_required:boolean,blocked_by?:string}
+export type Deal = {stage:string,title:string,revision:number,case_revision:number,enabled:boolean,available:Option[],unavailable:Option[],submission_verified:boolean,history:{source:string,target:string,reason:string,revision:number}[]}
+export type Chat = {id:string,owner:string,mode:string,revision:number,fields:Record<string,unknown>,customer?:string,contacts?:{contact?:string},contact_source?:'case'|'customer'|null,messages:{seq:number,body:string,author:string}[],closed_at?:string,owner_epoch?:number,owner_unavailable?:boolean}
+export type Guest = {id:string,case_id:string,token:string,version:number}
+export type Offer = {id:string,total:string,currency:string,expires_at:string}
+export type Trace = {path:string[]|null,enabled:boolean,structural?:boolean,stops:{from:string,to:string,reason:string}[]}
+export type Expect = 'success'|'blocked'
+export type Scenario = {name:string,role:Role,facts:Record<string,string|number|boolean>,submitted:boolean,pending:boolean,unresolved:boolean,disputed:string[],expect:Expect,required:boolean}
+export type ScenarioSet = {version:number,confirmed:boolean,scenarios:Scenario[]}
+export type Result = {name:string,required:boolean,expect:Expect,ok:boolean,status:string,before?:Trace,after?:Trace,links?:{added:string[][],removed:string[][]}}
+export type Comparison = {active:number,revision:number,version:number,confirmed:boolean,previous:Graph|null,results:Result[],failures:string[],warnings:string[]}
+
+export const explain:Record<string,string> = {
+ required_route:'Нарушен обязательный сценарий. Проверьте правила процесса.',scenarios_unconfirmed:'Сначала подтвердите набор обязательных сценариев.',reason_required:'Изменилось поведение процесса: укажите обоснование.',stale_scenarios:'Набор сценариев изменён в другой вкладке. Загрузите его заново.',
+ unchanged:'Черновик совпадает с действующей версией.',
+ denied:'Недостаточно прав или неверный пароль.', not_found:'Объект больше недоступен.',
+ stale_revision:'Заявка уже изменилась. Обновите карточку перед повторным решением.',
+ stale_draft:'Черновик изменён в другой вкладке. Загрузите сохранённую версию и проверьте правки.',
+ operation_unresolved:'Сначала сверьте результат операции.',submission_required:'Нужно подтверждение гостя.',
+ interpretation_pending:'Идёт обработка входящего сообщения.',condition_not_met:'Условие перехода не выполнено.',
+ missing_fields:'Данные отсутствуют или требуют уточнения.', role_excluded:'Нет права на переход.',
+ automation_stopped:'Расчёт остановлен после передачи диалога.',offer_expired_or_replaced:'Предложение устарело. Запросите новое.',
+ not_waiting:'Этот разговор больше не ожидает сотрудника.',owner_available:'Владелец диалога доступен: забирать диалог не нужно.',stale_owner:'Владелец диалога уже сменился. Обновите карточку.',not_human:'Диалог сейчас не у сотрудника.',event_collision:'Это действие уже использовано с другими данными.',
+ invalid_profile:'Проверьте правила процесса.',funnel_hidden:'Изменения затрагивают не только процесс.',invalid_input:'Проверьте введённые данные.',
+}
+/** A refused request: the server's error code, its Russian explanation and optional detail. */
+export class ApiError extends Error {
+ code:string
+ detail?:string
+ constructor(code:string,detail?:string){
+  super([explain[code]||code,detail].filter(Boolean).join(' '))
+  this.code=code;this.detail=detail
+ }
+}
+let csrf=''
+export let root='/api/nomad-lab'
+let controller=new AbortController()
+/** Scopes every later request to an organization. Requests are routed by slug, data by membership. */
+export function setOrganization(slug:string){root='/api/'+slug}
+/** Rejects requests still in flight, so a late answer cannot land on another organization's screen. */
+export function abortPending(){controller.abort();controller=new AbortController()}
+export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
+ const headers:Record<string,string>={'Accept':'application/json'}
+ if(data) {
+   if(!csrf)csrf=(await api<{csrf:string}>('/api/csrf')).csrf
+   headers['Content-Type']='application/json'
+   headers['X-CSRFToken']=csrf
+ }
+ if(token)headers['X-Chat-Token']=token
+ const r=await fetch(url,{method:data?'POST':'GET',headers,body:data?JSON.stringify(data):undefined,cache:'no-store',signal:controller.signal})
+ if(!r.headers.get('content-type')?.includes('application/json')){
+   if(r.status===403)csrf=''
+   throw Error('Сервер не вернул данные. Проверьте запуск стенда и обновите страницу.')
+ }
+ const payload=await r.json()
+ if(!r.ok)throw new ApiError(payload.error,payload.detail)
+ if(payload.csrf)csrf=payload.csrf
+ return payload as T
+}
+
+export type VersionInfo = {number:number,digest:string,created_at:string,author:string|null,note:string|null,rollback_from:number|null,composition:{pipeline:Graph|null,catalog:Catalog,fields:FieldSpec[]}}
+export type Versions = {active:number|null,versions:VersionInfo[]}

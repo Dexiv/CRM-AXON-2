@@ -1,0 +1,140 @@
+{
+  "initial": "new",
+  "stages": [
+    {
+      "id": "new",
+      "title": "Новые",
+      "kind": "open"
+    },
+    {
+      "id": "work",
+      "title": "В работе",
+      "kind": "open"
+    },
+    {
+      "id": "wait",
+      "title": "Ожидание",
+      "kind": "open"
+    },
+    {
+      "id": "done",
+      "title": "Обработаны",
+      "kind": "completed"
+    },
+    {
+      "id": "lost",
+      "title": "Отказ",
+      "kind": "lost"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "work",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": false
+    },
+    {
+      "from": "new",
+      "to": "lost",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": true
+    },
+    {
+      "from": "work",
+      "to": "wait",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": false
+    },
+    {
+      "from": "work",
+      "to": "done",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "submitted",
+      "reason_required": false
+    },
+    {
+      "from": "work",
+      "to": "lost",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": true
+    },
+    {
+      "from": "wait",
+      "to": "work",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": false
+    },
+    {
+      "from": "wait",
+      "to": "done",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "submitted",
+      "reason_required": false
+    },
+    {
+      "from": "wait",
+      "to": "lost",
+      "roles": [
+        "employee",
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": true
+    },
+    {
+      "from": "lost",
+      "to": "work",
+      "roles": [
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": true
+    },
+    {
+      "from": "done",
+      "to": "work",
+      "roles": [
+        "admin"
+      ],
+      "fields": [],
+      "evidence": "none",
+      "reason_required": true
+    }
+  ]
+}

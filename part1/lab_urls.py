@@ -1,0 +1,245 @@
+"""Only loaded by the local, temporary stand. No changes to axon.urls."""
+import os
+from pathlib import Path
+
+from django.http import FileResponse
+from django.urls import path
+from django.utils.timezone import localdate
+from tools.smoke import itinerary
+from django.views.decorators.cache import never_cache
+from django.views.static import serve
+
+from architecture.profiles.validator import keys, require
+from axon import customers, deals, studio, views
+from axon.core import pipeline
+from axon.models import Audit, Membership, Profile, ProfileVersion
+from django.core.exceptions import PermissionDenied
+from comparison import snapshot
+from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
+from experiment import TASKS
+from queue_view import page as queue_page
+from exchange import apply_import, export_snapshot, parse_import
+from funnel import check_boundary, contract_fields, diagnose, public_fields
+
+DIST = Path(__file__).parent / "dist"
+
+
+def compatibility(config):
+    """A scenario must still be expressible with the draft profile's public inputs."""
+    valid = studio.service(config).valid
+    def check(item):
+        snapshot({k: item[k] for k in ("role",) + STATE}, config["profile"], valid)
+    return check
+
+
+def guard_publication(obj, tenant, note, candidate):
+    """Server-side re-check of the saved scenario set, inside the publishing transaction.
+
+    Publication and rollback share it: both put a new configuration in front of clients.
+    """
+    if candidate == obj.active.config:
+        raise studio.Conflict("unchanged")
+    state = latest(tenant, obj.code)
+    if not state["confirmed"]:
+        raise studio.Conflict("scenarios_unconfirmed")
+    # A version without a workflow fails the required success scenarios instead of crashing.
+    outcome = evaluate(obj.active.config.get("pipeline"), candidate.get("pipeline"), state["scenarios"],
+                       compatible=compatibility(candidate))
+    if outcome["failures"]:
+        raise studio.Conflict("required_route")
+    if outcome["warnings"] and not note:
+        raise studio.Conflict("reason_required")
+    return state, outcome
+
+
+
+@views.endpoint("GET", "POST")
+def profile_editor(request, data, tenant, code):
+    actor = views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    try:
+        published = None
+        if request.method == "POST":
+            require(data.get("action") in ("save", "publish", "check", "rollback"), "action")
+            obj = Profile.objects.select_for_update().get(tenant=tenant, code=code)
+            if type(data.get("revision")) is not int or data["revision"] != obj.draft_revision:
+                raise studio.Conflict("stale_draft")
+            if data["action"] in ("publish", "rollback"):
+                rollback = data["action"] == "rollback"
+                require(data.keys() <= {"action", "revision", "note"} | ({"number"} if rollback else set()), "body")
+                note = data.get("note")
+                require(note is None or (type(note) is str and 0 < len(note.strip()) <= 500), "note")
+                if rollback:
+                    require(type(data.get("number")) is int and obj.active_id, "number")
+                    old = ProfileVersion.objects.get(tenant=tenant, profile=obj, number=data["number"])
+                    candidate = studio.script_on_terms(old, obj.active)
+                else:
+                    candidate = obj.draft
+                published = (note.strip() if note else None, *guard_publication(obj, tenant, note, candidate),
+                             data.get("number"))
+                data = {key: data[key] for key in ("action", "revision", "number") if key in data}
+            else:
+                keys(data, {"action", "revision", "config"}, "body")
+                if data["action"] == "check":
+                    # Dry run: the same validation as save; only the outcome goes to the audit log.
+                    outcome = diagnose(code, obj.draft, data["config"], studio.validate)
+                    Audit.objects.create(tenant=tenant, actor=actor, topic="part1.check",
+                                         payload={"code": code, "ok": outcome["ok"], "error": outcome.get("error")})
+                    return {**outcome, "revision": obj.draft_revision}
+                check_boundary(obj.draft, data["config"])
+        result = views.edit(request, data, tenant, actor, code)
+        obj = Profile.objects.select_related("active").get(tenant=tenant, code=code)
+        if published:
+            note, state, outcome, source = published
+            Audit.objects.create(tenant=tenant, actor=actor, topic=NOTE, payload={
+                "code": code, "version": obj.active.number, "note": note, "rollback_from": source,
+                "warnings": outcome["warnings"], "scenarios_version": state["version"]})
+        return {**result, "public_fields": public_fields(obj.draft["profile"]),
+                "contract": contract_fields(obj.draft["profile"]),
+                "published": obj.active.config.get("pipeline") if obj.active_id else None,
+                "published_config": obj.active.config if obj.active_id else None}
+    except ValueError as error:
+        raise views.ProfileError(str(error)[:160]) from None
+
+
+@views.endpoint("GET")
+def context(request, data, tenant):
+    actor = views.member(request, tenant)
+    arrival, _, _ = itinerary(localdate())
+    profiles = Profile.objects.filter(tenant=tenant, code__in=("hotel", "sport"), active__isnull=False).order_by("code")
+    task = os.environ.get("LAB_EXPERIMENT")
+    experiment = {"task": task, "interface": os.environ["LAB_INTERFACE"], "code": TASKS[task]["code"]} if task else None
+    return {"role": actor.role, "member": actor.pk, "name": request.user.username, "organization": tenant.name,
+            "arrival": arrival.isoformat(), "experiment": experiment,
+            "profiles": [{"code": p.code, "title": p.draft["profile"]["title"]} for p in profiles
+                         if not experiment or p.code == experiment["code"]]}
+
+
+@views.endpoint("GET")
+def memberships(request, data):
+    """The signed-in user's organizations. The membership registry is read without a tenant context."""
+    if not request.user.is_authenticated:
+        raise PermissionDenied
+    rows = (Membership.objects.filter(user=request.user, enabled=True, tenant__enabled=True)
+            .select_related("tenant").order_by("tenant__name"))
+    return {"name": request.user.username,
+            "memberships": [{"slug": m.tenant.slug, "name": m.tenant.name, "role": m.role} for m in rows]}
+
+
+@views.endpoint("POST")
+def comparison(request, data, tenant, code):
+    views.member(request, tenant, admin=True)
+    keys(data, {"revision", "active", "version"}, "body")
+    profile = Profile.objects.select_related("active").get(
+        tenant=tenant, code=code, active__isnull=False)
+    require(all(type(data[k]) is int for k in ("active", "revision", "version")), "revision")
+    if data["revision"] != profile.draft_revision or data["active"] != profile.active.number:
+        raise studio.Conflict("stale_draft")
+    state = latest(tenant, code)
+    if data["version"] != state["version"]:
+        raise studio.Conflict("stale_scenarios")
+    base, candidate = profile.active.config, profile.draft
+    graph = candidate.get("pipeline")
+    require(graph is not None, "pipeline")
+    pipeline.validate(candidate["profile"], graph)
+    outcome = evaluate(base.get("pipeline"), graph, state["scenarios"], compatible=compatibility(candidate))
+    return {"revision": profile.draft_revision, "active": profile.active.number, "version": state["version"],
+            "confirmed": state["confirmed"], "previous": base.get("pipeline"), **outcome}
+
+
+@views.endpoint("GET")
+def export_profile(request, data, tenant, code):
+    """The published snapshot's editable parts, for another organization."""
+    views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    obj = Profile.objects.select_related("active").get(tenant=tenant, code=code, active__isnull=False)
+    return export_snapshot(code, obj.active.number, obj.active.config)
+
+
+@views.endpoint("POST")
+def import_profile(request, data, tenant, code):
+    """Preview by default; with apply the checked file replaces the editable parts of the draft."""
+    actor = views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    keys(data, {"revision", "file", "apply"}, "body")
+    require(type(data["apply"]) is bool, "apply")
+    obj = Profile.objects.select_for_update().get(tenant=tenant, code=code)
+    if type(data["revision"]) is not int or data["revision"] != obj.draft_revision:
+        raise studio.Conflict("stale_draft")
+    try:
+        editable = parse_import(data["file"], code)
+    except ValueError as error:
+        return {"ok": False, "error": str(error)[:160], "stages": [], "applied": False, "revision": obj.draft_revision}
+    outcome = diagnose(code, obj.draft, apply_import(obj.draft, editable), studio.validate)
+    if not data["apply"] or not outcome["ok"]:
+        return {**outcome, "editable": editable, "applied": False, "revision": obj.draft_revision}
+    saved = studio.change(tenant, actor, code, {"action": "save", "revision": obj.draft_revision,
+                                                "config": apply_import(obj.draft, editable)})
+    Audit.objects.create(tenant=tenant, actor=actor, topic="part1.import",
+                         payload={"code": code, "source_version": data["file"]["source_version"]})
+    return {"ok": True, "applied": True, "revision": saved.draft_revision}
+
+
+@views.endpoint("GET")
+def queue(request, data, tenant):
+    """Keyset-paginated work queue: see queue_view."""
+    return queue_page(request, tenant)
+
+
+@views.endpoint("GET")
+def versions(request, data, tenant, code):
+    """Version log with a safe composition: workflow, catalog and fields, not the assistant or policy."""
+    views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    profile = Profile.objects.get(tenant=tenant, code=code)
+    notes = {p["version"]: p for p in Audit.objects.filter(tenant=tenant, topic=NOTE, payload__code=code)
+             .values_list("payload", flat=True)}
+    rows = (ProfileVersion.objects.filter(tenant=tenant, profile=profile)
+            .select_related("published_by__user").order_by("-number"))
+    return {"active": profile.active.number if profile.active_id else None, "versions": [{
+        "number": v.number, "digest": v.digest, "created_at": v.created_at.isoformat(),
+        "author": v.published_by.user.username if v.published_by_id else None,
+        "note": notes.get(v.number, {}).get("note"), "rollback_from": notes.get(v.number, {}).get("rollback_from"),
+        "composition": {"pipeline": v.config.get("pipeline"), "catalog": v.config.get("catalog"),
+                        "fields": v.config["profile"]["fields"]}} for v in rows]}
+
+
+@views.endpoint("GET", "POST")
+def scenario_set(request, data, tenant, code):
+    actor = views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    if request.method == "GET":
+        return latest(tenant, code)
+    obj = Profile.objects.get(tenant=tenant, code=code)
+    try:
+        return save_scenarios(tenant, actor, code, data, studio.service(obj.draft).valid)
+    except ValueError as error:
+        raise views.ProfileError(str(error)[:160]) from None
+
+
+@never_cache
+def index(request):
+    return FileResponse((DIST / "index.html").open("rb"), content_type="text/html")
+
+
+urlpatterns = [
+    path("part1/", index),
+    path("part1/assets/<str:path>", serve, {"document_root": DIST / "assets"}),
+    path("api/part1/memberships", memberships),
+    path("api/<slug:slug>/part1/me", context),
+    path("api/<slug:slug>/part1/<slug:code>/compare", comparison),
+    path("api/<slug:slug>/part1/<slug:code>/scenarios", scenario_set),
+    path("api/<slug:slug>/part1/<slug:code>/versions", versions),
+    path("api/<slug:slug>/part1/queue", queue),
+    path("api/<slug:slug>/part1/<slug:code>/export", export_profile),
+    path("api/<slug:slug>/part1/<slug:code>/import", import_profile),
+    path("api/csrf", views.csrf),
+    path("api/login", views.login),
+    path("api/logout", views.logout),
+    path("api/<slug:slug>/profiles/<slug:code>", profile_editor),
+    path("api/<slug:slug>/chats", views.chats),
+    path("api/<slug:slug>/chats/<uuid:chat_id>", views.chat),
+    path("api/<slug:slug>/cases", views.cases),
+    path("api/<slug:slug>/cases/<uuid:case_id>/deal", deals.detail),
+    path("api/<slug:slug>/customers/<uuid:customer_id>", customers.detail),
+]

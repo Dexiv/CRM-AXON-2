@@ -1,0 +1,35 @@
+:root{--green:#006b55;--ink:#172c3a;--muted:#526778;--paper:#fff;--mist:#f5f8fa;--line:#dbe4ea;--mint:#e0f4ed;--danger:#a02a36;--blue:#225595}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.52 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+header,nav,.spread,.line,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:16px max(5vw,20px);background:var(--paper);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.brand{color:var(--green);font-size:22px;letter-spacing:2px}.right{margin-left:auto}
+main{max-width:1160px;padding:24px 24px 80px;margin:auto}
+fieldset{padding:0;border:0;margin:0}nav{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.25}h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}
+p,small{color:var(--muted)}small{display:block;font-size:14px}p{font-size:15px}h1+p,details p{margin-top:8px}
+button,input,select,textarea{min-height:44px;font:inherit;border:1px solid #bacad6;background:var(--paper);border-radius:9px;padding:9px 13px;max-width:100%;color:inherit}
+button,select,summary{cursor:pointer}button{font-size:15px;font-weight:600}button:hover:not(:disabled){border-color:var(--green);color:var(--green);background:var(--mint)}
+button:disabled{opacity:.55;cursor:not-allowed}button.primary{color:var(--paper);background:var(--green);border-color:var(--green)}
+button[aria-pressed=true],.selected{background:var(--mint);color:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+label,.panel,.confirm{display:flex;flex-direction:column;gap:8px}label,summary{font-weight:600;font-size:15px}
+.panel{padding:26px;gap:20px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 2px 4px #13374905}
+.login{max-width:460px;margin:7vh auto}
+.split,.columns{display:grid;gap:24px;grid-template-columns:215px minmax(0,1fr);align-items:start;margin:24px 0}
+.columns{grid-template-columns:minmax(290px,2fr) minmax(0,3fr)}
+aside{display:grid;gap:10px}aside>*{text-align:left;border-radius:8px;padding:12px 14px}aside small{padding:8px 0}
+.line,.spread{justify-content:space-between}.line,.check,details{border-top:1px solid var(--line);padding-top:15px}.line>div{flex:1 1 150px}
+.rule{color:var(--blue);font-size:14px;padding:8px 10px;display:block;margin-top:8px;text-align:left}
+.check small{margin-top:7px}.ok,[role=status]{color:var(--green)}.bad,.error{color:var(--danger)}
+[role=status]:not(:empty),.error{background:var(--mint);padding:12px 15px;margin-bottom:16px;border-radius:9px}
+.error{background:#ffe7e6;position:sticky;top:6px;z-index:2}.confirm{padding:15px;border-radius:10px;background:var(--mist);gap:12px}
+.quote{font-weight:650;font-size:32px;color:var(--green)}.placeholder{align-self:center;text-align:center;padding:30px;color:var(--muted)}
+.changed{border-left:4px solid var(--blue);padding-left:12px}.tag{color:var(--blue);font-weight:600}
+.issue{border-left:4px solid var(--danger);padding-left:12px;background:#fff6f6}
+.group{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.stack{display:grid;gap:24px}label.inline{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+label.inline input{min-height:auto;width:18px;height:18px}.confirm ul{margin:0;padding-left:20px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;margin:16px 0}
+.column{padding:16px;gap:10px;min-height:160px}.next{color:var(--blue)}
+@media(max-width:760px){main{padding:16px 14px 60px}header{padding:12px 14px}header span:not(.right){display:none}nav{gap:6px}nav select.right{width:100%}nav button{font-size:14px;padding:9px}.split,.columns{grid-template-columns:1fr;gap:14px}aside{display:flex;flex-wrap:wrap;gap:6px}aside>*{padding:9px;font-size:14px}.panel{padding:16px;gap:16px}.line>div,.row label{flex-basis:100%}h1{font-size:26px}.row select,.line select{width:100%}}
