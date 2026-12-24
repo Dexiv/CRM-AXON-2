@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import type {KeyboardEvent} from 'react'
-import type {Config, Edge, Field, Graph, Profile, Role} from './api'
+import type {Edge, Field, Graph, Profile, Role} from './api'
 import {
   addStage, addTransition, deleteStage, deleteTransition, kindRemovals, locks, moveStage, renameStage,
   setInitial, setKind, stageRemovals, targets, updateTransition,
@@ -178,26 +178,5 @@ export function ProfileSummary({profile, code}: {profile: Profile, code: string}
     <p>Профиль определяет отрасль и способ расчёта. Его адаптер после публикации не меняется.</p>
     <div className="line"><div><strong>{p.title}</strong><small>Код {code} · схема v{p.schema_version}{p.adapter ? ' · адаптер ' + p.adapter : ''}</small></div></div>
     <div className="line"><div><strong>Версии</strong><small>Действует v{profile.active} · всего опубликовано {profile.versions.length}</small></div></div>
-  </>
-}
-
-export function CatalogSummary({config}: {config: Config}) {
-  const items = Object.entries(config.catalog ?? {})
-  return <>
-    <p>Тарифы и доступность этого профиля. Здесь они показаны для сверки; правка каталога — в следующей сборке.</p>
-    {items.length ? items.map(([id, item]) => <div className="line" key={id}><div><strong>{String(item.title ?? id)}</strong>
-      <small>{Object.entries(item).filter(([k, v]) => k !== 'title' && (typeof v !== 'object' || v === null)).slice(0, 6)
-        .map(([k, v]) => k + ': ' + String(v)).join(' · ')}</small></div></div>)
-      : <small>Каталог пуст.</small>}
-  </>
-}
-
-export function FieldsSummary({fields}: {fields: Field[]}) {
-  const types: Record<string, string> = {date: 'дата', number: 'число', text: 'текст', choice: 'выбор', boolean: 'да или нет'}
-  return <>
-    <p>Открытые поля заявки. Их можно требовать на переходе и проверять в условии. Приватные поля сюда не попадают.
-      Правка полей — в следующей сборке.</p>
-    {fields.map(f => <div className="line" key={f.id}><div><strong>{f.title}</strong>
-      <small>{types[f.type] ?? f.type}{f.values ? ': ' + f.values.join(', ') : ''}</small></div></div>)}
   </>
 }

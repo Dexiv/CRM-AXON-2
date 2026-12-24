@@ -193,8 +193,41 @@ export function diff(published: Graph | null, draft: Graph): Diff {
   return {...result, empty}
 }
 
-export type Step = 'stages' | 'transitions' | 'rights'
-export type Explained = {step: Step | null, text: string, stage?: string, stages?: string[], transition?: number}
+export type Step = 'catalog' | 'fields' | 'stages' | 'transitions' | 'rights'
+export type Explained = {step: Step | null, text: string, stage?: string, stages?: string[], transition?: number, field?: number}
+
+const CATALOG_TEXT: Record<string, string> = {
+  supply_price: 'цена должна быть больше нуля и записана как 1234.00.',
+  stock: 'остаток — целое число от 0 до 10000.',
+  stop_dates: 'даты остановки продаж не должны повторяться.',
+  supply_date: 'дата записана неверно.',
+  packages: 'у пакета должна быть хотя бы одна цена.',
+  nights: 'число ночей пакета — от 1 до 100.',
+  description: 'название и условия тарифа не должны быть пустыми.',
+  missing_package_price: 'для акции на фиксированный срок нужна цена пакета на это число ночей.',
+  catalog_rates: 'набор тарифов должен совпадать с тарифами политики продаж.',
+  session_id: 'у занятия должен быть код сеанса.',
+  membership: 'у абонемента не бывает кода сеанса.',
+  hotel_fields: 'у тарифа должна быть цена за ночь либо цены пакетов.',
+  sport_fields: 'у тарифа не хватает обязательных сведений.',
+  rate: 'у тарифа не хватает обязательных сведений.', rate_id: 'недопустимый код тарифа.', catalog: 'в каталоге должно быть от 1 до 100 тарифов.',
+  adults: 'число взрослых — от 1 до 12.', stay_dates: 'срок проживания — от 1 до 100 ночей.', package_terms: 'описания пакетов должны совпадать с их ценами.',
+}
+const FIELD_TEXT: Record<string, string> = {
+  category: 'это значение категории используется тарифом каталога. Сначала уберите его из тарифа.',
+  service: 'список услуг не согласован с каталогом.', kind: 'вид услуги — только занятие или абонемент.',
+  profile_fields: 'поля профиля повреждены.', 'Отсутствует поле адаптера': 'системное поле адаптера нельзя удалять.',
+  'От 1 до 100 полей': 'полей должно быть от 1 до 100.',
+}
+const FIELD_ISSUE: [RegExp, string][] = [
+  [/ослаблены условия адаптера/, 'для системного поля нельзя снять обязательность, которую требует адаптер.'],
+  [/контракт/, 'у системного поля нельзя менять тип; свои поля начинаются с custom_.'],
+  [/диапазон/, 'диапазон выходит за пределы, допустимые адаптером.'],
+  [/длина по контракту/, 'длину этого системного поля менять нельзя.'],
+  [/повтор/, 'значения или коды повторяются.'],
+  [/\.title/, 'название пустое или содержит недопустимые символы.'],
+  [/\.values/, 'значение пустое или содержит недопустимые символы.'],
+]
 
 const STAGE_TEXT: Record<string, string> = {
   duplicate: 'такое название или код уже есть. Названия этапов не должны повторяться.',
@@ -220,6 +253,13 @@ function names(g: Graph, ids: string[]): string {
 
 export function explainError(result: {error: string, stages: string[]}, g: Graph): Explained {
   const {error, stages} = result
+  if (error in CATALOG_TEXT) return {step: 'catalog', text: 'Каталог: ' + CATALOG_TEXT[error]}
+  if (error in FIELD_TEXT) return {step: 'fields', text: 'Поля: ' + FIELD_TEXT[error]}
+  const field = /^fields\[(\d+)\]/.exec(error)
+  if (field) {
+    const reason = FIELD_ISSUE.find(([pattern]) => pattern.test(error))?.[1] ?? 'проверьте настройки поля.'
+    return {step: 'fields', field: +field[1], text: 'Поле № ' + (+field[1] + 1) + ': ' + reason}
+  }
   let m = /^pipeline\.stages\[(\d+)\]\.(.+)$/.exec(error)
   if (m) {
     const stage = g.stages[+m[1]]
@@ -253,6 +293,8 @@ export function explainError(result: {error: string, stages: string[]}, g: Graph
 
 /** The wizard step where an error can be fixed. A dead end waits for the transitions step. */
 export function fixStep(error: string): Step {
+  if (error in CATALOG_TEXT) return 'catalog'
+  if (error in FIELD_TEXT || /^fields\[/.test(error)) return 'fields'
   if (/^pipeline\.transitions\[\d+\]\.roles$/.test(error)) return 'rights'
   if (/^pipeline\.transitions/.test(error) || error === 'pipeline.unreachable' || error === 'pipeline.no_outcome')
     return 'transitions'

@@ -13,7 +13,7 @@ from axon import deals, studio, views
 from axon.core import pipeline
 from axon.models import Profile
 from comparison import compare, snapshot, trace
-from funnel import check_boundary, diagnose, public_fields
+from funnel import check_boundary, contract_fields, diagnose, public_fields
 
 DIST = Path(__file__).parent / "dist"
 
@@ -58,7 +58,9 @@ def profile_editor(request, data, tenant, code):
         result = views.edit(request, data, tenant, actor, code)
         obj = Profile.objects.select_related("active").get(tenant=tenant, code=code)
         return {**result, "public_fields": public_fields(obj.draft["profile"]),
-                "published": obj.active.config.get("pipeline") if obj.active_id else None}
+                "contract": contract_fields(obj.draft["profile"]),
+                "published": obj.active.config.get("pipeline") if obj.active_id else None,
+                "published_config": obj.active.config if obj.active_id else None}
     except ValueError as error:
         raise views.ProfileError(str(error)[:160]) from None
 

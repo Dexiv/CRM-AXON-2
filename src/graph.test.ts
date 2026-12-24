@@ -216,3 +216,22 @@ describe('which wizard step must fix an error', () => {
     expect(fixStep('something.else')).toBe('stages')
   })
 })
+
+describe('catalog and field errors', () => {
+  it('sends catalog errors to the catalog step', () => {
+    for (const error of ['supply_price', 'stock', 'stop_dates', 'supply_date', 'packages', 'nights', 'description',
+      'missing_package_price', 'catalog_rates', 'session_id', 'hotel_fields', 'sport_fields'])
+      expect(fixStep(error)).toBe('catalog')
+  })
+
+  it('sends field errors, including a category value still used by a rate, to the fields step', () => {
+    for (const error of ['fields[2]: контракт', 'fields[0].title', 'Отсутствует поле адаптера', 'category', 'service', 'kind'])
+      expect(fixStep(error)).toBe('fields')
+  })
+
+  it('explains catalog and field errors without internal codes', () => {
+    for (const error of ['supply_price', 'stock', 'missing_package_price', 'fields[1]: ослаблены условия адаптера', 'category'])
+      expect(explainError({error, stages: []}, BASE).text).not.toMatch(/supply|fields\[|category|stock/)
+    expect(explainError({error: 'fields[1].title', stages: []}, BASE)).toMatchObject({step: 'fields', field: 1})
+  })
+})

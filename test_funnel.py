@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from stand import HERE, REPO
-from funnel import check_boundary, diagnose, public_fields, reachability
+from funnel import check_boundary, contract_fields, diagnose, public_fields, reachability
 
 GRAPH = json.loads((HERE / "pipeline.json").read_text(encoding="utf-8-sig"))
 PROFILE = json.loads((REPO / "architecture/profiles/hotel.json").read_text(encoding="utf-8"))
@@ -24,9 +24,27 @@ class FunnelBoundary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "funnel.hidden"):
             check_boundary(ORIGINAL, candidate)
 
-    def test_catalog_change_is_refused(self):
+    def test_catalog_change_is_accepted(self):
         candidate = deepcopy(ORIGINAL)
         candidate["catalog"]["twin"]["price"] = "1"
+        check_boundary(ORIGINAL, candidate)
+
+    def test_field_edit_is_accepted(self):
+        candidate = deepcopy(ORIGINAL)
+        candidate["profile"]["fields"][0]["title"] = "Дата заезда"
+        candidate["profile"]["fields"].append({"id": "custom_f1", "title": "Пожелания", "type": "text",
+                                               "required": [], "max_length": 200})
+        check_boundary(ORIGINAL, candidate)
+
+    def test_profile_setting_outside_fields_is_refused(self):
+        candidate = deepcopy(ORIGINAL)
+        candidate["profile"]["currency"] = "USD"
+        with self.assertRaisesRegex(ValueError, "funnel.hidden"):
+            check_boundary(ORIGINAL, candidate)
+
+    def test_policy_change_is_refused(self):
+        candidate = deepcopy(ORIGINAL)
+        candidate["policy"] = {"campaigns": []}
         with self.assertRaisesRegex(ValueError, "funnel.hidden"):
             check_boundary(ORIGINAL, candidate)
 
@@ -80,7 +98,26 @@ def refuses(error):
 
 class Diagnose(unittest.TestCase):
     def test_valid_candidate(self):
-        self.assertEqual(diagnose("hotel", ORIGINAL, deepcopy(ORIGINAL), passes), {"ok": True})
+        result = diagnose("hotel", ORIGINAL, deepcopy(ORIGINAL), passes)
+        self.assertTrue(result["ok"])
+        self.assertIn("category", {f["id"] for f in result["public_fields"]})
+
+    def test_valid_candidate_reports_its_own_public_fields(self):
+        candidate = deepcopy(ORIGINAL)
+        index = next(i for i, f in enumerate(candidate["profile"]["fields"]) if f["id"] == "category")
+        candidate["profile"]["fields"][index]["values"] = ["Twin", "Double", "Family", "Suite"]
+        result = diagnose("hotel", ORIGINAL, candidate, passes)
+        category = next(f for f in result["public_fields"] if f["id"] == "category")
+        self.assertEqual(category["values"], ["Twin", "Double", "Family", "Suite"])
+
+    def test_custom_fields_stay_private_by_server_rule(self):
+        # core.instructions treats "custom" as a protected word, and the v1 validator
+        # requires every own field to start with custom_: such fields never reach the funnel.
+        candidate = deepcopy(ORIGINAL)
+        candidate["profile"]["fields"].append({"id": "custom_f1", "title": "Ранний заезд", "type": "boolean",
+                                               "required": []})
+        result = diagnose("hotel", ORIGINAL, candidate, passes)
+        self.assertNotIn("custom_f1", {f["id"] for f in result["public_fields"]})
 
     def test_structural_error_names_the_stages(self):
         candidate = deepcopy(ORIGINAL)
@@ -94,7 +131,7 @@ class Diagnose(unittest.TestCase):
 
     def test_hidden_change_is_reported_without_validation(self):
         candidate = deepcopy(ORIGINAL)
-        candidate["catalog"] = {}
+        candidate["policy"] = {"campaigns": []}
         called = []
         result = diagnose("hotel", ORIGINAL, candidate, lambda c, cfg: called.append(1))
         self.assertEqual(result, {"ok": False, "error": "funnel.hidden", "stages": []})
@@ -108,6 +145,22 @@ class PublicFields(unittest.TestCase):
                                               "values": ["Twin", "Double", "Family"]})
         self.assertEqual(fields["adults"]["type"], "number")
         self.assertNotIn("contact", fields)
+
+
+
+class Contract(unittest.TestCase):
+    def test_hotel_system_fields_with_their_minimum_requirements(self):
+        c = contract_fields(PROFILE)
+        self.assertEqual(c["check_in"], {"type": "date", "required": ["quote", "request", "search"], "optional": False})
+        self.assertEqual(c["category"]["required"], [])
+        self.assertEqual(c["contact"], {"type": "text", "required": ["request"], "optional": False})
+        self.assertTrue(c["guest_count"]["optional"])
+        self.assertNotIn("custom_f1", c)
+
+    def test_sport_system_fields(self):
+        sport = json.loads((REPO / "architecture/profiles/sport.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(contract_fields(sport)), {"service", "kind", "session_id", "participants", "contact"})
+        self.assertEqual(contract_fields(sport)["session_id"]["required"], [])
 
 
 if __name__ == "__main__":

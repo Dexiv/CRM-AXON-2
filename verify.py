@@ -50,8 +50,28 @@ def verify(url, pin):
             guest()
             click("Бизнес-процесс")
             has("Действует v2")
-            for _ in range(3):
-                click("Далее")
+            click("Далее")
+            expect(page.locator("article h2")).to_have_text("Каталог")
+            price = page.get_by_label("Цена за ночь, KGS").first
+            price.fill("0")
+            price.press("Enter")
+            has("изменено")
+            click("Далее")
+            has("Что исправить: Каталог: цена должна быть больше нуля")
+            expect(page.locator("article h2")).to_have_text("Каталог")
+            price.fill("4800")
+            price.press("Enter")
+            click("Далее")
+            expect(page.locator("article h2")).to_have_text("Поля")
+            category = page.get_by_role("region", name="Поле Категория")
+            expect(category.get_by_text("Используется тарифом").first).to_be_visible()
+            assert category.get_by_role("button", name="Удалить значение Twin").count() == 0
+            page.get_by_label("Новое поле").fill("Пожелания к номеру")
+            click("Добавить поле")
+            click("Далее")
+            expect(page.locator("article h2")).to_have_text("Этапы")
+            page.once("dialog", lambda d: d.accept())
+            click("Загрузить сохранённый черновик")
             expect(page.locator("article h2")).to_have_text("Этапы")
             page.get_by_role("button", name="Удалить", exact=True).nth(2).click()
             has("Вместе с ним будут удалены переходы")
@@ -111,6 +131,16 @@ def verify(url, pin):
             assert stranded == {"ok": False, "error": "pipeline.unreachable", "stages": ["orphan"],
                                 "revision": profile["revision"]}, stranded
             assert {f["id"] for f in profile["public_fields"]} >= {"category", "adults"}
+            priced = deepcopy(profile["config"])
+            priced["catalog"]["rate-a"]["nightly"] = "5100.00"
+            extra = {"id": "custom_wish", "title": "Пожелания", "type": "text", "required": [], "max_length": 200}
+            priced["profile"]["fields"].append(extra)
+            accepted = post("profiles/hotel", {**command, "action": "check", "config": priced}).json()
+            assert accepted["ok"] is True and "custom_wish" not in {f["id"] for f in accepted["public_fields"]}, accepted
+            stripped = deepcopy(profile["config"])
+            stripped["profile"]["fields"] = [f for f in stripped["profile"]["fields"] if f["id"] != "adults"]
+            assert post("profiles/hotel", {**command, "action": "check", "config": stripped}).json()["ok"] is False
+            assert profile["contract"]["check_in"]["required"] == ["quote", "request", "search"]
             assert "contact" not in {f["id"] for f in profile["public_fields"]}
             assert profile["published"]["initial"] == "new"
             hidden = deepcopy(profile["config"])
@@ -172,7 +202,7 @@ def verify(url, pin):
             page.get_by_label("Профиль").select_option("sport")
             has("Обработаны")
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, admin/employee, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, rule focus, publish, pinned v2/v3, hotel + sport, reply, reload")
+            print("PASS: Django, CSRF, PostgreSQL, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, rule focus, publish, pinned v2/v3, hotel + sport, reply, reload")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)
