@@ -61,12 +61,23 @@ def prepare():
     staff(second, "staff2a", "staff2b")
     Membership.objects.create(user=admin.user, role="employee", tenant=second)
 
+    task = os.environ.get("LAB_EXPERIMENT")
+    if task:
+        # The participant starts from a confirmed default set: confirming it is not part of the task.
+        from experiment import TASKS
+        from scenarios import default_set, save
+        code = TASKS[task]["code"]
+        with transaction.atomic():
+            draft = Profile.objects.get(tenant=first, code=code).draft
+            save(first, admin, code, {"version": 0, "scenarios": default_set(code)}, studio.service(draft).valid)
+
 
 def initialize(owner, pin):
     owner["AXON_SIMULATOR"] = "0"
     local.manage(owner, "migrate", "--noinput", "--verbosity=0")
     local.manage(dict(owner, AXON_DEMO_PASSWORD=pin), "seed_demo")
-    local.manage(dict(owner, LAB_PIN=pin), "shell", "--verbosity=0", "-c",
+    extra = {key: os.environ[key] for key in ("LAB_EXPERIMENT",) if key in os.environ}
+    local.manage(dict(owner, LAB_PIN=pin, **extra), "shell", "--verbosity=0", "-c",
                  f"import sys;sys.path.insert(0,{str(HERE)!r});from stand import prepare;prepare()")
     runtime = local.runtime_role(owner)
     app = local.load_runtime(runtime)

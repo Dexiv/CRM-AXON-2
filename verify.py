@@ -293,6 +293,7 @@ def verify_experiment(url, pin):
         assert post("profiles/hotel", {"action": "check", "revision": profile["revision"], "config": bad})["ok"] is False
         saved = post("profiles/hotel", {"action": "save", "revision": profile["revision"], "config": reference("A", profile["config"])})
         scenarios = page.request.get(api + "part1/hotel/scenarios").json()
-        post("part1/hotel/scenarios", {"version": scenarios["version"], "scenarios": scenarios["scenarios"]})
+        # The stand confirms the default set, so the participant never meets that step.
+        assert scenarios["confirmed"] is True and scenarios["version"] == 1, scenarios
         post("profiles/hotel", {"action": "publish", "revision": saved["revision"], "note": "Эталонное решение задания A"})
         browser.close()
