@@ -5,6 +5,7 @@ import {roles} from './shared'
 import type {Run,Tab} from './shared'
 import {Editor} from './Editor'
 import {GuestForm} from './GuestForm'
+import {GuestIntake} from './GuestIntake'
 import {Cases} from './Cases'
 import {Channels} from './Channels'
 
@@ -63,6 +64,7 @@ export function App(){
   function warn(e:BeforeUnloadEvent){if(dirty){e.preventDefault();e.returnValue=''}}
   window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)
  },[dirty])
+ const general=user?.profiles.find(p=>p.code===code&&p.schema===2)
  const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['cases','Заявки'],['channels','Каналы']]:[['cases','Заявки']]
  return <><header><b className="brand">AXON</b><span>Часть 1 · Учебный стенд</span>
  {user&&<>{orgs.length>1?<select className="right" aria-label="Организация" disabled={busy} value={org} onChange={e=>switchOrganization(e.target.value)}>
@@ -82,10 +84,12 @@ export function App(){
  <label>Пароль<input type="password" name="password" autoComplete="current-password" required/></label>
  <button className="primary">Войти</button><small>Отдельная база PostgreSQL удалится при остановке стенда. Используйте только вымышленные данные.</small></form>:
  <><nav>{tabs.map(([id,name])=><button key={id} aria-pressed={tab===id} onClick={()=>go(id)}>{name}</button>)}
- <select className="right" aria-label="Профиль" value={code} onChange={e=>go(tab,e.target.value as Code)}>
+ <select className="right" aria-label="Профиль" value={code} onChange={e=>go(tab,e.target.value)}>
   {user.profiles.map(p=><option key={p.code} value={p.code}>{p.title}</option>)}</select></nav>
  <section key={org+tab+code}>
- {tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:tab==='channels'?<Channels code={code} run={run} fetch={fetchScreen} note={setNote}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
+ {general&&tab==='process'?<p className="panel">Профиль «{general.title}» универсальной схемы v2 создан и опубликован конструктором AXON. Редактор воронки части 1 работает с профилями гостиницы и спортклуба; для этого профиля откройте «Путь гостя» и «Заявки».</p>
+ :general&&tab==='guest'?<GuestIntake code={code} title={general.title} run={run} go={go}/>
+ :tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:tab==='channels'?<Channels code={code} run={run} fetch={fetchScreen} note={setNote}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
  </section></>}
  </fieldset></main></>
 }

@@ -21,6 +21,7 @@ from experiment import TASKS
 from queue_view import page as queue_page
 from exchange import apply_import, export_snapshot, parse_import
 from funnel import check_boundary, contract_fields, diagnose, public_fields
+from general import profile_entries
 
 DIST = Path(__file__).parent / "dist"
 
@@ -107,13 +108,12 @@ def profile_editor(request, data, tenant, code):
 def context(request, data, tenant):
     actor = views.member(request, tenant)
     arrival, _, _ = itinerary(localdate())
-    profiles = Profile.objects.filter(tenant=tenant, code__in=("hotel", "sport"), active__isnull=False).order_by("code")
+    rows = Profile.objects.filter(tenant=tenant, active__isnull=False).values_list("code", "active__config__profile")
     task = os.environ.get("LAB_EXPERIMENT")
     experiment = {"task": task, "interface": os.environ["LAB_INTERFACE"], "code": TASKS[task]["code"]} if task else None
     return {"role": actor.role, "member": actor.pk, "name": request.user.username, "organization": tenant.name,
             "arrival": arrival.isoformat(), "experiment": experiment,
-            "profiles": [{"code": p.code, "title": p.draft["profile"]["title"]} for p in profiles
-                         if not experiment or p.code == experiment["code"]]}
+            "profiles": [p for p in profile_entries(rows) if not experiment or p["code"] == experiment["code"]]}
 
 
 @views.endpoint("GET")

@@ -1,9 +1,10 @@
 import type {Catalog, ContractMap, FieldSpec} from './terms'
 export type Role = 'employee' | 'admin'
 export type Experiment = {task:'A'|'B',interface:'wizard'|'direct',code:Code}
-export type User = {role: Role, member:string, name:string, arrival:string, organization:string, profiles:{code:Code,title:string}[], experiment:Experiment|null}
+export type User = {role: Role, member:string, name:string, arrival:string, organization:string, profiles:{code:Code,title:string,schema:1|2}[], experiment:Experiment|null}
 export type Membership = {slug:string,name:string,role:Role}
-export type Code = 'hotel'|'sport'
+/** hotel and sport are adapter profiles (schema v1); a universal schema v2 profile has a flow_… code. */
+export type Code = string
 export type Stage = {id:string, title:string, kind:'open'|'lost'|'completed'}
 export type Edge = {from:string,to:string,roles:Role[],reason_required:boolean,fields:string[],evidence:'none'|'submitted',when?:{field:string,equals:string|boolean}}
 export type Graph = {initial:string,stages:Stage[],transitions:Edge[]}

@@ -53,6 +53,10 @@ def prepare():
     for code in ("hotel", "sport"):
         publish_graph(first, admin, code)
     staff(first, "employee", "employee_b")
+    if not os.environ.get("LAB_EXPERIMENT"):
+        # C01: a universal schema v2 profile, made and published through AXON's own builder.
+        from general import create_general
+        create_general(first, admin)
 
     second = Organization.objects.create(name="Steppe Hostel", slug="steppe-hostel")
     boss = Membership.objects.create(tenant=second, role="admin",
