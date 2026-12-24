@@ -47,6 +47,15 @@ def verify(url, pin):
         try:
             login("demo")
             has("Действует v2")
+            base = url.split("/part1/")[0]
+            mine = page.request.get(base + "/api/part1/memberships").json()["memberships"]
+            assert [(m["slug"], m["role"]) for m in mine] == [("nomad-lab", "admin"), ("steppe-hostel", "employee")], mine
+            page.get_by_label("Организация").select_option("steppe-hostel")
+            has("Пока нет доступных обращений")
+            assert page.locator("nav").get_by_text("Бизнес-процесс").count() == 0
+            assert page.request.get(base + "/api/steppe-hostel/profiles/hotel").status == 403
+            page.get_by_label("Организация").select_option("nomad-lab")
+            has("Действует v2")
             profile_revision = page.request.get(api_url+"profiles/hotel").json()["revision"]
             guest()
             click("Бизнес-процесс")
@@ -204,6 +213,9 @@ def verify(url, pin):
             click("Выйти")
             login("employee")
             has("Свободный диалог")
+            assert [m["slug"] for m in page.request.get(base + "/api/part1/memberships").json()["memberships"]] == ["nomad-lab"]
+            assert page.get_by_label("Организация").count() == 0
+            assert page.request.get(base + "/api/steppe-hostel/cases").status == 403
             assert page.locator("nav").get_by_text("Бизнес-процесс").count() == 0
             assert page.request.get(url.split("/part1/")[0]+"/api/nomad-lab/profiles/hotel").status == 403
             assert post("part1/hotel/compare", {}).status == 403
@@ -235,8 +247,14 @@ def verify(url, pin):
             page.reload()
             page.get_by_label("Профиль").select_option("sport")
             has("Обработаны")
+            click("Выйти")
+            login("admin2")
+            has("Действует v2")
+            assert page.get_by_label("Организация").count() == 0
+            for path in ("/api/nomad-lab/profiles/hotel", "/api/nomad-lab/cases"):
+                assert page.request.get(base + path).status == 403, path
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload")
+            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)

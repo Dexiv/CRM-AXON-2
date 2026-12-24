@@ -18,36 +18,57 @@ from tools import local
 
 
 def prepare():
+    """Two organizations for the isolation stand: each has an administrator and two employees.
+
+    demo is the administrator of Nomad Lab and an employee of Steppe Hostel, to check that
+    switching the organization switches the role and clears the screens.
+    """
+    from django.contrib.auth import get_user_model
     from django.db import transaction
-    from axon.models import Membership, Profile
+    from axon.models import Membership, Organization, Profile
     from axon import studio
 
-    admin = Membership.objects.get(user__username="demo")
+    pin = os.environ["LAB_PIN"]
+    users = get_user_model().objects
     graph = json.loads((HERE / "pipeline.json").read_text(encoding="utf-8-sig"))
-    for code in ("hotel", "sport"):
+
+    def publish_graph(tenant, actor, code):
         with transaction.atomic():
-            obj = admin.tenant
-            profile = Profile.objects.get(tenant=obj, code=code)
-            saved = studio.change(obj, admin, code, {
+            profile = Profile.objects.get(tenant=tenant, code=code)
+            saved = studio.change(tenant, actor, code, {
                 "action": "save", "revision": profile.draft_revision,
                 "config": {**profile.draft, "pipeline": graph}})
-            studio.change(obj, admin, code, {"action": "publish", "revision": saved.draft_revision})
+            studio.change(tenant, actor, code, {"action": "publish", "revision": saved.draft_revision})
+
+    def staff(tenant, *names):
+        for name in names:
+            Membership.objects.create(user=users.create_user(username=name, password=pin),
+                                      role="employee", tenant=tenant)
+
+    admin = Membership.objects.get(user__username="demo")
+    first = admin.tenant
+    for code in ("hotel", "sport"):
+        publish_graph(first, admin, code)
+    staff(first, "employee", "employee_b")
+
+    second = Organization.objects.create(name="Steppe Hostel", slug="steppe-hostel")
+    boss = Membership.objects.create(tenant=second, role="admin",
+                                     user=users.create_user(username="admin2", password=pin))
+    with transaction.atomic():
+        studio.change(second, boss, "hotel", {"action": "create", "template": "hotel", "revision": 0})
+        studio.change(second, boss, "hotel", {"action": "publish", "revision": 1})
+    publish_graph(second, boss, "hotel")
+    staff(second, "staff2a", "staff2b")
+    Membership.objects.create(user=admin.user, role="employee", tenant=second)
 
 
 def initialize(owner, pin):
     owner["AXON_SIMULATOR"] = "0"
     local.manage(owner, "migrate", "--noinput", "--verbosity=0")
     local.manage(dict(owner, AXON_DEMO_PASSWORD=pin), "seed_demo")
-    local.manage(owner, "shell", "--verbosity=0", "-c",
+    local.manage(dict(owner, LAB_PIN=pin), "shell", "--verbosity=0", "-c",
                  f"import sys;sys.path.insert(0,{str(HERE)!r});from stand import prepare;prepare()")
     runtime = local.runtime_role(owner)
-    command = (
-        "import os; from django.contrib.auth import get_user_model; "
-        "from axon.models import Membership,Organization; "
-        "u=get_user_model().objects.create_user(username='employee',password=os.environ['LAB_PIN']); "
-        "Membership.objects.create(user=u,role='employee',tenant=Organization.objects.get(slug='nomad-lab'))"
-    )
-    local.manage(dict(owner, LAB_PIN=pin), "shell", "--verbosity=0", "-c", command)
     app = local.load_runtime(runtime)
     from django.conf import settings
     from django.urls import clear_url_caches

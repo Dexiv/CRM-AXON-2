@@ -1,6 +1,7 @@
 import type {Catalog, ContractMap, FieldSpec} from './terms'
 export type Role = 'employee' | 'admin'
-export type User = {role: Role, member:string, name:string, arrival:string}
+export type User = {role: Role, member:string, name:string, arrival:string, organization:string, profiles:{code:Code,title:string}[]}
+export type Membership = {slug:string,name:string,role:Role}
 export type Code = 'hotel'|'sport'
 export type Stage = {id:string, title:string, kind:'open'|'lost'|'completed'}
 export type Edge = {from:string,to:string,roles:Role[],reason_required:boolean,fields:string[],evidence:'none'|'submitted',when?:{field:string,equals:string|boolean}}
@@ -46,7 +47,12 @@ export class ApiError extends Error {
  }
 }
 let csrf=''
-export const root='/api/nomad-lab'
+export let root='/api/nomad-lab'
+let controller=new AbortController()
+/** Scopes every later request to an organization. Requests are routed by slug, data by membership. */
+export function setOrganization(slug:string){root='/api/'+slug}
+/** Rejects requests still in flight, so a late answer cannot land on another organization's screen. */
+export function abortPending(){controller.abort();controller=new AbortController()}
 export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
  const headers:Record<string,string>={'Accept':'application/json'}
  if(data) {
@@ -55,7 +61,7 @@ export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
    headers['X-CSRFToken']=csrf
  }
  if(token)headers['X-Chat-Token']=token
- const r=await fetch(url,{method:data?'POST':'GET',headers,body:data?JSON.stringify(data):undefined,cache:'no-store'})
+ const r=await fetch(url,{method:data?'POST':'GET',headers,body:data?JSON.stringify(data):undefined,cache:'no-store',signal:controller.signal})
  if(!r.headers.get('content-type')?.includes('application/json')){
    if(r.status===403)csrf=''
    throw Error('Сервер не вернул данные. Проверьте запуск стенда и обновите страницу.')

@@ -11,7 +11,8 @@ from django.views.static import serve
 from architecture.profiles.validator import keys, require
 from axon import deals, studio, views
 from axon.core import pipeline
-from axon.models import Audit, Profile
+from axon.models import Audit, Membership, Profile
+from django.core.exceptions import PermissionDenied
 from comparison import snapshot
 from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
 from funnel import check_boundary, contract_fields, diagnose, public_fields
@@ -87,8 +88,21 @@ def profile_editor(request, data, tenant, code):
 def context(request, data, tenant):
     actor = views.member(request, tenant)
     arrival, _, _ = itinerary(localdate())
-    return {"role": actor.role, "member": actor.pk, "name": request.user.username,
-            "arrival": arrival.isoformat()}
+    profiles = Profile.objects.filter(tenant=tenant, code__in=("hotel", "sport"), active__isnull=False).order_by("code")
+    return {"role": actor.role, "member": actor.pk, "name": request.user.username, "organization": tenant.name,
+            "arrival": arrival.isoformat(),
+            "profiles": [{"code": p.code, "title": p.draft["profile"]["title"]} for p in profiles]}
+
+
+@views.endpoint("GET")
+def memberships(request, data):
+    """The signed-in user's organizations. The membership registry is read without a tenant context."""
+    if not request.user.is_authenticated:
+        raise PermissionDenied
+    rows = (Membership.objects.filter(user=request.user, enabled=True, tenant__enabled=True)
+            .select_related("tenant").order_by("tenant__name"))
+    return {"name": request.user.username,
+            "memberships": [{"slug": m.tenant.slug, "name": m.tenant.name, "role": m.role} for m in rows]}
 
 
 @views.endpoint("POST")
@@ -133,6 +147,7 @@ def index(request):
 urlpatterns = [
     path("part1/", index),
     path("part1/assets/<str:path>", serve, {"document_root": DIST / "assets"}),
+    path("api/part1/memberships", memberships),
     path("api/<slug:slug>/part1/me", context),
     path("api/<slug:slug>/part1/<slug:code>/compare", comparison),
     path("api/<slug:slug>/part1/<slug:code>/scenarios", scenario_set),

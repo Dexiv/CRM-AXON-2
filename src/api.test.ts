@@ -1,5 +1,6 @@
 import {describe, it, expect, vi, afterEach} from 'vitest'
-import {api, ApiError, explain} from './api'
+import * as client from './api'
+import {api, ApiError, explain, abortPending, setOrganization} from './api'
 
 function reply(status: number, body: object) {
   return vi.fn(async () => new Response(JSON.stringify(body), {status, headers: {'content-type': 'application/json'}}))
@@ -24,6 +25,31 @@ describe('api errors', () => {
   })
 
   it('returns the payload on success', async () => {
+    vi.stubGlobal('fetch', reply(200, {ok: true}))
+    expect(await api<{ok: boolean}>('/api/x')).toEqual({ok: true})
+  })
+})
+
+describe('organization scope', () => {
+  it('points the API root at the chosen organization', () => {
+    setOrganization('steppe-hostel')
+    expect(client.root).toBe('/api/steppe-hostel')
+    setOrganization('nomad-lab')
+    expect(client.root).toBe('/api/nomad-lab')
+  })
+
+  it('cancels requests still in flight when the organization changes', async () => {
+    vi.stubGlobal('fetch', vi.fn((_url: string, init: RequestInit) => new Promise((_, reject) => {
+      init.signal!.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')))
+    })))
+    const pending = api('/api/slow').catch((e: Error) => e)
+    abortPending()
+    const error = await pending as Error
+    expect(error.name).toBe('AbortError')
+  })
+
+  it('lets new requests run after a cancellation', async () => {
+    abortPending()
     vi.stubGlobal('fetch', reply(200, {ok: true}))
     expect(await api<{ok: boolean}>('/api/x')).toEqual({ok: true})
   })
