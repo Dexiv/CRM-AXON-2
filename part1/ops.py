@@ -13,9 +13,10 @@ from pathlib import Path
 from tools import local
 
 SCOPED = ("profile", "profileversion", "customer", "conversation", "case", "message",
-          "caseevent", "offer", "operation", "audit", "outbox",
-          "channel", "channelthread", "channelinput", "channelsource", "channeldelivery")
-APPEND_ONLY = ("profileversion", "message", "caseevent", "offer", "audit")
+          "caseevent", "offer", "operation", "audit", "outbox", "dealtransition", "submission",
+          "knowledgeedition", "channel", "channelthread", "channelinput", "channelsource", "channeldelivery")
+# Migrations 0004 and 0011 protect the deal journal and the submission with axon_reject_history_change.
+APPEND_ONLY = ("profileversion", "message", "caseevent", "offer", "audit", "dealtransition", "submission")
 
 
 def role_problems(env):

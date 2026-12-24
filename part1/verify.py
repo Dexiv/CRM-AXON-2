@@ -36,7 +36,7 @@ def verify(url, pin, owner_sql):
             expect(page.get_by_text(text, exact=False).first).to_be_visible(timeout=5000)
 
         def login(username):
-            page.locator("select[name=username]").select_option(username)
+            page.locator("input[name=username]").fill(username)
             page.locator("input[type=password]").fill(pin)
             click("Войти")
 
@@ -557,7 +557,7 @@ def verify_experiment(url, pin):
         page = browser.new_context(viewport={"width": 1366, "height": 850}, locale="ru-RU").new_page()
         page.set_default_timeout(4500)
         page.goto(url)
-        page.locator("select[name=username]").select_option("demo")
+        page.locator("input[name=username]").fill("demo")
         page.locator("input[type=password]").fill(pin)
         page.get_by_role("button", name="Войти", exact=True).click()
         expect(page.locator("#direct-catalog")).to_be_visible(timeout=5000)

@@ -73,14 +73,17 @@ export function App(){
  <main><div role="status">{busy?'Выполняем запрос…':note}</div>{error&&<p className="error" role="alert">{error}</p>}
  <fieldset disabled={busy}>
  {!user?<form className="login panel" onSubmit={e=>{
-    e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget))
+    e.preventDefault();const form=new FormData(e.currentTarget)
+    const data={username:String(form.get('username')??'').trim(),password:String(form.get('password')??'')}
     run(async()=>{await api('/api/login',data);await identify()})
- }}><h1>Вход в AXON</h1><p>Выберите тестовую учётную запись. Пароль этого запуска показан в окне Start.cmd.</p>
- <label>Учётная запись<select name="username">
-  <option value="demo">demo · администратор Nomad Lab, сотрудник Steppe Hostel</option>
-  <option value="employee">employee · сотрудник Nomad Lab</option><option value="employee_b">employee_b · сотрудник Nomad Lab</option>
-  <option value="admin2">admin2 · администратор Steppe Hostel</option>
-  <option value="staff2a">staff2a · сотрудник Steppe Hostel</option><option value="staff2b">staff2b · сотрудник Steppe Hostel</option></select></label>
+ }}><h1>Вход в AXON</h1><p>Введите имя своей учётной записи и пароль. Пароль этого запуска показан в окне Start.cmd.</p>
+ <label>Учётная запись<input name="username" list="stand-accounts" autoComplete="username" required maxLength={150} spellCheck={false} aria-describedby="accounts-hint"/></label>
+ <datalist id="stand-accounts">
+  <option value="demo">администратор Nomad Lab, сотрудник Steppe Hostel</option>
+  <option value="employee">сотрудник Nomad Lab</option><option value="employee_b">сотрудник Nomad Lab</option>
+  <option value="admin2">администратор Steppe Hostel</option>
+  <option value="staff2a">сотрудник Steppe Hostel</option><option value="staff2b">сотрудник Steppe Hostel</option></datalist>
+ <small id="accounts-hint">Учётные записи стенда: demo, employee, employee_b, admin2, staff2a, staff2b. Чтобы сменить роль, выйдите и войдите под другой учётной записью.</small>
  <label>Пароль<input type="password" name="password" autoComplete="current-password" required/></label>
  <button className="primary">Войти</button><small>Отдельная база PostgreSQL удалится при остановке стенда. Используйте только вымышленные данные.</small></form>:
  <><nav>{tabs.map(([id,name])=><button key={id} aria-pressed={tab===id} onClick={()=>go(id)}>{name}</button>)}
