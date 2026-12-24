@@ -75,6 +75,7 @@ export function CheckResults({result, g, onRule}: {result: Comparison, g: Graph,
   return <>
     <p>Действует v{result.active} → черновик № {result.revision} · набор сценариев {result.version ? 'версия ' + result.version : 'стандартный'}.</p>
     {result.failures.length > 0 && <p className="bad" role="alert">Нарушены обязательные сценарии: {result.failures.join(', ')}.</p>}
+    <small>Совпадение на этих сценариях не доказывает, что процессы ведут себя одинаково во всех состояниях заявки.</small>
     {result.warnings.length > 0 && <p role="note">Изменилось поведение: {result.warnings.join(', ')}. При публикации понадобится обоснование.</p>}
     {result.results.map((item: Result) => <section className="check" key={item.name}>
       <div className="spread"><strong>{item.name}{item.required ? ' · обязательный' : ''}</strong>
@@ -82,6 +83,12 @@ export function CheckResults({result, g, onRule}: {result: Comparison, g: Graph,
       <small>{EXPECT[item.expect]}</small>
       <small>Сейчас · <Route trace={item.before} g={result.previous}/></small>
       <small>Черновик · <Route trace={item.after} g={g}/></small>
+      {item.after?.enabled && item.after.structural === false && <small className="bad">В черновике нет ни одного пути
+        к завершению: даже без учёта ролей и условий из начального этапа не дойти до завершающего.</small>}
+      {item.links && (item.links.added.length > 0 || item.links.removed.length > 0) && <small>
+        {item.links.added.length > 0 && 'Открылись: ' + item.links.added.map(([a, b]) => title(g, a) + ' → ' + title(g, b)).join(', ') + '. '}
+        {item.links.removed.length > 0 && 'Закрылись: ' + item.links.removed.map(([a, b]) => title(result.previous ?? g, a) + ' → ' + title(result.previous ?? g, b)).join(', ') + '.'}
+      </small>}
       {!item.ok && item.after?.stops.map(b => <button type="button" key={b.from + b.to} className="rule" onClick={() => onRule(b.from, b.to, b.reason)}>
         {title(g, b.from)} → {title(g, b.to)} · {explain[b.reason]} Изменить</button>)}
     </section>)}

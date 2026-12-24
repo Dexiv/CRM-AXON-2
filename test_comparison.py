@@ -96,5 +96,70 @@ class TestComparison(unittest.TestCase):
         self.assertEqual(BASE,original)
 
 
+def edge(src, dst, roles=("employee", "admin"), **extra):
+    return {"from": src, "to": dst, "roles": list(roles), "fields": [], "evidence": "submitted" if dst.startswith("done") else "none",
+            "reason_required": dst == "lost", **extra}
+
+
+def graph(stages, edges, initial="new"):
+    kinds = {"done": "completed", "done2": "completed", "lost": "lost"}
+    return {"initial": initial, "stages": [dict(id=s, title=s, kind=kinds.get(s, "open")) for s in stages], "transitions": edges}
+
+
+class ExtraRegression(unittest.TestCase):
+    """The additional cases required by the specification, block B03."""
+
+    def test_added_intermediate_stage_reroutes_through_it(self):
+        g = deepcopy(BASE)
+        g["stages"].insert(2, {"id": "check", "title": "Проверка", "kind": "open"})
+        g["transitions"] = [e for e in g["transitions"] if not (e["from"] == "work" and e["to"] == "done")]
+        g["transitions"] += [edge("work", "check"), edge("check", "done"), edge("check", "lost")]
+        result = compare(BASE, g, "employee", STATE)
+        self.assertEqual(result["status"], "rerouted")
+        self.assertEqual(result["after"]["path"], ["new", "work", "check", "done"])
+
+    def test_a_cycle_terminates_and_only_changes_available_links(self):
+        g = deepcopy(BASE)
+        g["transitions"].append(edge("wait", "new"))
+        result = compare(BASE, g, "employee", STATE)
+        self.assertEqual(result["status"], "access_changed")
+        self.assertEqual(result["links"], {"added": [["wait", "new"]], "removed": []})
+
+    def test_alternative_completion_is_found_when_the_main_one_closes(self):
+        g = deepcopy(BASE)
+        g["stages"].append({"id": "done2", "title": "Выполнено иначе", "kind": "completed"})
+        g["transitions"] = [e if e["to"] != "done" or e["from"] == "lost" else {**e, "roles": ["admin"]} for e in g["transitions"]]
+        g["transitions"].append(edge("wait", "done2"))
+        result = compare(BASE, g, "employee", STATE)
+        self.assertEqual(result["after"]["path"], ["new", "work", "wait", "done2"])
+
+    def test_a_process_with_only_a_loss_has_no_structural_completion(self):
+        g = graph(["new", "lost"], [edge("new", "lost")])
+        result = trace(g, "admin", STATE)
+        self.assertIsNone(result["path"])
+        self.assertFalse(result["structural"])
+        self.assertTrue(trace(BASE, "admin", STATE)["structural"])
+
+    def test_extra_employee_access_is_reported_as_gained(self):
+        closed = deepcopy(BASE)
+        for e in closed["transitions"]:
+            if e["to"] == "done":
+                e["roles"] = ["admin"]
+        result = compare(closed, BASE, "employee", STATE)
+        self.assertEqual(result["status"], "gained")
+        self.assertIn(["work", "done"], result["links"]["added"])
+
+    def test_equal_routes_are_chosen_deterministically(self):
+        g = graph(["new", "b", "a", "done", "lost"],
+                  [edge("new", "b"), edge("new", "a"), edge("a", "done"), edge("b", "done"), edge("new", "lost")])
+        self.assertEqual(trace(g, "employee", STATE)["path"], ["new", "a", "done"])
+        self.assertEqual(trace(g, "employee", STATE), trace(g, "employee", STATE))
+
+    def test_links_report_closed_transitions(self):
+        g = deepcopy(BASE)
+        g["transitions"][3]["roles"] = ["admin"]
+        self.assertEqual(compare(BASE, g, "employee", STATE)["links"]["removed"], [["work", "done"]])
+
+
 if __name__=='__main__':
     unittest.main()

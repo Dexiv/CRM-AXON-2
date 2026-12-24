@@ -30,7 +30,7 @@ def snapshot(data, profile, valid):
 def trace(graph, role, state):
     """Validated graph. Never cross a loss or use an administrative reopening."""
     if graph is None:
-        return {"path": None, "stops": [], "steps": [], "enabled": False}
+        return {"path": None, "stops": [], "steps": [], "enabled": False, "structural": False}
     kinds = {s["id"]: s["kind"] for s in graph["stages"]}
     outgoing = {s: [] for s in kinds}
     parents = {s: [] for s in kinds}
@@ -73,7 +73,8 @@ def trace(graph, role, state):
                     shortest = path + [dst]
             else:
                 queue.append(path + [dst])
-    return {"path": shortest, "enabled": True, "steps": steps,
+    # structural: some completion is reachable from the start when roles and facts are ignored.
+    return {"path": shortest, "enabled": True, "steps": steps, "structural": start in possible,
             "stops": [] if shortest else [x for x in stops if x["to"] not in reached]}
 
 
@@ -94,4 +95,6 @@ def compare(active, draft, role, state):
         status = "access_changed"
     else:
         status = "same"
-    return {"status": status, "before": old, "after": new}
+    before, after = {tuple(s) for s in old["steps"]}, {tuple(s) for s in new["steps"]}
+    links = {"added": [list(s) for s in sorted(after - before)], "removed": [list(s) for s in sorted(before - after)]}
+    return {"status": status, "before": old, "after": new, "links": links}

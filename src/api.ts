@@ -16,11 +16,11 @@ export type Deal = {stage:string,title:string,revision:number,case_revision:numb
 export type Chat = {id:string,owner:string,mode:string,revision:number,fields:Record<string,unknown>,messages:{seq:number,body:string,author:string}[],closed_at?:string}
 export type Guest = {id:string,case_id:string,token:string,version:number}
 export type Offer = {id:string,total:string,currency:string,expires_at:string}
-export type Trace = {path:string[]|null,enabled:boolean,stops:{from:string,to:string,reason:string}[]}
+export type Trace = {path:string[]|null,enabled:boolean,structural?:boolean,stops:{from:string,to:string,reason:string}[]}
 export type Expect = 'success'|'blocked'
 export type Scenario = {name:string,role:Role,facts:Record<string,string|number|boolean>,submitted:boolean,pending:boolean,unresolved:boolean,disputed:string[],expect:Expect,required:boolean}
 export type ScenarioSet = {version:number,confirmed:boolean,scenarios:Scenario[]}
-export type Result = {name:string,required:boolean,expect:Expect,ok:boolean,status:string,before?:Trace,after?:Trace}
+export type Result = {name:string,required:boolean,expect:Expect,ok:boolean,status:string,before?:Trace,after?:Trace,links?:{added:string[][],removed:string[][]}}
 export type Comparison = {active:number,revision:number,version:number,confirmed:boolean,previous:Graph|null,results:Result[],failures:string[],warnings:string[]}
 
 export const explain:Record<string,string> = {

@@ -116,6 +116,11 @@ def verify(url, pin):
             click("Сохранить и проверить маршруты")
             has("Путь потерян")
             has("Нарушены обязательные сценарии: Сотрудник · подтверждено")
+            has("не доказывает")
+            has("Закрылись: Ожидание → Обработаны")
+            mine = page.request.get(api_url+"profiles/hotel").json()
+            outdated = post("part1/hotel/compare", {"revision": mine["revision"] - 1, "active": mine["active"], "version": 1})
+            assert outdated.status == 409 and outdated.json()["error"] == "stale_draft", outdated.text()
             for expected_block in (2, 3, 4):
                 assert page.locator("section.check").nth(expected_block).get_by_role("button").count() == 0
             assert page.get_by_role("button", name="К публикации").is_disabled()
