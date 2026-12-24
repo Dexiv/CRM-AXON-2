@@ -9,7 +9,7 @@ import time
 
 PY = [sys.executable, "-B"]
 STEPS = [
-    ("Модульные тесты сервера", PY + ["-m", "unittest", "test_funnel", "test_comparison", "test_scenarios", "test_experiment", "test_queue", "test_exchange", "test_general", "test_case_form"]),
+    ("Модульные тесты сервера", PY + ["-m", "unittest", "test_funnel", "test_comparison", "test_scenarios", "test_experiment", "test_queue", "test_exchange", "test_general", "test_case_form", "test_service"]),
     ("Модульные тесты интерфейса", ["npx.cmd" if os.name == "nt" else "npx", "vitest", "run"]),
     ("Типы и сборка интерфейса", ["npm.cmd" if os.name == "nt" else "npm", "run", "build"]),
     ("Сквозной сценарий в браузере", PY + ["stand.py", "--verify"]),

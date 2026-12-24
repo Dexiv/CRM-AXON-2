@@ -45,19 +45,18 @@ def next_step(*, mode, assignee, me, role, closed, review, kind):
     return "У другого сотрудника"
 
 
-def page(request, tenant):
-    from axon import views, workflow
+FILTERS = ("profile", "version", "closed", "mode", "deal_stage", "overdue", "q", "cursor", "limit")
+
+
+def filtered(query, tenant, actor):
+    """The queue's rows for these filters and this actor. Summary and CSV export count the same rows."""
+    from django.utils import timezone
+    from axon import views
     from axon.deals import with_deal_stage
-    from axon.models import ProfileVersion
-    actor = views.member(request, tenant)
-    query = request.GET
-    for name in ("profile", "version", "closed", "mode", "deal_stage", "q", "cursor", "limit"):
+    from service import due_map, overdue_q, with_service
+    for name in FILTERS:
         require(len(query.getlist(name)) <= 1, name)
-    from axon.models import Case
-    # The number of cases in the conversation, never their content (spec C02).
-    siblings = (Case.objects.filter(tenant_id=OuterRef("tenant_id"), conversation_id=OuterRef("conversation_id"))
-                .values("conversation_id").annotate(n=Count("id")).values("n"))
-    rows = with_deal_stage(views.accessible(tenant, actor, queue=True)).annotate(cases_in_chat=Subquery(siblings)).select_related(
+    rows = with_service(with_deal_stage(views.accessible(tenant, actor, queue=True))).select_related(
         "conversation__customer", "conversation__channel_thread", "conversation__version__profile"
     ).defer("conversation__version__config", "conversation__version__profile__draft")
     code = query.get("profile")
@@ -75,48 +74,83 @@ def page(request, tenant):
     if mode := query.get("mode"):
         require(mode in ("auto", "waiting", "human"), "mode")
         rows = rows.filter(conversation__mode=mode)
+    # The deal stage, the due date and the contact belong to the case: an employee filters only own cases.
     if stage := query.get("deal_stage"):
         string(stage, ID, "deal_stage")
-        if actor.role != "admin":
-            rows = rows.filter(assignee=actor)
-        rows = rows.filter(deal_stage=stage)
+        rows = own(rows, actor).filter(deal_stage=stage)
+    if overdue := query.get("overdue"):
+        require(overdue == "1", "overdue")
+        rows = own(rows, actor).filter(overdue_q(due_map(tenant), timezone.now()))
     if search := query.get("q"):
         # The same contact policy as axon.views.cases: a shared contact only through visible customers.
         from axon.customers import search_cases
         require(len(search) <= 100 and "\x00" not in search, "q")
-        if actor.role != "admin":
-            rows = rows.filter(assignee=actor)
-        rows = search_cases(tenant, actor, rows, search)
+        rows = search_cases(tenant, actor, own(rows, actor), search)
+    return rows
+
+
+def own(rows, actor):
+    return rows if actor.role == "admin" else rows.filter(assignee=actor)
+
+
+def slice_page(rows, query, largest):
+    """Keyset page on (updated_at, id): rows created during a traversal do not shift it."""
     limit = int(query.get("limit", 50))
-    require(1 <= limit <= 100, "limit")
+    require(1 <= limit <= largest, "limit")
     if "cursor" in query:
         when, key = decode_cursor(query["cursor"])
         rows = rows.filter(Q(updated_at__lt=when) | Q(updated_at=when, id__gt=key))
     found = list(rows.order_by("-updated_at", "id")[:limit + 1])
     more, found = len(found) > limit, found[:limit]
+    return found, encode_cursor(found[-1].updated_at, found[-1].id) if more else None
+
+
+def present(found, tenant, actor):
+    """Queue rows: labels from each conversation's version; case content only for own cases."""
+    from django.utils import timezone
+    from axon import workflow
+    from axon.models import ProfileVersion
+    from service import due_map, is_overdue
     graphs = {v["id"]: (v["config"].get("pipeline") or {}) for v in ProfileVersion.objects.filter(
         tenant=tenant, id__in={r.conversation.version_id for r in found}).values("id", "config")}
+    now, dues = timezone.now(), due_map(tenant) if found else {}
 
     def row(r):
         graph = graphs.get(r.conversation.version_id, {})
         stages = {s["id"]: s for s in graph.get("stages", [])}
-        own = actor.role == "admin" or r.assignee_id == actor.pk
-        stage = stages.get(r.deal_stage) if own else None
+        mine = actor.role == "admin" or r.assignee_id == actor.pk
+        stage = stages.get(r.deal_stage) if mine else None
         closed_at = workflow.closed_at(r.conversation)
+        due = dues.get(str(r.id))
         return {
             "id": r.id, "case_number": r.number, "chat_id": r.conversation_id,
             "profile": r.conversation.version.profile.code, "version": r.conversation.version.number,
             "mode": r.conversation.mode, "assignee": r.assignee_id, "closed_at": closed_at,
-            "customer": r.conversation.customer.name if own else None,
-            "deal_stage": r.deal_stage if own else None, "deal_review": r.deal_review if own else None,
-            "stage_title": stage["title"] if stage else None, "updated_at": r.updated_at, "cases_in_chat": r.cases_in_chat,
+            "customer": r.conversation.customer.name if mine else None,
+            "deal_stage": r.deal_stage if mine else None, "deal_review": r.deal_review if mine else None,
+            "stage_title": stage["title"] if stage else None, "updated_at": r.updated_at,
+            "cases_in_chat": getattr(r, "cases_in_chat", None),
+            "due_at": due if mine else None,
+            "overdue": is_overdue(due, now, closed=closed_at is not None, kind=r.deal_kind) if mine else None,
             "next": next_step(mode=r.conversation.mode, assignee=r.assignee_id, me=actor.pk, role=actor.role,
-                              closed=closed_at is not None, review=bool(r.deal_review) and own,
+                              closed=closed_at is not None, review=bool(r.deal_review) and mine,
                               kind=stage["kind"] if stage else "open"),
         }
+    return [row(r) for r in found]
 
-    result = {"cases": [row(r) for r in found],
-              "next": encode_cursor(found[-1].updated_at, found[-1].id) if more else None}
+
+def page(request, tenant):
+    from axon import views
+    from axon.models import Case, ProfileVersion
+    actor = views.member(request, tenant)
+    query = request.GET
+    # The number of cases in the conversation, never their content (spec C02).
+    siblings = (Case.objects.filter(tenant_id=OuterRef("tenant_id"), conversation_id=OuterRef("conversation_id"))
+                .values("conversation_id").annotate(n=Count("id")).values("n"))
+    rows = filtered(query, tenant, actor).annotate(cases_in_chat=Subquery(siblings))
+    found, after = slice_page(rows, query, 100)
+    result = {"cases": present(found, tenant, actor), "next": after}
+    code = query.get("profile")
     if code and "version" in query:
         version = ProfileVersion.objects.filter(tenant=tenant, profile__code=code, number=int(query["version"])).values("config").first()
         result["stages"] = (version["config"].get("pipeline") or {}).get("stages", []) if version else []

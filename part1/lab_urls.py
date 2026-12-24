@@ -23,6 +23,7 @@ from exchange import apply_import, export_snapshot, parse_import
 from funnel import check_boundary, contract_fields, diagnose, public_fields
 from general import profile_entries
 from case_form import case_form
+import service
 
 DIST = Path(__file__).parent / "dist"
 
@@ -225,6 +226,18 @@ def chat_form(request, data, tenant, chat_id):
     return case_form(request, tenant, chat_id)
 
 
+@views.endpoint("GET", "POST")
+def case_service(request, data, tenant, case_id):
+    """E03: due date and team notes of a case: see service."""
+    return service.case_service(request, data, tenant, case_id)
+
+
+@views.endpoint("GET")
+def notifications(request, data, tenant):
+    """E03: «Назначено мне», «Мои просроченные», conversations handed to me."""
+    return service.notifications(request, tenant)
+
+
 @never_cache
 def index(request):
     return FileResponse((DIST / "index.html").open("rb"), content_type="text/html")
@@ -240,6 +253,8 @@ urlpatterns = [
     path("api/<slug:slug>/part1/<slug:code>/versions", versions),
     path("api/<slug:slug>/part1/queue", queue),
     path("api/<slug:slug>/part1/chats/<uuid:chat_id>/form", chat_form),
+    path("api/<slug:slug>/part1/cases/<uuid:case_id>/service", case_service),
+    path("api/<slug:slug>/part1/notifications", notifications),
     path("api/<slug:slug>/part1/<slug:code>/export", export_profile),
     path("api/<slug:slug>/part1/<slug:code>/import", import_profile),
     path("api/csrf", views.csrf),

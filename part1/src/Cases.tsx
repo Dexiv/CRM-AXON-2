@@ -7,8 +7,11 @@ import {CustomerCard} from './CustomerCard'
 import {CaseLog, CaseSummary} from './CaseDetails'
 import type {Form} from './caseCard'
 import type {Props} from './shared'
+import {CaseService} from './CaseService'
+import {Notifications} from './Notifications'
+import {dueLabel} from './serviceRecords'
 
-type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number}
+type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number, due_at?: string | null, overdue?: boolean | null}
 type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
 type Selected = {row: QueueRow, chat: Chat, deal: Deal, form?: Form}
 
@@ -29,6 +32,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   const [search, setSearch] = useState('')
   const [customer, showCustomer] = useState<string>()
   const [loaded, setLoaded] = useState(false)
+  const [overdue, setOverdue] = useState(false)
+  const [stamp, touch] = useState(0)
   const last = useRef<{body: string, id: string} | null>(null)
 
   function query(after?: string) {
@@ -36,6 +41,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     if (version) p.set('version', version)
     if (mode) p.set('mode', mode)
     if (search) p.set('q', search)
+    if (overdue) p.set('overdue', '1')
     if (after) p.set('cursor', after)
     return root + '/part1/queue?' + p
   }
@@ -44,14 +50,14 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   }
   async function load() {
     const page = await api<Page>(query())
-    setRows(page.cases); setCursor(page.next); setStages(page.stages ?? []); remember(page.cases); setLoaded(true)
+    setRows(page.cases); setCursor(page.next); setStages(page.stages ?? []); remember(page.cases); setLoaded(true); touch(t => t + 1)
   }
   async function more() {
     if (!cursor) return
     const page = await api<Page>(query(cursor))
     setRows(r => [...r, ...page.cases]); setCursor(page.next); remember(page.cases)
   }
-  useEffect(() => { fetch(load) }, [code, version, mode, closed, search])
+  useEffect(() => { fetch(load) }, [code, version, mode, closed, search, overdue])
   useEffect(() => { if (!version) setView('list') }, [version])
 
   async function read(row: QueueRow): Promise<Deal> {
@@ -110,7 +116,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     <div><b>{r.customer || 'Свободный диалог'}</b><small>{r.id.slice(0, 8)} · v{r.version} · {modeName[r.mode]}</small>
       <small>{r.stage_title ?? ''}{r.deal_review ? ' · Нужен пересмотр' : ''}</small>
       <small className="next">Дальше: {r.next}</small>
-      {r.cases_in_chat > 1 && <small>Заявок в разговоре: {r.cases_in_chat}</small>}</div>
+      {r.cases_in_chat > 1 && <small>Заявок в разговоре: {r.cases_in_chat}</small>}
+      {r.due_at && <small className={r.overdue ? 'overdue' : undefined}>{dueLabel(r.due_at, !!r.overdue)}</small>}</div>
     {r.mode === 'waiting' && user.role === 'employee' && !r.assignee ? take(r)
       : view === 'board' ? <button onClick={() => openToMove(r)}>Открыть и перевести</button>
       : <button aria-pressed={selected?.row.id === r.id} onClick={() => run(async () => { why(''); text(''); await read(r) })}>Открыть</button>}
@@ -131,6 +138,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
       <label>Закрытые<select value={closed} onChange={e => setClosed(e.target.value)}>
         <option value="all">Все</option><option value="0">Открытые</option><option value="1">Закрытые</option></select></label>
     </div>
+    <Notifications fetch={fetch} stamp={String(stamp)} overdueOnly={overdue} toggleOverdue={() => setOverdue(o => !o)}/>
     <p>Подпись этапа берётся из версии разговора. Взятие диалога назначает вам все его заявки, этап каждой меняется отдельно.</p>
     {view === 'board' ? <div className="board">{stages.map(s =>
       <section key={s.id} className="panel column" aria-label={'Колонка ' + s.title}
@@ -144,7 +152,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         <form className="row" onSubmit={e => { e.preventDefault(); setSearch(draft.trim()) }}>
           <input aria-label="Поиск по клиентам и контактам" placeholder="Имя клиента или контакт" maxLength={100} value={draft} onChange={e => type(e.target.value)}/>
           <button>Найти</button>{search && <button type="button" onClick={() => { type(''); setSearch('') }}>Сбросить</button>}</form>
-        {loaded && !data.length && <p>{search ? 'Совпадений нет. Сбросьте поиск.' : 'Пока нет доступных обращений. Для создания пройдите путь гостя под администратором.'}</p>}
+        {loaded && !data.length && <p>{search ? 'Совпадений нет. Сбросьте поиск.' : overdue ? 'Просроченных заявок нет.' : 'Пока нет доступных обращений. Для создания пройдите путь гостя под администратором.'}</p>}
         {data.map(card)}
         {cursor && <button onClick={() => run(more)}>Показать ещё</button>}
       </section>}
@@ -181,6 +189,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
             {intent.reason_required && <label>Причина<textarea required maxLength={500} value={reason} onChange={e => why(e.target.value)}/></label>}
             <button className="primary" disabled={intent.reason_required && !reason.trim()}>Подтвердить переход</button></form>}
           <details><summary>История переходов · {selected.deal.history.length}</summary>{selected.deal.history.map(h => <p key={h.revision}>{stages.find(x => x.id === h.source)?.title ?? stageNames[h.source] ?? h.source} → {stages.find(x => x.id === h.target)?.title ?? stageNames[h.target] ?? h.target} {h.reason}</p>)}</details></>}
+        <CaseService caseId={selected.row.id} run={run} fetch={fetch} note={note} changed={load}/>
         <CaseLog chat={selected.chat} form={selected.form}/>
         {selected.chat.mode === 'human' && selected.chat.owner === user.member && !selected.chat.closed_at && <form className="row" onSubmit={e => { e.preventDefault(); run(() => command(selected.row, {action: 'reply', text: reply.trim()})) }}>
           <input aria-label="Ответ гостю" placeholder="Ответ гостю" required value={reply} onChange={e => text(e.target.value)}/><button disabled={!reply.trim()}>Ответить</button></form>}

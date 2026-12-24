@@ -42,6 +42,7 @@ export const explain:Record<string,string> = {
  missing_credentials:'Канал нельзя включить: на сервере не заданы секреты проверки подписи.',verify_token:'Канал нельзя включить: не задан отдельный токен подтверждения адреса.',telegram_secret:'Секрет Telegram должен состоять из 16–256 латинских букв, цифр, _ или -.',account_unavailable:'Этот аккаунт уже подключён.',queue_changed:'Пока вы смотрели, у гостя появились новые сообщения. Обновите очередь.',stale_history:'Переписка изменилась. Обновите очередь.',input_not_awaiting_review:'Сообщение уже разобрано.',already_transferred:'Диалог уже передан сотруднику.',delivery_unresolved:'Результат отправки гостю не подтверждён. Сначала сверьте доставку.',channel_unavailable:'Канал выключен или разговор закрыт.',input_pending:'У гостя есть неразобранные сообщения. Сначала разберите их.',stale_cases:'Число заявок разговора изменилось. Обновите очередь.',case_limit:'В разговоре уже максимальное число заявок.',
  delivery_not_stale:'Отправка ещё идёт меньше двух минут: её нельзя считать зависшей.',delivery_not_unknown:'Доставка уже сверена или не требует сверки. Обновите список.',delivery_in_progress:'В этом разговоре идёт другая отправка. Дождитесь её завершения.',receipt_conflict:'Этот номер квитанции уже привязан к другой доставке.',
  already_submitted:'Заявка уже отправлена.',not_ready:'Заполните все обязательные поля перед отправкой.',handoff_required:'На этом шаге нужен сотрудник: позовите его.',transition_not_allowed:'Из текущего этапа такого перехода нет.',
+ target_unavailable:'Этот сотрудник отключён или не состоит в организации: передать ему диалог нельзя.',same_owner:'Диалог уже у этого сотрудника.',stale_due:'Срок уже изменили в другой вкладке. Карточка обновлена — проверьте срок.',thread_closed:'Разговор закрыт.',projection_mismatch:'Заявки разговора назначены разным сотрудникам. Обновите очередь.',
  invalid_profile:'Проверьте правила процесса.',funnel_hidden:'Изменения затрагивают не только процесс.',invalid_input:'Проверьте введённые данные.',
 }
 /** A refused request: the server's error code, its Russian explanation and optional detail. */
@@ -81,3 +82,8 @@ export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
 
 export type VersionInfo = {number:number,digest:string,created_at:string,author:string|null,note:string|null,rollback_from:number|null,composition:{pipeline:Graph|null,catalog:Catalog,fields:FieldSpec[]}}
 export type Versions = {active:number|null,versions:VersionInfo[]}
+
+/** E03: service records of a case. Notes are for the team only. */
+export type Note = {id:string,author:string|null,created_at:string,text:string}
+export type CaseService = {case_id:string,due:string|null,due_version:number,due_by:string|null,overdue:boolean,notes:Note[]}
+export type Notifications = {assigned:number,overdue:number,handed:{chat_id:string,cases:number,by:string|null,created_at:string}[]}

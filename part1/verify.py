@@ -7,6 +7,7 @@ from uuid import uuid4
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 from verify_flows import Stand, run_all
+from verify_p2 import run_p2
 
 
 def verify(url, pin, owner_sql):
@@ -537,6 +538,9 @@ def verify(url, pin, owner_sql):
             # C01 v2, C02-C04 card and takeover, D06 deliveries: see verify_flows.
             run_all(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click, has=has,
                           login=login, owner_sql=owner_sql, channel_id=channel["id"]))
+            # E03, E05, E06 and the login field: see verify_p2.
+            run_p2(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click, has=has,
+                         login=login, owner_sql=owner_sql, channel_id=channel["id"]))
             assert not errors, errors
             print("PASS: Django, CSRF, PostgreSQL, guest categories from profile + no-offer, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals, customer card with case/shared contact, server search, no contact in export, search/URL closed to another employee and tenant, channel connect with secrets check, collect window 0-5, review queue route / new case / handoff without spending the input, two-case routing with a queued follow-up and a queue change refused then retried, stale history, channels closed to employee and other tenant")
         except Exception:
