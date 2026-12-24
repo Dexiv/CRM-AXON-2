@@ -12,7 +12,7 @@ from django.views.static import serve
 from architecture.profiles.validator import keys, require
 from axon import customers, deals, studio, views
 from axon.core import pipeline
-from axon.channels import http as channel_http, review, routing
+from axon.channels import deliveries, http as channel_http, review, routing
 from axon.models import Audit, Membership, Profile, ProfileVersion
 from django.core.exceptions import PermissionDenied
 from comparison import snapshot
@@ -257,6 +257,12 @@ urlpatterns = [
     path("api/<slug:slug>/channels/<uuid:channel_id>/inbox/<uuid:input_id>/handoff", review.handoff),
     path("api/<slug:slug>/channels/<uuid:channel_id>/threads/<uuid:thread_id>/cases", routing.open_case),
     path("api/<slug:slug>/channels/<uuid:channel_id>/inbox/<uuid:input_id>/route", routing.route),
+    # D06: delivery reconciliation, the same handlers as axon.urls.
+    path("api/<slug:slug>/channels/<uuid:channel_id>/deliveries", deliveries.deliveries),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/deliveries/<uuid:delivery_id>/mark-unknown",
+         deliveries.mark_unknown),
+    path("api/<slug:slug>/channels/<uuid:channel_id>/deliveries/<uuid:delivery_id>/reconcile",
+         deliveries.reconcile),
     # The callback address shown to the administrator is reversed from this name, as in axon.urls.
     path("hooks/<slug:slug>/<uuid:channel_id>", channel_http.hook, name="channel_hook"),
 ]

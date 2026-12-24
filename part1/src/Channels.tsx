@@ -3,6 +3,7 @@ import {api, ApiError, root} from './api'
 import {callbackUrl, reviewChoices, windowSeconds, enableRefusal, chatCases, uniqueChats} from './channelRules'
 import type {ChannelInfo, Review, ReviewGroup, CaseRef} from './channelRules'
 import {modeName} from './shared'
+import {DeliveryPanel} from './DeliveryPanel'
 import type {Props} from './shared'
 
 type Decision = {group: ReviewGroup, action: 'route' | 'open' | 'handoff', target?: CaseRef}
@@ -155,5 +156,6 @@ export function Channels({code, run, fetch = run, note}: Props & {note: (s: stri
         <label>Причина решения<textarea required maxLength={500} value={reason} onChange={e => setReason(e.target.value)}/></label>
         <div className="row"><button className="primary" disabled={!reason.trim()}>Подтвердить решение</button>
           <button type="button" onClick={() => decide(undefined)}>Отмена</button></div></form>}
-    </section>}</>
+    </section>}
+    {selected && <DeliveryPanel key={selected} channel={selected} provider={channels.find(c => c.id === selected)?.provider ?? ''} run={run} fetch={fetch} note={note} changed={() => loadReview()}/>}</>
 }
