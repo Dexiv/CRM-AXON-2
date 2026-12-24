@@ -12,7 +12,7 @@ from django.views.static import serve
 from architecture.profiles.validator import keys, require
 from axon import deals, studio, views
 from axon.core import pipeline
-from axon.models import Audit, Membership, Profile
+from axon.models import Audit, Membership, Profile, ProfileVersion
 from django.core.exceptions import PermissionDenied
 from comparison import snapshot
 from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
@@ -30,15 +30,18 @@ def compatibility(config):
     return check
 
 
-def guard_publication(obj, tenant, note):
-    """Server-side re-check of the saved scenario set, inside the publishing transaction."""
-    if obj.draft == obj.active.config:
+def guard_publication(obj, tenant, note, candidate):
+    """Server-side re-check of the saved scenario set, inside the publishing transaction.
+
+    Publication and rollback share it: both put a new configuration in front of clients.
+    """
+    if candidate == obj.active.config:
         raise studio.Conflict("unchanged")
     state = latest(tenant, obj.code)
     if not state["confirmed"]:
         raise studio.Conflict("scenarios_unconfirmed")
-    outcome = evaluate(obj.active.config.get("pipeline"), obj.draft["pipeline"], state["scenarios"],
-                       compatible=compatibility(obj.draft))
+    outcome = evaluate(obj.active.config.get("pipeline"), candidate["pipeline"], state["scenarios"],
+                       compatible=compatibility(candidate))
     if outcome["failures"]:
         raise studio.Conflict("required_route")
     if outcome["warnings"] and not note:
@@ -54,16 +57,24 @@ def profile_editor(request, data, tenant, code):
     try:
         published = None
         if request.method == "POST":
-            require(data.get("action") in ("save", "publish", "check"), "action")
+            require(data.get("action") in ("save", "publish", "check", "rollback"), "action")
             obj = Profile.objects.select_for_update().get(tenant=tenant, code=code)
             if type(data.get("revision")) is not int or data["revision"] != obj.draft_revision:
                 raise studio.Conflict("stale_draft")
-            if data["action"] == "publish":
-                require(data.keys() <= {"action", "revision", "note"}, "body")
+            if data["action"] in ("publish", "rollback"):
+                rollback = data["action"] == "rollback"
+                require(data.keys() <= {"action", "revision", "note"} | ({"number"} if rollback else set()), "body")
                 note = data.get("note")
                 require(note is None or (type(note) is str and 0 < len(note.strip()) <= 500), "note")
-                published = (note.strip() if note else None, *guard_publication(obj, tenant, note))
-                data = {"action": "publish", "revision": data["revision"]}
+                if rollback:
+                    require(type(data.get("number")) is int and obj.active_id, "number")
+                    old = ProfileVersion.objects.get(tenant=tenant, profile=obj, number=data["number"])
+                    candidate = studio.script_on_terms(old, obj.active)
+                else:
+                    candidate = obj.draft
+                published = (note.strip() if note else None, *guard_publication(obj, tenant, note, candidate),
+                             data.get("number"))
+                data = {key: data[key] for key in ("action", "revision", "number") if key in data}
             else:
                 keys(data, {"action", "revision", "config"}, "body")
                 if data["action"] == "check":
@@ -76,9 +87,9 @@ def profile_editor(request, data, tenant, code):
         result = views.edit(request, data, tenant, actor, code)
         obj = Profile.objects.select_related("active").get(tenant=tenant, code=code)
         if published:
-            note, state, outcome = published
+            note, state, outcome, source = published
             Audit.objects.create(tenant=tenant, actor=actor, topic=NOTE, payload={
-                "code": code, "version": obj.active.number, "note": note,
+                "code": code, "version": obj.active.number, "note": note, "rollback_from": source,
                 "warnings": outcome["warnings"], "scenarios_version": state["version"]})
         return {**result, "public_fields": public_fields(obj.draft["profile"]),
                 "contract": contract_fields(obj.draft["profile"]),
@@ -133,6 +144,24 @@ def comparison(request, data, tenant, code):
             "confirmed": state["confirmed"], "previous": base.get("pipeline"), **outcome}
 
 
+@views.endpoint("GET")
+def versions(request, data, tenant, code):
+    """Version log with a safe composition: workflow, catalog and fields, not the assistant or policy."""
+    views.member(request, tenant, admin=True)
+    require(code in ("hotel", "sport"), "code")
+    profile = Profile.objects.get(tenant=tenant, code=code)
+    notes = {p["version"]: p for p in Audit.objects.filter(tenant=tenant, topic=NOTE, payload__code=code)
+             .values_list("payload", flat=True)}
+    rows = (ProfileVersion.objects.filter(tenant=tenant, profile=profile)
+            .select_related("published_by__user").order_by("-number"))
+    return {"active": profile.active.number if profile.active_id else None, "versions": [{
+        "number": v.number, "digest": v.digest, "created_at": v.created_at.isoformat(),
+        "author": v.published_by.user.username if v.published_by_id else None,
+        "note": notes.get(v.number, {}).get("note"), "rollback_from": notes.get(v.number, {}).get("rollback_from"),
+        "composition": {"pipeline": v.config.get("pipeline"), "catalog": v.config.get("catalog"),
+                        "fields": v.config["profile"]["fields"]}} for v in rows]}
+
+
 @views.endpoint("GET", "POST")
 def scenario_set(request, data, tenant, code):
     actor = views.member(request, tenant, admin=True)
@@ -158,6 +187,7 @@ urlpatterns = [
     path("api/<slug:slug>/part1/me", context),
     path("api/<slug:slug>/part1/<slug:code>/compare", comparison),
     path("api/<slug:slug>/part1/<slug:code>/scenarios", scenario_set),
+    path("api/<slug:slug>/part1/<slug:code>/versions", versions),
     path("api/csrf", views.csrf),
     path("api/login", views.login),
     path("api/logout", views.logout),

@@ -57,7 +57,7 @@ export function App(){
  return <><header><b className="brand">AXON</b><span>Часть 1 · Учебный стенд</span>
  {user&&<>{orgs.length>1?<select className="right" aria-label="Организация" value={org} onChange={e=>switchOrganization(e.target.value)}>
   {orgs.map(m=><option key={m.slug} value={m.slug}>{m.name} · {roles[m.role]}</option>)}</select>:<span className="right">{user.organization}</span>}
- <span>{roles[user.role]}</span><button disabled={busy} onClick={()=>canLeave()&&run(async()=>{await api('/api/logout',{});setDirty(false);setUser(null)})}>Выйти</button></>}</header>
+ <span>{roles[user.role]}</span><button disabled={busy} onClick={()=>canLeave()&&run(async()=>{await api('/api/logout',{});abortPending();setOrganization('');setOrgs([]);setOrg('');setDirty(false);setUser(null)})}>Выйти</button></>}</header>
  <main><div role="status">{busy?'Выполняем запрос…':note}</div>{error&&<p className="error" role="alert">{error}</p>}
  <fieldset disabled={busy}>
  {!user?<form className="login panel" onSubmit={e=>{

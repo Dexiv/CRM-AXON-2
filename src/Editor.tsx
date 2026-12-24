@@ -1,12 +1,14 @@
 import {useState, useEffect} from 'react'
 import {api, ApiError, root} from './api'
-import type {Check, Comparison, Config, Field, Graph, Profile, Scenario, ScenarioSet} from './api'
+import type {Check, Comparison, Config, Field, Graph, Profile, Scenario, ScenarioSet, Versions} from './api'
 import {diff, explainError, fixStep} from './graph'
 import type {Diff, Explained, Step} from './graph'
 import {title} from './shared'
 import type {Props, Tab} from './shared'
 import {ProfileSummary, RightsSection, StagesSection, TransitionsSection} from './ProcessSections'
 import type {Marks} from './ProcessSections'
+import {Changes} from './Changes'
+import {HistoryPanel} from './HistorySection'
 import {CheckResults, ScenariosPanel} from './CheckSections'
 import {CatalogSection, FieldsSection} from './TermsSections'
 import {catalogChanges, fieldChanges} from './terms'
@@ -15,7 +17,6 @@ import type {Catalog, FieldSpec} from './terms'
 const STEPS = ['Профиль', 'Каталог', 'Поля', 'Этапы', 'Переходы', 'Права', 'Проверка', 'Публикация']
 const EDIT_STEP: Record<Step, number> = {catalog: 1, fields: 2, stages: 3, transitions: 4, rights: 5}
 const CHECK = 6, PUBLISH = 7
-const FIELD_NAMES: Record<string, string> = {roles: 'права', fields: 'поля', evidence: 'подача', reason_required: 'причина', when: 'условие'}
 type Mode = 'wizard' | 'direct'
 type EditorProps = Props & {dirty: boolean, setDirty: (v: boolean) => void, note: (s: string) => void, go: (t: Tab) => void, locked?: Mode}
 
@@ -28,22 +29,6 @@ function marksOf(d: Diff): Marks {
   }
 }
 
-function Changes({d, before, after}: {d: Diff, before: Graph | null, after: Graph}) {
-  const arrow = (g: Graph, e: {from: string, to: string}): string => title(g, e.from) + ' → ' + title(g, e.to)
-  const rows: [string, string[]][] = [
-    ['Новые этапы', d.stagesAdded.map(s => s.title)],
-    ['Удалённые этапы', d.stagesRemoved.map(s => s.title)],
-    ['Переименованы', d.stagesRenamed.map(s => s.before + ' → ' + s.after)],
-    ['Изменён тип', d.kindsChanged.map(s => title(after, s.id))],
-    ['Начальный этап', d.initialChanged && before ? [title(before, d.initialChanged.before) + ' → ' + title(after, d.initialChanged.after)] : []],
-    ['Порядок колонок', d.orderChanged ? ['изменён'] : []],
-    ['Новые переходы', d.transitionsAdded.map(e => arrow(after, e))],
-    ['Удалённые переходы', d.transitionsRemoved.map(e => arrow(before ?? after, e))],
-    ['Изменённые переходы', d.transitionsChanged.map(e => arrow(after, e) + ' (' + e.fields.map(f => FIELD_NAMES[f] ?? f).join(', ') + ')')],
-  ]
-  return <>{rows.filter(([, items]) => items.length).map(([name, items]) =>
-    <div className="check" key={name}><b>{name}</b><small>{items.join(' · ')}</small></div>)}</>
-}
 
 export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorProps) {
   const [profile, setProfile] = useState<Profile>()
@@ -58,14 +43,16 @@ export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorPro
   const [scenarioSet, setScenarioSet] = useState<ScenarioSet>()
   const [reason, setReason] = useState('')
   const [conflict, setConflict] = useState<Profile | null>(null)
+  const [versions, setVersions] = useState<Versions>()
   const url = root + '/profiles/' + code
 
   function accept(p: Profile) {
     setProfile(p); setDraft(p.config); setFields(p.public_fields); setDirty(false); setIssue(null); setResult(undefined)
   }
   async function load() {
-    const [p, s] = await Promise.all([api<Profile>(url), api<ScenarioSet>(root + '/part1/' + code + '/scenarios')])
-    accept(p); setScenarioSet(s)
+    const [p, s, v] = await Promise.all([api<Profile>(url), api<ScenarioSet>(root + '/part1/' + code + '/scenarios'),
+      api<Versions>(root + '/part1/' + code + '/versions')])
+    accept(p); setScenarioSet(s); setVersions(v)
   }
   // New screens mount during a navigation event after the previous command completes.
   useEffect(() => { run(load) }, [code])
@@ -150,6 +137,12 @@ export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorPro
     accept(p); setStep(0); setReached(0); setPublished(p.active); setReason('')
     note('Опубликована v' + p.active + '. Новые обращения пойдут по этим правилам, старые сохранят свою версию.')
   }
+  async function rollback(number: number, why: string) {
+    const p = await guarded(() => api<Profile>(url, {action: 'rollback', revision: profile!.revision, number, note: why}))
+    if (p === null) return
+    accept(p); setVersions(await api<Versions>(root + '/part1/' + code + '/versions'))
+    note('Опубликована v' + p.active + ': сценарий и воронка v' + number + ' на текущих условиях.')
+  }
   function editRule(from: string, to: string, reason: string) {
     const index = g.transitions.findIndex(e => e.from === from && e.to === to)
     const target = reason === 'role_excluded' ? 'right-' + index : 'edge-' + index
@@ -225,7 +218,8 @@ export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorPro
         <small>Изменения увидят только новые диалоги.</small></aside>
       <article className="panel">
         <h2>{STEPS[step]}</h2>
-        {step === 0 && <ProfileSummary profile={profile} code={code}/>}
+        {step === 0 && <><ProfileSummary profile={profile} code={code}/>
+          {versions && <HistoryPanel versions={versions} active={profile.published} onRollback={(n, why) => run(() => rollback(n, why))}/>}</>}
         {step === EDIT_STEP.catalog && <CatalogSection catalog={draft.catalog} onChange={changeCatalog} changed={new Set(rates)} issue={issue}/>}
         {step === EDIT_STEP.fields && <FieldsSection fields={draft.profile.fields} contract={profile.contract} catalog={draft.catalog}
           onChange={changeFields} changed={changedFields} issue={issue}/>}
@@ -247,6 +241,8 @@ export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorPro
           <button key={id} onClick={() => document.getElementById('direct-' + id)?.scrollIntoView()}>{name}</button>)}
           <small>Все разделы на одной странице. Проверка выполняется при сохранении.</small></aside>
         <div className="stack">
+          {versions && <article className="panel" id="direct-history"><HistoryPanel versions={versions} active={profile.published}
+            onRollback={(n, why) => run(() => rollback(n, why))}/></article>}
           <article className="panel" id="direct-catalog"><h2>Каталог</h2><CatalogSection catalog={draft.catalog} onChange={changeCatalog} changed={new Set(rates)} issue={issue}/></article>
           <article className="panel" id="direct-fields"><h2>Поля</h2><FieldsSection fields={draft.profile.fields} contract={profile.contract} catalog={draft.catalog}
             onChange={changeFields} changed={changedFields} issue={issue}/></article>

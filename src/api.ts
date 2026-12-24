@@ -73,3 +73,5 @@ export async function api<T>(url:string,data?:object,token?:string):Promise<T>{
  return payload as T
 }
 
+export type VersionInfo = {number:number,digest:string,created_at:string,author:string|null,note:string|null,rollback_from:number|null,composition:{pipeline:Graph|null,catalog:Catalog,fields:FieldSpec[]}}
+export type Versions = {active:number|null,versions:VersionInfo[]}

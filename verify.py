@@ -251,10 +251,30 @@ def verify(url, pin):
             login("admin2")
             has("Действует v2")
             assert page.get_by_label("Организация").count() == 0
-            for path in ("/api/nomad-lab/profiles/hotel", "/api/nomad-lab/cases"):
+            for path in ("/api/nomad-lab/profiles/hotel", "/api/nomad-lab/cases", "/api/nomad-lab/part1/hotel/versions"):
                 assert page.request.get(base + path).status == 403, path
+            click("Выйти")
+            login("demo")
+            has("Действует v3")
+            history = page.request.get(api_url + "part1/hotel/versions").json()
+            assert [v["number"] for v in history["versions"]] == [3, 2, 1], history
+            assert history["versions"][0]["author"] == "demo" and history["versions"][0]["note"].startswith("Завершение из работы")
+            terms_before = page.request.get(api_url + "profiles/hotel").json()["published_config"]["catalog"]
+            has("История версий")
+            page.get_by_role("button", name="Сравнить v2 с действующей").click()
+            has("Изменённые переходы")
+            page.get_by_role("button", name="Вернуть сценарий и воронку v2").click()
+            has("Текущие каталог, цены и остатки сохранятся")
+            has("Сохранённый черновик будет заменён")
+            page.get_by_label("Причина отката").fill("Возврат прямого завершения сотрудником")
+            click("Вернуть v2")
+            has("Действует v4")
+            after = page.request.get(api_url + "profiles/hotel").json()
+            v2 = next(v for v in history["versions"] if v["number"] == 2)["composition"]
+            assert after["published"] == v2["pipeline"], "pipeline of v4 must equal v2"
+            assert after["published_config"]["catalog"] == terms_before, "catalog must stay current"
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload")
+            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)
