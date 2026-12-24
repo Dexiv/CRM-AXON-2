@@ -1,6 +1,7 @@
 """Browser smoke test for a fresh disposable instance only."""
 import os
 from copy import deepcopy
+from urllib.parse import quote
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -220,8 +221,8 @@ def verify(url, pin):
             assert page.request.get(url.split("/part1/")[0]+"/api/nomad-lab/profiles/hotel").status == 403
             assert post("part1/hotel/compare", {}).status == 403
             page.get_by_label("Профиль").select_option("hotel")
-            has("v3")
-            has("v2")
+            for version in ("v3", "v2"):
+                expect(page.locator(".line").filter(has_text=version).first).to_be_visible()
             page.locator(".line").filter(has_text="v3").get_by_role("button", name="Взять диалог").click()
             has("Подача подтверждена")
             for dest in ("В работе", "Ожидание", "Обработаны"):
@@ -273,8 +274,41 @@ def verify(url, pin):
             v2 = next(v for v in history["versions"] if v["number"] == 2)["composition"]
             assert after["published"] == v2["pipeline"], "pipeline of v4 must equal v2"
             assert after["published_config"]["catalog"] == terms_before, "catalog must stay current"
+            created = [post("chats", {"profile": "sport"}).json()["case_id"] for _ in range(150)]
+            seen, cursor = [], None
+            while True:
+                query = "part1/queue?profile=sport&closed=all&limit=50" + (f"&cursor={quote(cursor)}" if cursor else "")
+                body = page.request.get(api_url + query).json()
+                seen += [c["id"] for c in body["cases"]]
+                if cursor is None:
+                    for _ in range(5):
+                        post("chats", {"profile": "sport"})
+                cursor = body["next"]
+                if cursor is None:
+                    break
+            assert set(created) <= set(seen) and len(seen) == len(set(seen)), (len(created), len(seen))
+            draft = page.request.get(api_url + "profiles/hotel").json()
+            renamed = deepcopy(draft["config"])
+            for stage in renamed["pipeline"]["stages"]:
+                if stage["id"] == "done":
+                    stage["title"] = "Завершены"
+            saved = post("profiles/hotel", {"action": "save", "revision": draft["revision"], "config": renamed}).json()
+            assert post("profiles/hotel", {"action": "publish", "revision": saved["revision"]}).status == 200
+            hotel = page.request.get(api_url + "part1/queue?profile=hotel&closed=all&limit=100").json()["cases"]
+            old_case = next(c for c in hotel if c["version"] == 3 and c["deal_stage"] == "done")
+            assert old_case["stage_title"] == "Обработаны", old_case
+            click("Заявки")
+            page.get_by_label("Профиль").select_option("sport")
+            has("Ассистент ведёт диалог")
+            before_more = page.locator(".line").count()
+            click("Показать ещё")
+            expect(page.locator(".line")).not_to_have_count(before_more)
+            page.get_by_label("Версия").select_option("2")
+            click("Доска")
+            for column in ("Новые", "В работе", "Ожидание", "Обработаны", "Отказ"):
+                expect(page.get_by_role("region", name="Колонка " + column)).to_be_visible()
             assert not errors, errors
-            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms")
+            print("PASS: Django, CSRF, PostgreSQL, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board")
         except Exception:
             print("FAILED PAGE", page.locator("body").inner_text()[-1000:], errors)
             page.screenshot(path=out / "diagnostic.png", full_page=True)

@@ -18,12 +18,21 @@ export function App(){
  const [note,setNote]=useState('')
  const [dirty,setDirty]=useState(false)
  const locked=useRef(false)
+ const loading=useRef(0)
+ function report(e:unknown){if(!(e instanceof Error&&e.name==='AbortError'))setError(e instanceof Error?e.message:'Проверьте соединение')}
+ /** User commands: one at a time, so a double click cannot send a command twice. */
  const run:Run=async job=>{
   if(locked.current)return
   locked.current=true
   setError('');setNote('');setBusy(true)
-  try{await job()}catch(e){if(!(e instanceof Error&&e.name==='AbortError'))setError(e instanceof Error?e.message:'Проверьте соединение')}
-  finally{locked.current=false;setBusy(false)}
+  try{await job()}catch(e){report(e)}
+  finally{locked.current=false;setBusy(loading.current>0)}
+ }
+ /** Screen loads on mount: never dropped by a command in flight, so a quick switch cannot leave a screen empty. */
+ const fetchScreen:Run=async job=>{
+  loading.current++;setBusy(true)
+  try{await job()}catch(e){report(e)}
+  finally{loading.current--;setBusy(locked.current||loading.current>0)}
  }
  function canLeave(){return !dirty||confirm('Есть несохранённые правки. Уйти без сохранения?')}
  function go(next:Tab,other=code){
@@ -75,7 +84,7 @@ export function App(){
  <select className="right" aria-label="Профиль" value={code} onChange={e=>go(tab,e.target.value as Code)}>
   {user.profiles.map(p=><option key={p.code} value={p.code}>{p.title}</option>)}</select></nav>
  <section key={org+tab+code}>
- {tab==='process'?<Editor code={code} run={run} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} go={go}/>:<Cases code={code} user={user} run={run} note={setNote}/>}
+ {tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} go={go}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
  </section></>}
  </fieldset></main></>
 }

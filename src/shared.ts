@@ -7,5 +7,5 @@ export const stageNames:Record<string,string>={new:'Новые',work:'В раб�
 export const modeName:Record<string,string>={waiting:'Ждёт сотрудника',human:'У сотрудника',auto:'Автоматически'}
 export const title=(g:Graph,id:string)=>g.stages.find(s=>s.id===id)?.title||id
 export type Run=(job:()=>Promise<void>)=>void
-export type Props={code:Code,run:Run}
+export type Props={code:Code,run:Run,fetch?:Run}
 export type Tab='process'|'guest'|'cases'

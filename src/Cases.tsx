@@ -1,69 +1,149 @@
 import {useState, useRef, useEffect} from 'react'
-import {api,root,explain} from './api'
-import type {User,Row,Deal,Chat,Option} from './api'
-import {stageNames,modeName} from './shared'
+import {api, root, explain} from './api'
+import type {User, Row, Deal, Chat, Option, Stage} from './api'
+import {modeName, stageNames} from './shared'
 import type {Props} from './shared'
 
-type Selected={row:Row,chat:Chat,deal:Deal}
-export function Cases({code,run,user,note}:Props&{user:User,note:(s:string)=>void}){
- const [rows,setRows]=useState<Row[]>([])
- const [selected,select]=useState<Selected>()
- const [reason,why]=useState('')
- const [reply,text]=useState('')
- const [intent,choose]=useState<Option>()
- const [filter,search]=useState('')
- const [loaded,setLoaded]=useState(false)
- const last=useRef<{body:string,id:string}|null>(null)
- async function load(){
-  const list=await api<{cases:Row[]}>(root+'/cases?closed=all&profile='+code)
-  setRows(list.cases);setLoaded(true)
- }
- useEffect(()=>{run(load)},[code])
- async function read(row:Row){
-  const chat=await api<Chat>(root+'/chats/'+row.chat_id+'?case_id='+row.id)
-  const deal=await api<Deal>(root+'/cases/'+row.id+'/deal')
-  if(deal.enabled&&deal.case_revision!==chat.revision)throw Error('Данные изменились при открытии. Обновите карточку.')
-  select({row,chat,deal});choose(undefined)
- }
- async function command(row:Row,body:object,move=false){
-  const key=JSON.stringify([row.id,body])
-  if(last.current?.body!==key)last.current={body:key,id:crypto.randomUUID()}
-  const url=move?'/cases/'+row.id+'/deal':'/chats/'+row.chat_id
-  await api(root+url,{...body,...(move?{}:{case_id:row.id}),event_id:last.current.id})
-  last.current=null;why('');text('');choose(undefined)
-  note(move?'Этап изменён. Решение записано в историю.':'Действие выполнено.')
-  await load()
-  await read(row)
- }
- const data=rows.filter(r=>[r.id,r.customer,stageNames[r.deal_stage||'']].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
- function take(r:Row){return <button className="primary" onClick={()=>run(()=>command(r,{action:'take'}))}>Взять диалог</button>}
- return <><div className="spread"><h1>Заявки</h1><button onClick={()=>run(async()=>{await load();if(selected)await read(selected.row)})}>Обновить</button></div>
- <p>До 100 последних заявок. Взятие диалога назначает вам все его заявки. Этап каждой меняется отдельно.</p>
- <div className="columns"><div className="panel"><input aria-label="Поиск по загруженным заявкам" placeholder="Имя, код или этап" value={filter} onChange={e=>search(e.target.value)}/>
- {loaded&&!data.length&&<p>{filter?'Совпадений нет. Очистите поиск.':'Пока нет доступных обращений. Для создания пройдите путь гостя под администратором.'}</p>}
- {data.map(r=><div className="line" key={r.id}>
- <div><b>{r.customer||'Свободный диалог'}</b><small>{r.id.slice(0,8)} · v{r.version} · {modeName[r.mode]}</small>
- <small>{r.deal_stage?stageNames[r.deal_stage]||r.deal_stage:''}{r.deal_review?' · Нужен пересмотр':''}</small></div>
- {r.mode==='waiting'&&user.role==='employee'&&!r.assignee?take(r):<button aria-pressed={selected?.row.id===r.id} onClick={()=>run(async()=>{why('');text('');await read(r)})}>Открыть</button>}
- </div>)}</div>
- {selected? <article className="panel">
- <div className="spread"><h2>{selected.deal.title||'Без воронки'}</h2><small>v{selected.row.version} · {selected.row.id.slice(0,8)}</small></div>
- <b>{modeName[selected.chat.mode]} · {selected.deal.submission_verified?'Подача подтверждена':'Нет подтверждения'}</b>
- {selected.chat.mode==='waiting'&&take(selected.row)}
- <details><summary>Данные заявки</summary>
- {Object.entries(selected.chat.fields).map(([k,v])=><div key={k} className="line">{({adults:'Взрослых',rooms:'Номеров',contact:'Контакт',children_ages:'Дети',category:'Категория',check_in:'Заезд',check_out:'Выезд',kind:'Тип услуги',service:'Услуга',participants:'Участников',session_id:'Занятие'} as Record<string,string>)[k]||k}<b>{String(v)}</b></div>)}</details>
- {selected.deal.enabled&&<>
- <h3>Куда можно перевести</h3>
- <div className="row">{selected.deal.available.map(x=><button key={x.to} aria-pressed={intent?.to===x.to} onClick={()=>{choose(x);why('')}}>{x.title}</button>)}</div>
- {!selected.deal.available.length&&<small>Для вашей роли нет доступного перехода.</small>}
- {selected.deal.unavailable.map(x=><small key={x.to}>{x.title} · {explain[x.blocked_by!]}</small>)}
- {intent&&<form className="confirm" onSubmit={e=>{e.preventDefault();run(()=>command(selected.row,{to:intent.to,expected_revision:selected.deal.revision,expected_case_revision:selected.deal.case_revision,...(intent.reason_required?{reason:reason.trim()}:{})},true))}}>
- <b>{selected.deal.title} → {intent.title}</b>
- {intent.reason_required&&<label>Причина<textarea required maxLength={500} value={reason} onChange={e=>why(e.target.value)}/></label>}
- <button className="primary" disabled={intent.reason_required&&!reason.trim()}>Подтвердить переход</button></form>}
- <details><summary>История переходов · {selected.deal.history.length}</summary>{selected.deal.history.map(h=><p key={h.revision}>{stageNames[h.source]||h.source} → {stageNames[h.target]||h.target} {h.reason}</p>)}</details></>}
- <details><summary>Переписка · {selected.chat.messages.length}</summary>{selected.chat.messages.map(m=><p key={m.seq}><b>{m.author}</b> · {m.body}</p>)}</details>
- {selected.chat.mode==='human'&&selected.chat.owner===user.member&&!selected.chat.closed_at&&<form className="row" onSubmit={e=>{e.preventDefault();run(()=>command(selected.row,{action:'reply',text:reply.trim()}))}}><input aria-label="Ответ гостю" placeholder="Ответ гостю" required value={reply} onChange={e=>text(e.target.value)}/><button disabled={!reply.trim()}>Ответить</button></form>}
- </article>:<div className="placeholder">Выберите обращение в очереди</div>}
- </div></>
+type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null}
+type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
+type Selected = {row: QueueRow, chat: Chat, deal: Deal}
+const FIELDS: Record<string, string> = {adults: 'Взрослых', rooms: 'Номеров', contact: 'Контакт', children_ages: 'Дети', category: 'Категория',
+  check_in: 'Заезд', check_out: 'Выезд', kind: 'Тип услуги', service: 'Услуга', participants: 'Участников', session_id: 'Занятие'}
+
+export function Cases({code, run, fetch = run, user, note}: Props & {user: User, note: (s: string) => void}) {
+  const [rows, setRows] = useState<QueueRow[]>([])
+  const [cursor, setCursor] = useState<string | null>(null)
+  const [stages, setStages] = useState<Stage[]>([])
+  const [known, setKnown] = useState<number[]>([])
+  const [version, setVersion] = useState('')
+  const [mode, setMode] = useState('')
+  const [closed, setClosed] = useState('all')
+  const [view, setView] = useState<'list' | 'board'>('list')
+  const [selected, select] = useState<Selected>()
+  const [reason, why] = useState('')
+  const [reply, text] = useState('')
+  const [intent, choose] = useState<Option>()
+  const [filter, search] = useState('')
+  const [loaded, setLoaded] = useState(false)
+  const last = useRef<{body: string, id: string} | null>(null)
+
+  function query(after?: string) {
+    const p = new URLSearchParams({profile: code, closed, limit: '50'})
+    if (version) p.set('version', version)
+    if (mode) p.set('mode', mode)
+    if (after) p.set('cursor', after)
+    return root + '/part1/queue?' + p
+  }
+  function remember(list: QueueRow[]) {
+    setKnown(k => [...new Set([...k, ...list.map(r => r.version)])].sort((a, b) => b - a))
+  }
+  async function load() {
+    const page = await api<Page>(query())
+    setRows(page.cases); setCursor(page.next); setStages(page.stages ?? []); remember(page.cases); setLoaded(true)
+  }
+  async function more() {
+    if (!cursor) return
+    const page = await api<Page>(query(cursor))
+    setRows(r => [...r, ...page.cases]); setCursor(page.next); remember(page.cases)
+  }
+  useEffect(() => { fetch(load) }, [code, version, mode, closed])
+  useEffect(() => { if (!version) setView('list') }, [version])
+
+  async function read(row: QueueRow): Promise<Deal> {
+    const chat = await api<Chat>(root + '/chats/' + row.chat_id + '?case_id=' + row.id)
+    const deal = await api<Deal>(root + '/cases/' + row.id + '/deal')
+    if (deal.enabled && deal.case_revision !== chat.revision) throw Error('Данные изменились при открытии. Обновите карточку.')
+    select({row, chat, deal}); choose(undefined)
+    return deal
+  }
+  async function command(row: QueueRow, body: object, move = false) {
+    const key = JSON.stringify([row.id, body])
+    if (last.current?.body !== key) last.current = {body: key, id: crypto.randomUUID()}
+    const url = move ? '/cases/' + row.id + '/deal' : '/chats/' + row.chat_id
+    await api(root + url, {...body, ...(move ? {} : {case_id: row.id}), event_id: last.current.id})
+    last.current = null; why(''); text(''); choose(undefined)
+    note(move ? 'Этап изменён. Решение записано в историю.' : 'Действие выполнено.')
+    await load()
+    await read(row)
+  }
+  /** A drop only expresses an intent: the server decides whether that transition is allowed. */
+  function dropOn(id: string, stage: string) {
+    const row = rows.find(r => r.id === id)
+    if (!row || row.deal_stage === stage) return
+    run(async () => {
+      const deal = await read(row)
+      const option = deal.available.find(o => o.to === stage)
+      if (option) { choose(option); why(''); return }
+      const refused = deal.unavailable.find(o => o.to === stage)
+      throw Error(refused ? refused.title + ': ' + (explain[refused.blocked_by!] ?? 'переход недоступен.') : 'Из текущего этапа в эту колонку перехода нет.')
+    })
+  }
+  function openToMove(row: QueueRow) {
+    run(async () => {
+      await read(row)
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('.transitions button')?.focus())
+    })
+  }
+
+  const data = rows.filter(r => [r.id, r.customer, r.stage_title, r.next].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
+  const take = (r: QueueRow) => <button className="primary" onClick={() => run(() => command(r, {action: 'take'}))}>Взять диалог</button>
+  const card = (r: QueueRow) => <div className="line" key={r.id} draggable={view === 'board'}
+    onDragStart={e => e.dataTransfer.setData('text/plain', r.id)}>
+    <div><b>{r.customer || 'Свободный диалог'}</b><small>{r.id.slice(0, 8)} · v{r.version} · {modeName[r.mode]}</small>
+      <small>{r.stage_title ?? ''}{r.deal_review ? ' · Нужен пересмотр' : ''}</small>
+      <small className="next">Дальше: {r.next}</small></div>
+    {r.mode === 'waiting' && user.role === 'employee' && !r.assignee ? take(r)
+      : view === 'board' ? <button onClick={() => openToMove(r)}>Открыть и перевести</button>
+      : <button aria-pressed={selected?.row.id === r.id} onClick={() => run(async () => { why(''); text(''); await read(r) })}>Открыть</button>}
+  </div>
+
+  return <><div className="spread"><h1>Заявки</h1>
+    <div className="row">
+      {version && <div className="row" role="group" aria-label="Вид очереди">
+        <button aria-pressed={view === 'list'} onClick={() => setView('list')}>Список</button>
+        <button aria-pressed={view === 'board'} onClick={() => setView('board')}>Доска</button></div>}
+      <button onClick={() => run(async () => { await load(); if (selected) await read(selected.row) })}>Обновить</button></div></div>
+    <div className="row">
+      <label>Версия<select value={version} onChange={e => setVersion(e.target.value)}>
+        <option value="">Все версии</option>{known.map(v => <option key={v} value={v}>v{v}</option>)}</select></label>
+      <label>Режим<select value={mode} onChange={e => setMode(e.target.value)}>
+        <option value="">Любой</option><option value="waiting">Ждёт сотрудника</option><option value="human">У сотрудника</option>
+        <option value="auto">Автоматически</option></select></label>
+      <label>Закрытые<select value={closed} onChange={e => setClosed(e.target.value)}>
+        <option value="all">Все</option><option value="0">Открытые</option><option value="1">Закрытые</option></select></label>
+    </div>
+    <p>Подпись этапа берётся из версии разговора. Взятие диалога назначает вам все его заявки, этап каждой меняется отдельно.</p>
+    {view === 'board' ? <div className="board">{stages.map(s =>
+      <section key={s.id} className="panel column" aria-label={'Колонка ' + s.title}
+        onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); dropOn(e.dataTransfer.getData('text/plain'), s.id) }}>
+        <h3>{s.title}</h3>{data.filter(r => r.deal_stage === s.id).map(card)}
+      </section>)}</div> : null}
+    <div className="columns">
+      {view === 'list' && <div className="panel">
+        <input aria-label="Поиск по загруженным заявкам" placeholder="Имя, код, этап или следующее действие" value={filter} onChange={e => search(e.target.value)}/>
+        {loaded && !data.length && <p>{filter ? 'Совпадений нет. Очистите поиск.' : 'Пока нет доступных обращений. Для создания пройдите путь гостя под администратором.'}</p>}
+        {data.map(card)}
+        {cursor && <button onClick={() => run(more)}>Показать ещё</button>}
+      </div>}
+      {selected ? <article className="panel">
+        <div className="spread"><h2>{selected.deal.title || 'Без воронки'}</h2><small>v{selected.row.version} · {selected.row.id.slice(0, 8)}</small></div>
+        <b>{modeName[selected.chat.mode]} · {selected.deal.submission_verified ? 'Подача подтверждена' : 'Нет подтверждения'}</b>
+        {selected.chat.mode === 'waiting' && take(selected.row)}
+        <details><summary>Данные заявки</summary>
+          {Object.entries(selected.chat.fields).map(([k, v]) => <div key={k} className="line">{FIELDS[k] || k}<b>{String(v)}</b></div>)}</details>
+        {selected.deal.enabled && <>
+          <h3>Куда можно перевести</h3>
+          <div className="row transitions">{selected.deal.available.map(x => <button key={x.to} aria-pressed={intent?.to === x.to} onClick={() => { choose(x); why('') }}>{x.title}</button>)}</div>
+          {!selected.deal.available.length && <small>Для вашей роли нет доступного перехода.</small>}
+          {selected.deal.unavailable.map(x => <small key={x.to}>{x.title} · {explain[x.blocked_by!]}</small>)}
+          {intent && <form className="confirm" onSubmit={e => { e.preventDefault(); run(() => command(selected.row, {to: intent.to, expected_revision: selected.deal.revision, expected_case_revision: selected.deal.case_revision, ...(intent.reason_required ? {reason: reason.trim()} : {})}, true)) }}>
+            <b>{selected.deal.title} → {intent.title}</b>
+            {intent.reason_required && <label>Причина<textarea required maxLength={500} value={reason} onChange={e => why(e.target.value)}/></label>}
+            <button className="primary" disabled={intent.reason_required && !reason.trim()}>Подтвердить переход</button></form>}
+          <details><summary>История переходов · {selected.deal.history.length}</summary>{selected.deal.history.map(h => <p key={h.revision}>{stages.find(x => x.id === h.source)?.title ?? stageNames[h.source] ?? h.source} → {stages.find(x => x.id === h.target)?.title ?? stageNames[h.target] ?? h.target} {h.reason}</p>)}</details></>}
+        <details><summary>Переписка · {selected.chat.messages.length}</summary>{selected.chat.messages.map(m => <p key={m.seq}><b>{m.author}</b> · {m.body}</p>)}</details>
+        {selected.chat.mode === 'human' && selected.chat.owner === user.member && !selected.chat.closed_at && <form className="row" onSubmit={e => { e.preventDefault(); run(() => command(selected.row, {action: 'reply', text: reply.trim()})) }}>
+          <input aria-label="Ответ гостю" placeholder="Ответ гостю" required value={reply} onChange={e => text(e.target.value)}/><button disabled={!reply.trim()}>Ответить</button></form>}
+      </article> : view === 'list' && <div className="placeholder">Выберите обращение в очереди</div>}
+    </div></>
 }

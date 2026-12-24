@@ -30,7 +30,7 @@ function marksOf(d: Diff): Marks {
 }
 
 
-export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorProps) {
+export function Editor({code, run, fetch = run, dirty, setDirty, note, go, locked}: EditorProps) {
   const [profile, setProfile] = useState<Profile>()
   const [draft, setDraft] = useState<Config>()
   const [fields, setFields] = useState<Field[]>([])
@@ -55,7 +55,7 @@ export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorPro
     accept(p); setScenarioSet(s); setVersions(v)
   }
   // New screens mount during a navigation event after the previous command completes.
-  useEffect(() => { run(load) }, [code])
+  useEffect(() => { fetch(load) }, [code])
   if (!profile || !draft) return <button onClick={() => run(load)}>Загрузить процесс</button>
 
   const current: Config = draft

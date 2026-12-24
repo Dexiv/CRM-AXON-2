@@ -17,6 +17,7 @@ from django.core.exceptions import PermissionDenied
 from comparison import snapshot
 from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
 from experiment import TASKS
+from queue_view import page as queue_page
 from funnel import check_boundary, contract_fields, diagnose, public_fields
 
 DIST = Path(__file__).parent / "dist"
@@ -145,6 +146,12 @@ def comparison(request, data, tenant, code):
 
 
 @views.endpoint("GET")
+def queue(request, data, tenant):
+    """Keyset-paginated work queue: see queue_view."""
+    return queue_page(request, tenant)
+
+
+@views.endpoint("GET")
 def versions(request, data, tenant, code):
     """Version log with a safe composition: workflow, catalog and fields, not the assistant or policy."""
     views.member(request, tenant, admin=True)
@@ -188,6 +195,7 @@ urlpatterns = [
     path("api/<slug:slug>/part1/<slug:code>/compare", comparison),
     path("api/<slug:slug>/part1/<slug:code>/scenarios", scenario_set),
     path("api/<slug:slug>/part1/<slug:code>/versions", versions),
+    path("api/<slug:slug>/part1/queue", queue),
     path("api/csrf", views.csrf),
     path("api/login", views.login),
     path("api/logout", views.logout),
