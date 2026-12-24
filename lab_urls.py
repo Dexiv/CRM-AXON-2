@@ -1,4 +1,5 @@
 """Only loaded by the local, temporary stand. No changes to axon.urls."""
+import os
 from pathlib import Path
 
 from django.http import FileResponse
@@ -15,6 +16,7 @@ from axon.models import Audit, Membership, Profile
 from django.core.exceptions import PermissionDenied
 from comparison import snapshot
 from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
+from experiment import TASKS
 from funnel import check_boundary, contract_fields, diagnose, public_fields
 
 DIST = Path(__file__).parent / "dist"
@@ -65,9 +67,11 @@ def profile_editor(request, data, tenant, code):
             else:
                 keys(data, {"action", "revision", "config"}, "body")
                 if data["action"] == "check":
-                    # Dry run: the same validation as save, nothing is written.
-                    return {**diagnose(code, obj.draft, data["config"], studio.validate),
-                            "revision": obj.draft_revision}
+                    # Dry run: the same validation as save; only the outcome goes to the audit log.
+                    outcome = diagnose(code, obj.draft, data["config"], studio.validate)
+                    Audit.objects.create(tenant=tenant, actor=actor, topic="part1.check",
+                                         payload={"code": code, "ok": outcome["ok"], "error": outcome.get("error")})
+                    return {**outcome, "revision": obj.draft_revision}
                 check_boundary(obj.draft, data["config"])
         result = views.edit(request, data, tenant, actor, code)
         obj = Profile.objects.select_related("active").get(tenant=tenant, code=code)
@@ -89,9 +93,12 @@ def context(request, data, tenant):
     actor = views.member(request, tenant)
     arrival, _, _ = itinerary(localdate())
     profiles = Profile.objects.filter(tenant=tenant, code__in=("hotel", "sport"), active__isnull=False).order_by("code")
+    task = os.environ.get("LAB_EXPERIMENT")
+    experiment = {"task": task, "interface": os.environ["LAB_INTERFACE"], "code": TASKS[task]["code"]} if task else None
     return {"role": actor.role, "member": actor.pk, "name": request.user.username, "organization": tenant.name,
-            "arrival": arrival.isoformat(),
-            "profiles": [{"code": p.code, "title": p.draft["profile"]["title"]} for p in profiles]}
+            "arrival": arrival.isoformat(), "experiment": experiment,
+            "profiles": [{"code": p.code, "title": p.draft["profile"]["title"]} for p in profiles
+                         if not experiment or p.code == experiment["code"]]}
 
 
 @views.endpoint("GET")

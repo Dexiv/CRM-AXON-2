@@ -79,18 +79,63 @@ def initialize(owner, pin):
     return app
 
 
+def option(name, choices=None):
+    if name not in sys.argv:
+        return None
+    value = sys.argv[sys.argv.index(name) + 1]
+    if choices and value not in choices:
+        raise SystemExit(f"{name}: expected one of {', '.join(choices)}")
+    return value
+
+
+def experiment_settings():
+    """--experiment A|B --participant ID --interface wizard|direct. Results stay on this disk."""
+    task = option("--experiment", ("A", "B"))
+    if "--verify-experiment" in sys.argv:
+        task = "A"
+    if task is None:
+        return None
+    participant = option("--participant") or "AUTO"
+    if not participant.replace("-", "").replace("_", "").isalnum():
+        raise SystemExit("--participant: letters, digits, - and _ only")
+    results = HERE / "results"
+    results.mkdir(exist_ok=True)
+    return {"LAB_EXPERIMENT": task, "LAB_PARTICIPANT": participant,
+            "LAB_INTERFACE": option("--interface", ("wizard", "direct")) or "direct",
+            "LAB_RESULTS": str(results / ("verify.csv" if "--verify-experiment" in sys.argv else "experiment.csv"))}
+
+
+def record(owner, settings, started):
+    local.manage(dict(owner, **settings, LAB_STARTED=started), "shell", "--verbosity=0", "-c",
+                 f"import sys;sys.path.insert(0,{str(HERE)!r});from experiment import record;record()")
+
+
 def main():
     if not (HERE / "dist/index.html").is_file():
         raise SystemExit("Missing frontend. Run npm ci and npm run build.")
+    settings = experiment_settings()
     print("Starting isolated PostgreSQL and AXON...", flush=True)
     pin = secrets.token_hex(6)
     with local.cluster(local.WIN_BIN) as owner:
+        if settings:
+            os.environ.update(settings)
         app = initialize(owner, pin)
+        from datetime import datetime, timezone
+        started = datetime.now(timezone.utc).isoformat()
         from django.db import connections
         try:
             with make_server("127.0.0.1", 0, app) as http:
                 url = f"http://127.0.0.1:{http.server_port}/part1/"
-                if "--verify" in sys.argv:
+                if "--verify-experiment" in sys.argv:
+                    from verify import verify_experiment
+                    worker = threading.Thread(target=http.serve_forever, daemon=True)
+                    worker.start()
+                    try:
+                        verify_experiment(url, pin)
+                    finally:
+                        http.shutdown()
+                        worker.join()
+                elif "--verify" in sys.argv:
                     from verify import verify
                     worker = threading.Thread(target=http.serve_forever, daemon=True)
                     worker.start()
@@ -108,7 +153,21 @@ def main():
             print("Stopping AXON.")
         finally:
             connections.close_all()
+            if settings:
+                record(owner, settings, started)
+
+
+def check_recorded():
+    import csv
+    path = HERE / "results" / "verify.csv"
+    with path.open(encoding="utf-8-sig") as source:
+        last = list(csv.DictReader(source))[-1]
+    assert last["passed"] == last["total"] == "10", last
+    assert last["publishes"] == "1" and int(last["rejected_checks"]) >= 1 and last["interface"] == "direct", last
+    print("PASS: experiment mode, fixed interface, reference scored 10/10 by hidden checks, metrics recorded", flush=True)
 
 
 if __name__ == "__main__":
     main()
+    if "--verify-experiment" in sys.argv:
+        check_recorded()

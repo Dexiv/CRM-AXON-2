@@ -1,6 +1,7 @@
 import type {Catalog, ContractMap, FieldSpec} from './terms'
 export type Role = 'employee' | 'admin'
-export type User = {role: Role, member:string, name:string, arrival:string, organization:string, profiles:{code:Code,title:string}[]}
+export type Experiment = {task:'A'|'B',interface:'wizard'|'direct',code:Code}
+export type User = {role: Role, member:string, name:string, arrival:string, organization:string, profiles:{code:Code,title:string}[], experiment:Experiment|null}
 export type Membership = {slug:string,name:string,role:Role}
 export type Code = 'hotel'|'sport'
 export type Stage = {id:string, title:string, kind:'open'|'lost'|'completed'}

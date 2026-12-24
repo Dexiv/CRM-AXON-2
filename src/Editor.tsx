@@ -17,7 +17,7 @@ const EDIT_STEP: Record<Step, number> = {catalog: 1, fields: 2, stages: 3, trans
 const CHECK = 6, PUBLISH = 7
 const FIELD_NAMES: Record<string, string> = {roles: 'права', fields: 'поля', evidence: 'подача', reason_required: 'причина', when: 'условие'}
 type Mode = 'wizard' | 'direct'
-type EditorProps = Props & {dirty: boolean, setDirty: (v: boolean) => void, note: (s: string) => void, go: (t: Tab) => void}
+type EditorProps = Props & {dirty: boolean, setDirty: (v: boolean) => void, note: (s: string) => void, go: (t: Tab) => void, locked?: Mode}
 
 const edgeKey = (e: {from: string, to: string}): string => e.from + '>' + e.to
 
@@ -45,11 +45,11 @@ function Changes({d, before, after}: {d: Diff, before: Graph | null, after: Grap
     <div className="check" key={name}><b>{name}</b><small>{items.join(' · ')}</small></div>)}</>
 }
 
-export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
+export function Editor({code, run, dirty, setDirty, note, go, locked}: EditorProps) {
   const [profile, setProfile] = useState<Profile>()
   const [draft, setDraft] = useState<Config>()
   const [fields, setFields] = useState<Field[]>([])
-  const [mode, setMode] = useState<Mode>('wizard')
+  const [mode, setMode] = useState<Mode>(locked ?? 'wizard')
   const [step, setStep] = useState(0)
   const [reached, setReached] = useState(0)
   const [issue, setIssue] = useState<Explained | null>(null)
@@ -196,16 +196,16 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
 
   return <>
     <div className="spread"><div><h1>Бизнес-процесс</h1>{status}</div>
-      <div className="row" role="group" aria-label="Способ настройки">
+      {!locked && <div className="row" role="group" aria-label="Способ настройки">
         <button aria-pressed={mode === 'wizard'} onClick={() => setMode('wizard')}>Пошаговый мастер</button>
         <button aria-pressed={mode === 'direct'} onClick={() => setMode('direct')}>Прямой редактор</button>
-      </div></div>
+      </div>}</div>
     <div className="row">
       <button onClick={() => { if (!dirty || confirm('Заменить свои правки сохранённым черновиком?')) run(load) }}>Загрузить сохранённый черновик</button>
       <button disabled={!before || !different} onClick={restorePublished}>Вернуть опубликованный процесс</button>
     </div>
     {published !== null && <div className="confirm"><b>Опубликована v{published}</b>
-      <button className="primary" onClick={() => go('guest')}>Пробное обращение</button></div>}
+      {!locked && <button className="primary" onClick={() => go('guest')}>Пробное обращение</button>}</div>}
     {conflict && <div className="confirm" role="alertdialog" aria-label="Черновик изменён в другой вкладке">
       <b>Черновик изменён в другой вкладке</b>
       <small>Ваши правки не потеряны и остаются на этой странице. Отличия ваших правок от черновика другой вкладки:</small>

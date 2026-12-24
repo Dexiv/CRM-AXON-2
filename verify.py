@@ -261,3 +261,38 @@ def verify(url, pin):
             raise
         finally:
             browser.close()
+
+
+def verify_experiment(url, pin):
+    """Experiment mode: fixed interface, reference solution scored by the hidden checks."""
+    from experiment import reference
+    exe = next((Path(os.environ["LOCALAPPDATA"]) / "ms-playwright").glob(
+        "chromium_headless_shell-*/*/chrome-headless-shell.exe"))
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=str(exe))
+        page = browser.new_context(viewport={"width": 1366, "height": 850}, locale="ru-RU").new_page()
+        page.set_default_timeout(4500)
+        page.goto(url)
+        page.locator("select[name=username]").select_option("demo")
+        page.locator("input[type=password]").fill(pin)
+        page.get_by_role("button", name="Войти", exact=True).click()
+        expect(page.locator("#direct-catalog")).to_be_visible(timeout=5000)
+        assert page.get_by_role("button", name="Пошаговый мастер").count() == 0
+        assert page.locator("nav").get_by_text("Путь гостя").count() == 0
+        api = url.split("/part1/")[0] + "/api/nomad-lab/"
+
+        def post(path, body):
+            token = next(c["value"] for c in page.context.cookies() if c["name"] == "axon_part1_csrf")
+            response = page.request.post(api + path, data=body, headers={"X-CSRFToken": token})
+            assert response.status == 200, (path, response.text())
+            return response.json()
+
+        profile = page.request.get(api + "profiles/hotel").json()
+        bad = deepcopy(profile["config"])
+        bad["catalog"]["rate-a"]["nightly"] = "0.00"
+        assert post("profiles/hotel", {"action": "check", "revision": profile["revision"], "config": bad})["ok"] is False
+        saved = post("profiles/hotel", {"action": "save", "revision": profile["revision"], "config": reference("A", profile["config"])})
+        scenarios = page.request.get(api + "part1/hotel/scenarios").json()
+        post("part1/hotel/scenarios", {"version": scenarios["version"], "scenarios": scenarios["scenarios"]})
+        post("profiles/hotel", {"action": "publish", "revision": saved["revision"], "note": "Эталонное решение задания A"})
+        browser.close()
