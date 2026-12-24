@@ -31,7 +31,7 @@ def legacy(field, value, variant):
 class TestComparison(unittest.TestCase):
     def test_control_cases(self):
         count=0
-        with (HERE.parent/'AXON_Контрольные_примеры.csv').open(encoding='utf-8-sig', newline='') as source:
+        with (HERE/'AXON_Контрольные_примеры.csv').open(encoding='utf-8-sig', newline='') as source:
             for row in csv.DictReader(source):
                 key=row['profile']
                 profile=json.loads((REPO/'architecture'/'profiles'/(key+'.json')).read_text(encoding='utf-8'))

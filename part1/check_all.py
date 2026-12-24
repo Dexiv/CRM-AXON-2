@@ -1,6 +1,6 @@
 """Every check of the build in one run: the local stand-in for CI until the work moves to the repository.
 
-    uv run --no-project --python 3.12 --with-requirements ../../CRM-AXON-2/requirements.txt --with playwright python -B check_all.py
+    uv run --no-project --python 3.12 --with-requirements ../requirements.txt --with playwright python -B check_all.py
 """
 import os
 import subprocess

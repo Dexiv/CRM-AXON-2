@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timezone
 from uuid import uuid4
 
-import stand  # noqa: F401  puts CRM-AXON-2 on the path
+import stand  # noqa: F401  puts the CRM core on the path
 from queue_view import decode_cursor, encode_cursor, next_step
 
 
