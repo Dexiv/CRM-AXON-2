@@ -8,6 +8,7 @@ import {GuestForm} from './GuestForm'
 import {GuestIntake} from './GuestIntake'
 import {Cases} from './Cases'
 import {Channels} from './Channels'
+import {Summary} from './Summary'
 
 export function App(){
  const [user,setUser]=useState<User|null>(null)
@@ -65,7 +66,7 @@ export function App(){
   window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)
  },[dirty])
  const general=user?.profiles.find(p=>p.code===code&&p.schema===2)
- const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['cases','Заявки'],['channels','Каналы']]:[['cases','Заявки']]
+ const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['cases','Заявки'],['summary','Сводка'],['channels','Каналы']]:[['cases','Заявки'],['summary','Сводка']]
  return <><header><b className="brand">AXON</b><span>Часть 1 · Учебный стенд</span>
  {user&&<>{orgs.length>1?<select className="right" aria-label="Организация" disabled={busy} value={org} onChange={e=>switchOrganization(e.target.value)}>
   {orgs.map(m=><option key={m.slug} value={m.slug}>{m.name} · {roles[m.role]}</option>)}</select>:<span className="right">{user.organization}</span>}
@@ -92,7 +93,7 @@ export function App(){
  <section key={org+tab+code}>
  {general&&tab==='process'?<p className="panel">Профиль «{general.title}» универсальной схемы v2 создан и опубликован конструктором AXON. Редактор воронки части 1 работает с профилями гостиницы и спортклуба; для этого профиля откройте «Путь гостя» и «Заявки».</p>
  :general&&tab==='guest'?<GuestIntake code={code} title={general.title} run={run} go={go}/>
- :tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:tab==='channels'?<Channels code={code} run={run} fetch={fetchScreen} note={setNote}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
+ :tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:tab==='summary'?<Summary code={code} role={user.role} run={run} fetch={fetchScreen} note={setNote}/>:tab==='channels'?<Channels code={code} run={run} fetch={fetchScreen} note={setNote}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
  </section></>}
  </fieldset></main></>
 }

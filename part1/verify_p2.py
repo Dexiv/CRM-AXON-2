@@ -377,9 +377,20 @@ def check_login_field(s):
 def run_p2(s):
     relogin(s, "demo")
     check_login_field(s)
+    ids = member_ids(s)
     chat = check_service(s)
     check_service_closed_to_others(s, chat)
     check_transfer(s)
-    print("PASS: E03 note leaves submission_verified and the deal revision unchanged, never reaches the guest, due date, "
-          "stale due, overdue filter and notifications, completed and closed cases not overdue, closed to another employee "
-          "and tenant; E05 refusals, batch with one stale item, retry of the failed one only, new and old owner; C02 login field", flush=True)
+    check_summary(s, ids)
+    check_exports_in_ui(s, chat["case_id"])
+    print("PASS: E03 note leaves submission_verified and the deal revision unchanged, never reaches the guest or the "
+          "correspondence, 1000-character limit, due date set in the card, stale due refused, overdue in queue filter and "
+          "notifications, completed and closed cases with a past due date are not overdue, notes closed to another employee "
+          "(404) and tenant (403/404); E05 disabled and foreign target refused, stale epoch refused without change, batch of "
+          "three with one stale: two transferred, retry resends only the failed one under its original key, replay is "
+          "idempotent (a former owner's replay reveals nothing), the new owner sees all cases incl. the second case of a two-case conversation and replies, the old "
+          "owner (admin 403, employee 404) cannot reply, an employee hands over own dialogue only, transfer audit and case "
+          "history, closed to the other tenant; E06 summary counts equal the queue over all pages per stage, mode and "
+          "overdue for admin and employee, workload for admin only, offers apart from confirmed, CSV export over all pages "
+          "with formula cells neutralized, JSON journal complete and without secrets, closed to employee and other tenant; "
+          "C02 login is a text field with a hint list", flush=True)

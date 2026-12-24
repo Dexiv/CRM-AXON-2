@@ -23,6 +23,7 @@ from exchange import apply_import, export_snapshot, parse_import
 from funnel import check_boundary, contract_fields, diagnose, public_fields
 from general import profile_entries
 from case_form import case_form
+import report
 import service
 import transfer
 
@@ -260,6 +261,24 @@ def team(request, data, tenant):
     return transfer.team(tenant)
 
 
+@views.endpoint("GET")
+def summary(request, data, tenant):
+    """E06: counts on the queue's own rows and rules: see report."""
+    return report.summary(request, tenant)
+
+
+@views.endpoint("GET")
+def export_queue(request, data, tenant):
+    """E06: one CSV page of the queue."""
+    return report.export_queue(request, tenant)
+
+
+@views.endpoint("GET")
+def journal(request, data, tenant):
+    """E06: the audit journal as JSON pages, administrator only, secrets hidden."""
+    return report.journal(request, tenant)
+
+
 @never_cache
 def index(request):
     return FileResponse((DIST / "index.html").open("rb"), content_type="text/html")
@@ -279,6 +298,9 @@ urlpatterns = [
     path("api/<slug:slug>/part1/notifications", notifications),
     path("api/<slug:slug>/part1/transfers", transfers),
     path("api/<slug:slug>/part1/team", team),
+    path("api/<slug:slug>/part1/summary", summary),
+    path("api/<slug:slug>/part1/export/queue", export_queue),
+    path("api/<slug:slug>/part1/journal", journal),
     path("api/<slug:slug>/part1/<slug:code>/export", export_profile),
     path("api/<slug:slug>/part1/<slug:code>/import", import_profile),
     path("api/csrf", views.csrf),

@@ -92,3 +92,7 @@ export type TransferCase = {id:string,case_number:number}
 export type Conversation = {chat_id:string,mode:string,owner:string|null,owner_name:string|null,owner_epoch:number,cases:TransferCase[]}
 export type TransferResult = Partial<Conversation> & {chat_id:string,ok:boolean,error?:string,duplicate?:boolean,cancelled?:number}
 export type Member = {id:string,name:string,role:Role}
+/** E06 */
+export type Totals = {count:number,totals:Record<string,string>,truncated?:boolean,unverifiable?:number}
+export type Load = {member:string,name:string,role:Role,cases:number,open:number,overdue:number}
+export type SummaryData = {total:number,role:Role,by_stage:{stage:string|null,title:string,count:number}[],by_mode:Record<string,number>,overdue:number,money:{offered:Totals,confirmed:Totals},workload:Load[]|null}
