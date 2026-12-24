@@ -1,5 +1,6 @@
 """Browser smoke test for a fresh disposable instance only."""
 import os
+from copy import deepcopy
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -64,12 +65,22 @@ def verify(url, pin):
             rejected = post("profiles/hotel", command)
             assert rejected.status == 409 and rejected.json()["error"] == "required_route"
             assert page.request.get(api_url+"profiles/hotel").json()["active"] == 2
-            bad = profile["config"]
-            bad["pipeline"]["stages"][0]["title"] = "Изменённый этап"
-            assert post("profiles/hotel", {**command, "action": "save", "config": bad}).status == 400
+            renamed = deepcopy(profile["config"])
+            renamed["pipeline"]["stages"][1]["title"] = "Обработка"
+            dry = post("profiles/hotel", {**command, "action": "check", "config": renamed})
+            assert dry.status == 200 and dry.json()["ok"] is True, dry.text()
+            loop = deepcopy(profile["config"])
+            loop["pipeline"]["transitions"][0]["to"] = loop["pipeline"]["transitions"][0]["from"]
+            refused = post("profiles/hotel", {**command, "action": "check", "config": loop})
+            assert refused.status == 400 and "pipeline.transitions[0]" in refused.json()["detail"], refused.text()
+            hidden = deepcopy(profile["config"])
+            hidden["profile"]["title"] = "Другая отрасль"
+            outside = post("profiles/hotel", {**command, "action": "save", "config": hidden})
+            assert outside.status == 400 and "funnel.hidden" in outside.json()["detail"], outside.text()
+            assert page.request.get(api_url+"profiles/hotel").json()["revision"] == profile["revision"]
             old = post("profiles/hotel", {**command, "revision": command["revision"]-1})
             assert old.status == 409 and old.json()["error"] == "stale_draft"
-            print("PASS: server refuses invalid publication, wrong section, stale revision")
+            print("PASS: server refuses invalid publication, hidden section, structural loop, stale revision; dry check saves nothing")
             page.screenshot(path=out / "blocked.png", full_page=True)
             click("К правилам")
             page.get_by_label("Права на переход в Обработаны").select_option("both")

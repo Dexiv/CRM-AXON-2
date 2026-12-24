@@ -13,6 +13,7 @@ from axon import deals, studio, views
 from axon.core import pipeline
 from axon.models import Profile
 from comparison import compare, snapshot, trace
+from funnel import check_boundary
 
 DIST = Path(__file__).parent / "dist"
 
@@ -34,15 +35,6 @@ def guard_publication(obj):
             raise studio.Conflict("required_route")
 
 
-def without_roles(config):
-    require(type(config) is dict and type(config.get("pipeline")) is dict, "config")
-    graph = config["pipeline"]
-    require(type(graph.get("transitions")) is list and
-            all(type(e) is dict for e in graph["transitions"]), "transitions")
-    return {**config, "pipeline": {**graph, "transitions": [
-        {k: v for k, v in e.items() if k != "roles"} for e in graph["transitions"]
-    ]}}
-
 
 @views.endpoint("GET", "POST")
 def profile_editor(request, data, tenant, code):
@@ -50,15 +42,19 @@ def profile_editor(request, data, tenant, code):
     require(code in ("hotel", "sport"), "code")
     try:
         if request.method == "POST":
-            require(data.get("action") in ("save", "publish"), "action")
+            require(data.get("action") in ("save", "publish", "check"), "action")
             obj = Profile.objects.select_for_update().get(tenant=tenant, code=code)
             if type(data.get("revision")) is not int or data["revision"] != obj.draft_revision:
                 raise studio.Conflict("stale_draft")
             if data["action"] == "publish":
                 guard_publication(obj)
             else:
-                require(without_roles(data.get("config")) == without_roles(obj.active.config),
-                        "roles_only")
+                keys(data, {"action", "revision", "config"}, "body")
+                check_boundary(obj.draft, data["config"])
+                if data["action"] == "check":
+                    # Dry run: the same validation as save, nothing is written.
+                    studio.validate(code, data["config"])
+                    return {"ok": True, "revision": obj.draft_revision}
         return views.edit(request, data, tenant, actor, code)
     except ValueError as error:
         raise views.ProfileError(str(error)[:160]) from None
