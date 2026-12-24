@@ -135,14 +135,17 @@ export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
       в остальных трёх завершение должно оставаться закрытым.</p>
     {stuck.length > 0 && <p className="bad" role="alert">{stuck.map(r => r === 'employee' ? 'Сотрудник' : 'Администратор').join(' и ')} не
       может завершить заявку даже после подачи гостя.</p>}
-    {result.results.map((item, i) => <section className="check" key={i}>
+    {result.results.map((item, i) => {
+      // Stops explain a wrong outcome only; an expected block needs no fixing.
+      const wrong = item.status === 'incompatible' || (i < 2 ? !item.after?.path : !!item.after?.path)
+      return <section className="check" key={i}>
       <div className="spread"><strong>{samples[i]}</strong>
-        <b className={item.status === 'incompatible' || (i < 2 ? !item.after?.path : !!item.after?.path) ? 'bad' : 'ok'}>{labels[item.status]}</b></div>
+        <b className={wrong ? 'bad' : 'ok'}>{labels[item.status]}</b></div>
       <small>Сейчас · <Route trace={item.before} g={result.previous}/></small>
       <small>Черновик · <Route trace={item.after} g={g}/></small>
-      {item.after?.stops.map(b => <button type="button" key={b.from + b.to} className="rule" onClick={() => editRule(b.from, b.to, b.reason)}>
+      {wrong && item.after?.stops.map(b => <button type="button" key={b.from + b.to} className="rule" onClick={() => editRule(b.from, b.to, b.reason)}>
         {title(g, b.from)} → {title(g, b.to)} · {explain[b.reason]} Изменить</button>)}
-    </section>)}
+    </section>})}
     {!different ? <p>Процесс совпадает с опубликованным.</p> : !ready ? <p className="bad">Исправьте обязательные примеры перед публикацией.</p> : null}
   </>
 

@@ -89,6 +89,8 @@ def verify(url, pin):
             click("Сохранить и проверить маршруты")
             has("Путь потерян")
             has("не может завершить заявку")
+            for expected_block in (2, 3, 4):
+                assert page.locator("section.check").nth(expected_block).get_by_role("button").count() == 0
             assert page.get_by_role("button", name="К публикации").is_disabled()
             profile = page.request.get(api_url+"profiles/hotel").json()
             command = {"action": "publish", "revision": profile["revision"]}
