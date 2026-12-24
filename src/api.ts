@@ -4,7 +4,11 @@ export type Code = 'hotel'|'sport'
 export type Stage = {id:string, title:string, kind:'open'|'lost'|'completed'}
 export type Edge = {from:string,to:string,roles:Role[],reason_required:boolean,fields:string[],evidence:'none'|'submitted',when?:{field:string,equals:string|boolean}}
 export type Graph = {initial:string,stages:Stage[],transitions:Edge[]}
-export type Profile = {active:number,revision:number, config:{pipeline:Graph},versions:{number:number,digest:string}[]}
+export type Field = {id:string,title:string,type:string,values?:string[]}
+export type Config = {profile:{id:string,title:string,adapter?:string,schema_version:number},pipeline:Graph,catalog?:Record<string,Record<string,unknown>>,[section:string]:unknown}
+export type Version = {number:number,digest:string,created_at?:string,published_by_id?:string|null}
+export type Profile = {active:number,revision:number,config:Config,versions:Version[],published:Graph|null,public_fields:Field[]}
+export type Check = {ok:boolean,error?:string,stages?:string[],revision:number}
 export type Row = {id:string, chat_id:string, case_number:number, customer:string|null,version:number, mode:string,assignee:string|null,deal_stage:string|null,deal_review:boolean}
 export type Option = {to:string,title:string,kind:string,reason_required:boolean,blocked_by?:string}
 export type Deal = {stage:string,title:string,revision:number,case_revision:number,enabled:boolean,available:Option[],unavailable:Option[],submission_verified:boolean,history:{source:string,target:string,reason:string,revision:number}[]}
@@ -26,7 +30,7 @@ export const explain:Record<string,string> = {
  missing_fields:'Данные отсутствуют или требуют уточнения.', role_excluded:'Нет права на переход.',
  automation_stopped:'Расчёт остановлен после передачи диалога.',offer_expired_or_replaced:'Предложение устарело. Запросите новое.',
  not_waiting:'Этот разговор больше не ожидает сотрудника.',event_collision:'Это действие уже использовано с другими данными.',
- invalid_profile:'Проверьте правила процесса.',invalid_input:'Проверьте введённые данные.',
+ invalid_profile:'Проверьте правила процесса.',funnel_hidden:'Изменения затрагивают не только процесс.',invalid_input:'Проверьте введённые данные.',
 }
 let csrf=''
 export const root='/api/nomad-lab'

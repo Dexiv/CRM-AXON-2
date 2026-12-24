@@ -250,3 +250,11 @@ export function explainError(result: {error: string, stages: string[]}, g: Graph
       return {step: null, text: 'Проверьте правила процесса.'}
   }
 }
+
+/** The wizard step where an error can be fixed. A dead end waits for the transitions step. */
+export function fixStep(error: string): Step {
+  if (/^pipeline\.transitions\[\d+\]\.roles$/.test(error)) return 'rights'
+  if (/^pipeline\.transitions/.test(error) || error === 'pipeline.unreachable' || error === 'pipeline.no_outcome')
+    return 'transitions'
+  return 'stages'
+}

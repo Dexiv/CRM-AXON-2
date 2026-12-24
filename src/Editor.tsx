@@ -1,83 +1,212 @@
 import {useState, useEffect} from 'react'
-import {api,root,examples,explain} from './api'
-import type {Profile,Graph,Edge,Comparison,Trace,Role} from './api'
-import {labels,samples,roles,title} from './shared'
-import type {Props,Tab} from './shared'
+import {api, root, examples, explain} from './api'
+import type {Check, Comparison, Graph, Profile, Trace} from './api'
+import {diff, explainError, fixStep} from './graph'
+import type {Diff, Explained, Step} from './graph'
+import {labels, samples, title} from './shared'
+import type {Props, Tab} from './shared'
+import {
+  CatalogSummary, FieldsSummary, ProfileSummary, RightsSection, StagesSection, TransitionsSection,
+} from './ProcessSections'
+import type {Marks} from './ProcessSections'
 
-function Route({trace,g}:{trace?:Trace,g:Graph}){
- if(!trace?.enabled)return <small>Нет сравнимого графа</small>
- return <span>{trace.path?trace.path.map(k=>title(g,k)).join(' → '):'Завершение недоступно'}</span>
+const STEPS = ['Профиль', 'Каталог', 'Поля', 'Этапы', 'Переходы', 'Права', 'Проверка', 'Публикация']
+const EDIT_STEP: Record<Step, number> = {stages: 3, transitions: 4, rights: 5}
+const CHECK = 6, PUBLISH = 7
+const FIELD_NAMES: Record<string, string> = {roles: 'права', fields: 'поля', evidence: 'подача', reason_required: 'причина', when: 'условие'}
+type Mode = 'wizard' | 'direct'
+type EditorProps = Props & {dirty: boolean, setDirty: (v: boolean) => void, note: (s: string) => void, go: (t: Tab) => void}
+
+const edgeKey = (e: {from: string, to: string}): string => e.from + '>' + e.to
+
+function marksOf(d: Diff): Marks {
+  return {
+    stages: new Set([...d.stagesAdded.map(s => s.id), ...d.stagesRenamed.map(s => s.id), ...d.kindsChanged.map(s => s.id)]),
+    edges: new Set([...d.transitionsAdded.map(edgeKey), ...d.transitionsChanged.map(edgeKey)]),
+  }
 }
 
-export function Editor({code,run,dirty,setDirty,note,go}:Props&{dirty:boolean,setDirty:(v:boolean)=>void,note:(s:string)=>void,go:(t:Tab)=>void}){
- const [profile,set]=useState<Profile>()
- const [result,checked]=useState<Comparison>()
- const [activeStep,focus]=useState(0)
- const [stage,setStage]=useState('work')
- const url=root+'/profiles/'+code
- async function load(){const p=await api<Profile>(url);set(p);checked(undefined);setDirty(false)}
- // New screens mount during a navigation event after the previous command completes.
- useEffect(()=>{run(load)},[code])
- if(!profile)return <button onClick={()=>run(load)}>Загрузить процесс</button>
- const g=profile.config.pipeline
- function patch(i:number,props:Partial<Edge>){
-  if(!profile)return
-  const pipeline={...g,transitions:g.transitions.map((x,j)=>i===j?{...x,...props}:x)}
-  set({...profile,config:{...profile.config,pipeline}});setDirty(true);checked(undefined);note('')
- }
- async function save(){
-  if(!profile)return
-  const p=await api<Profile>(url,{revision:profile.revision,action:'save',config:profile.config})
-  set(p);checked(undefined);setDirty(false);note('Черновик сохранён. Действующие правила остались прежними.')
- }
- async function compare(){
-  if(!profile||dirty)return
-  checked(await api<Comparison>(root+'/part1/'+code+'/compare',{revision:profile.revision,active:profile.active,examples:examples(code)}))
-  focus(1)
- }
- function editRule(from:string,to:string){
-   setStage(from);focus(0)
-   requestAnimationFrame(()=>document.getElementById(from+'-'+to)?.focus())
- }
- const ready=result&&result.results.slice(0,2).every(x=>x.after?.path)
-  &&result.results.slice(2).every(x=>x.status==='blocked')&&!dirty
- const different=result&&JSON.stringify(result.previous)!==JSON.stringify(g)
- return <>
- <div className="spread"><div><h1>Правила переходов</h1><p>Действует v{profile.active} · Черновик № {profile.revision} {dirty?'· Правки не сохранены':''}</p></div>
- <button onClick={()=>{if(!dirty||confirm('Заменить свои правки сохранённым черновиком?'))run(load)}}>Загрузить с сервера</button></div>
- <div className="split"><aside>{['Настроить','Проверить','Опубликовать'].map((x,i)=><button key={i} aria-pressed={activeStep===i} disabled={i>0&&!result} onClick={()=>focus(i)}>{i+1}. {x}</button>)}
- <small>Проверяется граф, закреплённый за профилем. Изменения увидят только новые диалоги.</small></aside>
- <article className="panel">
- {activeStep===0&&<><h2>Откуда переходим</h2>
- <div className="row">{g.stages.map(x=><button key={x.id} aria-pressed={x.id===stage} onClick={()=>setStage(x.id)}>{x.title}</button>)}</div>
- <p>Выберите, кому разрешён каждый переход. Отказ и возврат требуют причины. Для завершения нужна подача гостя.</p>
- {g.transitions.map((e,i)=>e.from===stage&&<div className="line" key={i}>
- <div><strong>{title(g,e.from)} → {title(g,e.to)}</strong><small>{[e.reason_required?'Указать причину':'',e.evidence==='submitted'?'После подачи':''].filter(Boolean).join(' · ')||'Без дополнительных условий'}</small></div>
- <select id={e.from+'-'+e.to} aria-label={'Права на переход в '+title(g,e.to)} disabled={g.stages.find(s=>s.id===stage)?.kind!=='open'} value={e.roles.length===2?'both':e.roles[0]} onChange={ev=>patch(i,{roles:ev.target.value==='both'?['employee','admin']:[ev.target.value as Role]})}>
- <option value="both">Обе роли</option><option value="admin">Администратор</option><option value="employee">Сотрудник</option></select></div>)}
- <div className="row"><button className={dirty?'primary':''} disabled={!dirty} onClick={()=>run(save)}>Сохранить черновик</button>
- <button className={dirty?'':'primary'} disabled={dirty} onClick={()=>run(compare)}>Проверить маршруты</button></div></>}
- {activeStep===1&&result&&<><h2>Проверка до публикации</h2>
- <p>Сейчас v{result.active} → черновик № {result.revision}. Первые два примера должны завершаться. В остальных трёх завершение должно оставаться закрытым.</p>
- {result.results.map((item,i)=><section className="check" key={i}>
- <div className="spread"><strong>{samples[i]}</strong><b className={item.status==='incompatible'||(i<2?!item.after?.path:!!item.after?.path)?'bad':'ok'}>{labels[item.status]}</b></div>
- <small>Сейчас · <Route trace={item.before} g={result.previous}/></small>
- <small>Черновик · <Route trace={item.after} g={g}/></small>
- {item.after?.stops.map(b=><button key={b.from+b.to} className="rule" onClick={()=>editRule(b.from,b.to)}>{title(g,b.from)} → {title(g,b.to)} · {explain[b.reason]} Изменить</button>)}
- </section>)}
- <div className="row"><button onClick={()=>focus(0)}>К правилам</button><button className="primary" disabled={!ready||!different} onClick={()=>focus(2)}>К публикации</button></div>
- {!different?<p>Граф совпадает с опубликованным.</p>:!ready?<p className="bad">Проверьте обязательные примеры перед публикацией.</p>:null}</>}
- {activeStep===2&&result&&<><h2>Опубликовать v{profile.active+1}?</h2>
- {g.transitions.map(e=>{
-  const old=result.previous.transitions.find(o=>o.from===e.from&&o.to===e.to)
-  if(old&&JSON.stringify(old.roles)===JSON.stringify(e.roles))return null
-  return <div className="check" key={e.from+e.to}><b>{title(g,e.from)} → {title(g,e.to)}</b><small>{old?.roles.map(k=>roles[k]).join(', ')} → {e.roles.map(k=>roles[k]).join(', ')}</small></div>
- })}
- <p>У старых диалогов сохранится их версия. Проверены пять примеров с фиксированными данными.</p>
- <div className="row"><button onClick={()=>focus(1)}>Назад</button><button className="primary" disabled={!ready||!different} onClick={()=>run(async()=>{
-  const p=await api<Profile>(url,{action:'publish',revision:profile.revision})
-  set(p);checked(undefined);focus(0);note('Опубликована v'+p.active+'. Откройте «Путь гостя» для проверки.')
- })}>Опубликовать</button></div></>}
- </article></div><button onClick={()=>go('guest')}>Открыть путь гостя</button>
- </>
+function Route({trace, g}: {trace?: Trace, g: Graph}) {
+  if (!trace?.enabled) return <small>Нет сравнимого графа</small>
+  return <span>{trace.path ? trace.path.map(k => title(g, k)).join(' → ') : 'Завершение недоступно'}</span>
 }
+
+function Changes({d, before, after}: {d: Diff, before: Graph | null, after: Graph}) {
+  const arrow = (g: Graph, e: {from: string, to: string}): string => title(g, e.from) + ' → ' + title(g, e.to)
+  const rows: [string, string[]][] = [
+    ['Новые этапы', d.stagesAdded.map(s => s.title)],
+    ['Удалённые этапы', d.stagesRemoved.map(s => s.title)],
+    ['Переименованы', d.stagesRenamed.map(s => s.before + ' → ' + s.after)],
+    ['Изменён тип', d.kindsChanged.map(s => title(after, s.id))],
+    ['Начальный этап', d.initialChanged && before ? [title(before, d.initialChanged.before) + ' → ' + title(after, d.initialChanged.after)] : []],
+    ['Порядок колонок', d.orderChanged ? ['изменён'] : []],
+    ['Новые переходы', d.transitionsAdded.map(e => arrow(after, e))],
+    ['Удалённые переходы', d.transitionsRemoved.map(e => arrow(before ?? after, e))],
+    ['Изменённые переходы', d.transitionsChanged.map(e => arrow(after, e) + ' (' + e.fields.map(f => FIELD_NAMES[f] ?? f).join(', ') + ')')],
+  ]
+  return <>{rows.filter(([, items]) => items.length).map(([name, items]) =>
+    <div className="check" key={name}><b>{name}</b><small>{items.join(' · ')}</small></div>)}</>
+}
+
+export function Editor({code, run, dirty, setDirty, note, go}: EditorProps) {
+  const [profile, setProfile] = useState<Profile>()
+  const [g, setG] = useState<Graph>()
+  const [mode, setMode] = useState<Mode>('wizard')
+  const [step, setStep] = useState(0)
+  const [reached, setReached] = useState(0)
+  const [issue, setIssue] = useState<Explained | null>(null)
+  const [result, setResult] = useState<Comparison>()
+  const [published, setPublished] = useState<number | null>(null)
+  const url = root + '/profiles/' + code
+
+  function accept(p: Profile) {
+    setProfile(p); setG(p.config.pipeline); setDirty(false); setIssue(null); setResult(undefined)
+  }
+  async function load() { accept(await api<Profile>(url)) }
+  // New screens mount during a navigation event after the previous command completes.
+  useEffect(() => { run(load) }, [code])
+  if (!profile || !g) return <button onClick={() => run(load)}>Загрузить процесс</button>
+
+  const changes = diff(profile.published, g)
+  const marks = marksOf(changes)
+  const config = {...profile.config, pipeline: g}
+
+  function change(next: Graph) {
+    setG(next); setDirty(true); setIssue(null); setResult(undefined); setPublished(null)
+    if (mode === 'wizard') setReached(r => Math.min(r, step))
+  }
+  /** Server dry run. Errors that must be fixed on a step up to `limit` stop the user. */
+  async function validate(limit: number): Promise<boolean> {
+    const r = await api<Check>(url, {action: 'check', revision: profile!.revision, config})
+    if (r.ok) { setIssue(null); return true }
+    const explained = explainError({error: r.error!, stages: r.stages ?? []}, g!)
+    setIssue(explained)
+    const fix = EDIT_STEP[fixStep(r.error!)]
+    if (fix > limit) return true
+    if (mode === 'wizard') setStep(fix)
+    return false
+  }
+  async function persist(): Promise<Profile> {
+    const p = await api<Profile>(url, {action: 'save', revision: profile!.revision, config})
+    accept(p)
+    note('Черновик сохранён. Действующие правила остались прежними.')
+    return p
+  }
+  async function compareWith(p: Profile) {
+    setResult(await api<Comparison>(root + '/part1/' + code + '/compare',
+      {revision: p.revision, active: p.active, examples: examples(code)}))
+  }
+  function advance() { const n = step + 1; setStep(n); setReached(r => Math.max(r, n)) }
+  async function next() {
+    if (step < EDIT_STEP.stages) return advance()
+    if (step < EDIT_STEP.rights) { if (await validate(step)) advance(); return }
+    if (step === EDIT_STEP.rights) {
+      if (!await validate(step)) return
+      await compareWith(dirty ? await persist() : profile!)
+      return advance()
+    }
+    advance()
+  }
+  async function saveDirect() { if (await validate(EDIT_STEP.rights)) await persist() }
+  async function publish() {
+    const p = await api<Profile>(url, {action: 'publish', revision: profile!.revision})
+    accept(p); setStep(0); setReached(0); setPublished(p.active)
+    note('Опубликована v' + p.active + '. Новые обращения пойдут по этим правилам, старые сохранят свою версию.')
+  }
+  function editRule(from: string, to: string, reason: string) {
+    const index = g!.transitions.findIndex(e => e.from === from && e.to === to)
+    const target = reason === 'role_excluded' ? 'right-' + index : 'edge-' + index
+    if (mode === 'wizard') setStep(reason === 'role_excluded' ? EDIT_STEP.rights : EDIT_STEP.transitions)
+    requestAnimationFrame(() => {
+      const el = document.getElementById(target)
+      el?.scrollIntoView({block: 'center'})
+      ;(el?.matches('select,input,button') ? el : el?.querySelector<HTMLElement>('input,select,button'))?.focus()
+    })
+  }
+
+  const ready = !!result && !dirty && result.results.slice(0, 2).every(x => !!x.after?.path)
+    && result.results.slice(2).every(x => !x.after?.path)
+  const different = !changes.empty
+  const stuck = result ? (['employee', 'admin'] as const).filter((_, i) => !result.results[i]?.after?.path) : []
+  const section = {g, onChange: change, issue, marks}
+
+  const checkPanel = result && <>
+    <p>Действует v{result.active} → черновик № {result.revision}. Первые два примера должны завершаться,
+      в остальных трёх завершение должно оставаться закрытым.</p>
+    {stuck.length > 0 && <p className="bad" role="alert">{stuck.map(r => r === 'employee' ? 'Сотрудник' : 'Администратор').join(' и ')} не
+      может завершить заявку даже после подачи гостя.</p>}
+    {result.results.map((item, i) => <section className="check" key={i}>
+      <div className="spread"><strong>{samples[i]}</strong>
+        <b className={item.status === 'incompatible' || (i < 2 ? !item.after?.path : !!item.after?.path) ? 'bad' : 'ok'}>{labels[item.status]}</b></div>
+      <small>Сейчас · <Route trace={item.before} g={result.previous}/></small>
+      <small>Черновик · <Route trace={item.after} g={g}/></small>
+      {item.after?.stops.map(b => <button type="button" key={b.from + b.to} className="rule" onClick={() => editRule(b.from, b.to, b.reason)}>
+        {title(g, b.from)} → {title(g, b.to)} · {explain[b.reason]} Изменить</button>)}
+    </section>)}
+    {!different ? <p>Процесс совпадает с опубликованным.</p> : !ready ? <p className="bad">Исправьте обязательные примеры перед публикацией.</p> : null}
+  </>
+
+  const publishPanel = <>
+    <h2>Опубликовать v{profile.active + 1}?</h2>
+    {different ? <Changes d={changes} before={profile.published} after={g}/> : <p>Изменений нет.</p>}
+    <p>У старых диалогов сохранится их версия. Перед публикацией сервер ещё раз проверит ревизию и пять примеров.</p>
+  </>
+  const publishButton = <button className="primary" disabled={!ready || !different} onClick={() => run(publish)}>Опубликовать</button>
+
+  const status = <p>{profile.config.profile.title} · Действует v{profile.active} · Черновик № {profile.revision} ·
+    {dirty ? ' Правки не сохранены' : ' Изменения сохранены'}</p>
+
+  return <>
+    <div className="spread"><div><h1>Бизнес-процесс</h1>{status}</div>
+      <div className="row" role="group" aria-label="Способ настройки">
+        <button aria-pressed={mode === 'wizard'} onClick={() => setMode('wizard')}>Пошаговый мастер</button>
+        <button aria-pressed={mode === 'direct'} onClick={() => setMode('direct')}>Прямой редактор</button>
+      </div></div>
+    <div className="row">
+      <button onClick={() => { if (!dirty || confirm('Заменить свои правки сохранённым черновиком?')) run(load) }}>Загрузить сохранённый черновик</button>
+      <button disabled={!profile.published || changes.empty} onClick={() => profile.published && change(profile.published)}>Вернуть опубликованный процесс</button>
+    </div>
+    {published !== null && <div className="confirm"><b>Опубликована v{published}</b>
+      <button className="primary" onClick={() => go('guest')}>Пробное обращение</button></div>}
+    {issue && <p className="error" role="alert">Что исправить: {issue.text}</p>}
+
+    {mode === 'wizard' ? <div className="split">
+      <aside aria-label="Шаги мастера">{STEPS.map((name, i) =>
+        <button key={name} aria-pressed={step === i} aria-current={step === i ? 'step' : undefined}
+          disabled={i > reached} onClick={() => setStep(i)}>{i + 1}. {name}</button>)}
+        <small>Изменения увидят только новые диалоги.</small></aside>
+      <article className="panel">
+        <h2>{STEPS[step]}</h2>
+        {step === 0 && <ProfileSummary profile={profile} code={code}/>}
+        {step === 1 && <CatalogSummary config={profile.config}/>}
+        {step === 2 && <FieldsSummary fields={profile.public_fields}/>}
+        {step === EDIT_STEP.stages && <StagesSection {...section}/>}
+        {step === EDIT_STEP.transitions && <TransitionsSection {...section} fields={profile.public_fields}/>}
+        {step === EDIT_STEP.rights && <RightsSection {...section}/>}
+        {step === CHECK && checkPanel}
+        {step === PUBLISH && publishPanel}
+        <div className="row">
+          {step > 0 && <button onClick={() => setStep(step - 1)}>Назад</button>}
+          {step < CHECK && <button className="primary" onClick={() => run(next)}>
+            {step === EDIT_STEP.rights ? 'Сохранить и проверить маршруты' : 'Далее'}</button>}
+          {step === CHECK && <button className="primary" disabled={!ready || !different} onClick={advance}>К публикации</button>}
+          {step === PUBLISH && publishButton}
+        </div>
+      </article></div>
+      : <div className="split">
+        <aside aria-label="Разделы">{[['stages', 'Этапы'], ['transitions', 'Переходы'], ['rights', 'Права'], ['check', 'Проверка'], ['publish', 'Публикация']].map(([id, name]) =>
+          <button key={id} onClick={() => document.getElementById('direct-' + id)?.scrollIntoView()}>{name}</button>)}
+          <small>Все разделы на одной странице. Проверка выполняется при сохранении.</small></aside>
+        <div className="stack">
+          <article className="panel" id="direct-stages"><h2>Этапы</h2><StagesSection {...section}/></article>
+          <article className="panel" id="direct-transitions"><h2>Переходы</h2><TransitionsSection {...section} fields={profile.public_fields}/></article>
+          <article className="panel" id="direct-rights"><h2>Права</h2><RightsSection {...section}/></article>
+          <article className="panel" id="direct-check"><h2>Проверка</h2>
+            <div className="row"><button className={dirty ? 'primary' : ''} disabled={!dirty} onClick={() => run(saveDirect)}>Сохранить черновик</button>
+              <button className={dirty ? '' : 'primary'} disabled={dirty} onClick={() => run(() => compareWith(profile))}>Проверить маршруты</button></div>
+            {checkPanel}</article>
+          <article className="panel" id="direct-publish">{publishPanel}<div className="row">{publishButton}</div></article>
+        </div></div>}
+  </>
+}
+

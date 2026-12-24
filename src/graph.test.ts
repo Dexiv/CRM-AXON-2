@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest'
 import {
   addStage, renameStage, moveStage, setInitial, setKind, kindRemovals, stageRemovals, deleteStage,
-  addTransition, targets, updateTransition, locks, deleteTransition, diff, explainError,
+  addTransition, targets, updateTransition, locks, deleteTransition, diff, explainError, fixStep,
 } from './graph'
 import type {Graph} from './api'
 
@@ -192,5 +192,27 @@ describe('server errors explained at their source', () => {
       'pipeline.transitions[0].when.equals', 'pipeline.transitions[0].fields', 'funnel.hidden']) {
       expect(explainError({error, stages: []}, BASE).text).not.toMatch(/pipeline|funnel/)
     }
+  })
+})
+
+describe('which wizard step must fix an error', () => {
+  it('keeps stage errors on the stages step', () => {
+    for (const error of ['pipeline.stages[1].duplicate', 'pipeline.initial', 'pipeline.stages'])
+      expect(fixStep(error)).toBe('stages')
+  })
+
+  it('lets a new stage wait for its transitions: dead ends are fixed on the transitions step', () => {
+    expect(fixStep('pipeline.unreachable')).toBe('transitions')
+    expect(fixStep('pipeline.no_outcome')).toBe('transitions')
+    expect(fixStep('pipeline.transitions[2].evidence')).toBe('transitions')
+  })
+
+  it('sends role errors to the rights step', () => {
+    expect(fixStep('pipeline.transitions[2].roles')).toBe('rights')
+  })
+
+  it('stops at the first step for anything outside the process', () => {
+    expect(fixStep('funnel.hidden')).toBe('stages')
+    expect(fixStep('something.else')).toBe('stages')
   })
 })
