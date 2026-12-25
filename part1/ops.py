@@ -14,9 +14,20 @@ from tools import local
 
 SCOPED = ("profile", "profileversion", "customer", "conversation", "case", "message",
           "caseevent", "offer", "operation", "audit", "outbox", "dealtransition", "submission",
-          "knowledgeedition", "channel", "channelthread", "channelinput", "channelsource", "channeldelivery")
-# Migrations 0004 and 0011 protect the deal journal and the submission with axon_reject_history_change.
-APPEND_ONLY = ("profileversion", "message", "caseevent", "offer", "audit", "dealtransition", "submission")
+          "knowledgeedition", "channel", "channelthread", "channelinput", "channelsource", "channeldelivery",
+          "aftercare", "requestreading")
+# Migrations 0004 and 0011 protect the deal journal and the submission with axon_reject_history_change;
+# 0017 and 0018 (AXON 0.77) protect aftercare and request readings with axon_protected.
+APPEND_ONLY = ("profileversion", "message", "caseevent", "offer", "audit", "dealtransition", "submission",
+               "aftercare", "requestreading")
+# Tenant tables deliberately outside the RLS report. Any other table with a tenant column is a finding,
+# so a table added by a later AXON release cannot slip past the report.
+EXEMPT = {"membership": "access registry: read before the organization is chosen; the web role may only read it"}
+
+
+def uncovered(tenant_tables, *, scoped=SCOPED, exempt=EXEMPT) -> list:
+    """Tables with a tenant column that the report neither checks nor exempts."""
+    return sorted(set(tenant_tables) - set(scoped) - set(exempt))
 
 
 def role_problems(env):
@@ -57,7 +68,11 @@ def report(owner):
                 "WHERE c.relname = %s AND NOT t.tgisinternal", ("axon_" + name,)).fetchone()[0]
             tables[name] = {"rls": enabled, "forced": forced, "policies": policies, "triggers": triggers}
         role = db.execute("SELECT rolsuper, rolbypassrls, rolcanlogin FROM pg_roles WHERE rolname = 'axon_runtime'").fetchone()
-    findings = [f"{t}: RLS is off" for t, v in tables.items() if not v["rls"]]
+        tenant_tables = [r[0].removeprefix("axon_") for r in db.execute(
+            "SELECT table_name FROM information_schema.columns WHERE table_schema = 'public' "
+            "AND table_name LIKE 'axon\\_%' AND column_name = 'tenant_id'")]
+    findings = [f"{t}: tenant table not covered by the RLS report" for t in uncovered(tenant_tables)]
+    findings += [f"{t}: RLS is off" for t, v in tables.items() if not v["rls"]]
     findings += [f"{t}: no policy" for t, v in tables.items() if not v["policies"]]
     findings += [f"{t}: no append-only trigger" for t in APPEND_ONLY if not tables[t]["triggers"]]
     notes = [f"{t}: ENABLE without FORCE, the table owner bypasses the policy" for t, v in tables.items() if v["rls"] and not v["forced"]]
