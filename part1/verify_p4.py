@@ -275,6 +275,58 @@ def check_guest_sees_decision(s):
     expect(guest.get_by_role("button", name="Отменить заявку")).to_be_visible()
 
 
+def stored_opening(page):
+    return page.evaluate("Object.entries({...localStorage, ...sessionStorage}).filter(([k]) => k.startsWith('axon.opening:'))"
+                         ".map(([, v]) => v)")
+
+
+def check_guest_session(s):
+    """Package 6: a remembered draft comes back after a reload; another browser cannot use its key; ending the session
+    closes the old token and forgets the key."""
+    page = s.page
+    s.click("Заявки")
+    page.get_by_label("Профиль").select_option("hotel")
+    s.click("Путь гостя")
+    page.get_by_label("Запомнить черновик в этом браузере (до суток и до выхода из учётной записи)").check()
+    # Non-default dates (a week later, outside the stand's package dates): the restored form must show them.
+    stay = {}
+    for label in ("Заезд", "Выезд"):
+        field = page.get_by_label(label, exact=True)
+        stay[label] = (datetime.fromisoformat(field.input_value()) + timedelta(days=7)).date().isoformat()
+        field.fill(stay[label])
+    with page.expect_response(lambda r: r.url.endswith("/chats") and r.request.method == "POST") as info:
+        s.click("Получить расчёт")
+    chat = info.value.json()
+    s.has("Предложение действует")
+    page.reload()
+    expect(page.get_by_role("button", name="Выйти")).to_be_visible()
+    page.get_by_label("Профиль").select_option("hotel")
+    with page.expect_response(lambda r: r.url.endswith("/chats") and r.request.method == "POST") as again:
+        s.click("Путь гостя")
+    assert again.value.json()["id"] == chat["id"] and again.value.json().get("duplicate") is True, again.value.json()
+    s.has("Черновик восстановлен")
+    s.has("Предложение действует")
+    s.click("Пересчитать")
+    for label, value in stay.items():
+        expect(page.get_by_label(label, exact=True)).to_have_value(value)
+    [key] = stored_opening(page)
+    other = s.context.browser.new_context()
+    try:
+        visitor = other.new_page()
+        visitor.request.get(s.base + "/api/csrf")
+        csrf = next(c["value"] for c in other.cookies() if c["name"] == "axon_part1_csrf")
+        stolen = visitor.request.post(s.api_url + "chats", data={"profile": "hotel", "opening_key": key},
+                                      headers={"X-CSRFToken": csrf})
+        assert stolen.status == 403, (stolen.status, stolen.text())
+    finally:
+        other.close()
+    s.click("Завершить и начать новый чат")
+    s.has("Сессия завершена")
+    assert status(s, f"chats/{chat['id']}?case_id={chat['case_id']}", **{"X-Chat-Token": chat["token"]}) == 403
+    assert stored_opening(page) == []
+    expect(page.get_by_role("button", name="Получить расчёт")).to_be_visible()
+
+
 def run_p4(s):
     relogin(s, "demo")
     case = check_core_routes(s)
@@ -287,6 +339,7 @@ def run_p4(s):
     check_change_approved(s)
     check_reject_and_withdraw(s)
     check_guest_sees_decision(s)
+    check_guest_session(s)
     print("PASS: AXON 0.77 routes in part 1: confirmations and aftercare queues and case views for the administrator, "
           "refused to the guest token, an employee and the other tenant; the guest session end refuses the old token; "
           "sales queue: an employee sees a submitted request without an owner depersonalized and cannot open its card, "
@@ -299,6 +352,8 @@ def run_p4(s):
           "the prepared reason; the guest changes the dates, confirms the replacement, the administrator approves it "
           "and the queue links «Заменена заявкой №2» and «Замена заявки №1»; a rejected cancellation leaves the request "
           "current; a request withdrawn by the guest leaves the review queue; the guest reads a rejection taken meanwhile "
-          "and may ask again; Enter in a date field does not call a person, "
+          "and may ask again; Enter in a date field does not call a person; guest session: a remembered draft comes back "
+          "after a reload with its offer and its own dates, another browser gets 403 with the same key, ending the session refuses the old "
+          "token and forgets the key, "
           "closed to the other tenant",
           flush=True)
