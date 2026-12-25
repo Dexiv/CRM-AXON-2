@@ -102,7 +102,7 @@
 4. **P2** — E01, E03, E04, E05, E06 сделаны; остался E02 (только после согласования контракта с частью 2). Для E03 — уведомления вне приложения; для журнала срока — индекс по `payload` (нужна миграция ядра); для E04 — изменение команды из веб-интерфейса требует отдельной роли базы с правом записи в `axon_membership`.
 5. **Без участия исполнителя не закрыть:** эксперимент с людьми (5.4), согласование формулировок вклада и Δ с руководителем, реальные цены и ставки для экономики (блок 8), развёртывание на настоящем сервере (блок 4 проверен только `docker compose config` и `manage.py check`).
 6. Документы: руководства написаны — `docs/Документы/Руководство_администратора.md`, `docs/Документы/Руководство_сотрудника.md`; экономическая оценка (блок 8) — нужны реальные цены хостинга и ставки.
-7. Модуль перенесён в `axon2/part1` (клон CRM-AXON-2, ветка `aito`, история лаборатории сохранена). В сам CRM-AXON-2 и на GitHub ничего не отправлено.
+7. Модуль лежит в `CRM-AXON-2/part1`, ветка `aito`: история лаборатории сохранена, ядро обновлено до AXON 0.77 слиянием GitHub `main` (`0ee1988`). Временная копия `axon2` удалена 25.12.2026. На GitHub ветка `aito` не отправлялась.
 
 Проверить всё одной командой: `python -B check_all.py` (шесть групп проверок).
 
@@ -122,6 +122,16 @@ npm.cmd run build
 $env:PYTHONUTF8 = '1'
 uv run --no-project --python 3.12 --with-requirements ../requirements.txt python -B -m unittest -v test_comparison
 uv run --no-project --python 3.12 --with-requirements ../requirements.txt --with playwright python -B stand.py --verify
+```
+
+**Обновление ядра AXON.** Ядро (`axon/`, `architecture/`, `tools/`) приходит из GitHub `main` от части 2, часть 1 его не меняет (исключения — отдельные коммиты с объяснением). Новый `main` сначала сливается в пробную ветку, на ней проходят `check_all.py` и тесты ядра, только потом ветка переносится в `aito`:
+
+```powershell
+git fetch origin main
+git switch -c try-main aito
+git merge origin/main
+# check_all.py 6/6 и python -B tools/local.py test, затем:
+git switch aito; git merge --ff-only try-main; git branch -d try-main
 ```
 
 [Алгоритм](comparison.py) · [Маршруты и проверки](lab_urls.py) · [Запуск базы](stand.py) · [Типы API](src/api.ts) · [Экраны](src/main.tsx) · [Стили](src/style.css).

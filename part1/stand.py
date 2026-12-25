@@ -9,7 +9,7 @@ from pathlib import Path
 from wsgiref.simple_server import make_server
 
 HERE = Path(__file__).resolve().parent
-# Inside the repository (axon2/part1) the CRM core is the parent folder; the old lab sat next to CRM-AXON-2.
+# Inside the repository (CRM-AXON-2/part1) the CRM core is the parent folder; the old lab sat next to CRM-AXON-2.
 REPO = HERE.parent if (HERE.parent / "axon").is_dir() else HERE.parents[1] / "CRM-AXON-2"
 sys.path.insert(0, str(REPO))
 sys.dont_write_bytecode = True
