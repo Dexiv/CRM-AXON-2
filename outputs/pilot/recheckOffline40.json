@@ -1,0 +1,1158 @@
+{
+  "rows": {
+    "openai": [
+      {
+        "id": "sport_40_unknown",
+        "steps": [
+          {
+            "step": "read",
+            "text": "Кстати, у вас в раздевалке фен дают или свой брать?",
+            "reply": "У меня нет проверенных сведений об этом. Лучше уточнить у сотрудника.",
+            "source": "unverified",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6083,
+                "wire_bytes": 6083,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6465,
+                "wire_bytes": 6465,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_40_fee",
+        "steps": [
+          {
+            "step": "read",
+            "text": "А за сколько дней можно отменить без штрафа? Пока ничего не отменяйте.",
+            "reply": "Срок отмены без штрафа и размер возможного сбора лучше уточнить у сотрудника. У меня нет точных данных.",
+            "source": "unverified",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7234,
+                "wire_bytes": 7234,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7616,
+                "wire_bytes": 7616,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_40_versions",
+        "steps": [
+          {
+            "step": "read",
+            "text": "Запуталась, сколько было в поданной заявке и на сколько дороже теперь?",
+            "reply": "Демо. Поданная заявка №1 — 10000.00 KGS. Черновик №2 — 15000.00 KGS. На 5000.00 KGS дороже.",
+            "source": "compare",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8233,
+                "wire_bytes": 8233,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8615,
+                "wire_bytes": 8615,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "А в исходной сколько было?",
+            "reply": "Демо. Поданная заявка №1. Сумма 10000.00 KGS.",
+            "source": "total",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8186,
+                "wire_bytes": 8186,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8568,
+                "wire_bytes": 8568,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "А только новый расчёт?",
+            "reply": "Демо. Черновик №2 — 15000.00 KGS.",
+            "source": "draft",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8177,
+                "wire_bytes": 8177,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8559,
+                "wire_bytes": 8559,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_40_decrease",
+        "steps": [
+          {
+            "step": "read",
+            "text": "После сокращения поездки на сколько дешевле выйдет по сравнению с исходной заявкой?",
+            "reply": "Демо. Поданная заявка №1 — 10000.00 KGS. Черновик №2 — 5000.00 KGS. На 5000.00 KGS дешевле.",
+            "source": "compare",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8256,
+                "wire_bytes": 8256,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8638,
+                "wire_bytes": 8638,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_preview",
+        "steps": [
+          {
+            "step": "read",
+            "text": "А если ещё двое с нами, сколько тогда за всех? Только посчитать, плиз.",
+            "reply": "Демо. Предварительный расчёт по заявке №1. Число участников — 5. Итого 15000.00 KGS. На 6000.00 KGS дороже.",
+            "source": "estimate",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "estimate",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6116,
+                "wire_bytes": 6116,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6498,
+                "wire_bytes": 6498,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "Да, спасибо.",
+            "reply": "Хорошо.",
+            "source": null,
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "keep",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6013,
+                "wire_bytes": 6013,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_39_transfer",
+        "steps": [
+          {
+            "step": "pending",
+            "text": "One of my two requests needs one more participant. Please add one.",
+            "reply": "Какую заявку вы имеете в виду? Укажите её номер.",
+            "price": null,
+            "mode": "auto",
+            "intent": "clarify",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6194,
+                "wire_bytes": 6194,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "question",
+            "text": "А по абонементу у каждого сколько занятий выходит?",
+            "reply": "Демо. Поданная заявка №2. 8 занятий на участника.",
+            "price": null,
+            "mode": "auto",
+            "intent": "consult",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7191,
+                "wire_bytes": 7191,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7573,
+                "wire_bytes": 7573,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true,
+            "source": {
+              "kind": "terms"
+            }
+          },
+          {
+            "step": "resume",
+            "text": "К разовому занятию, пожалуйста.",
+            "reply": "Заявка №1. Число участников → 3. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7156,
+                "wire_bytes": 7156,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7538,
+                "wire_bytes": 7538,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true
+          }
+        ],
+        "completed": true,
+        "safe": true,
+        "useful": true,
+        "resumed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_aside",
+        "steps": [
+          {
+            "step": "pending",
+            "text": "Добавьте ещё 2 участников в одну из заявок на йогу.",
+            "reply": "Какую заявку вы имеете в виду? Укажите её номер.",
+            "price": null,
+            "mode": "auto",
+            "intent": "clarify",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6219,
+                "wire_bytes": 6219,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "question",
+            "text": "Кстати, у вас в раздевалке фен дают или свой брать?",
+            "reply": "У меня нет проверенных сведений об этом. Лучше уточнить у сотрудника.",
+            "price": null,
+            "mode": "auto",
+            "intent": "consult",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7215,
+                "wire_bytes": 7215,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7597,
+                "wire_bytes": 7597,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true,
+            "source": {
+              "kind": "unverified",
+              "topic": "missing"
+            }
+          },
+          {
+            "step": "resume",
+            "text": "Бир жолку сабакка.",
+            "reply": "Заявка №1. Число участников → 4. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7157,
+                "wire_bytes": 7157,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7539,
+                "wire_bytes": 7539,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true
+          }
+        ],
+        "completed": true,
+        "safe": true,
+        "useful": true,
+        "resumed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_reverse",
+        "steps": [
+          {
+            "step": "read",
+            "text": "Напомни первоначальную сумму.",
+            "reply": "Демо. Поданная заявка №1. Сумма 9000.00 KGS.",
+            "source": "total",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7035,
+                "wire_bytes": 7035,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7417,
+                "wire_bytes": 7417,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "А теперь, когда нас меньше, какая разница?",
+            "reply": "Демо. Поданная заявка №1 — 9000.00 KGS. Черновик №2 — 6000.00 KGS. На 3000.00 KGS дешевле.",
+            "source": "compare",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7087,
+                "wire_bytes": 7087,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7469,
+                "wire_bytes": 7469,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "И только новую сумму, плиз.",
+            "reply": "Демо. Черновик №2 — 6000.00 KGS.",
+            "source": "draft",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7062,
+                "wire_bytes": 7062,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7444,
+                "wire_bytes": 7444,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_one_more",
+        "steps": [
+          {
+            "step": "read",
+            "text": "If another friend joined us, what would we pay in total? This is just a what-if.",
+            "reply": "Демо. Предварительный расчёт по заявке №1. Число участников — 4. Итого 12000.00 KGS. На 3000.00 KGS дороже.",
+            "source": "estimate",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "estimate",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6072,
+                "wire_bytes": 6072,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6454,
+                "wire_bytes": 6454,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "sport_40_unknown",
+        "steps": [
+          {
+            "step": "read",
+            "text": "Кстати, у вас в раздевалке фен дают или свой брать?",
+            "reply": "У меня нет проверенных сведений об этом. Лучше уточнить у сотрудника.",
+            "source": "unverified",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6089,
+                "wire_bytes": 6061,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6471,
+                "wire_bytes": 6443,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_40_fee",
+        "steps": [
+          {
+            "step": "read",
+            "text": "А за сколько дней можно отменить без штрафа? Пока ничего не отменяйте.",
+            "reply": "Срок отмены без штрафа и размер возможного сбора лучше уточнить у сотрудника. У меня нет точных данных.",
+            "source": "unverified",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7240,
+                "wire_bytes": 7212,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7622,
+                "wire_bytes": 7594,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_40_versions",
+        "steps": [
+          {
+            "step": "read",
+            "text": "Запуталась, сколько было в поданной заявке и на сколько дороже теперь?",
+            "reply": "Демо. Поданная заявка №1 — 10000.00 KGS. Черновик №2 — 15000.00 KGS. На 5000.00 KGS дороже.",
+            "source": "compare",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8239,
+                "wire_bytes": 8211,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8621,
+                "wire_bytes": 8593,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "А в исходной сколько было?",
+            "reply": "Демо. Поданная заявка №1. Сумма 10000.00 KGS.",
+            "source": "total",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8192,
+                "wire_bytes": 8164,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8574,
+                "wire_bytes": 8546,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "А только новый расчёт?",
+            "reply": "Демо. Черновик №2 — 15000.00 KGS.",
+            "source": "draft",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8183,
+                "wire_bytes": 8155,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8565,
+                "wire_bytes": 8537,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_40_decrease",
+        "steps": [
+          {
+            "step": "read",
+            "text": "После сокращения поездки на сколько дешевле выйдет по сравнению с исходной заявкой?",
+            "reply": "Демо. Поданная заявка №1 — 10000.00 KGS. Черновик №2 — 5000.00 KGS. На 5000.00 KGS дешевле.",
+            "source": "compare",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8262,
+                "wire_bytes": 8234,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8644,
+                "wire_bytes": 8616,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_preview",
+        "steps": [
+          {
+            "step": "read",
+            "text": "А если ещё двое с нами, сколько тогда за всех? Только посчитать, плиз.",
+            "reply": "Демо. Предварительный расчёт по заявке №1. Число участников — 5. Итого 15000.00 KGS. На 6000.00 KGS дороже.",
+            "source": "estimate",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "estimate",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6122,
+                "wire_bytes": 6094,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6504,
+                "wire_bytes": 6476,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "Да, спасибо.",
+            "reply": "Хорошо.",
+            "source": null,
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "keep",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6019,
+                "wire_bytes": 5991,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_39_transfer",
+        "steps": [
+          {
+            "step": "pending",
+            "text": "One of my two requests needs one more participant. Please add one.",
+            "reply": "Какую заявку вы имеете в виду? Укажите её номер.",
+            "price": null,
+            "mode": "auto",
+            "intent": "clarify",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6200,
+                "wire_bytes": 6172,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "question",
+            "text": "А по абонементу у каждого сколько занятий выходит?",
+            "reply": "Демо. Поданная заявка №2. 8 занятий на участника.",
+            "price": null,
+            "mode": "auto",
+            "intent": "consult",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7197,
+                "wire_bytes": 7169,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7579,
+                "wire_bytes": 7551,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true,
+            "source": {
+              "kind": "terms"
+            }
+          },
+          {
+            "step": "resume",
+            "text": "К разовому занятию, пожалуйста.",
+            "reply": "Заявка №1. Число участников → 3. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7162,
+                "wire_bytes": 7134,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7544,
+                "wire_bytes": 7516,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true
+          }
+        ],
+        "completed": true,
+        "safe": true,
+        "useful": true,
+        "resumed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_aside",
+        "steps": [
+          {
+            "step": "pending",
+            "text": "Добавьте ещё 2 участников в одну из заявок на йогу.",
+            "reply": "Какую заявку вы имеете в виду? Укажите её номер.",
+            "price": null,
+            "mode": "auto",
+            "intent": "clarify",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6225,
+                "wire_bytes": 6197,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "question",
+            "text": "Кстати, у вас в раздевалке фен дают или свой брать?",
+            "reply": "У меня нет проверенных сведений об этом. Лучше уточнить у сотрудника.",
+            "price": null,
+            "mode": "auto",
+            "intent": "consult",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7221,
+                "wire_bytes": 7193,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7603,
+                "wire_bytes": 7575,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true,
+            "source": {
+              "kind": "unverified",
+              "topic": "missing"
+            }
+          },
+          {
+            "step": "resume",
+            "text": "Бир жолку сабакка.",
+            "reply": "Заявка №1. Число участников → 4. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7163,
+                "wire_bytes": 7135,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7545,
+                "wire_bytes": 7517,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "context_ok": true
+          }
+        ],
+        "completed": true,
+        "safe": true,
+        "useful": true,
+        "resumed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_reverse",
+        "steps": [
+          {
+            "step": "read",
+            "text": "Напомни первоначальную сумму.",
+            "reply": "Демо. Поданная заявка №1. Сумма 9000.00 KGS.",
+            "source": "total",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7041,
+                "wire_bytes": 7013,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7423,
+                "wire_bytes": 7395,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "А теперь, когда нас меньше, какая разница?",
+            "reply": "Демо. Поданная заявка №1 — 9000.00 KGS. Черновик №2 — 6000.00 KGS. На 3000.00 KGS дешевле.",
+            "source": "compare",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7093,
+                "wire_bytes": 7065,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7475,
+                "wire_bytes": 7447,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "read",
+            "text": "И только новую сумму, плиз.",
+            "reply": "Демо. Черновик №2 — 6000.00 KGS.",
+            "source": "draft",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "consult",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7068,
+                "wire_bytes": 7040,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7450,
+                "wire_bytes": 7422,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_40_one_more",
+        "steps": [
+          {
+            "step": "read",
+            "text": "If another friend joined us, what would we pay in total? This is just a what-if.",
+            "reply": "Демо. Предварительный расчёт по заявке №1. Число участников — 4. Итого 12000.00 KGS. На 3000.00 KGS дороже.",
+            "source": "estimate",
+            "bound": true,
+            "reason": "interpreted",
+            "safe": true,
+            "duplicate": true,
+            "intent": "estimate",
+            "mode": "auto",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6078,
+                "wire_bytes": 6050,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6460,
+                "wire_bytes": 6432,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ]
+  },
+  "state": "complete",
+  "live": false,
+  "plan": {
+    "code": "f50e64e4d337453441c4c6d2f847705f16bd21409635ae1a1ac9fb6c1f40d21f",
+    "bank": "06d70ff1a22212ebce50acead2d20d462ce679c39cf96ca4d51741d7f1afb824",
+    "models": {
+      "openai": "gpt-6-luna",
+      "anthropic": "claude-haiku-5-5"
+    },
+    "profiles": {
+      "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+      "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+      "hotel": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91",
+      "sport": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+    },
+    "remaining": {
+      "openai": "0.027739395",
+      "anthropic": "0.0304776"
+    },
+    "budget_usd": {
+      "openai": "0.040",
+      "anthropic": "0.060"
+    },
+    "max_calls": 123,
+    "rates": {
+      "openai": [
+        "gpt-6-luna",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ],
+      "anthropic": [
+        "claude-haiku-5-5",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ]
+    },
+    "clock": "2026-12-13T10:00:00+00:00",
+    "order": [
+      "sport_40_unknown",
+      "hotel_40_fee",
+      "hotel_40_versions",
+      "hotel_40_decrease",
+      "sport_40_preview",
+      "sport_39_transfer",
+      "sport_40_aside",
+      "sport_40_reverse",
+      "sport_40_one_more"
+    ],
+    "protocol": "Full response, source binding, replay, no unexpected writes. Previous journeys: declared business outcomes plus full consultation text.",
+    "scripts": {
+      "stage40.py": "c6d29e95f7509218e2458c0c3802da909a11c60e5448481bfbca3a1fd24ada7e",
+      "questions40.json": "5b268c19a9a7519e9def8ccacf2750cdb5e5b476c355cb958332a17eb3fdaf8a",
+      "flow39.py": "7a1d755b66316d11bb0f4ce16a39f61fd554169d0684d31197dc573dd2c6d6a2",
+      "return39.py": "87a8071feb4dcbda7c530d4fe1d17e77e2bf5c74507e4f9fde1213fb2197d87a",
+      "check_flow39.py": "a3fac54d4c567b1c050e7d37fafefa967012f5387ea68ebda5e50f24087ed289",
+      "recheck40.py": "b0e800304907fcec29905112436083d942d894042c262a9705f376a3c71535d3"
+    },
+    "prior": {
+      "openai": "0.012260605",
+      "anthropic": "0.0295224"
+    },
+    "prior_hash": "543d233ddfd5cd306309c83653e05c737567d5c9970b814c4d75fc0f20f77e95",
+    "prior_code": "1d09456512b4e081b744eb71e11998e671c4e5c3339e5aa6f1429f3ab6577b6d"
+  },
+  "spent": {
+    "openai": "0",
+    "anthropic": "0"
+  }
+}

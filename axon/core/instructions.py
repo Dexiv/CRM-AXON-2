@@ -103,10 +103,64 @@ def validate_collection_steps(steps, allowed):
         remaining.difference_update(fields)
 
 
+def continuity(profile, settings):
+    """Optional policy. No identity fields, historical text or executable rules."""
+    path = "assistant.continuity"
+    keys(settings, {"preferences", "days", "states"}, path)
+    choices, states = settings["preferences"], settings["states"]
+    require(type(settings["days"]) is int and 1 <= settings["days"] <= 90, path)
+    allowed = {f["id"] for f in profile["fields"] if f["type"] == "choice"
+               and public_field(f, profile.get("private", ())) and not f["id"].startswith("custom_")}
+    require(type(choices) is list and len(choices) <= 5
+            and all(type(k) is str and k in allowed for k in choices)
+            and len(set(choices)) == len(choices), path+".preferences")
+    require(type(states) is dict and len(states) <= 16 and (choices or states), path+".states")
+    reachable = {"start"}
+    for code, rule in states.items():
+        require(type(code) is str and re.fullmatch("[a-z][a-z_]{0,31}", code) and code!="start", path)
+        keys(rule, {"from","minutes","labels"}, path)
+        parents = rule["from"]
+        require(type(parents) is list and 1 <= len(parents) <= 17
+                and all(type(k) is str and (k in states or k=="start") for k in parents)
+                and len(set(parents)) == len(parents), path+".from")
+        require(type(rule["minutes"]) is int and 1 <= rule["minutes"] <= 1440, path+".minutes")
+        keys(rule["labels"], {"ru","ky","en"}, path+".labels")
+        for label in rule["labels"].values():
+            _screen(label, 64, path+".label")
+            require(re.fullmatch(r"[^\W\d_]+(?:[ -][^\W\d_]+)*",label),path+".label")
+    for _ in states:
+        reachable.update(k for k,v in states.items() if reachable.intersection(v["from"]))
+    require(states.keys() <= reachable, path+".unreachable")
+
+
+def calendar_policy(profile, cfg):
+    keys(cfg, {"start","end","weekend","events"}, "assistant.calendar")
+    allowed={f["id"] for f in profile["fields"] if f["type"]=="date"
+             and public_field(f,profile.get("private",()))}
+    require(all(type(cfg[k]) is str and cfg[k] in allowed for k in ("start","end"))
+            and cfg["start"]!=cfg["end"],"calendar.fields")
+    days=cfg["weekend"]
+    require(type(days) is list and len(days)==2 and all(type(d) is int for d in days)
+            and 1<=days[0]<=days[1]<=7,"calendar.weekend")
+    events=cfg["events"]
+    require(type(events) is dict and len(events)<=12,"calendar.events")
+    for key,label in events.items():
+        require(type(key) is str and ID.fullmatch(key),"calendar.key")
+        _screen(label,64,"calendar.title")
+        require(re.fullmatch(r"[^\W\d_]+(?:[ -][^\W\d_]+)*",label),"calendar.title")
+    require(len({label.casefold() for label in events.values()})==len(events),"calendar.duplicate")
+
+
 def validate(profile, settings):
     """Validate the entire optional block. Never include a submitted value in errors."""
     require(type(settings) is dict, "assistant")
-    optional = {"guides", "codes", "questions", "question_order", "integer_lists", "review_changes"}
+    optional = {"guides", "codes", "questions", "followup_questions", "question_order", "integer_lists",
+                "review_changes", "continuity", "question_translations"}
+    if "calendar" in settings:
+        optional.add("calendar")
+        calendar_policy(profile,settings["calendar"])
+    if "continuity" in settings:
+        continuity(profile,settings["continuity"])
     if profile.get("schema_version") == 1:
         optional.add("collection_steps")
     keys(settings, {"instructions", "field_guidance"} | (settings.keys() & optional), "assistant")
@@ -137,7 +191,18 @@ def validate(profile, settings):
                     "assistant.guides.answer")
     questions = settings.get("questions", {})
     require(type(questions) is dict and questions.keys() <= allowed, "assistant.questions")
-    for question in questions.values():
+    followups = settings.get("followup_questions", {})
+    require(type(followups) is dict and followups.keys() <= questions.keys()
+            and all(value != questions[key] for key,value in followups.items()), "assistant.followup_questions")
+    translations = settings.get("question_translations", {})
+    require(type(translations) is dict and translations.keys() <= questions.keys(),
+            "assistant.question_translations")
+    localized = []
+    for row in translations.values():
+        require(type(row) is dict and row and row.keys() <= {"ru", "en", "ky"},
+                "assistant.question_translations")
+        localized.extend(row.values())
+    for question in (*questions.values(), *followups.values(), *localized):
         _screen(question, 180, "assistant.questions")
         require(question.endswith("?") and question.count("?") == 1 and "\n" not in question,
                 "assistant.questions")

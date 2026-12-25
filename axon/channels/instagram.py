@@ -2,6 +2,7 @@
 import re
 
 from .base import Inbound, Reference
+from ..core.limits import MESSAGE_CHARS
 
 
 def _obj(value):
@@ -31,7 +32,7 @@ def _seconds(value):
 
 
 def _text(value):
-    if type(value) is not str or len(value) > 8000 or "\x00" in value:
+    if type(value) is not str or len(value) > MESSAGE_CHARS or "\x00" in value:
         return None
     # Signed URLs can also be pasted in a caption. Keep the surrounding words only.
     return re.sub(r"https?://[^\s?]+\?\S*", "", value, flags=re.I).strip()

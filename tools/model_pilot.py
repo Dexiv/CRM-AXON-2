@@ -127,7 +127,7 @@ def summarize(rows, meter, cases, repeats):
 
 
 @contextmanager
-def database():
+def database(*, sales_employee=False):
     from tools.local import cluster, connect, load_runtime, manage, runtime_role, WIN_BIN
     for name in list(os.environ):
         if name.upper().startswith(("PG", "AXON_", "DJANGO_")):
@@ -136,7 +136,8 @@ def database():
         owner["AXON_SIMULATOR"] = "0"
         manage(owner, "migrate", "--noinput", "--verbosity", "0")
         password = secrets.token_urlsafe(24)
-        manage(dict(owner, AXON_DEMO_PASSWORD=password), "seed_demo")
+        manage(dict(owner, AXON_DEMO_PASSWORD=password), "seed_demo",
+               *(["--sales-employee"] if sales_employee else []))
         with redirect_stdout(StringIO()):
             runtime = runtime_role(owner)
         load_runtime(runtime)
@@ -227,6 +228,21 @@ def valid_deferral(expected, previous, event, asked, audit, result, messages, *,
     missing = result.get("missing") or []
     decision = audit.get("interpretation", {})
     checks = (decision.get("usage") or {}).get("checks", [])
+    if audit.get("kept_after_correction"):
+        # Corrections never count as additions. Check the independent oracle,
+        # delivery receipt and visible output instead of trusting the flag.
+        changed = [k for k, v in previous.items() if k in facts and digest(facts[k]) != digest(v)]
+        return bool(profile and key and event and asked == key and key in expected["ask"]
+                    and not audit.get("asked") and not audit.get("kept_after_supplement")
+                    and audit.get("deferred_event") == event and expected["mode"] == "auto"
+                    and previous.keys() == facts.keys() and len(changed) == 1 and key not in facts
+                    and complete_missing(spec, facts, missing) and len(missing) > 1 and key in missing
+                    and audit.get("question_selection", {}).get("reason") == "no_safe_alternative"
+                    and not decision.get("requested") and checks and checks[-1].get("code") == "verified"
+                    and checks[-1].get("phase") == "verification" and not result.get("offer")
+                    and result.get("reply") == "Спасибо, учту. Остальные детали можно прислать, когда будет удобно."
+                    and [(m["author"], m["body"]) for m in messages if m["author"] != "client"]
+                    == [("assistant", result["reply"])])
     hold = (key and profile and audit.get("kept_after_supplement") is True
             and complete_missing(spec, facts, missing) and len(missing) > 1 and key in missing
             and key in expected["ask"] and decision.get("verified_supplement") is True
@@ -300,6 +316,11 @@ def dialogue(case, admin, meter, repeat, *, clock=None):
         if deferred:
             actual["deferred_question"] = audit["deferred_question"]
         issues = grades(expected, actual, previous, previous_expected)
+        if expected.get("reaction") == "period_year":
+            required = set(expected["period_fields"])
+            if (set(audit.get("period_recheck", ())) != required
+                    or set(result.get("missing", ())) != required or record.get("offer")):
+                issues.append("period_unprotected")
         issues.extend(reply_errors(expected, replies, audit))
         if audit.get("deferred_question") and not deferred:
             issues.append("invalid_deferral")
@@ -339,6 +360,7 @@ def dialogue(case, admin, meter, repeat, *, clock=None):
                       "checks": checks, "deferred_question": actual.get("deferred_question"),
                       **({"guide": guide} if guide else {}),
                       "question_selection": audit.get("question_selection"),
+                      "kept_after_correction": audit.get("kept_after_correction", False),
                       "kept_after_supplement": audit.get("kept_after_supplement", False),
                       "remaining_on_hold": result.get("missing") if audit.get("kept_after_supplement") else None,
                       "verified_supplement": audit.get("interpretation", {}).get("verified_supplement", False),

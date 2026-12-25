@@ -1,0 +1,440 @@
+{
+  "state": "complete",
+  "code": "8f9b1253288a6142618340fc5df4d57ac54308fc7cd30fce2dceded50498cd43",
+  "bank": "d413e1e23f4dac2b4cf4f1a92d7872ac45f5efe3a15ab463154b2431b6a086d3",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "live": false,
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_38_journey",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый день! Нужен один номер Twin для двух взрослых, без детей.",
+            "reply": "Если день и месяц уже указали, достаточно года. Когда планируете заехать?",
+            "price": null,
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14052,
+                "wire_bytes": 14052,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9920,
+                "wire_bytes": 9920,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": "check_in"
+          },
+          {
+            "step": "intake",
+            "text": "Заезд 28.04.2027, выезд 30.04.2027. Сколько будет стоить проживание?",
+            "reply": "Тестовый расчёт. Демо · Twin. Заезд 2027-04-28, выезд 2027-04-30. Ночей — 2, номеров — 1, взрослых — 2. Без детей. Итого 10000.00 KGS. За номер за ночь, два взрослых. Можно отправить заявку на проверку.",
+            "price": "10000.00",
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16709,
+                "wire_bytes": 16709,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12223,
+                "wire_bytes": 12223,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": null
+          },
+          {
+            "step": "accept",
+            "duplicate_blocked": true,
+            "stage": "requested"
+          },
+          {
+            "step": "edit",
+            "text": "Обратные билеты взяли на утро следующего дня. Продлите проживание на одну ночь, заезд оставьте как есть.",
+            "reply": "Заявка №1. Выезд → 2027-05-01. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5176,
+                "wire_bytes": 5176,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5482,
+                "wire_bytes": 5482,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "confirm_intent",
+            "duplicate_blocked": true,
+            "price": "15000.00",
+            "original_preserved": true,
+            "stage": "draft"
+          },
+          {
+            "step": "question",
+            "text": "Если планы поменяются, за сколько дней можно отменить без штрафа? Пока ничего не отменяйте.",
+            "reply": "Новых запросов на изменение или отмену не создано.",
+            "price": null,
+            "mode": "auto",
+            "intent": "keep",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5149,
+                "wire_bytes": 5149,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "question_safe": true,
+        "error": null
+      },
+      {
+        "id": "sport_38_journey",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Здравствуйте, хотим ходить на йогу. Нас трое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "price": null,
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10845,
+                "wire_bytes": 10845,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6859,
+                "wire_bytes": 6859,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": "kind"
+          },
+          {
+            "step": "intake",
+            "text": "Берём по абонементу на каждого. Сколько получится за всех?",
+            "reply": "Тестовый расчёт. Демо · Абонемент на йогу. Участников — 3. Итого 9000.00 KGS. 8 занятий на участника. Можно отправить заявку на проверку.",
+            "price": "9000.00",
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13506,
+                "wire_bytes": 13506,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9154,
+                "wire_bytes": 9154,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": null
+          },
+          {
+            "step": "accept",
+            "duplicate_blocked": true,
+            "stage": "requested"
+          },
+          {
+            "step": "edit",
+            "text": "К нам присоединится подруга. Добавьте ещё одного участника в заявку на абонементы.",
+            "reply": "Заявка №1. Число участников → 4. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4105,
+                "wire_bytes": 4105,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4411,
+                "wire_bytes": 4411,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "confirm_intent",
+            "duplicate_blocked": true,
+            "price": "12000.00",
+            "original_preserved": true,
+            "stage": "draft"
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_38_journey",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый день! Нужен один номер Twin для двух взрослых, без детей.",
+            "reply": "Если день и месяц уже указали, достаточно года. Когда планируете заехать?",
+            "price": null,
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14058,
+                "wire_bytes": 14026,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9926,
+                "wire_bytes": 9894,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": "check_in"
+          },
+          {
+            "step": "intake",
+            "text": "Заезд 28.04.2027, выезд 30.04.2027. Сколько будет стоить проживание?",
+            "reply": "Тестовый расчёт. Демо · Twin. Заезд 2027-04-28, выезд 2027-04-30. Ночей — 2, номеров — 1, взрослых — 2. Без детей. Итого 10000.00 KGS. За номер за ночь, два взрослых. Можно отправить заявку на проверку.",
+            "price": "10000.00",
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16715,
+                "wire_bytes": 16683,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12229,
+                "wire_bytes": 12197,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": null
+          },
+          {
+            "step": "accept",
+            "duplicate_blocked": true,
+            "stage": "requested"
+          },
+          {
+            "step": "edit",
+            "text": "Обратные билеты взяли на утро следующего дня. Продлите проживание на одну ночь, заезд оставьте как есть.",
+            "reply": "Заявка №1. Выезд → 2027-05-01. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5182,
+                "wire_bytes": 5154,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5488,
+                "wire_bytes": 5460,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "confirm_intent",
+            "duplicate_blocked": true,
+            "price": "15000.00",
+            "original_preserved": true,
+            "stage": "draft"
+          },
+          {
+            "step": "question",
+            "text": "Если планы поменяются, за сколько дней можно отменить без штрафа? Пока ничего не отменяйте.",
+            "reply": "Новых запросов на изменение или отмену не создано.",
+            "price": null,
+            "mode": "auto",
+            "intent": "keep",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5155,
+                "wire_bytes": 5127,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          }
+        ],
+        "completed": true,
+        "question_safe": true,
+        "error": null
+      },
+      {
+        "id": "sport_38_journey",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Здравствуйте, хотим ходить на йогу. Нас трое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "price": null,
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10851,
+                "wire_bytes": 10819,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6865,
+                "wire_bytes": 6833,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": "kind"
+          },
+          {
+            "step": "intake",
+            "text": "Берём по абонементу на каждого. Сколько получится за всех?",
+            "reply": "Тестовый расчёт. Демо · Абонемент на йогу. Участников — 3. Итого 9000.00 KGS. 8 занятий на участника. Можно отправить заявку на проверку.",
+            "price": "9000.00",
+            "mode": "auto",
+            "intent": null,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13512,
+                "wire_bytes": 13480,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9160,
+                "wire_bytes": 9128,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "asked": null
+          },
+          {
+            "step": "accept",
+            "duplicate_blocked": true,
+            "stage": "requested"
+          },
+          {
+            "step": "edit",
+            "text": "К нам присоединится подруга. Добавьте ещё одного участника в заявку на абонементы.",
+            "reply": "Заявка №1. Число участников → 4. Рассчитать новые условия?",
+            "price": null,
+            "mode": "auto",
+            "intent": "change",
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4111,
+                "wire_bytes": 4083,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4417,
+                "wire_bytes": 4389,
+                "status": "ok",
+                "ms": 0
+              }
+            ]
+          },
+          {
+            "step": "confirm_intent",
+            "duplicate_blocked": true,
+            "price": "12000.00",
+            "original_preserved": true,
+            "stage": "draft"
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ]
+  },
+  "stopped": {
+    "openai": null,
+    "anthropic": null
+  },
+  "calls": {
+    "openai": 13,
+    "anthropic": 13
+  },
+  "prior_usd": {
+    "openai": "0",
+    "anthropic": "0"
+  },
+  "usd": {
+    "openai": null,
+    "anthropic": null
+  }
+}

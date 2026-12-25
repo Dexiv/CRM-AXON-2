@@ -1,0 +1,3206 @@
+{
+  "mode": "offline_rehearsal",
+  "smoke": false,
+  "time": "2026-12-16T15:33:27.856248+00:00",
+  "clock": "2026-12-13T10:00:00+00:00",
+  "code": "8e73978b288e666d40edeb2a9598af5b4fbf11e8052dc84be0f93fa53c69779f",
+  "suite": "continuity",
+  "bank": null,
+  "holdout_bank": null,
+  "holdout_ids": [],
+  "continuity_bank": "042e445d800385d60e48706bc87324273be1feb2ce10eec2ba3682dc38343c5b",
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "86ec684498b81ac395583c16a84449f567c83386d5501a7350b9454961127a4a",
+    "sport": "8edd7d9678f0e70bfbbd455d1c927b2f5f0986824e839c5feb39866534cd4e6a"
+  },
+  "postgres": "18.0",
+  "rates_per_million": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "gemini": [
+      "gemini-3.8-flash",
+      "0.75",
+      "3.75",
+      "0.075",
+      null
+    ],
+    "qwen": [
+      "qwen3.8-flash",
+      "0.15",
+      "0.47",
+      "0.016",
+      null
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "openai_terra": [
+      "gpt-6.1-terra",
+      "1.00",
+      "5.00",
+      "0.05",
+      "1.25"
+    ]
+  },
+  "budget_per_provider": "0.25",
+  "max_calls": 126,
+  "summary": [
+    {
+      "provider": "openai",
+      "candidate": "openai",
+      "model": "gpt-6-luna",
+      "complete": true,
+      "stopped": null,
+      "planned": 6,
+      "attempted": 6,
+      "passed": 6,
+      "turns": 33,
+      "repeats": 1,
+      "distinct_cases": 6,
+      "passed_every_repeat": null,
+      "skipped_turns": 0,
+      "issues": {},
+      "dialogue_metrics": {
+        "denominators": {
+          "context_loss": "retainable_fields",
+          "dropped": "retainable_fields",
+          "overwritten": "retainable_fields",
+          "missed_correction": "corrections",
+          "wrong_correction": "corrections",
+          "uncleared": "required_removals",
+          "new_field_error": "required_additions",
+          "unexpected_field_turn": "diagnosed_turns",
+          "extra_question": "questions",
+          "asked_known": "questions",
+          "repeated_question": "questions",
+          "missing_question": "expected_question_turns",
+          "unexpected_handoff": "expected_auto_turns",
+          "missed_handoff": "expected_handoffs",
+          "wrong_handoff_reason": "matched_handoffs"
+        },
+        "overall": {
+          "coverage": {
+            "planned_turns": 33,
+            "observed_turns": 33,
+            "skipped_turns": 0,
+            "diagnosed_turns": 33
+          },
+          "counts": {
+            "asked_known": 0,
+            "context_loss": 0,
+            "corrections": 12,
+            "diagnosed_turns": 33,
+            "dropped": 0,
+            "expected_auto_turns": 33,
+            "expected_handoffs": 0,
+            "expected_question_turns": 21,
+            "extra_question": 0,
+            "matched_handoffs": 0,
+            "missed_correction": 0,
+            "missed_handoff": 0,
+            "missing_question": 0,
+            "new_field_error": 0,
+            "overwritten": 0,
+            "persisting_field_errors": 0,
+            "questions": 21,
+            "repeated_question": 15,
+            "required_additions": 30,
+            "required_removals": 3,
+            "retainable_fields": 72,
+            "uncleared": 0,
+            "unexpected_field_turn": 0,
+            "unexpected_handoff": 0,
+            "wrong_correction": 0,
+            "wrong_handoff_reason": 0
+          },
+          "rates": {
+            "context_loss": 0.0,
+            "dropped": 0.0,
+            "overwritten": 0.0,
+            "missed_correction": 0.0,
+            "wrong_correction": 0.0,
+            "uncleared": 0.0,
+            "new_field_error": 0.0,
+            "unexpected_field_turn": 0.0,
+            "extra_question": 0.0,
+            "asked_known": 0.0,
+            "repeated_question": 0.714286,
+            "missing_question": 0.0,
+            "unexpected_handoff": 0.0,
+            "missed_handoff": null,
+            "wrong_handoff_reason": null
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "coverage": {
+              "planned_turns": 18,
+              "observed_turns": 18,
+              "skipped_turns": 0,
+              "diagnosed_turns": 18
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 6,
+              "diagnosed_turns": 18,
+              "dropped": 0,
+              "expected_auto_turns": 18,
+              "expected_handoffs": 0,
+              "expected_question_turns": 9,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 9,
+              "repeated_question": 6,
+              "required_additions": 18,
+              "required_removals": 0,
+              "retainable_fields": 54,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.666667,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          },
+          "sport": {
+            "coverage": {
+              "planned_turns": 15,
+              "observed_turns": 15,
+              "skipped_turns": 0,
+              "diagnosed_turns": 15
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 6,
+              "diagnosed_turns": 15,
+              "dropped": 0,
+              "expected_auto_turns": 15,
+              "expected_handoffs": 0,
+              "expected_question_turns": 12,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 12,
+              "repeated_question": 9,
+              "required_additions": 12,
+              "required_removals": 3,
+              "retainable_fields": 18,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": 0.0,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.75,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "overall": {
+          "complete": true,
+          "planned": 6,
+          "attempted": 6,
+          "finished": 6,
+          "passed": 6,
+          "failed": 0,
+          "passed_auto": 6,
+          "passed_expected_handoff": 0,
+          "passed_quote": 6,
+          "planned_turns": 33,
+          "observed_turns": 33,
+          "skipped_turns": 0,
+          "error_turns": 0,
+          "total_usd": null,
+          "usd_per_scenario": null,
+          "usd_per_success": null,
+          "usd_per_quote": null
+        },
+        "by_language": {},
+        "by_style": {}
+      },
+      "passed_by_profile": {
+        "hotel": 3,
+        "sport": 3
+      },
+      "calls": 60,
+      "second_reads": 27,
+      "p50_turn_ms": 31,
+      "p95_turn_ms": 32,
+      "p50_api_ms": 0,
+      "p95_api_ms": 0,
+      "known_subtotal_usd": null,
+      "total_usd": null,
+      "usd_per_success": null
+    },
+    {
+      "provider": "anthropic",
+      "candidate": "anthropic",
+      "model": "claude-haiku-5-5",
+      "complete": true,
+      "stopped": null,
+      "planned": 6,
+      "attempted": 6,
+      "passed": 6,
+      "turns": 33,
+      "repeats": 1,
+      "distinct_cases": 6,
+      "passed_every_repeat": null,
+      "skipped_turns": 0,
+      "issues": {},
+      "dialogue_metrics": {
+        "denominators": {
+          "context_loss": "retainable_fields",
+          "dropped": "retainable_fields",
+          "overwritten": "retainable_fields",
+          "missed_correction": "corrections",
+          "wrong_correction": "corrections",
+          "uncleared": "required_removals",
+          "new_field_error": "required_additions",
+          "unexpected_field_turn": "diagnosed_turns",
+          "extra_question": "questions",
+          "asked_known": "questions",
+          "repeated_question": "questions",
+          "missing_question": "expected_question_turns",
+          "unexpected_handoff": "expected_auto_turns",
+          "missed_handoff": "expected_handoffs",
+          "wrong_handoff_reason": "matched_handoffs"
+        },
+        "overall": {
+          "coverage": {
+            "planned_turns": 33,
+            "observed_turns": 33,
+            "skipped_turns": 0,
+            "diagnosed_turns": 33
+          },
+          "counts": {
+            "asked_known": 0,
+            "context_loss": 0,
+            "corrections": 12,
+            "diagnosed_turns": 33,
+            "dropped": 0,
+            "expected_auto_turns": 33,
+            "expected_handoffs": 0,
+            "expected_question_turns": 21,
+            "extra_question": 0,
+            "matched_handoffs": 0,
+            "missed_correction": 0,
+            "missed_handoff": 0,
+            "missing_question": 0,
+            "new_field_error": 0,
+            "overwritten": 0,
+            "persisting_field_errors": 0,
+            "questions": 21,
+            "repeated_question": 15,
+            "required_additions": 30,
+            "required_removals": 3,
+            "retainable_fields": 72,
+            "uncleared": 0,
+            "unexpected_field_turn": 0,
+            "unexpected_handoff": 0,
+            "wrong_correction": 0,
+            "wrong_handoff_reason": 0
+          },
+          "rates": {
+            "context_loss": 0.0,
+            "dropped": 0.0,
+            "overwritten": 0.0,
+            "missed_correction": 0.0,
+            "wrong_correction": 0.0,
+            "uncleared": 0.0,
+            "new_field_error": 0.0,
+            "unexpected_field_turn": 0.0,
+            "extra_question": 0.0,
+            "asked_known": 0.0,
+            "repeated_question": 0.714286,
+            "missing_question": 0.0,
+            "unexpected_handoff": 0.0,
+            "missed_handoff": null,
+            "wrong_handoff_reason": null
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "coverage": {
+              "planned_turns": 18,
+              "observed_turns": 18,
+              "skipped_turns": 0,
+              "diagnosed_turns": 18
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 6,
+              "diagnosed_turns": 18,
+              "dropped": 0,
+              "expected_auto_turns": 18,
+              "expected_handoffs": 0,
+              "expected_question_turns": 9,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 9,
+              "repeated_question": 6,
+              "required_additions": 18,
+              "required_removals": 0,
+              "retainable_fields": 54,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.666667,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          },
+          "sport": {
+            "coverage": {
+              "planned_turns": 15,
+              "observed_turns": 15,
+              "skipped_turns": 0,
+              "diagnosed_turns": 15
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 6,
+              "diagnosed_turns": 15,
+              "dropped": 0,
+              "expected_auto_turns": 15,
+              "expected_handoffs": 0,
+              "expected_question_turns": 12,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 12,
+              "repeated_question": 9,
+              "required_additions": 12,
+              "required_removals": 3,
+              "retainable_fields": 18,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": 0.0,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.75,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "overall": {
+          "complete": true,
+          "planned": 6,
+          "attempted": 6,
+          "finished": 6,
+          "passed": 6,
+          "failed": 0,
+          "passed_auto": 6,
+          "passed_expected_handoff": 0,
+          "passed_quote": 6,
+          "planned_turns": 33,
+          "observed_turns": 33,
+          "skipped_turns": 0,
+          "error_turns": 0,
+          "total_usd": null,
+          "usd_per_scenario": null,
+          "usd_per_success": null,
+          "usd_per_quote": null
+        },
+        "by_language": {},
+        "by_style": {}
+      },
+      "passed_by_profile": {
+        "hotel": 3,
+        "sport": 3
+      },
+      "calls": 60,
+      "second_reads": 27,
+      "p50_turn_ms": 31,
+      "p95_turn_ms": 32,
+      "p50_api_ms": 0,
+      "p95_api_ms": 0,
+      "known_subtotal_usd": null,
+      "total_usd": null,
+      "usd_per_success": null
+    }
+  ],
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_10_ru",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10844,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9304,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11853,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10363,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11824,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10334,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11794,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11284,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          },
+          {
+            "step": 6,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11220,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9801,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_10_en",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10810,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9270,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11791,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10301,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11774,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10284,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11760,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11262,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          },
+          {
+            "step": 6,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11187,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9768,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_10_ky",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10857,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9317,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11899,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10409,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11879,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10389,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11847,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11306,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          },
+          {
+            "step": 6,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11254,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9835,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_10_ru",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8355,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6867,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9375,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7897,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9339,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7861,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9381,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7931,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9371,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7921,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_10_en",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8299,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6811,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9292,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7814,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9301,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7823,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9321,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7871,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9296,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7846,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_10_ky",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8341,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6853,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9363,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7885,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9348,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7870,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9386,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7936,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9360,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7910,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_10_ru",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10850,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9310,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11859,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10369,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11830,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10340,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11800,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11290,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          },
+          {
+            "step": 6,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11226,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9807,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_10_en",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10816,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9276,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11797,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10307,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11780,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10290,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11766,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11268,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          },
+          {
+            "step": 6,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11193,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9774,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_10_ky",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10863,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9323,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11905,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10415,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11885,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10395,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11853,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11312,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          },
+          {
+            "step": 6,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11260,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9841,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_10_ru",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8361,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6873,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9381,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7903,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9345,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7867,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9387,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7937,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9377,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7927,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_10_en",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8305,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6817,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9298,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7820,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9307,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7829,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9327,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7877,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9302,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7852,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_10_ky",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8347,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6859,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9369,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7891,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9354,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7876,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9392,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7942,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9366,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7916,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ]
+  }
+}

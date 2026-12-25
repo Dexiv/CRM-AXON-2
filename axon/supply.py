@@ -7,7 +7,7 @@ import re
 from datetime import date
 from decimal import Decimal
 
-from architecture.profiles.validator import guest_count_conflict
+from architecture.profiles.validator import MAX_CHILDREN, guest_count_conflict, valid_value
 
 from . import campaigns
 
@@ -81,9 +81,35 @@ _HOTEL = _COMMON | {"category", "adults", "stop_dates"}
 _SPORT = _COMMON | {"service", "kind", "session_id", "unit"}
 
 
+def _translations(row):
+    """Optional published copy, with no alternate source for amounts or stock."""
+    translations = row["translations"]
+    _require(type(translations) is dict and translations and translations.keys() <= {"ru", "ky", "en"},
+             "translation_languages")
+    expected = {"label", "terms"}
+    if "package_terms" in row:
+        expected.add("package_terms")
+    for entry in translations.values():
+        _require(type(entry) is dict and entry.keys() == expected, "translation_fields")
+        _require(_text(entry["label"], 100) and _text(entry["terms"]), "translation_text")
+        texts = [entry["label"], entry["terms"]]
+        if "package_terms" in entry:
+            terms = entry["package_terms"]
+            _require(type(terms) is dict and type(row["package_terms"]) is dict and
+                     terms.keys() == row["package_terms"].keys() and all(_text(t) for t in terms.values()),
+                     "translation_packages")
+            texts.extend(terms.values())
+        _require(not any(c.isnumeric() for text in texts for c in text), "translation_number")
+
+
 def _check_hotel(row, categories):
-    _require(set(row) - _HOTEL in ({"nightly"}, {"packages"}, {"packages", "package_terms"})
+    _require(set(row) - _HOTEL - {"child_age_bands"} in ({"nightly"}, {"packages"}, {"packages", "package_terms"})
              and _HOTEL <= row.keys(), "hotel_fields")
+    if "child_age_bands" in row:
+        bands = row["child_age_bands"]
+        _require(type(bands) is list and 1 <= len(bands) <= MAX_CHILDREN and all(
+            type(band) is list and len(band) == 2 and all(type(n) is int for n in band)
+            and 0 <= band[0] <= band[1] <= 17 for band in bands), "child_age_bands")
     _require(row["category"] in categories, "category")
     _require(type(row["adults"]) is int and 1 <= row["adults"] <= 12, "adults")
     stops = row["stop_dates"]
@@ -119,6 +145,9 @@ def _check_catalog(profile, catalog):
         _require(type(row) is dict and _COMMON <= row.keys(), "rate")
         _require(type(row["stock"]) is int and 0 <= row["stock"] <= 10000, "stock")
         _require(_text(row["label"], 100) and _text(row["terms"]), "description")
+        if "translations" in row:
+            _translations(row)
+            row = {k: v for k, v in row.items() if k != "translations"}
         if code == "exely":
             _check_hotel(row, categories)
         else:
@@ -158,8 +187,27 @@ def _offer(row, amount, count):
             "label": row["label"], "terms": row["terms"]}
 
 
-def lookup(profile: dict, catalog: dict, facts: dict) -> dict[str, dict]:
-    """Query validated facts. A missing composition or slot never gets a substitute."""
+def _matches_children(ages, bands):
+    """One inclusive interval per child in the quoted total. No inferred supplements."""
+    if len(ages) != len(bands):
+        return False
+    remaining = list(bands)
+    for age in sorted(ages):
+        # Consume the earliest ending eligible interval, leaving wider ones for older children.
+        slot = min((b for b in remaining if b[0] <= age <= b[1]), key=lambda b: b[1], default=None)
+        if slot is None:
+            return False
+        remaining.remove(slot)
+    return True
+
+
+def supports_room_count(rooms):
+    """The fixture prices one room for the whole party, with no room allocation."""
+    return type(rooms) is int and rooms == 1
+
+
+def lookup(profile: dict, catalog: dict, facts: dict, *, unavailable=None) -> dict[str, dict]:
+    """Collect blocked matching rate IDs separately for policy checks, never as offers."""
     _check_catalog(profile, catalog)
     _require(type(facts) is dict, "facts")
     if profile["adapter"] == "sport":
@@ -173,20 +221,28 @@ def lookup(profile: dict, catalog: dict, facts: dict) -> dict[str, dict]:
     start, end = facts.get("check_in"), facts.get("check_out")
     nights = (_date(end) - _date(start)).days
     _require(1 <= nights <= 100, "stay_dates")
-    if (facts.get("children_ages") != "none" or type(facts.get("adults")) is not int
-            or type(facts.get("rooms")) is not int or facts["rooms"] != 1
+    children = facts.get("children_ages")
+    field = next((f for f in profile["fields"] if f["id"] == "children_ages"), None)
+    if (not field or not valid_value(field, children) or type(facts.get("adults")) is not int
+            or not supports_room_count(facts.get("rooms"))
             or ("guest_count" in facts and type(facts["guest_count"]) is not int)
             or guest_count_conflict(facts)):
         return {}
+    ages = [] if children == "none" else [int(age) for age in children.split(",")]
     result = {}
     for key, row in catalog.items():
         if (facts.get("category", row["category"]) != row["category"]
-                or facts["adults"] != row["adults"] or row["stock"] < facts["rooms"]
-                or any(start <= day < end for day in row["stop_dates"])):
+                or not _matches_children(ages, row.get("child_age_bands", []))
+                or facts["adults"] != row["adults"]
+                or ("packages" in row and str(nights) not in row["packages"])):
+            continue
+        if row["stock"] < facts["rooms"] or any(start <= day < end for day in row["stop_dates"]):
+            if unavailable is not None:
+                unavailable.add(key)
             continue
         if "nightly" in row:
             result[key] = _offer(row, row["nightly"], nights)
-        elif str(nights) in row["packages"]:
+        else:
             result[key] = _offer(row, row["packages"][str(nights)], 1)
             if "package_terms" in row:
                 result[key]["terms"] += " " + row["package_terms"][str(nights)]

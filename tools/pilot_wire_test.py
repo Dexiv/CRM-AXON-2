@@ -18,7 +18,8 @@ from tools import model_pilot as pilot
 class PilotSuiteTest(TestCase):
     """Suite selection, grading and report metadata without a database or network."""
     def test_suite_order_and_report(self):
-        def stub(case, admin, meter, repeat):
+        def stub(case, admin, meter, repeat, *, clock):
+            self.assertIsInstance(clock, pilot.DialogueClock)
             return dict(id=case["id"], profile=case["profile"], turns=[], repeat=repeat,
                         passed=True, finished=True)
 
@@ -101,7 +102,8 @@ class PilotSuiteTest(TestCase):
                 for offer in offers:
                     self.assertEqual(offer["offer_check"][0], rate)
                     reply = pilot.pilot_expectations.expected_reply(offer, None)
-                    self.assertIn(offer["quote_kgs"] + " KGS", reply)
+                    value = format(Decimal(offer["quote_kgs"]), ",.2f").removesuffix(".00")
+                    self.assertIn("Итого " + value.replace(",", " ").replace(".", ",") + " KGS.", reply)
                     self.assertNotIn("slot-1", reply)
                 if profile == "hotel":
                     self.assertEqual(turns[2]["ask"], ["adults"])
@@ -172,6 +174,8 @@ class PilotWireTest(TestCase):
                 answer = answers[packet["text"]]
                 if "missing" not in packet:
                     answer = {**answer, "ask": ""}
+                if "voice" in body["response_format"]["json_schema"]["schema"]["required"]:
+                    answer = {**answer, "voice": "ru"}
                 return json.dumps({"model": "qwen3.8-flash",
                                    "usage": {"prompt_tokens": 100, "completion_tokens": 20},
                                    "choices": [{"finish_reason": "stop", "message": {

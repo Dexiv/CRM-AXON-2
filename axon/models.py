@@ -105,7 +105,14 @@ class Customer(TenantRecord):
 
 class Conversation(TenantRecord):
     customer = fk(Customer)
+    # Local salutation only. None = unknown, empty = explicitly withdrawn.
+    preferred_name = models.CharField(max_length=40, blank=True, null=True, editable=False)
+    reply_language = models.CharField(max_length=2, blank=True, null=True, editable=False)
     version = fk(ProfileVersion)
+    opening_digest = models.CharField(max_length=64, null=True, editable=False)
+    opening_browser = models.CharField(max_length=64, null=True, editable=False)
+    draft_access_until = models.DateTimeField(null=True, blank=True, editable=False)
+    guest_reset_digest = models.CharField(max_length=64, null=True, editable=False)
     mode = models.CharField(max_length=16, default="auto")
     owner = fk(Membership, null=True, blank=True)
     epoch = models.PositiveBigIntegerField(default=0)
@@ -120,6 +127,14 @@ class Conversation(TenantRecord):
 
     class Meta:
         constraints = scoped(
+            models.UniqueConstraint(fields=["tenant", "opening_digest"], condition=Q(opening_digest__isnull=False),
+                                    name="axon_opening_unique"),
+            models.CheckConstraint(
+                condition=Q(opening_digest__isnull=True, opening_browser__isnull=True)
+                | Q(opening_digest__isnull=False, opening_browser__isnull=False,
+                    opening_digest__regex="^[0-9a-f]{64}$", opening_browser__regex="^[0-9a-f]{64}$"),
+                name="axon_opening_pair",
+            ),
             models.CheckConstraint(
                 condition=Q(mode="human", owner__isnull=False)
                 | Q(mode__in=["auto", "waiting"], owner__isnull=True),
@@ -416,6 +431,49 @@ class Offer(TenantRecord):
         indexes = [models.Index(fields=["tenant", "case", "-created_at"], name="axon_quote_recent")]
 
 
+class RequestReading(models.Model):
+    """Immutable web utterance, scoped to the conversation before its target is known."""
+    id = models.BigAutoField(primary_key=True)
+    tenant = fk(Organization)
+    conversation = fk(Conversation)
+    event_id = models.UUIDField()
+    body = models.CharField(max_length=8000)
+    scope = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["tenant", "conversation", "event_id"], name="axon_reading_event"),
+        ]
+        indexes = [models.Index(fields=["tenant", "conversation", "-id"], name="axon_reading_latest")]
+
+
+class Aftercare(TenantRecord):
+    """Append-only changes to the disposition of a submitted CRM request."""
+    case = fk(Case)
+    offer = fk(Offer)
+    replacement = fk(Case, null=True)
+    event_id = models.UUIDField()
+    revision = models.PositiveBigIntegerField()
+    state = models.CharField(max_length=16)
+    actor = fk(Membership, null=True)
+    reason = models.CharField(max_length=500, blank=True)
+    evidence = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["tenant", "case", "revision"], name="axon_aftercare_revision"),
+            models.UniqueConstraint(fields=["tenant", "case", "event_id"], name="axon_aftercare_event"),
+            models.UniqueConstraint(fields=["tenant", "replacement"], condition=Q(state="draft"),
+                                    name="axon_aftercare_origin"),
+            models.CheckConstraint(condition=Q(revision__gt=0) & (
+                (Q(state__in=["approved", "rejected"], actor__isnull=False) & ~Q(reason="")) |
+                Q(state__in=["draft", "pending", "withdrawn"], actor__isnull=True, reason="")
+            ), name="axon_aftercare_valid"),
+        ]
+
+
 class Operation(TenantRecord):
     case = fk(Case)
     offer = fk(Offer)
@@ -434,6 +492,11 @@ class Operation(TenantRecord):
                 name="axon_valid_action",
             ),
             models.UniqueConstraint(fields=["tenant", "action_key"], name="axon_action_key"),
+            models.UniqueConstraint(
+                fields=["tenant", "receipt"],
+                condition=Q(kind__in=["reserve", "manual_confirm"], state="succeeded"),
+                name="axon_confirmation_receipt_once",
+            ),
             models.UniqueConstraint(fields=["tenant", "offer", "kind"], name="axon_offer_once"),
             models.UniqueConstraint(
                 fields=["tenant", "case"], condition=Q(kind="request", state="succeeded"),

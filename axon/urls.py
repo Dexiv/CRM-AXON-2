@@ -1,6 +1,7 @@
 from django.urls import path
+from . import continuity
 
-from . import views, editor, builder, customers, deals
+from . import views, editor, builder, customers, deals, confirmations, aftercare
 from .channels import deliveries, http, review, routing
 
 urlpatterns = [
@@ -20,8 +21,15 @@ urlpatterns = [
     path("api/<slug:slug>/profiles/<slug:code>/knowledge", views.knowledge),
     path("api/<slug:slug>/chats", views.chats),
     path("api/<slug:slug>/chats/<uuid:chat_id>", views.chat),
+    path("api/<slug:slug>/chats/<uuid:chat_id>/draft-access", views.draft_access),
+    path("api/<slug:slug>/chats/<uuid:chat_id>/preference", continuity.preference),
+    path("api/<slug:slug>/cases/<uuid:case_id>/service", continuity.observe),
     path("api/<slug:slug>/cases", views.cases),
+    path("api/<slug:slug>/confirmations", confirmations.queue),
+    path("api/<slug:slug>/aftercare", aftercare.queue),
+    path("api/<slug:slug>/cases/<uuid:case_id>/aftercare", aftercare.detail),
     path("api/<slug:slug>/cases/<uuid:case_id>/deal", deals.detail),
+    path("api/<slug:slug>/cases/<uuid:case_id>/confirmation", confirmations.detail),
     path("api/<slug:slug>/customers/<uuid:customer_id>", customers.detail),
     path("api/<slug:slug>/diagnostics", views.summary),
     path("api/<slug:slug>/channels", http.channels),

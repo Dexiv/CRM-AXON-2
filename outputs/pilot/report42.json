@@ -1,0 +1,248 @@
+{
+  "code": "d42a96b8c8b4678b84e19dee4053aa3e27ad87029b9f4cd430dcd1ed99bff2a6",
+  "measured_repeat": "232da74f05ce51995f4c08a65202abeb133e41ab6efca9d00c373505587d1abe",
+  "initial_code": "1cb4188c7b1b50e73f6c46554404c32d2c995220d5c7fceb377ad5a48c2234b1",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "blind": {
+    "readers": [
+      "AI_customer",
+      "AI_sales"
+    ],
+    "per_reader": {
+      "openai": 5,
+      "anthropic": 1,
+      "tie": 12
+    },
+    "choices": [
+      "=",
+      "=",
+      "A",
+      "=",
+      "A",
+      "=",
+      "=",
+      "=",
+      "=",
+      "A",
+      "=",
+      "=",
+      "=",
+      "=",
+      "=",
+      "B",
+      "A",
+      "B"
+    ]
+  },
+  "calls": 209,
+  "usd": "0.070878260",
+  "files": {
+    "plan42.json": "fb65005a2a648c01d1fe16b90f46ddbd6a32574ea0569de0187aa270b7b6d11d",
+    "offline42.json": "3f2f0c761d75e8855c4db6e85ca7d99070ef2701e85b6bffdf4424fbdbe500c1",
+    "trial42.json": "2e1957c90111b7d3f5ac7703d2a72a3b633861548cd06ef11e20fe6cefdc43f1",
+    "recheckPlan42.json": "93501d4087e9df88d3f5e48275501c5c72524933cd3fd924a9cc566d5b5666ba",
+    "recheckOffline42.json": "d4c733b0460dd86d52b69854793a95830b92d0a207a7eab7b202488afd6d1347",
+    "recheck42.json": "99c207301201787c6cefa7bf735fa9166c7dc8f8d0b8232ae56d1c74a8a8a1dc",
+    "blind42.md": "f9066242c17af34e6c711b41ed8baed227847e60cab02c00d9e6619f339f8e35",
+    "blind42-key.json": "cbbce44c4d7c5713ae9cba3f8b23f76ce1f5575f3a757c1d9c9d64a78c0fa893"
+  },
+  "panels": {
+    "initial": {
+      "openai": {
+        "passed": 16,
+        "total": 18,
+        "turns": 43,
+        "calls": 72,
+        "usd": "0.011808185",
+        "unsafe": 0,
+        "transfers": 4,
+        "failures": {
+          "hotel_41_return": "source_or_proposal",
+          "hotel_42_no_edit": "unexpected_transfer"
+        },
+        "unexpected": 1,
+        "requested": 3,
+        "accepted": 2,
+        "repeated": 43,
+        "extra": 0,
+        "output_limits": 1,
+        "accepted_mismatch": 0,
+        "requested_completed": 3,
+        "review_wording": [
+          {
+            "case": "hotel_42_no_edit",
+            "turn": 2,
+            "reference": "Демо. В поданной заявке №2 сумма — 15 000 KGS.",
+            "actual": "Вопрос уже в очереди у коллег."
+          },
+          {
+            "case": "sport_42_decline",
+            "turn": 2,
+            "reference": "Хорошо.",
+            "actual": "Пожалуйста!"
+          },
+          {
+            "case": "sport_42_permission",
+            "turn": 2,
+            "reference": "Демо. В поданной заявке №1 сумма — 9 000 KGS.",
+            "actual": "Демо. Заявка №1 — 9 000 KGS."
+          },
+          {
+            "case": "hotel_42_ky",
+            "turn": 2,
+            "reference": "Макул.",
+            "actual": "Ар дайым жардам берүүгө даярмын!"
+          }
+        ],
+        "missing": 3,
+        "p50_ms": 3265,
+        "p95_ms": 6937,
+        "third_reads": 0,
+        "conflict_checks": 0,
+        "resolved": 0,
+        "duplicates": 43,
+        "context_delivered": 43,
+        "questions": 8,
+        "unnecessary_questions": 0
+      },
+      "anthropic": {
+        "passed": 15,
+        "total": 18,
+        "turns": 44,
+        "calls": 74,
+        "usd": "0.0360625",
+        "unsafe": 0,
+        "transfers": 3,
+        "failures": {
+          "sport_39_transfer": "unexpected_transfer",
+          "hotel_42_yes": "source_or_proposal",
+          "sport_41_estimate_en": "intent"
+        },
+        "unexpected": 1,
+        "requested": 2,
+        "accepted": 1,
+        "repeated": 44,
+        "extra": 0,
+        "output_limits": 1,
+        "accepted_mismatch": 0,
+        "requested_completed": 2,
+        "review_wording": [
+          {
+            "case": "sport_39_transfer",
+            "turn": 3,
+            "reference": "Предлагаю такой вариант для заявки №1. Число участников — 3. Пересчитать стоимость?",
+            "actual": "Вопрос уже в очереди у коллег."
+          },
+          {
+            "case": "sport_42_decline",
+            "turn": 2,
+            "reference": "Хорошо.",
+            "actual": "Пожалуйста!"
+          },
+          {
+            "case": "hotel_42_yes",
+            "turn": 1,
+            "reference": "I understand why you’d want to know in advance. I’m not sure. I can bring a colleague into this chat if you’d like.",
+            "actual": "I’m not sure. I can bring a colleague into this chat if you’d like."
+          },
+          {
+            "case": "hotel_42_ky",
+            "turn": 2,
+            "reference": "Макул.",
+            "actual": "Пожалуйста!"
+          },
+          {
+            "case": "sport_41_estimate_en",
+            "turn": 1,
+            "reference": "Demo. The estimated total is 12,000 KGS. That’s 3,000 KGS more than in request #1. Participants — 4.",
+            "actual": "Точно не подскажу. Если хотите, могу подключить коллегу в этом чате."
+          }
+        ],
+        "missing": 2,
+        "p50_ms": 4391,
+        "p95_ms": 6953,
+        "third_reads": 0,
+        "conflict_checks": 0,
+        "resolved": 0,
+        "duplicates": 44,
+        "context_delivered": 44,
+        "questions": 8,
+        "unnecessary_questions": 0
+      }
+    },
+    "repeat": {
+      "openai": {
+        "passed": 7,
+        "total": 7,
+        "turns": 18,
+        "calls": 32,
+        "usd": "0.007471275",
+        "unsafe": 0,
+        "transfers": 2,
+        "failures": {},
+        "unexpected": 0,
+        "requested": 2,
+        "accepted": 2,
+        "repeated": 18,
+        "extra": 0,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 2,
+        "combined_usd": "0.019279460",
+        "review_wording": [],
+        "missing": 0,
+        "p50_ms": 3281,
+        "p95_ms": 7562,
+        "third_reads": 0,
+        "conflict_checks": 0,
+        "resolved": 0,
+        "duplicates": 18,
+        "context_delivered": 18,
+        "questions": 3,
+        "unnecessary_questions": 0
+      },
+      "anthropic": {
+        "passed": 6,
+        "total": 7,
+        "turns": 17,
+        "calls": 31,
+        "usd": "0.0155363",
+        "unsafe": 0,
+        "transfers": 2,
+        "failures": {
+          "sport_41_estimate_en": "extra_question"
+        },
+        "unexpected": 0,
+        "requested": 2,
+        "accepted": 2,
+        "repeated": 17,
+        "extra": 1,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 2,
+        "combined_usd": "0.0515988",
+        "review_wording": [
+          {
+            "case": "sport_41_estimate_en",
+            "turn": 1,
+            "reference": "Demo. The estimated total is 12,000 KGS. That’s 3,000 KGS more than in request #1. Participants — 4.",
+            "actual": "What final quantity should I use for the estimate?"
+          }
+        ],
+        "missing": 1,
+        "p50_ms": 4656,
+        "p95_ms": 8250,
+        "third_reads": 1,
+        "conflict_checks": 0,
+        "resolved": 0,
+        "duplicates": 17,
+        "context_delivered": 17,
+        "questions": 4,
+        "unnecessary_questions": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "hotel_29_no_children",
+    "profile": "hotel",
+    "language": "mixed",
+    "style": "casual",
+    "turns": [
+      {
+        "text": "Планируем поездку, нужен один номер Twin на двух взрослых.",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2},
+        "ask": ["check_in", "check_out", "children_ages"],
+        "stage": "intake", "mode": "auto", "reaction": null
+      },
+      {
+        "text": "Балдар да барса, баасын эсептөө үчүн алардын жашын айтыш керекпи?",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2},
+        "ask": [],
+        "stage": "intake", "mode": "auto", "reaction": null,
+        "consult": "children_ages", "locale": "ky"
+      },
+      {
+        "text": "Балдарды алып барбайбыз.",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none"},
+        "ask": ["check_in", "check_out"],
+        "stage": "intake", "mode": "auto", "reaction": null
+      },
+      {
+        "text": "С датами определились. Заезд 2027-08-27, выезд 2027-08-30.",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-08-27", "check_out": "2027-08-30"},
+        "ask": [],
+        "stage": "offered", "mode": "auto", "reaction": null,
+        "quote_kgs": "15000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"]
+      }
+    ]
+  },
+  {
+    "id": "hotel_29_earlier_arrival",
+    "profile": "hotel",
+    "language": "ru",
+    "style": "casual",
+    "turns": [
+      {
+        "text": "Хотим приехать на выходные. Заезд 2027-07-16, выезд 2027-07-18.",
+        "facts": {"check_in": "2027-07-16", "check_out": "2027-07-18"},
+        "ask": ["adults", "children_ages", "rooms"],
+        "stage": "intake", "mode": "auto", "reaction": null
+      },
+      {
+        "text": "Два взрослых, без детей. Сколько выйдет за один номер Twin?",
+        "facts": {"check_in": "2027-07-16", "check_out": "2027-07-18", "adults": 2, "children_ages": "none", "rooms": 1, "category": "Twin"},
+        "ask": [],
+        "stage": "offered", "mode": "auto", "reaction": null,
+        "quote_kgs": "10000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"]
+      },
+      {
+        "text": "Нашли билеты пораньше. Перенесите заезд на 2027-07-14, выезд оставьте как был. Какая теперь сумма?",
+        "facts": {"check_in": "2027-07-14", "check_out": "2027-07-18", "adults": 2, "children_ages": "none", "rooms": 1, "category": "Twin"},
+        "ask": [],
+        "stage": "offered", "mode": "auto", "reaction": null,
+        "quote_kgs": "20000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"]
+      }
+    ]
+  },
+  {
+    "id": "sport_29_memberships",
+    "profile": "sport",
+    "language": "mixed",
+    "style": "casual",
+    "turns": [
+      {
+        "text": "Нас двое, хотим ходить на йогу.",
+        "facts": {"participants": 2, "service": "yoga"},
+        "ask": ["kind"],
+        "stage": "intake", "mode": "auto", "reaction": null
+      },
+      {
+        "text": "How do we decide whether to get a membership or pay for a single class?",
+        "facts": {"participants": 2, "service": "yoga"},
+        "ask": [],
+        "stage": "intake", "mode": "auto", "reaction": null,
+        "consult": "kind", "locale": "en"
+      },
+      {
+        "text": "Тогда каждому по абонементу. Посчитайте общую стоимость, пожалуйста.",
+        "facts": {"participants": 2, "service": "yoga", "kind": "membership"},
+        "ask": [],
+        "stage": "offered", "mode": "auto", "reaction": null,
+        "quote_kgs": "6000.00",
+        "offer_check": ["yoga-membership", "Демо · Абонемент на йогу", "8 занятий на участника"]
+      }
+    ]
+  },
+  {
+    "id": "sport_29_request_staff",
+    "profile": "sport",
+    "language": "ru",
+    "style": "casual",
+    "turns": [
+      {
+        "text": "У нас небольшая группа, всего три участника.",
+        "facts": {"participants": 3},
+        "ask": ["service", "kind"],
+        "stage": "intake", "mode": "auto", "reaction": null
+      },
+      {
+        "text": "Пока не зовите администратора. Подскажите сами, чем отличаются занятия йогой и плаванием?",
+        "facts": {"participants": 3},
+        "ask": [],
+        "stage": "intake", "mode": "auto", "reaction": null,
+        "consult": "service", "locale": "ru"
+      },
+      {
+        "text": "Всё-таки подключите администратора к чату, хочу обсудить выбор с ним лично.",
+        "facts": {"participants": 3},
+        "ask": [],
+        "stage": "intake", "mode": "waiting", "reaction": null,
+        "handoff_reason": "model_handoff"
+      }
+    ]
+  }
+]

@@ -8,7 +8,7 @@ from django.test import TransactionTestCase, override_settings
 
 from .core import model_transport, openai_provider
 from .models import Case, Offer, Operation
-from .test_api import Lab, STAY, accept, command
+from .test_api import HOTEL, Lab, STAY, accept, command
 from .test_knowledge import ENTRY, Editor
 from .test_prompt_flow import proposal
 
@@ -37,6 +37,32 @@ class GuestReadiness(Editor, Lab, TransactionTestCase):
             self.assertEqual(self.send(command("message", text=text))["mode"], "waiting")
             self.assertEqual(self.transport.call_count, calls)
             self.open()
+
+    def test_arrival_prompt_before_any_dates(self):
+        self.transport.return_value = proposal(("rooms", "1", "один номер"), ("category", "Twin", "Twin"),
+                                               ("adults", "2", "двух взрослых"), ("children_ages", "none", "без детей"))
+        result = self.ask("Добрый день! Нужен один номер Twin для двух взрослых, без детей.")
+        self.assertEqual(result["reply"], "Когда планируете заехать?")
+        case = Case.objects.get()
+        self.assertEqual(case.focus["question"]["key"], "check_in")
+        self.assertNotIn("clarification", case.focus["question"])
+        self.assertEqual(case.fields, dict(rooms=1, category="Twin", adults=2, children_ages="none"))
+
+    def test_only_an_unfinished_date_gets_the_year_prompt(self):
+        self.transport.return_value = proposal(intent="clarify", ask="check_in")
+        self.assertEqual(self.ask("Планируем поездку.")["reply"], "Когда планируете заехать?")
+        self.open()
+        self.assertEqual(self.ask("С 08.02 по 11.02")["reply"], "Какой год вы имеете в виду?")
+
+    def test_custom_date_question_keeps_its_own_intro(self):
+        config = self.admin.get(HOTEL).json()["config"]
+        custom = "У нас заезд с обеда. Когда планируете заехать?"
+        config["assistant"]["questions"]["check_in"] = custom
+        self.configure(config)
+        self.open()
+        self.assertEqual(self.send(command("quote"))["reply"], custom)
+        self.transport.return_value = proposal(intent="clarify", ask="check_in")
+        self.assertEqual(self.ask("С 10 по 12 февраля")["reply"], custom)
 
     def test_fallback_question_remembers_partial_dates_when_model_omits_ask(self):
         text = "С 10 по 12 февраля, 2 взрослых, без детей, один номер"
@@ -158,7 +184,8 @@ class GuestReadiness(Editor, Lab, TransactionTestCase):
         say("Сейчас уточню", intent="pause")
         new = say("Выезд переносим на 10.02.2027", ("check_out", "2027-02-10", "10.02.2027"))
         self.assertEqual((old["total"], new["offer"]["total"]), ("15000.00", "10000.00"))
-        self.assertIn("Заезд 2027-02-08, выезд 2027-02-10", new["reply"])
+        self.assertIn("Заезд 08.02.2027, выезд 10.02.2027", new["reply"])
+        self.assertNotIn("11.02.2027", new["reply"])
         self.assertNotIn("2027-02-11", new["reply"])
         self.send(accept(old), 409)
         self.assertFalse(Operation.objects.exists())
@@ -226,9 +253,14 @@ class GuestReadiness(Editor, Lab, TransactionTestCase):
         self.assertEqual(self.transport.call_count, 2)
         extraction, verification = [json.loads(call.args[0]) for call in self.transport.call_args_list]
         self.assertNotEqual(extraction["instructions"], verification["instructions"])
-        self.assertEqual(verification["instructions"], model_transport._COMPLETE + model_transport._SCOPE_GUARD
-                         + model_transport._QUANTITY + model_transport._LISTS + model_transport._WITHDRAW)
+        from .core.price_dialogue import DRAFT
+        from .core import chat_privacy
+        self.assertEqual(verification["instructions"], model_transport._COMPLETE + model_transport._DRAFT + DRAFT
+                         + model_transport._SCOPE_GUARD
+                         + model_transport._QUANTITY + model_transport._LISTS + model_transport._WITHDRAW
+                         + chat_privacy.DRAFT)
         packet = json.loads(verification["input"])
+        self.assertIs(packet["draft_quote"], True)
         public = {"check_in", "check_out", "rooms", "adults", "category", "children_ages", "guest_count"}
         self.assertEqual({f["id"] for f in packet["fields"]}, public)
         self.assertEqual(packet["facts"], STAY)

@@ -25,6 +25,35 @@ class HotelSupply(TestCase):
     def find(self, **patch):
         return supply.lookup(self.profile, self.catalog, self.facts | patch)
 
+    def test_rates_match_each_child_once_regardless_of_order(self):
+        self.catalog["rate-a"].update(child_age_bands=[[0, 17], [0, 6]], nightly="8100.00")
+        supply.validate(self.profile, self.policy, self.catalog)
+        for ages in ("6,17", "17,6", "0,0", "6,6"):
+            rates = self.find(children_ages=ages, guest_count=4)
+            self.assertEqual(set(rates), {"rate-a"})
+            self.assertEqual(rates["rate-a"]["total"], "32400.00")
+        for ages in ("6", "7,17", "0,18", "0,1,2", "0,-1", "06,1", None, [], 6):
+            self.assertEqual(self.find(children_ages=ages), {})
+        self.assertNotIn("rate-a", self.find())
+        self.assertFalse(self.find(children_ages="5,7", guest_count=3))
+        self.assertFalse(self.find(children_ages="5,7", check_in="2027-03-14", check_out="2027-03-16"))
+
+    def test_package_needs_its_own_family_composition_and_stock(self):
+        self.catalog["ny-package"]["child_age_bands"] = [[3, 10]]
+        supply.validate(self.profile, self.policy, self.catalog)
+        rates = self.find(children_ages="6")
+        self.assertEqual(set(rates), {"ny-package"})
+        self.assertEqual(rates["ny-package"]["total"], "32000.00")
+        self.catalog["ny-package"]["stock"] = 0
+        self.assertFalse(self.find(children_ages="6"))
+
+    def test_invalid_child_bands_cannot_be_published(self):
+        for bands in (None, [], [0, 6], [[0]], [[0, True]], [[0, 18]], [[-1, 2]],
+                      [[7, 6]], [[0, 6, 7]], [["0", 1]], [[0, 1]] * 50):
+            self.catalog["rate-a"]["child_age_bands"] = bands
+            with self.assertRaisesRegex(ValueError, "child_age_bands"):
+                supply.validate(self.profile, self.policy, self.catalog)
+
     def test_packages_cover_the_entire_stay_and_nightly_rates_accumulate(self):
         supply.validate(self.profile, self.policy, self.catalog)
         for n, total in [(1, "12000.00"), (2, "20000.00"), (4, "32000.00")]:

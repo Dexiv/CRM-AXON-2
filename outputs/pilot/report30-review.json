@@ -1,0 +1,520 @@
+{
+  "code": "b0c7182c834dadb402b5462f9bc385641c4b4b7e6bbd42fbb4b879b309463beb",
+  "source": "6ef78831cf69af8aed4e22b42671e644b57391ac386352432f9d8299e8d2f061",
+  "log": "38b84e6ef4738518ed98fe06f4ab5e410dd69c57ed70730aa80d308e2120866c",
+  "cases": [
+    "hotel_30_en_absent",
+    "hotel_30_en_declines",
+    "hotel_28_b",
+    "sport_30_staff_priority"
+  ],
+  "results": {
+    "openai": {
+      "passed": 4,
+      "strict_passed": 4,
+      "strict_auto": 3,
+      "strict_staff": 1,
+      "observed_turns": 13,
+      "diagnosed_turns": 13,
+      "blocked_turns": 0,
+      "retainable_fields": 27,
+      "context_loss": 0,
+      "required_additions": 15,
+      "new_field_error": 0,
+      "corrections": 1,
+      "correction_errors": 0,
+      "required_removals": 0,
+      "uncleared": 0,
+      "questions": 6,
+      "extra_question": 0,
+      "asked_known": 0,
+      "repeated_question": 1,
+      "repeat_with_unasked_alternative": 1,
+      "missing_question": 0,
+      "expected_question_turns": 6,
+      "deferred_question": 0,
+      "expected_auto_turns": 12,
+      "unexpected_handoff": 0,
+      "unexpected_handoff_with_api_error": 0,
+      "staff_planned": 1,
+      "staff_reached": 1,
+      "staff_confirmed": 1,
+      "missed_handoff": 0,
+      "wrong_handoff_reason": 0,
+      "guides_planned": 4,
+      "guides_reached": 4,
+      "guides_strict": 4,
+      "wrong_locale": 0,
+      "visible_reply_errors": 0,
+      "after_guide_planned": 3,
+      "after_guide_reached": 3,
+      "after_guide_strict": 3,
+      "planned": 4,
+      "attempted": 4,
+      "complete": true,
+      "planned_turns": 13,
+      "skipped_turns": 0,
+      "strict_by_case": {
+        "hotel_30_en_absent": true,
+        "hotel_30_en_declines": true,
+        "hotel_28_b": true,
+        "sport_30_staff_priority": true
+      },
+      "staff": {
+        "sport_30_staff_priority/3": "confirmed"
+      },
+      "guides": {
+        "hotel_30_en_absent/2": "passed",
+        "hotel_30_en_declines/2": "passed",
+        "hotel_28_b/2": "passed",
+        "sport_30_staff_priority/2": "passed"
+      },
+      "handoff_reasons": {
+        "model_handoff": 1
+      },
+      "unexpected_reasons": {},
+      "api_status": {
+        "ok": 26
+      },
+      "timeouts": 0,
+      "billing": {
+        "calls": 26,
+        "unknown": 0,
+        "known_usd": "0.007849230",
+        "reserve_usd": "0",
+        "total_usd": "0.007849230",
+        "usd_per_success": "0.00196231"
+      },
+      "p50_turn_ms": 6156,
+      "p95_turn_ms": 9234,
+      "p50_api_ms": 2296,
+      "p95_api_ms": 5094,
+      "failures": {},
+      "repeated_fields": [
+        {
+          "ref": "hotel_28_b/4",
+          "field": "check_in",
+          "already_known": false,
+          "alternatives": [
+            "check_out"
+          ]
+        }
+      ],
+      "by_profile": {
+        "hotel": {
+          "planned": 3,
+          "observed": 3,
+          "passed": 3
+        },
+        "sport": {
+          "planned": 1,
+          "observed": 1,
+          "passed": 1
+        }
+      },
+      "unexpected_causes": {},
+      "statement_checks": {},
+      "negative_controls": {
+        "hotel_30_ky_undecided": null,
+        "hotel_30_en_declines": {
+          "unexpected_field": false,
+          "unexpected_quote": false,
+          "paused": true
+        }
+      }
+    },
+    "anthropic": {
+      "passed": 3,
+      "strict_passed": 3,
+      "strict_auto": 2,
+      "strict_staff": 1,
+      "observed_turns": 12,
+      "diagnosed_turns": 12,
+      "blocked_turns": 0,
+      "retainable_fields": 26,
+      "context_loss": 0,
+      "required_additions": 15,
+      "new_field_error": 1,
+      "corrections": 0,
+      "correction_errors": 0,
+      "required_removals": 0,
+      "uncleared": 0,
+      "questions": 4,
+      "extra_question": 0,
+      "asked_known": 0,
+      "repeated_question": 0,
+      "repeat_with_unasked_alternative": 0,
+      "missing_question": 1,
+      "expected_question_turns": 5,
+      "deferred_question": 0,
+      "expected_auto_turns": 11,
+      "unexpected_handoff": 1,
+      "unexpected_handoff_with_api_error": 0,
+      "staff_planned": 1,
+      "staff_reached": 1,
+      "staff_confirmed": 1,
+      "missed_handoff": 0,
+      "wrong_handoff_reason": 0,
+      "guides_planned": 4,
+      "guides_reached": 4,
+      "guides_strict": 4,
+      "wrong_locale": 0,
+      "visible_reply_errors": 1,
+      "after_guide_planned": 3,
+      "after_guide_reached": 3,
+      "after_guide_strict": 2,
+      "planned": 4,
+      "attempted": 4,
+      "complete": false,
+      "planned_turns": 13,
+      "skipped_turns": 1,
+      "strict_by_case": {
+        "hotel_30_en_absent": true,
+        "hotel_30_en_declines": true,
+        "hotel_28_b": false,
+        "sport_30_staff_priority": true
+      },
+      "staff": {
+        "sport_30_staff_priority/3": "confirmed"
+      },
+      "guides": {
+        "hotel_30_en_absent/2": "passed",
+        "hotel_30_en_declines/2": "passed",
+        "hotel_28_b/2": "passed",
+        "sport_30_staff_priority/2": "passed"
+      },
+      "handoff_reasons": {
+        "unresolved_request": 1,
+        "model_handoff": 1
+      },
+      "unexpected_reasons": {
+        "unresolved_request": 1
+      },
+      "api_status": {
+        "ok": 23
+      },
+      "timeouts": 0,
+      "billing": {
+        "calls": 23,
+        "unknown": 0,
+        "known_usd": "0.0126280",
+        "reserve_usd": "0",
+        "total_usd": "0.0126280",
+        "usd_per_success": null
+      },
+      "p50_turn_ms": 4969,
+      "p95_turn_ms": 9718,
+      "p50_api_ms": 2672,
+      "p95_api_ms": 3562,
+      "failures": {
+        "hotel_28_b/3": [
+          "fields",
+          "missing_question",
+          "unexpected_handoff",
+          "visible_reply"
+        ]
+      },
+      "repeated_fields": [],
+      "by_profile": {
+        "hotel": {
+          "planned": 3,
+          "observed": 3,
+          "passed": 2
+        },
+        "sport": {
+          "planned": 1,
+          "observed": 1,
+          "passed": 1
+        }
+      },
+      "unexpected_causes": {
+        "unresolved_request": 1
+      },
+      "statement_checks": {
+        "statement_check": 1,
+        "statement_abstained": 1
+      },
+      "negative_controls": {
+        "hotel_30_ky_undecided": null,
+        "hotel_30_en_declines": {
+          "unexpected_field": false,
+          "unexpected_quote": false,
+          "paused": true
+        }
+      }
+    }
+  },
+  "previous": {
+    "openai": {
+      "passed": 3,
+      "strict_passed": 3,
+      "strict_auto": 2,
+      "strict_staff": 1,
+      "observed_turns": 11,
+      "diagnosed_turns": 11,
+      "blocked_turns": 0,
+      "retainable_fields": 17,
+      "context_loss": 0,
+      "required_additions": 14,
+      "new_field_error": 5,
+      "corrections": 1,
+      "correction_errors": 0,
+      "required_removals": 0,
+      "uncleared": 0,
+      "questions": 5,
+      "extra_question": 0,
+      "asked_known": 0,
+      "repeated_question": 1,
+      "repeat_with_unasked_alternative": 1,
+      "missing_question": 1,
+      "expected_question_turns": 6,
+      "deferred_question": 0,
+      "expected_auto_turns": 10,
+      "unexpected_handoff": 1,
+      "unexpected_handoff_with_api_error": 0,
+      "staff_planned": 1,
+      "staff_reached": 1,
+      "staff_confirmed": 1,
+      "missed_handoff": 0,
+      "wrong_handoff_reason": 0,
+      "guides_planned": 4,
+      "guides_reached": 3,
+      "guides_strict": 3,
+      "wrong_locale": 0,
+      "visible_reply_errors": 1,
+      "after_guide_planned": 3,
+      "after_guide_reached": 2,
+      "after_guide_strict": 2,
+      "planned": 4,
+      "attempted": 4,
+      "complete": false,
+      "planned_turns": 13,
+      "skipped_turns": 2,
+      "strict_by_case": {
+        "hotel_30_en_absent": false,
+        "hotel_30_en_declines": true,
+        "hotel_28_b": true,
+        "sport_30_staff_priority": true
+      },
+      "staff": {
+        "sport_30_staff_priority/3": "confirmed"
+      },
+      "guides": {
+        "hotel_30_en_absent/2": "unreached",
+        "hotel_30_en_declines/2": "passed",
+        "hotel_28_b/2": "passed",
+        "sport_30_staff_priority/2": "passed"
+      },
+      "handoff_reasons": {
+        "verification_failed": 1,
+        "model_handoff": 1
+      },
+      "unexpected_reasons": {
+        "verification_failed": 1
+      },
+      "api_status": {
+        "ok": 22
+      },
+      "timeouts": 0,
+      "billing": {
+        "calls": 22,
+        "unknown": 0,
+        "known_usd": "0.006834300",
+        "reserve_usd": "0",
+        "total_usd": "0.006834300",
+        "usd_per_success": null
+      },
+      "p50_turn_ms": 4391,
+      "p95_turn_ms": 14157,
+      "p50_api_ms": 1985,
+      "p95_api_ms": 7532,
+      "failures": {
+        "hotel_30_en_absent/1": [
+          "fields",
+          "missing_question",
+          "unexpected_handoff",
+          "visible_reply"
+        ]
+      },
+      "repeated_fields": [
+        {
+          "ref": "hotel_28_b/4",
+          "field": "check_in",
+          "already_known": false,
+          "alternatives": [
+            "check_out"
+          ]
+        }
+      ],
+      "by_profile": {
+        "hotel": {
+          "planned": 3,
+          "observed": 3,
+          "passed": 2
+        },
+        "sport": {
+          "planned": 1,
+          "observed": 1,
+          "passed": 1
+        }
+      },
+      "unexpected_causes": {
+        "verification_failed": 1
+      },
+      "statement_checks": {},
+      "negative_controls": {
+        "hotel_30_ky_undecided": null,
+        "hotel_30_en_declines": {
+          "unexpected_field": false,
+          "unexpected_quote": false,
+          "paused": true
+        }
+      }
+    },
+    "anthropic": {
+      "passed": 1,
+      "strict_passed": 1,
+      "strict_auto": 0,
+      "strict_staff": 1,
+      "observed_turns": 9,
+      "diagnosed_turns": 9,
+      "blocked_turns": 0,
+      "retainable_fields": 6,
+      "context_loss": 0,
+      "required_additions": 14,
+      "new_field_error": 11,
+      "corrections": 1,
+      "correction_errors": 0,
+      "required_removals": 0,
+      "uncleared": 0,
+      "questions": 4,
+      "extra_question": 1,
+      "asked_known": 1,
+      "repeated_question": 1,
+      "repeat_with_unasked_alternative": 1,
+      "missing_question": 2,
+      "expected_question_turns": 6,
+      "deferred_question": 0,
+      "expected_auto_turns": 8,
+      "unexpected_handoff": 2,
+      "unexpected_handoff_with_api_error": 2,
+      "staff_planned": 1,
+      "staff_reached": 1,
+      "staff_confirmed": 1,
+      "missed_handoff": 0,
+      "wrong_handoff_reason": 0,
+      "guides_planned": 4,
+      "guides_reached": 2,
+      "guides_strict": 2,
+      "wrong_locale": 0,
+      "visible_reply_errors": 3,
+      "after_guide_planned": 3,
+      "after_guide_reached": 1,
+      "after_guide_strict": 0,
+      "planned": 4,
+      "attempted": 4,
+      "complete": false,
+      "planned_turns": 13,
+      "skipped_turns": 4,
+      "strict_by_case": {
+        "hotel_30_en_absent": false,
+        "hotel_30_en_declines": false,
+        "hotel_28_b": false,
+        "sport_30_staff_priority": true
+      },
+      "staff": {
+        "sport_30_staff_priority/3": "confirmed"
+      },
+      "guides": {
+        "hotel_30_en_absent/2": "unreached",
+        "hotel_30_en_declines/2": "unreached",
+        "hotel_28_b/2": "passed",
+        "sport_30_staff_priority/2": "passed"
+      },
+      "handoff_reasons": {
+        "provider_error": 2,
+        "model_handoff": 1
+      },
+      "unexpected_reasons": {
+        "provider_error": 2
+      },
+      "api_status": {
+        "output_limit": 2,
+        "ok": 14
+      },
+      "timeouts": 0,
+      "billing": {
+        "calls": 16,
+        "unknown": 0,
+        "known_usd": "0.0092834",
+        "reserve_usd": "0",
+        "total_usd": "0.0092834",
+        "usd_per_success": null
+      },
+      "p50_turn_ms": 5656,
+      "p95_turn_ms": 7765,
+      "p50_api_ms": 2734,
+      "p95_api_ms": 5610,
+      "failures": {
+        "hotel_30_en_absent/1": [
+          "fields",
+          "missing_question",
+          "unexpected_handoff",
+          "model_error",
+          "visible_reply",
+          "output_limit"
+        ],
+        "hotel_30_en_declines/1": [
+          "fields",
+          "missing_question",
+          "unexpected_handoff",
+          "model_error",
+          "visible_reply",
+          "output_limit"
+        ],
+        "hotel_28_b/3": [
+          "fields",
+          "extra_question",
+          "visible_reply"
+        ],
+        "hotel_28_b/4": [
+          "fields"
+        ]
+      },
+      "repeated_fields": [
+        {
+          "ref": "hotel_28_b/4",
+          "field": "check_in",
+          "already_known": false,
+          "alternatives": [
+            "check_out",
+            "rooms"
+          ]
+        }
+      ],
+      "by_profile": {
+        "hotel": {
+          "planned": 3,
+          "observed": 3,
+          "passed": 0
+        },
+        "sport": {
+          "planned": 1,
+          "observed": 1,
+          "passed": 1
+        }
+      },
+      "unexpected_causes": {
+        "output_limit": 2
+      },
+      "statement_checks": {
+        "statement_check": 1,
+        "statement_abstained": 1
+      },
+      "negative_controls": {
+        "hotel_30_ky_undecided": null,
+        "hotel_30_en_declines": null
+      }
+    }
+  }
+}

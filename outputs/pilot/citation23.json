@@ -1,0 +1,128 @@
+{
+  "code": "3e85402b06055b32d64e8a32b6f2f7f72c4da0df21dfaf7b32b02e098dd8f790",
+  "bank": "96e7a6af0f07beb7d5285dd434934a8c7851b597807cdb09f8edb9c10d9565ef",
+  "data": {
+    "suite": "dialogue",
+    "bank": null,
+    "holdout_bank": null,
+    "holdout_ids": [],
+    "dialogue_banks": {
+      "hotel": "a4848dbbd88335479852518ce399b41ab33762e77a631274b7617175a9c1eaa2",
+      "sport": "b62967dd872cd9ff0a5d9340713f9cae6c635c36a9a90ec62b82cad8c5e6dd2a",
+      "general": "0d0e2d35e66c5076ea03600e6cf369d647d92b1e1afbdf9865ccdf77d2e27f28"
+    }
+  },
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "86ec684498b81ac395583c16a84449f567c83386d5501a7350b9454961127a4a",
+    "sport": "8edd7d9678f0e70bfbbd455d1c927b2f5f0986824e839c5feb39866534cd4e6a"
+  },
+  "postgres": "18.0",
+  "script": "797396e79ac6ab57afcba3dad1ce70c0b0d462df1154b12353e949420a23c659",
+  "mode": "offline",
+  "findings": {
+    "hotel_18_shortened_trip": {
+      "clipped": {
+        "passed": false,
+        "step": 3,
+        "calls": 2,
+        "mode": "waiting",
+        "checks": [
+          {
+            "code": "incomplete_withdrawal",
+            "phase": "primary",
+            "fields": []
+          },
+          {
+            "code": "incomplete_withdrawal",
+            "phase": "primary",
+            "fields": []
+          }
+        ]
+      },
+      "repair": {
+        "passed": true,
+        "step": 3,
+        "calls": 3,
+        "mode": "auto",
+        "checks": [
+          {
+            "code": "incomplete_withdrawal",
+            "phase": "primary",
+            "fields": []
+          },
+          {
+            "code": "verified",
+            "phase": "verification",
+            "fields": []
+          }
+        ]
+      },
+      "full": {
+        "passed": true,
+        "step": 3,
+        "calls": 2,
+        "mode": "auto",
+        "checks": [
+          {
+            "code": "verified",
+            "phase": "verification",
+            "fields": []
+          }
+        ]
+      }
+    },
+    "sport_18_number_withdrawal": {
+      "clipped": {
+        "passed": false,
+        "step": 3,
+        "calls": 2,
+        "mode": "waiting",
+        "checks": [
+          {
+            "code": "incomplete_withdrawal",
+            "phase": "primary",
+            "fields": []
+          },
+          {
+            "code": "incomplete_withdrawal",
+            "phase": "primary",
+            "fields": []
+          }
+        ]
+      },
+      "repair": {
+        "passed": true,
+        "step": 3,
+        "calls": 3,
+        "mode": "auto",
+        "checks": [
+          {
+            "code": "incomplete_withdrawal",
+            "phase": "primary",
+            "fields": []
+          },
+          {
+            "code": "verified",
+            "phase": "verification",
+            "fields": []
+          }
+        ]
+      },
+      "full": {
+        "passed": true,
+        "step": 3,
+        "calls": 2,
+        "mode": "auto",
+        "checks": [
+          {
+            "code": "verified",
+            "phase": "verification",
+            "fields": []
+          }
+        ]
+      }
+    }
+  }
+}

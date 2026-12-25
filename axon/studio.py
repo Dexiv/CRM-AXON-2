@@ -18,9 +18,14 @@ def validate(code, config):
             for text in topic["answers"].values():
                 if not static_answer(normalize(text)):
                     raise ValueError("unsafe_guide")
-        for question in config["assistant"].get("questions", {}).values():
-            if not static_answer(normalize(question)):
-                raise ValueError("unsafe_question")
+        for group in ("questions", "followup_questions"):
+            for question in config["assistant"].get(group, {}).values():
+                if not static_answer(normalize(question)):
+                    raise ValueError("unsafe_question")
+        for row in config["assistant"].get("question_translations", {}).values():
+            for question in row.values():
+                if not static_answer(normalize(question)):
+                    raise ValueError("unsafe_question")
 
 
 def script_on_terms(script, active):

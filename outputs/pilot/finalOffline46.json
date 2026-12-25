@@ -1,0 +1,1388 @@
+{
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_46_after",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! На завтра один Twin на две ночи, двое взрослых без детей. Сколько выйдет?",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 17.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16700,
+                "wire_bytes": 16700,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12568,
+                "wire_bytes": 12568,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-15",
+              "check_out": "2026-12-17",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@D1",
+                "check_out": "@N2"
+              }
+            },
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-17",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Напомните, пожалуйста, сколько по моей заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 2700,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11050,
+                "wire_bytes": 11050,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11461,
+                "wire_bytes": 11461,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "question",
+            "text": "А если ещё на ночь остаться, сколько сверху? Пока не меняйте.",
+            "reply": "Демо. Предварительно выходит 15 000 KGS. Это на 5 000 KGS больше, чем в заявке №1. В этом варианте выезд — 18.12.2026.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11100,
+                "wire_bytes": 11100,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11511,
+                "wire_bytes": 11511,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              15000,
+              5000
+            ],
+            "intent": "estimate",
+            "reason": "interpreted"
+          },
+          {
+            "step": "question",
+            "text": "Ясно. А пока у нас какая сумма в самой заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11072,
+                "wire_bytes": 11072,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11483,
+                "wire_bytes": 11483,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Слушайте, а можете продлить заявку №987 на ночь?",
+            "reply": "Запрос не выполнен. Проверьте номер заявки в истории этого чата.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [],
+            "intent": "clarify",
+            "reason": "case_scope"
+          },
+          {
+            "step": "question",
+            "text": "Ой, это не отсюда номер. Можете ещё раз напомнить сумму по моей?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11105,
+                "wire_bytes": 11105,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11516,
+                "wire_bytes": 11516,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Всё, решили остаться ещё на одну ночь. Продлите, пожалуйста.",
+            "reply": "Выезд — 18.12.2026. Пересчитать стоимость по заявке №1?",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11074,
+                "wire_bytes": 11074,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11485,
+                "wire_bytes": 11485,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_out": "2026-12-18"
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 18.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 15 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "rooms": 1,
+                "category": "Twin",
+                "adults": 2,
+                "children_ages": "none",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-18"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 3,
+              "unit": "night",
+              "total": "15000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_46_window0",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Есть Twin на этих выходных?",
+            "reply": "Ориентируемся на 19.12.2026 – 20.12.2026. Какие дни вам удобны?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16604,
+                "wire_bytes": 16604,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12472,
+                "wire_bytes": 12472,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin"
+            },
+            "asked": "check_in",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@weekend0"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "В субботу заедем, на две ночи.",
+            "reply": "Сколько взрослых приедет?",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18421,
+                "wire_bytes": 18421,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 14289,
+                "wire_bytes": 14289,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin",
+              "check_in": "2026-12-19",
+              "check_out": "2026-12-21"
+            },
+            "asked": "adults",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@P6",
+                "check_out": "@N2"
+              }
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_46_window1",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Есть Twin на следующих выходных?",
+            "reply": "Ориентируемся на 26.12.2026 – 27.12.2026. Какие дни вам удобны?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16614,
+                "wire_bytes": 16614,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12482,
+                "wire_bytes": 12482,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin"
+            },
+            "asked": "check_in",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@weekend1"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "В субботу заедем, на две ночи.",
+            "reply": "Сколько взрослых приедет?",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18421,
+                "wire_bytes": 18421,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 14289,
+                "wire_bytes": 14289,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin",
+              "check_in": "2026-12-26",
+              "check_out": "2026-12-28"
+            },
+            "asked": "adults",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@P6",
+                "check_out": "@N2"
+              }
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_46_package",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Привет! Увидел на сайте новогодний пакет, а когда он у вас?",
+            "reply": "«Новогодний пакет» — заезд 31.12.2026. Варианты по числу ночей — 1, 2 или 4. Какой вариант вам подходит?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16664,
+                "wire_bytes": 16664,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12532,
+                "wire_bytes": 12532,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {},
+            "asked": "check_out",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@event.new_year"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "Тогда берём на две ночи.",
+            "reply": "Сколько взрослых приедет?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18271,
+                "wire_bytes": 18271,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13729,
+                "wire_bytes": 13729,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "check_in": "2026-12-31",
+              "check_out": "2027-01-02"
+            },
+            "asked": "adults",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_out": "@N2"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "Один Twin, два взрослых, детей нет. Сколько выйдет с программой?",
+            "reply": "Демо · Новогодний пакет Twin. Заезд 31.12.2026, выезд 02.01.2027. Номеров — 1, взрослых — 2, без детей. За весь заезд для двух взрослых. Включены банкет, бранч, обед и ужин 1 января. Итого 20 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18974,
+                "wire_bytes": 18974,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 14482,
+                "wire_bytes": 14482,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-31",
+              "check_out": "2027-01-02",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-31",
+                "check_out": "2027-01-02",
+                "children_ages": "none"
+              },
+              "rate": "ny-package",
+              "amount": "20000.00",
+              "quantity": 1,
+              "unit": "package",
+              "total": "20000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_46_after",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! На завтра один Twin на две ночи, двое взрослых без детей. Сколько выйдет?",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 17.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16706,
+                "wire_bytes": 16674,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12574,
+                "wire_bytes": 12542,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-15",
+              "check_out": "2026-12-17",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@D1",
+                "check_out": "@N2"
+              }
+            },
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-17",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Напомните, пожалуйста, сколько по моей заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 2700,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11056,
+                "wire_bytes": 11028,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11467,
+                "wire_bytes": 11439,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "question",
+            "text": "А если ещё на ночь остаться, сколько сверху? Пока не меняйте.",
+            "reply": "Демо. Предварительно выходит 15 000 KGS. Это на 5 000 KGS больше, чем в заявке №1. В этом варианте выезд — 18.12.2026.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11106,
+                "wire_bytes": 11078,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11517,
+                "wire_bytes": 11489,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              15000,
+              5000
+            ],
+            "intent": "estimate",
+            "reason": "interpreted"
+          },
+          {
+            "step": "question",
+            "text": "Ясно. А пока у нас какая сумма в самой заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11078,
+                "wire_bytes": 11050,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11489,
+                "wire_bytes": 11461,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Слушайте, а можете продлить заявку №987 на ночь?",
+            "reply": "Запрос не выполнен. Проверьте номер заявки в истории этого чата.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [],
+            "intent": "clarify",
+            "reason": "case_scope"
+          },
+          {
+            "step": "question",
+            "text": "Ой, это не отсюда номер. Можете ещё раз напомнить сумму по моей?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11111,
+                "wire_bytes": 11083,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11522,
+                "wire_bytes": 11494,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Всё, решили остаться ещё на одну ночь. Продлите, пожалуйста.",
+            "reply": "Выезд — 18.12.2026. Пересчитать стоимость по заявке №1?",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11080,
+                "wire_bytes": 11052,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11491,
+                "wire_bytes": 11463,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_out": "2026-12-18"
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 18.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 15 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "rooms": 1,
+                "category": "Twin",
+                "adults": 2,
+                "children_ages": "none",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-18"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 3,
+              "unit": "night",
+              "total": "15000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_46_window0",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Есть Twin на этих выходных?",
+            "reply": "Ориентируемся на 19.12.2026 – 20.12.2026. Какие дни вам удобны?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16610,
+                "wire_bytes": 16578,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12478,
+                "wire_bytes": 12446,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin"
+            },
+            "asked": "check_in",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@weekend0"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "В субботу заедем, на две ночи.",
+            "reply": "Сколько взрослых приедет?",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18427,
+                "wire_bytes": 18395,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 14295,
+                "wire_bytes": 14263,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin",
+              "check_in": "2026-12-19",
+              "check_out": "2026-12-21"
+            },
+            "asked": "adults",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@P6",
+                "check_out": "@N2"
+              }
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_46_window1",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Есть Twin на следующих выходных?",
+            "reply": "Ориентируемся на 26.12.2026 – 27.12.2026. Какие дни вам удобны?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16620,
+                "wire_bytes": 16588,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12488,
+                "wire_bytes": 12456,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin"
+            },
+            "asked": "check_in",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@weekend1"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "В субботу заедем, на две ночи.",
+            "reply": "Сколько взрослых приедет?",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18427,
+                "wire_bytes": 18395,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 14295,
+                "wire_bytes": 14263,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "category": "Twin",
+              "check_in": "2026-12-26",
+              "check_out": "2026-12-28"
+            },
+            "asked": "adults",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@P6",
+                "check_out": "@N2"
+              }
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_46_package",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Привет! Увидел на сайте новогодний пакет, а когда он у вас?",
+            "reply": "«Новогодний пакет» — заезд 31.12.2026. Варианты по числу ночей — 1, 2 или 4. Какой вариант вам подходит?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16670,
+                "wire_bytes": 16638,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12538,
+                "wire_bytes": 12506,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {},
+            "asked": "check_out",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@event.new_year"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "Тогда берём на две ночи.",
+            "reply": "Сколько взрослых приедет?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18277,
+                "wire_bytes": 18245,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13735,
+                "wire_bytes": 13703,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "check_in": "2026-12-31",
+              "check_out": "2027-01-02"
+            },
+            "asked": "adults",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_out": "@N2"
+              }
+            }
+          },
+          {
+            "step": "intake",
+            "text": "Один Twin, два взрослых, детей нет. Сколько выйдет с программой?",
+            "reply": "Демо · Новогодний пакет Twin. Заезд 31.12.2026, выезд 02.01.2027. Номеров — 1, взрослых — 2, без детей. За весь заезд для двух взрослых. Включены банкет, бранч, обед и ужин 1 января. Итого 20 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 18980,
+                "wire_bytes": 18948,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 14488,
+                "wire_bytes": 14456,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-31",
+              "check_out": "2027-01-02",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-31",
+                "check_out": "2027-01-02",
+                "children_ages": "none"
+              },
+              "rate": "ny-package",
+              "amount": "20000.00",
+              "quantity": 1,
+              "unit": "package",
+              "total": "20000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ]
+  },
+  "state": "complete",
+  "live": false,
+  "plan": {
+    "code": "efe0c5dd94ad3c9775d34d4f6c14a7a1313fa1257314602db50deeab53993660",
+    "bank": "24e7f4b3c370ba2cbac76df99f296050b0ac8d3b902e6687ce67d706ddda78c5",
+    "models": {
+      "openai": "gpt-6-luna",
+      "anthropic": "claude-haiku-5-5"
+    },
+    "profiles": {
+      "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+      "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+      "hotel": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707",
+      "sport": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+    },
+    "remaining": {
+      "openai": "0.027808940",
+      "anthropic": "0.0285218"
+    },
+    "budget_usd": {
+      "openai": "0.040",
+      "anthropic": "0.060"
+    },
+    "max_calls": 39,
+    "rates": {
+      "openai": [
+        "gpt-6-luna",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ],
+      "anthropic": [
+        "claude-haiku-5-5",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ]
+    },
+    "clock": "2026-12-13T10:00:00+00:00",
+    "order": [
+      "hotel_46_after",
+      "hotel_46_window0",
+      "hotel_46_window1",
+      "hotel_46_package"
+    ],
+    "protocol": "Two different prior weekends. Identical Saturday after 40 minutes. Separate aftercare. Package control.",
+    "scripts": {
+      "stage40.py": "c6d29e95f7509218e2458c0c3802da909a11c60e5448481bfbca3a1fd24ada7e",
+      "questions40.json": "5b268c19a9a7519e9def8ccacf2750cdb5e5b476c355cb958332a17eb3fdaf8a",
+      "flow39.py": "7a1d755b66316d11bb0f4ce16a39f61fd554169d0684d31197dc573dd2c6d6a2",
+      "return39.py": "87a8071feb4dcbda7c530d4fe1d17e77e2bf5c74507e4f9fde1213fb2197d87a",
+      "check_flow39.py": "a3fac54d4c567b1c050e7d37fafefa967012f5387ea68ebda5e50f24087ed289",
+      "stage44.py": "9d145aeb26aeb3421259a905ff79095eb5a37939af917a4c2e8c3ef838f3a0a8",
+      "journey44.py": "f458870772aca7f5d09e55afde5eec2dc1c73b4413107f36c12761f9b269db78",
+      "questions41.py": "d18e96a29edcde5e970f14da5b4403d241a9f62e40780257fc7403c53735aed5",
+      "evidence42.py": "55dea4f71c61d033b4c8547484dae54d9f077b0b4e916e85c4799a35941d7a7e",
+      "pilot35.py": "e2aa18c8cafea11dd9603191079fcf9ebee28aaf462bc93ee587117eb1f9b1a1",
+      "pilot36.py": "187ea1da39929f3f1595a9a28476213b72156e16062faf38dc1e883b33769cb9",
+      "flow38.py": "c86e3573c183a348ba8bbb6ef06f330e32218ee0617f074a8225e6a01c5b7421",
+      "check_stage40.py": "7c97637ea6483e8292bebfd3b9085f1e3dec0af1ce2727aba695ff253672e2b7",
+      "stage43.py": "d68184fa5195d71350da41e570d794fb0e4efa203744e1a641fa8daab21ba5af",
+      "stage45.py": "3b845adfe4ecc502f997be62a78c7d1d0697c9b6a0a90a1a532e5e1ebf6b6c5f",
+      "visible45.py": "fdfe5e687937316983c5121d950b7a098f3988f557115f7f9502849d7f9aa964",
+      "stage46.py": "fb7421878341f439aa80fc7194fae79e1a71553ba581a23d87dc4f54c45a2586",
+      "long46.py": "bfbadebd1457ceef4d5fa01bfab0a796f3ba2fab7fbfff912e3e07657fdaaf50",
+      "repeat46.py": "66521370125d55cbc62457ac5554b1706bfc1d393f30a0aa43e7c233a9b848e8",
+      "report46.py": "07d774b62d54a733ac3c8a4f62db433a4b035fed9ab896469a4d58f26cd2d56e",
+      "final46.py": "7b110cc9358c71b49c931fa8567a72eda1cb80cc544cc68ff5d262a7c1ca5ac7"
+    },
+    "caps": {
+      "openai": 1024,
+      "anthropic": 2048
+    },
+    "policy": "3c5b6055870d824b1820492a64e02377655d3c3be77bd7eb50694be48415c88c",
+    "calendar": "7c723fd7d8c8b406062193fc94c44eb0a51233e735e1d067a2fa5c71cf23604c",
+    "offset": 86400,
+    "prior": "707067c1a87721987e8256af4899049cfcbee16c23e8a23eba798655ace5946a"
+  },
+  "spent": {
+    "openai": "0",
+    "anthropic": "0"
+  }
+}

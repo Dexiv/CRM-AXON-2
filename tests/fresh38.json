@@ -1,0 +1,54 @@
+[
+  {
+    "id": "hotel_38_earlier_checkout", "profile": "hotel", "count": 2,
+    "turns": [
+      {"text": "По заявке №2 обратный рейс перенесли. Сдвиньте выезд на 2 дня раньше, заезд не меняйте.", "intent": "change", "target": 2, "fields": {"check_out": "2027-03-11"}}
+    ]
+  },
+  {
+    "id": "hotel_38_extra_night", "profile": "hotel", "count": 2,
+    "turns": [
+      {"text": "Эки сапардын биринде дагы бир түн калгыбыз келет. Кетүү күнүн бир күнгө кечеңдетип коюңузчу.", "intent": "clarify", "target": null, "fields": {}},
+      {"text": "The one ending March 7.", "intent": "change", "target": 1, "fields": {"check_out": "2027-03-08"}}
+    ]
+  },
+  {
+    "id": "hotel_38_by_departure", "profile": "hotel", "count": 2,
+    "turns": [
+      {"text": "For the stay ending March 13, please bring check-in forward by one day. We can get there a day earlier. Keep checkout as booked.", "intent": "change", "target": 2, "fields": {"check_in": "2027-03-09"}}
+    ]
+  },
+  {
+    "id": "hotel_38_retract", "profile": "hotel", "count": 2,
+    "turns": [
+      {"text": "Отмените поездку с заездом 5 марта, пожалуйста. Вторая остаётся в силе.", "intent": "cancel", "target": 1, "fields": {}},
+      {"text": "Жок, жокко чыгарбаңыз. Эки сапар тең күчүндө калсын.", "intent": "keep", "target": null, "fields": {}}
+    ]
+  },
+  {
+    "id": "sport_38_subtract", "profile": "sport", "count": 2,
+    "turns": [
+      {"text": "Please remove 2 people from the yoga membership. Don't change the single class.", "intent": "change", "target": 2, "fields": {"participants": 1}}
+    ]
+  },
+  {
+    "id": "sport_38_membership_total", "profile": "sport", "count": 2,
+    "turns": [
+      {"text": "Абонемент не отменяйте. Исправьте в нём число участников, нас будет всего 2 человека.", "intent": "change", "target": 2, "fields": {"participants": 2}}
+    ]
+  },
+  {
+    "id": "sport_38_add", "profile": "sport", "count": 2,
+    "turns": [
+      {"text": "В одну из моих заявок на йогу добавьте ещё 2 участников, пожалуйста.", "intent": "clarify", "target": null, "fields": {}},
+      {"text": "Бир жолку сабакка.", "intent": "change", "target": 1, "fields": {"participants": 4}}
+    ]
+  },
+  {
+    "id": "sport_38_class_total", "profile": "sport", "count": 2,
+    "turns": [
+      {"text": "Please change one of my yoga requests to 1 participant in total.", "intent": "clarify", "target": null, "fields": {}},
+      {"text": "На разовое занятие.", "intent": "change", "target": 1, "fields": {"participants": 1}}
+    ]
+  }
+]

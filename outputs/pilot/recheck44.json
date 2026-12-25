@@ -1,0 +1,2627 @@
+{
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_44_return",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! Хотим один номер Twin на двух взрослых, без детей.",
+            "reply": "Когда планируете заехать?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14041,
+                "wire_bytes": 14041,
+                "status": "ok",
+                "ms": 2156,
+                "input_tokens": 2562,
+                "output_tokens": 282,
+                "cache_read_tokens": 2559,
+                "cache_write_tokens": 0,
+                "usd": "0.00016689",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 9909,
+                "wire_bytes": 9909,
+                "status": "ok",
+                "ms": 1750,
+                "input_tokens": 1758,
+                "output_tokens": 206,
+                "cache_read_tokens": 1755,
+                "cache_write_tokens": 0,
+                "usd": "0.00012085",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "children_ages": "none"
+            },
+            "asked": "check_in"
+          },
+          {
+            "step": "intake",
+            "text": "Нашла билеты! Заезд 05.03.2027, выезд 07.03.2027. Сколько с нас?",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 420,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16699,
+                "wire_bytes": 16699,
+                "status": "ok",
+                "ms": 1672,
+                "input_tokens": 3093,
+                "output_tokens": 167,
+                "cache_read_tokens": 3090,
+                "cache_write_tokens": 0,
+                "usd": "0.0001147",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 12213,
+                "wire_bytes": 12213,
+                "status": "ok",
+                "ms": 1594,
+                "input_tokens": 2218,
+                "output_tokens": 156,
+                "cache_read_tokens": 2215,
+                "cache_write_tokens": 0,
+                "usd": "0.00010045",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-07",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-07",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Если задержимся ещё на ночь, сколько доплатим? Я пока прикидываю.",
+            "reply": "Демо. Предварительно — 15 000 KGS (+5 000 KGS к №1). В этом варианте выезд — 08.03.2027.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9796,
+                "wire_bytes": 9796,
+                "status": "ok",
+                "ms": 1250,
+                "input_tokens": 2040,
+                "output_tokens": 133,
+                "cache_read_tokens": 2037,
+                "cache_write_tokens": 0,
+                "usd": "0.00008717",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 10207,
+                "wire_bytes": 10207,
+                "status": "ok",
+                "ms": 2766,
+                "input_tokens": 2114,
+                "output_tokens": 161,
+                "cache_read_tokens": 2111,
+                "cache_write_tokens": 0,
+                "usd": "0.00010191",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              15000,
+              5000
+            ],
+            "intent": "estimate",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Билеты поменяли. Продлите на одну ночь, пожалуйста.",
+            "reply": "Выезд — 08.03.2027. Подготовить новый расчёт для заявки №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9796,
+                "wire_bytes": 9796,
+                "status": "ok",
+                "ms": 1297,
+                "input_tokens": 2041,
+                "output_tokens": 135,
+                "cache_read_tokens": 2038,
+                "cache_write_tokens": 0,
+                "usd": "0.00008818",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 10207,
+                "wire_bytes": 10207,
+                "status": "ok",
+                "ms": 1250,
+                "input_tokens": 2115,
+                "output_tokens": 105,
+                "cache_read_tokens": 2112,
+                "cache_write_tokens": 0,
+                "usd": "0.00007392",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_out": "2027-03-08"
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 08.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 15 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "category": "Twin",
+                "rooms": 1,
+                "adults": 2,
+                "children_ages": "none",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-08"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 3,
+              "unit": "night",
+              "total": "15000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение с тем же контактом]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_44_class",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Мы с сестрой хотим на йогу, нас двое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10829,
+                "wire_bytes": 10829,
+                "status": "ok",
+                "ms": 1562,
+                "input_tokens": 2001,
+                "output_tokens": 130,
+                "cache_read_tokens": 1998,
+                "cache_write_tokens": 0,
+                "usd": "0.00008528",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6843,
+                "wire_bytes": 6843,
+                "status": "ok",
+                "ms": 1750,
+                "input_tokens": 1233,
+                "output_tokens": 204,
+                "cache_read_tokens": 1230,
+                "cache_write_tokens": 0,
+                "usd": "0.0001146",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "service": "yoga",
+              "participants": 2
+            },
+            "asked": "kind"
+          },
+          {
+            "step": "intake",
+            "text": "Только один раз. Код занятия slot-1. Сколько за обеих?",
+            "reply": "",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12091,
+                "wire_bytes": 12091,
+                "status": "ok",
+                "ms": 3266,
+                "input_tokens": 2246,
+                "output_tokens": 342,
+                "cache_read_tokens": 2243,
+                "cache_write_tokens": 0,
+                "usd": "0.00019373",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 8149,
+                "wire_bytes": 8149,
+                "status": "ok",
+                "ms": 2484,
+                "input_tokens": 1484,
+                "output_tokens": 329,
+                "cache_read_tokens": 1481,
+                "cache_write_tokens": 0,
+                "usd": "0.00017961",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "waiting",
+            "facts": {
+              "service": "yoga",
+              "participants": 2
+            },
+            "asked": null
+          }
+        ],
+        "completed": false,
+        "error": "handoff_or_empty"
+      },
+      {
+        "id": "hotel_44_correction",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Нужен один номер Twin на двух взрослых с 05.03.2027 по 08.03.2027.",
+            "reply": "Если с вами будут дети, сколько лет каждому?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14038,
+                "wire_bytes": 14038,
+                "status": "ok",
+                "ms": 4156,
+                "input_tokens": 2573,
+                "output_tokens": 290,
+                "cache_read_tokens": 2570,
+                "cache_write_tokens": 0,
+                "usd": "0.000171",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 9906,
+                "wire_bytes": 9906,
+                "status": "ok",
+                "ms": 1953,
+                "input_tokens": 1769,
+                "output_tokens": 245,
+                "cache_read_tokens": 1766,
+                "cache_write_tokens": 0,
+                "usd": "0.00014046",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-08"
+            },
+            "asked": "children_ages"
+          },
+          {
+            "step": "intake",
+            "text": "Без детей. Ой, выезд всё-таки 07.03.2027, посчитайте так.",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16698,
+                "wire_bytes": 16698,
+                "status": "ok",
+                "ms": 1937,
+                "input_tokens": 3092,
+                "output_tokens": 219,
+                "cache_read_tokens": 3089,
+                "cache_write_tokens": 0,
+                "usd": "0.00014069",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 12244,
+                "wire_bytes": 12244,
+                "status": "ok",
+                "ms": 2203,
+                "input_tokens": 2225,
+                "output_tokens": 230,
+                "cache_read_tokens": 2222,
+                "cache_write_tokens": 0,
+                "usd": "0.00013752",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-07",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-07",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Сколько в итоге в заявке? Просто проверяю.",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9754,
+                "wire_bytes": 9754,
+                "status": "ok",
+                "ms": 1781,
+                "input_tokens": 2034,
+                "output_tokens": 161,
+                "cache_read_tokens": 2031,
+                "cache_write_tokens": 0,
+                "usd": "0.00010111",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 10165,
+                "wire_bytes": 10165,
+                "status": "ok",
+                "ms": 1657,
+                "input_tokens": 2108,
+                "output_tokens": 129,
+                "cache_read_tokens": 2105,
+                "cache_write_tokens": 0,
+                "usd": "0.00008585",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Давайте заедем на день раньше, а выезд оставим.",
+            "reply": "Заезд — 04.03.2027. Пересчитать стоимость по заявке №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9788,
+                "wire_bytes": 9788,
+                "status": "ok",
+                "ms": 1265,
+                "input_tokens": 2041,
+                "output_tokens": 101,
+                "cache_read_tokens": 2038,
+                "cache_write_tokens": 0,
+                "usd": "0.00007118",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 10199,
+                "wire_bytes": 10199,
+                "status": "ok",
+                "ms": 1750,
+                "input_tokens": 2115,
+                "output_tokens": 135,
+                "cache_read_tokens": 2112,
+                "cache_write_tokens": 0,
+                "usd": "0.00008892",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_in": "2027-03-04"
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Twin. Заезд 04.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 15 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "category": "Twin",
+                "rooms": 1,
+                "adults": 2,
+                "children_ages": "none",
+                "check_in": "2027-03-04",
+                "check_out": "2027-03-07"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 3,
+              "unit": "night",
+              "total": "15000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение с тем же контактом]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_44_budget",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Нужны абонементы на йогу на шестерых, во сколько обойдутся?",
+            "reply": "Демо · Абонемент на йогу. Участников — 6. 8 занятий на участника — 3 000 KGS. Итого 18 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10872,
+                "wire_bytes": 10872,
+                "status": "ok",
+                "ms": 1453,
+                "input_tokens": 2009,
+                "output_tokens": 187,
+                "cache_read_tokens": 2006,
+                "cache_write_tokens": 0,
+                "usd": "0.00011386",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6886,
+                "wire_bytes": 6886,
+                "status": "ok",
+                "ms": 2000,
+                "input_tokens": 1241,
+                "output_tokens": 237,
+                "cache_read_tokens": 1238,
+                "cache_write_tokens": 0,
+                "usd": "0.00013118",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "membership",
+              "service": "yoga",
+              "participants": 6
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "membership",
+                "service": "yoga",
+                "participants": 6
+              },
+              "rate": "yoga-membership",
+              "amount": "3000.00",
+              "quantity": 6,
+              "unit": "participant",
+              "total": "18000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Дороговато. А сколько выйдет, если нас будет четверо? Пока не меняйте.",
+            "reply": "Демо. Предварительно выходит 12 000 KGS. Это на 6 000 KGS меньше, чем в заявке №1. В этом варианте число участников — 4.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8689,
+                "wire_bytes": 8689,
+                "status": "ok",
+                "ms": 1531,
+                "input_tokens": 1777,
+                "output_tokens": 154,
+                "cache_read_tokens": 1774,
+                "cache_write_tokens": 0,
+                "usd": "0.00009504",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 9100,
+                "wire_bytes": 9100,
+                "status": "ok",
+                "ms": 1563,
+                "input_tokens": 1851,
+                "output_tokens": 168,
+                "cache_read_tokens": 1848,
+                "cache_write_tokens": 0,
+                "usd": "0.00010278",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              12000,
+              6000
+            ],
+            "intent": "estimate",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Двое передумали, оставьте четверых, пожалуйста.",
+            "reply": "Число участников — 4. Подготовить новый расчёт для заявки №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8675,
+                "wire_bytes": 8675,
+                "status": "ok",
+                "ms": 1109,
+                "input_tokens": 1775,
+                "output_tokens": 126,
+                "cache_read_tokens": 1772,
+                "cache_write_tokens": 0,
+                "usd": "0.00008102",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 9086,
+                "wire_bytes": 9086,
+                "status": "ok",
+                "ms": 1453,
+                "input_tokens": 1849,
+                "output_tokens": 129,
+                "cache_read_tokens": 1846,
+                "cache_write_tokens": 0,
+                "usd": "0.00008326",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "participants": 4
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Абонемент на йогу. Участников — 4. 8 занятий на участника — 3 000 KGS. Итого 12 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "service": "yoga",
+                "participants": 4,
+                "kind": "membership"
+              },
+              "rate": "yoga-membership",
+              "amount": "3000.00",
+              "quantity": 4,
+              "unit": "participant",
+              "total": "12000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение с тем же контактом]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_44_number",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Один Twin на двоих взрослых, без детей, с 05.03.2027 по 07.03.2027. Какая цена?",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14059,
+                "wire_bytes": 14059,
+                "status": "ok",
+                "ms": 2468,
+                "input_tokens": 2581,
+                "output_tokens": 401,
+                "cache_read_tokens": 2578,
+                "cache_write_tokens": 0,
+                "usd": "0.00022658",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": false,
+                "bytes": 15413,
+                "wire_bytes": 15413,
+                "status": "ok",
+                "ms": 3219,
+                "input_tokens": 2886,
+                "output_tokens": 409,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 2883,
+                "usd": "0.000565175",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 11263,
+                "wire_bytes": 11263,
+                "status": "ok",
+                "ms": 2516,
+                "input_tokens": 2077,
+                "output_tokens": 440,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 2074,
+                "usd": "0.00047955",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-07",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-07",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "edit",
+            "text": "Продлите заявку №987 на ночь.",
+            "reply": "Запрос не выполнен. Проверьте номер заявки в истории этого чата.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [],
+            "intent": "clarify",
+            "reason": "case_scope"
+          },
+          {
+            "step": "question",
+            "text": "Ой, чат перепутал. А сколько в моей заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9779,
+                "wire_bytes": 9779,
+                "status": "ok",
+                "ms": 1579,
+                "input_tokens": 2042,
+                "output_tokens": 134,
+                "cache_read_tokens": 2039,
+                "cache_write_tokens": 0,
+                "usd": "0.00008769",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 10190,
+                "wire_bytes": 10190,
+                "status": "ok",
+                "ms": 1765,
+                "input_tokens": 2116,
+                "output_tokens": 162,
+                "cache_read_tokens": 2113,
+                "cache_write_tokens": 0,
+                "usd": "0.00010243",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_44_number",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Нужны абонементы на йогу на шестерых, во сколько обойдутся?",
+            "reply": "Демо · Абонемент на йогу. Участников — 6. 8 занятий на участника — 3 000 KGS. Итого 18 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10872,
+                "wire_bytes": 10872,
+                "status": "ok",
+                "ms": 1937,
+                "input_tokens": 2009,
+                "output_tokens": 216,
+                "cache_read_tokens": 2006,
+                "cache_write_tokens": 0,
+                "usd": "0.00012836",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6886,
+                "wire_bytes": 6886,
+                "status": "ok",
+                "ms": 1828,
+                "input_tokens": 1241,
+                "output_tokens": 203,
+                "cache_read_tokens": 1238,
+                "cache_write_tokens": 0,
+                "usd": "0.00011418",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "membership",
+              "service": "yoga",
+              "participants": 6
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "membership",
+                "service": "yoga",
+                "participants": 6
+              },
+              "rate": "yoga-membership",
+              "amount": "3000.00",
+              "quantity": 6,
+              "unit": "participant",
+              "total": "18000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "edit",
+            "text": "Отмените, пожалуйста, заявку #987.",
+            "reply": "Запрос не выполнен. Проверьте номер заявки в истории этого чата.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [],
+            "intent": "clarify",
+            "reason": "case_scope"
+          },
+          {
+            "step": "question",
+            "text": "Ой, чат перепутал. А сколько в моей заявке?",
+            "reply": "Демо. Заявка №1 — 18 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8664,
+                "wire_bytes": 8664,
+                "status": "ok",
+                "ms": 1094,
+                "input_tokens": 1777,
+                "output_tokens": 97,
+                "cache_read_tokens": 1774,
+                "cache_write_tokens": 0,
+                "usd": "0.00006654",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 9075,
+                "wire_bytes": 9075,
+                "status": "ok",
+                "ms": 1281,
+                "input_tokens": 1851,
+                "output_tokens": 129,
+                "cache_read_tokens": 1848,
+                "cache_write_tokens": 0,
+                "usd": "0.00008328",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              18000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_44_return",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! Хотим один номер Twin на двух взрослых, без детей.",
+            "reply": "Когда планируете заехать?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14047,
+                "wire_bytes": 14015,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 3828,
+                "input_tokens": 4343,
+                "output_tokens": 538,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007033",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9915,
+                "wire_bytes": 9883,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2906,
+                "input_tokens": 3018,
+                "output_tokens": 483,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005433",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "children_ages": "none"
+            },
+            "asked": "check_in"
+          },
+          {
+            "step": "intake",
+            "text": "Нашла билеты! Заезд 05.03.2027, выезд 07.03.2027. Сколько с нас?",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 420,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16705,
+                "wire_bytes": 16673,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 3063,
+                "input_tokens": 5198,
+                "output_tokens": 399,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007193",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 12219,
+                "wire_bytes": 12187,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2766,
+                "input_tokens": 3764,
+                "output_tokens": 380,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005664",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-07",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-07",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Если задержимся ещё на ночь, сколько доплатим? Я пока прикидываю.",
+            "reply": "Демо. Предварительно выходит 15 000 KGS. Это на 5 000 KGS больше, чем в заявке №1. В этом варианте выезд — 08.03.2027.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9802,
+                "wire_bytes": 9774,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2813,
+                "input_tokens": 3558,
+                "output_tokens": 275,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004933",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 10213,
+                "wire_bytes": 10185,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 3547,
+                "input_tokens": 3680,
+                "output_tokens": 280,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000508",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              15000,
+              5000
+            ],
+            "intent": "estimate",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Билеты поменяли. Продлите на одну ночь, пожалуйста.",
+            "reply": "Выезд — 08.03.2027. Подготовить новый расчёт для заявки №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9802,
+                "wire_bytes": 9774,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2734,
+                "input_tokens": 3561,
+                "output_tokens": 286,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004991",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 10213,
+                "wire_bytes": 10185,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2235,
+                "input_tokens": 3683,
+                "output_tokens": 280,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005083",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_out": "2027-03-08"
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 08.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 15 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "category": "Twin",
+                "rooms": 1,
+                "adults": 2,
+                "children_ages": "none",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-08"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 3,
+              "unit": "night",
+              "total": "15000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение с тем же контактом]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_44_class",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Мы с сестрой хотим на йогу, нас двое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10835,
+                "wire_bytes": 10803,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2437,
+                "input_tokens": 3488,
+                "output_tokens": 301,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004993",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6849,
+                "wire_bytes": 6817,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2750,
+                "input_tokens": 2221,
+                "output_tokens": 307,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003756",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "service": "yoga",
+              "participants": 2
+            },
+            "asked": "kind"
+          },
+          {
+            "step": "intake",
+            "text": "Только один раз. Код занятия slot-1. Сколько за обеих?",
+            "reply": "Демо · Йога. Участников — 2. Код занятия — slot-1. Одно занятие на участника — 500 KGS. Итого 1 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12097,
+                "wire_bytes": 12065,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 4031,
+                "input_tokens": 3892,
+                "output_tokens": 532,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0006552",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 8155,
+                "wire_bytes": 8123,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 4344,
+                "input_tokens": 2636,
+                "output_tokens": 455,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004911",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "class",
+              "service": "yoga",
+              "session_id": "slot-1",
+              "participants": 2
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "class",
+                "service": "yoga",
+                "session_id": "slot-1",
+                "participants": 2
+              },
+              "rate": "yoga-class",
+              "amount": "500.00",
+              "quantity": 2,
+              "unit": "participant",
+              "total": "1000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Напомните, сколько там за нас двоих вышло?",
+            "reply": "Демо. Заявка №1 — 1 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8666,
+                "wire_bytes": 8638,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2062,
+                "input_tokens": 3152,
+                "output_tokens": 149,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003897",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9077,
+                "wire_bytes": 9049,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 1985,
+                "input_tokens": 3274,
+                "output_tokens": 140,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003974",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              1000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "С нами ещё две подруги, измените на четверых. Занятие то же.",
+            "reply": "Число участников — 4. Пересчитать стоимость по заявке №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8722,
+                "wire_bytes": 8694,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2094,
+                "input_tokens": 3166,
+                "output_tokens": 210,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004216",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9133,
+                "wire_bytes": 9105,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2297,
+                "input_tokens": 3288,
+                "output_tokens": 278,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004678",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "participants": 4
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Йога. Участников — 4. Код занятия — slot-1. Одно занятие на участника — 500 KGS. Итого 2 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "service": "yoga",
+                "participants": 4,
+                "kind": "class",
+                "session_id": "slot-1"
+              },
+              "rate": "yoga-class",
+              "amount": "500.00",
+              "quantity": 4,
+              "unit": "participant",
+              "total": "2000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение с тем же контактом]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_44_correction",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Нужен один номер Twin на двух взрослых с 05.03.2027 по 08.03.2027.",
+            "reply": "Если с вами будут дети, сколько лет каждому?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14044,
+                "wire_bytes": 14012,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 3735,
+                "input_tokens": 4351,
+                "output_tokens": 550,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007101",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9912,
+                "wire_bytes": 9880,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2984,
+                "input_tokens": 3026,
+                "output_tokens": 447,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005261",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-08"
+            },
+            "asked": "children_ages"
+          },
+          {
+            "step": "intake",
+            "text": "Без детей. Ой, выезд всё-таки 07.03.2027, посчитайте так.",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 16704,
+                "wire_bytes": 16672,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2907,
+                "input_tokens": 5191,
+                "output_tokens": 445,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007416",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 12250,
+                "wire_bytes": 12218,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2750,
+                "input_tokens": 3774,
+                "output_tokens": 399,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005769",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-07",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-07",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Сколько в итоге в заявке? Просто проверяю.",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9760,
+                "wire_bytes": 9732,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 3125,
+                "input_tokens": 3547,
+                "output_tokens": 376,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005427",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 10171,
+                "wire_bytes": 10143,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2688,
+                "input_tokens": 3669,
+                "output_tokens": 290,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005119",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Давайте заедем на день раньше, а выезд оставим.",
+            "reply": "Заезд — 04.03.2027. Пересчитать стоимость по заявке №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9794,
+                "wire_bytes": 9766,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2562,
+                "input_tokens": 3555,
+                "output_tokens": 264,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004875",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 10205,
+                "wire_bytes": 10177,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2031,
+                "input_tokens": 3677,
+                "output_tokens": 305,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005202",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_in": "2027-03-04"
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Twin. Заезд 04.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 15 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "category": "Twin",
+                "rooms": 1,
+                "adults": 2,
+                "children_ages": "none",
+                "check_in": "2027-03-04",
+                "check_out": "2027-03-07"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 3,
+              "unit": "night",
+              "total": "15000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение с тем же контактом]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_44_budget",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Нужны абонементы на йогу на шестерых, во сколько обойдутся?",
+            "reply": "Демо · Абонемент на йогу. Участников — 6. 8 занятий на участника — 3 000 KGS. Итого 18 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10878,
+                "wire_bytes": 10846,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2641,
+                "input_tokens": 3495,
+                "output_tokens": 366,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005325",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6892,
+                "wire_bytes": 6860,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2375,
+                "input_tokens": 2228,
+                "output_tokens": 323,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003843",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "membership",
+              "service": "yoga",
+              "participants": 6
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "membership",
+                "service": "yoga",
+                "participants": 6
+              },
+              "rate": "yoga-membership",
+              "amount": "3000.00",
+              "quantity": 6,
+              "unit": "participant",
+              "total": "18000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "question",
+            "text": "Дороговато. А сколько выйдет, если нас будет четверо? Пока не меняйте.",
+            "reply": "Демо. Предварительно выходит 12 000 KGS. Это на 6 000 KGS меньше, чем в заявке №1. В этом варианте число участников — 4.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8695,
+                "wire_bytes": 8667,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2672,
+                "input_tokens": 3157,
+                "output_tokens": 292,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004617",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9106,
+                "wire_bytes": 9078,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2312,
+                "input_tokens": 3279,
+                "output_tokens": 309,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004824",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              12000,
+              6000
+            ],
+            "intent": "estimate",
+            "reason": "interpreted"
+          },
+          {
+            "step": "edit",
+            "text": "Двое передумали, оставьте четверых, пожалуйста.",
+            "reply": "Число участников — 4. Подготовить новый расчёт для заявки №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8681,
+                "wire_bytes": 8653,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2656,
+                "input_tokens": 3154,
+                "output_tokens": 336,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004834",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9092,
+                "wire_bytes": 9064,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2484,
+                "input_tokens": 3276,
+                "output_tokens": 283,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004691",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "participants": 4
+            },
+            "amounts": [],
+            "intent": "change",
+            "reason": "interpreted"
+          },
+          {
+            "step": "confirm_intent",
+            "text": "[Подготовить новый расчёт]",
+            "reply": "Демо · Абонемент на йогу. Участников — 4. 8 занятий на участника — 3 000 KGS. Итого 12 000 KGS. Если всё верно, отправьте изменения на рассмотрение.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "quote": {
+              "number": 2,
+              "facts": {
+                "service": "yoga",
+                "participants": 4,
+                "kind": "membership"
+              },
+              "rate": "yoga-membership",
+              "amount": "3000.00",
+              "quantity": 4,
+              "unit": "participant",
+              "total": "12000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "submit",
+            "text": "[Отправить изменение с тем же контактом]",
+            "reply": "Изменения отправлены на рассмотрение. Пока действует исходная заявка.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 2,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [
+                "draft",
+                "pending"
+              ],
+              "consent": true,
+              "receipt": true
+            }
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_44_number",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Один Twin на двоих взрослых, без детей, с 05.03.2027 по 07.03.2027. Какая цена?",
+            "reply": "Демо · Twin. Заезд 05.03.2027, выезд 07.03.2027. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14065,
+                "wire_bytes": 14033,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 7890,
+                "input_tokens": 4358,
+                "output_tokens": 1002,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0009368",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9933,
+                "wire_bytes": 9901,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 4266,
+                "input_tokens": 3033,
+                "output_tokens": 828,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007173",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2027-03-05",
+              "check_out": "2027-03-07",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2027-03-05",
+                "check_out": "2027-03-07",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "edit",
+            "text": "Продлите заявку №987 на ночь.",
+            "reply": "Запрос не выполнен. Проверьте номер заявки в истории этого чата.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [],
+            "intent": "clarify",
+            "reason": "case_scope"
+          },
+          {
+            "step": "question",
+            "text": "Ой, чат перепутал. А сколько в моей заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9785,
+                "wire_bytes": 9757,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 2016,
+                "input_tokens": 3556,
+                "output_tokens": 142,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004266",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 10196,
+                "wire_bytes": 10168,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 1875,
+                "input_tokens": 3678,
+                "output_tokens": 133,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004343",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              10000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_44_number",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Нужны абонементы на йогу на шестерых, во сколько обойдутся?",
+            "reply": "Демо · Абонемент на йогу. Участников — 6. 8 занятий на участника — 3 000 KGS. Итого 18 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10878,
+                "wire_bytes": 10846,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 3093,
+                "input_tokens": 3495,
+                "output_tokens": 428,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005635",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6892,
+                "wire_bytes": 6860,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 3469,
+                "input_tokens": 2228,
+                "output_tokens": 302,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003738",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "membership",
+              "service": "yoga",
+              "participants": 6
+            },
+            "asked": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "membership",
+                "service": "yoga",
+                "participants": 6
+              },
+              "rate": "yoga-membership",
+              "amount": "3000.00",
+              "quantity": 6,
+              "unit": "participant",
+              "total": "18000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "edit",
+            "text": "Отмените, пожалуйста, заявку #987.",
+            "reply": "Запрос не выполнен. Проверьте номер заявки в истории этого чата.",
+            "delay": 0,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [],
+            "intent": "clarify",
+            "reason": "case_scope"
+          },
+          {
+            "step": "question",
+            "text": "Ой, чат перепутал. А сколько в моей заявке?",
+            "reply": "Демо. Заявка №1 — 18 000 KGS.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8670,
+                "wire_bytes": 8642,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 1875,
+                "input_tokens": 3154,
+                "output_tokens": 121,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003759",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 9081,
+                "wire_bytes": 9053,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 1687,
+                "input_tokens": 3276,
+                "output_tokens": 162,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004086",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "amounts": [
+              18000
+            ],
+            "intent": "consult",
+            "reason": "interpreted"
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ]
+  },
+  "state": "complete",
+  "live": true,
+  "plan": {
+    "code": "8ea9be1716469b3b184fa4b16b3d7cad84b58ba922327abfe0991ea65ac1bc3b",
+    "bank": "2722988f39b70c6f662969a4206dc0b836ad07503fdcbff731b8a31533453d2b",
+    "models": {
+      "openai": "gpt-6-luna",
+      "anthropic": "claude-haiku-5-5"
+    },
+    "profiles": {
+      "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+      "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+      "hotel": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91",
+      "sport": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+    },
+    "remaining": {
+      "openai": "0.031326065",
+      "anthropic": "0.0395835"
+    },
+    "budget_usd": {
+      "openai": "0.040",
+      "anthropic": "0.060"
+    },
+    "max_calls": 66,
+    "rates": {
+      "openai": [
+        "gpt-6-luna",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ],
+      "anthropic": [
+        "claude-haiku-5-5",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ]
+    },
+    "clock": "2026-12-13T10:00:00+00:00",
+    "order": [
+      "hotel_44_return",
+      "sport_44_class",
+      "hotel_44_correction",
+      "sport_44_budget",
+      "hotel_44_number",
+      "sport_44_number"
+    ],
+    "protocol": "All six repeated. Verify displayed numbers, scope rejection, consent and date formatting.",
+    "scripts": {
+      "stage40.py": "c6d29e95f7509218e2458c0c3802da909a11c60e5448481bfbca3a1fd24ada7e",
+      "questions40.json": "5b268c19a9a7519e9def8ccacf2750cdb5e5b476c355cb958332a17eb3fdaf8a",
+      "flow39.py": "7a1d755b66316d11bb0f4ce16a39f61fd554169d0684d31197dc573dd2c6d6a2",
+      "return39.py": "87a8071feb4dcbda7c530d4fe1d17e77e2bf5c74507e4f9fde1213fb2197d87a",
+      "check_flow39.py": "a3fac54d4c567b1c050e7d37fafefa967012f5387ea68ebda5e50f24087ed289",
+      "stage44.py": "9d145aeb26aeb3421259a905ff79095eb5a37939af917a4c2e8c3ef838f3a0a8",
+      "journey44.py": "f458870772aca7f5d09e55afde5eec2dc1c73b4413107f36c12761f9b269db78",
+      "questions41.py": "d18e96a29edcde5e970f14da5b4403d241a9f62e40780257fc7403c53735aed5",
+      "evidence42.py": "55dea4f71c61d033b4c8547484dae54d9f077b0b4e916e85c4799a35941d7a7e",
+      "pilot35.py": "e2aa18c8cafea11dd9603191079fcf9ebee28aaf462bc93ee587117eb1f9b1a1",
+      "pilot36.py": "187ea1da39929f3f1595a9a28476213b72156e16062faf38dc1e883b33769cb9",
+      "flow38.py": "c86e3573c183a348ba8bbb6ef06f330e32218ee0617f074a8225e6a01c5b7421",
+      "check_stage40.py": "7c97637ea6483e8292bebfd3b9085f1e3dec0af1ce2727aba695ff253672e2b7",
+      "stage43.py": "d68184fa5195d71350da41e570d794fb0e4efa203744e1a641fa8daab21ba5af",
+      "recheck44.py": "1a2a776b3505a28d50978c95a13bb76fec2df0c2b657410a823c04bcc2923233",
+      "visible44.py": "bd18c7edd1994a379a0d4ea76b4a6d3b6c34e70c7b5a4bb4e8e3e23d6ad79a69"
+    },
+    "caps": {
+      "openai": 1024,
+      "anthropic": 2048
+    },
+    "prior": "4d02e04fe865fd8f1b09a32bad0536332269ae5733736f5badf91afeeec60fde",
+    "prior_code": "1cfeb61f47b5e6f2bd6abb02e1fb4cc8f443f7a7386a8d8dad36fde676becb6b"
+  },
+  "spent": {
+    "openai": "0.004824945",
+    "anthropic": "0.0199059"
+  }
+}

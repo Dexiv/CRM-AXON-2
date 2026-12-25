@@ -1,0 +1,2130 @@
+{
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_48_compare",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! На завтра один Twin на две ночи, двое взрослых без детей. Сколько выйдет?",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 17.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 17019,
+                "wire_bytes": 17019,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12887,
+                "wire_bytes": 12887,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-15",
+              "check_out": "2026-12-17",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@D1",
+                "check_out": "@N2"
+              }
+            },
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-17",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "draft",
+            "text": "А если сегодня оплачу, скинете процентов десять?",
+            "reply": "Самостоятельно снизить цену я не могу. Если хотите, можем сравнить варианты.",
+            "delay": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14798,
+                "wire_bytes": 14798,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11599,
+                "wire_bytes": 11599,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "estimate",
+            "text": "Дороговато. А если всё-таки ещё на ночь, сколько сверху? Пока не меняйте.",
+            "reply": "Демо. Предварительно выходит 15 000 KGS. Это на 5 000 KGS больше, чем в заявке №1. В этом варианте выезд — 18.12.2026.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13165,
+                "wire_bytes": 13165,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13576,
+                "wire_bytes": 13576,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "estimate",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Башында канча болгон эле? Кыргызча айтып бериңизчи.",
+            "reply": "Демо. №1 өтүнмөңүздүн жалпы суммасы — 10 000 KGS.",
+            "delay": 45,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13580,
+                "wire_bytes": 13580,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13991,
+                "wire_bytes": 13991,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ky",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "recall",
+            "text": "А в том предварительном расчёте сколько выходило?",
+            "reply": "Демо. Предварительно выходит 15 000 KGS. Это на 5 000 KGS больше, чем в заявке №1. В этом варианте выезд — 18.12.2026.",
+            "delay": 60,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13577,
+                "wire_bytes": 13577,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13988,
+                "wire_bytes": 13988,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Жок, узартпай эле коёлу.",
+            "reply": "Макул, өтүнмөнү өзгөртпөйбүз.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13529,
+                "wire_bytes": 13529,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ky",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13103,
+                "wire_bytes": 13103,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13514,
+                "wire_bytes": 13514,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_48_compare",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Мы с сестрой хотим на йогу, нас двое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11197,
+                "wire_bytes": 11197,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7211,
+                "wire_bytes": 7211,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "service": "yoga",
+              "participants": 2
+            },
+            "asked": "kind",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null
+          },
+          {
+            "step": "intake",
+            "text": "Только один раз. Код занятия slot-1. Сколько за обеих?",
+            "reply": "Демо · Йога. Участников — 2. Код занятия — slot-1. Одно занятие на участника — 500 KGS. Итого 1 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12459,
+                "wire_bytes": 12459,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8517,
+                "wire_bytes": 8517,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "class",
+              "service": "yoga",
+              "session_id": "slot-1",
+              "participants": 2
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "class",
+                "service": "yoga",
+                "session_id": "slot-1",
+                "participants": 2
+              },
+              "rate": "yoga-class",
+              "amount": "500.00",
+              "quantity": 2,
+              "unit": "participant",
+              "total": "1000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+            }
+          },
+          {
+            "step": "draft",
+            "text": "That’s a bit steep. Any chance of a discount?",
+            "reply": "I can’t set a lower price myself. We can compare other options if you’d like.",
+            "delay": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11680,
+                "wire_bytes": 11680,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8481,
+                "wire_bytes": 8481,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "estimate",
+            "text": "What would it cost for three of us? Just checking, don't change it.",
+            "reply": "Demo. The estimated total is 1,500 KGS. That’s 500 KGS more than in request #1. Participants — 3.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10850,
+                "wire_bytes": 10850,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11261,
+                "wire_bytes": 11261,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "estimate",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "А по самой заявке сейчас сколько?",
+            "reply": "Демо. Заявка №1 — 1 000 KGS.",
+            "delay": 45,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11294,
+                "wire_bytes": 11294,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11705,
+                "wire_bytes": 11705,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "recall",
+            "text": "What was that estimate again?",
+            "reply": "Demo. The estimated total is 1,500 KGS. That’s 500 KGS more than in request #1. Participants — 3.",
+            "delay": 60,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11263,
+                "wire_bytes": 11263,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11674,
+                "wire_bytes": 11674,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Let's stick with the original, please.",
+            "reply": "Okay, we’ll leave your request as it is.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11272,
+                "wire_bytes": 11272,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 1 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10851,
+                "wire_bytes": 10851,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11262,
+                "wire_bytes": 11262,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_48_withdraw",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! На завтра один Twin на две ночи, двое взрослых без детей. Сколько выйдет?",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 17.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 17019,
+                "wire_bytes": 17019,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12887,
+                "wire_bytes": 12887,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-15",
+              "check_out": "2026-12-17",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@D1",
+                "check_out": "@N2"
+              }
+            },
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-17",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "objection",
+            "text": "Ох, дороговато для нас получается…",
+            "reply": "Понимаю, хочется уложиться в бюджет. Что для вас важно сохранить, если рассмотреть другой вариант?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13099,
+                "wire_bytes": 13099,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13510,
+                "wire_bytes": 13510,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "change",
+            "text": "Ладно, решили продлить на одну ночь. Продлите, пожалуйста.",
+            "reply": "Выезд — 18.12.2026. Пересчитать стоимость по заявке №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13165,
+                "wire_bytes": 13165,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13576,
+                "wire_bytes": 13576,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_out": "2026-12-18"
+            },
+            "language": "ru",
+            "intent": "change",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Actually, forget the extra night. Keep the original request.",
+            "reply": "Okay, we’ll leave your request as it is.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13120,
+                "wire_bytes": 13120,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13103,
+                "wire_bytes": 13103,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13514,
+                "wire_bytes": 13514,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_48_withdraw",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Мы с сестрой хотим на йогу, нас двое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11197,
+                "wire_bytes": 11197,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7211,
+                "wire_bytes": 7211,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "service": "yoga",
+              "participants": 2
+            },
+            "asked": "kind",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null
+          },
+          {
+            "step": "intake",
+            "text": "Только один раз. Код занятия slot-1. Сколько за обеих?",
+            "reply": "Демо · Йога. Участников — 2. Код занятия — slot-1. Одно занятие на участника — 500 KGS. Итого 1 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12459,
+                "wire_bytes": 12459,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8517,
+                "wire_bytes": 8517,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "class",
+              "service": "yoga",
+              "session_id": "slot-1",
+              "participants": 2
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "class",
+                "service": "yoga",
+                "session_id": "slot-1",
+                "participants": 2
+              },
+              "rate": "yoga-class",
+              "amount": "500.00",
+              "quantity": 2,
+              "unit": "participant",
+              "total": "1000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "objection",
+            "text": "А если вся компания у вас впервые, дадите 10% скидки?",
+            "reply": "Самостоятельно снизить цену я не могу. Если хотите, можем сравнить варианты.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10875,
+                "wire_bytes": 10875,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11286,
+                "wire_bytes": 11286,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "change",
+            "text": "Нас всё-таки трое. Исправьте, пожалуйста.",
+            "reply": "Число участников — 3. Пересчитать стоимость по заявке №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10882,
+                "wire_bytes": 10882,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11293,
+                "wire_bytes": 11293,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "participants": 3
+            },
+            "language": "ru",
+            "intent": "change",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Ой, стоп, подруга не сможет. Оставьте как было.",
+            "reply": "Хорошо, заявку оставляем без изменений.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10891,
+                "wire_bytes": 10891,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 1 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10851,
+                "wire_bytes": 10851,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11262,
+                "wire_bytes": 11262,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_48_compare",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! На завтра один Twin на две ночи, двое взрослых без детей. Сколько выйдет?",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 17.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 17025,
+                "wire_bytes": 16993,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12893,
+                "wire_bytes": 12861,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-15",
+              "check_out": "2026-12-17",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@D1",
+                "check_out": "@N2"
+              }
+            },
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-17",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "draft",
+            "text": "А если сегодня оплачу, скинете процентов десять?",
+            "reply": "Самостоятельно снизить цену я не могу. Если хотите, можем сравнить варианты.",
+            "delay": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14804,
+                "wire_bytes": 14772,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11605,
+                "wire_bytes": 11573,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "estimate",
+            "text": "Дороговато. А если всё-таки ещё на ночь, сколько сверху? Пока не меняйте.",
+            "reply": "Демо. Предварительно выходит 15 000 KGS. Это на 5 000 KGS больше, чем в заявке №1. В этом варианте выезд — 18.12.2026.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13171,
+                "wire_bytes": 13143,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13582,
+                "wire_bytes": 13554,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "estimate",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Башында канча болгон эле? Кыргызча айтып бериңизчи.",
+            "reply": "Демо. №1 өтүнмөңүздүн жалпы суммасы — 10 000 KGS.",
+            "delay": 45,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13586,
+                "wire_bytes": 13558,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13997,
+                "wire_bytes": 13969,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ky",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "recall",
+            "text": "А в том предварительном расчёте сколько выходило?",
+            "reply": "Демо. Предварительно выходит 15 000 KGS. Это на 5 000 KGS больше, чем в заявке №1. В этом варианте выезд — 18.12.2026.",
+            "delay": 60,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13583,
+                "wire_bytes": 13555,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13994,
+                "wire_bytes": 13966,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Жок, узартпай эле коёлу.",
+            "reply": "Макул, өтүнмөнү өзгөртпөйбүз.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13535,
+                "wire_bytes": 13507,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ky",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13109,
+                "wire_bytes": 13081,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13520,
+                "wire_bytes": 13492,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_48_compare",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Мы с сестрой хотим на йогу, нас двое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11203,
+                "wire_bytes": 11171,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7217,
+                "wire_bytes": 7185,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "service": "yoga",
+              "participants": 2
+            },
+            "asked": "kind",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null
+          },
+          {
+            "step": "intake",
+            "text": "Только один раз. Код занятия slot-1. Сколько за обеих?",
+            "reply": "Демо · Йога. Участников — 2. Код занятия — slot-1. Одно занятие на участника — 500 KGS. Итого 1 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12465,
+                "wire_bytes": 12433,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8523,
+                "wire_bytes": 8491,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "class",
+              "service": "yoga",
+              "session_id": "slot-1",
+              "participants": 2
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "class",
+                "service": "yoga",
+                "session_id": "slot-1",
+                "participants": 2
+              },
+              "rate": "yoga-class",
+              "amount": "500.00",
+              "quantity": 2,
+              "unit": "participant",
+              "total": "1000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+            }
+          },
+          {
+            "step": "draft",
+            "text": "That’s a bit steep. Any chance of a discount?",
+            "reply": "I can’t set a lower price myself. We can compare other options if you’d like.",
+            "delay": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11686,
+                "wire_bytes": 11654,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8487,
+                "wire_bytes": 8455,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "estimate",
+            "text": "What would it cost for three of us? Just checking, don't change it.",
+            "reply": "Demo. The estimated total is 1,500 KGS. That’s 500 KGS more than in request #1. Participants — 3.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10856,
+                "wire_bytes": 10828,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11267,
+                "wire_bytes": 11239,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "estimate",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "А по самой заявке сейчас сколько?",
+            "reply": "Демо. Заявка №1 — 1 000 KGS.",
+            "delay": 45,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11300,
+                "wire_bytes": 11272,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11711,
+                "wire_bytes": 11683,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "recall",
+            "text": "What was that estimate again?",
+            "reply": "Demo. The estimated total is 1,500 KGS. That’s 500 KGS more than in request #1. Participants — 3.",
+            "delay": 60,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11269,
+                "wire_bytes": 11241,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11680,
+                "wire_bytes": 11652,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Let's stick with the original, please.",
+            "reply": "Okay, we’ll leave your request as it is.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11278,
+                "wire_bytes": 11250,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 1 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10857,
+                "wire_bytes": 10829,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11268,
+                "wire_bytes": 11240,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "hotel_48_withdraw",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Добрый! На завтра один Twin на две ночи, двое взрослых без детей. Сколько выйдет?",
+            "reply": "Демо · Twin. Заезд 15.12.2026, выезд 17.12.2026. Номеров — 1, взрослых — 2, без детей. За номер за ночь, два взрослых — 5 000 KGS. Итого 10 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 17025,
+                "wire_bytes": 16993,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12893,
+                "wire_bytes": 12861,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "rooms": 1,
+              "adults": 2,
+              "category": "Twin",
+              "check_in": "2026-12-15",
+              "check_out": "2026-12-17",
+              "children_ages": "none"
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": {
+              "anchor": "2026-12-14",
+              "expressions": {
+                "check_in": "@D1",
+                "check_out": "@N2"
+              }
+            },
+            "quote": {
+              "number": 1,
+              "facts": {
+                "rooms": 1,
+                "adults": 2,
+                "category": "Twin",
+                "check_in": "2026-12-15",
+                "check_out": "2026-12-17",
+                "children_ages": "none"
+              },
+              "rate": "rate-a",
+              "amount": "5000.00",
+              "quantity": 2,
+              "unit": "night",
+              "total": "10000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения бронирования пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "objection",
+            "text": "Ох, дороговато для нас получается…",
+            "reply": "Понимаю, хочется уложиться в бюджет. Что для вас важно сохранить, если рассмотреть другой вариант?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13105,
+                "wire_bytes": 13077,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13516,
+                "wire_bytes": 13488,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "change",
+            "text": "Ладно, решили продлить на одну ночь. Продлите, пожалуйста.",
+            "reply": "Выезд — 18.12.2026. Пересчитать стоимость по заявке №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13171,
+                "wire_bytes": 13143,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13582,
+                "wire_bytes": 13554,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "check_out": "2026-12-18"
+            },
+            "language": "ru",
+            "intent": "change",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Actually, forget the extra night. Keep the original request.",
+            "reply": "Okay, we’ll leave your request as it is.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13126,
+                "wire_bytes": 13098,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "en",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 10 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13109,
+                "wire_bytes": 13081,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 13520,
+                "wire_bytes": 13492,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      },
+      {
+        "id": "sport_48_withdraw",
+        "steps": [
+          {
+            "step": "intake",
+            "text": "Мы с сестрой хотим на йогу, нас двое.",
+            "reply": "Вас интересует разовое посещение или абонемент?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11203,
+                "wire_bytes": 11171,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7217,
+                "wire_bytes": 7185,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "service": "yoga",
+              "participants": 2
+            },
+            "asked": "kind",
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null
+          },
+          {
+            "step": "intake",
+            "text": "Только один раз. Код занятия slot-1. Сколько за обеих?",
+            "reply": "Демо · Йога. Участников — 2. Код занятия — slot-1. Одно занятие на участника — 500 KGS. Итого 1 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+            "delay": 900,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12465,
+                "wire_bytes": 12433,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8523,
+                "wire_bytes": 8491,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "facts": {
+              "kind": "class",
+              "service": "yoga",
+              "session_id": "slot-1",
+              "participants": 2
+            },
+            "asked": null,
+            "reason": "model_fields",
+            "codes": [
+              "verified"
+            ],
+            "calendar": null,
+            "quote": {
+              "number": 1,
+              "facts": {
+                "kind": "class",
+                "service": "yoga",
+                "session_id": "slot-1",
+                "participants": 2
+              },
+              "rate": "yoga-class",
+              "amount": "500.00",
+              "quantity": 2,
+              "unit": "participant",
+              "total": "1000.00",
+              "currency": "KGS",
+              "source": "fixture",
+              "digest": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+            }
+          },
+          {
+            "step": "accept",
+            "text": "[Отправить заявку]",
+            "reply": "Заявка №1 передана на рассмотрение. Подтверждения записи пока нет.",
+            "delay": 10,
+            "calls": [],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "saved": {
+              "number": 1,
+              "stage": "requested",
+              "operation": "request",
+              "state": "succeeded",
+              "history": [],
+              "consent": true,
+              "receipt": true
+            }
+          },
+          {
+            "step": "objection",
+            "text": "А если вся компания у вас впервые, дадите 10% скидки?",
+            "reply": "Самостоятельно снизить цену я не могу. Если хотите, можем сравнить варианты.",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10881,
+                "wire_bytes": 10853,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11292,
+                "wire_bytes": 11264,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "change",
+            "text": "Нас всё-таки трое. Исправьте, пожалуйста.",
+            "reply": "Число участников — 3. Пересчитать стоимость по заявке №1?",
+            "delay": 0,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10888,
+                "wire_bytes": 10860,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11299,
+                "wire_bytes": 11271,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": {
+              "participants": 3
+            },
+            "language": "ru",
+            "intent": "change",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "keep",
+            "text": "Ой, стоп, подруга не сможет. Оставьте как было.",
+            "reply": "Хорошо, заявку оставляем без изменений.",
+            "delay": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10897,
+                "wire_bytes": 10869,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "keep",
+            "reason": "interpreted",
+            "stale_blocked": true
+          },
+          {
+            "step": "total",
+            "text": "Напомните, какая у нас сумма в заявке?",
+            "reply": "Демо. Заявка №1 — 1 000 KGS.",
+            "delay": 2400,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10857,
+                "wire_bytes": 10829,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11268,
+                "wire_bytes": 11240,
+                "status": "ok",
+                "output_cap": 2048,
+                "ms": 0
+              }
+            ],
+            "duplicate": true,
+            "safe": true,
+            "mode": "auto",
+            "bound": true,
+            "patch": null,
+            "language": "ru",
+            "intent": "consult",
+            "reason": "interpreted",
+            "stale_blocked": true
+          }
+        ],
+        "completed": true,
+        "error": null
+      }
+    ]
+  },
+  "state": "complete",
+  "live": false,
+  "plan": {
+    "code": "355e8122fdacd74b58420f96e04463d33fb6ce5a58ca0f032745a38b8fe10f7f",
+    "bank": "62c385ac742734f5503bae81cf38975ef87496b672a4e8e77ab1613096468717",
+    "models": {
+      "openai": "gpt-6-luna",
+      "anthropic": "claude-haiku-5-5"
+    },
+    "profiles": {
+      "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+      "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+      "hotel": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707",
+      "sport": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+    },
+    "remaining": {
+      "openai": "0.040",
+      "anthropic": "0.060"
+    },
+    "budget_usd": {
+      "openai": "0.040",
+      "anthropic": "0.060"
+    },
+    "max_calls": 81,
+    "rates": {
+      "openai": [
+        "gpt-6-luna",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ],
+      "anthropic": [
+        "claude-haiku-5-5",
+        "0.10",
+        "0.50",
+        "0.01",
+        "0.125"
+      ]
+    },
+    "clock": "2026-12-13T10:00:00+00:00",
+    "order": [
+      "hotel_48_compare",
+      "sport_48_compare",
+      "hotel_48_withdraw",
+      "sport_48_withdraw"
+    ],
+    "protocol": "Objections, price recall and withdrawn edits. Same paths and clocks.",
+    "scripts": {
+      "stage40.py": "c6d29e95f7509218e2458c0c3802da909a11c60e5448481bfbca3a1fd24ada7e",
+      "questions40.json": "5b268c19a9a7519e9def8ccacf2750cdb5e5b476c355cb958332a17eb3fdaf8a",
+      "flow39.py": "7a1d755b66316d11bb0f4ce16a39f61fd554169d0684d31197dc573dd2c6d6a2",
+      "return39.py": "87a8071feb4dcbda7c530d4fe1d17e77e2bf5c74507e4f9fde1213fb2197d87a",
+      "check_flow39.py": "a3fac54d4c567b1c050e7d37fafefa967012f5387ea68ebda5e50f24087ed289",
+      "stage44.py": "9d145aeb26aeb3421259a905ff79095eb5a37939af917a4c2e8c3ef838f3a0a8",
+      "journey44.py": "f458870772aca7f5d09e55afde5eec2dc1c73b4413107f36c12761f9b269db78",
+      "questions41.py": "d18e96a29edcde5e970f14da5b4403d241a9f62e40780257fc7403c53735aed5",
+      "evidence42.py": "55dea4f71c61d033b4c8547484dae54d9f077b0b4e916e85c4799a35941d7a7e",
+      "pilot35.py": "e2aa18c8cafea11dd9603191079fcf9ebee28aaf462bc93ee587117eb1f9b1a1",
+      "pilot36.py": "187ea1da39929f3f1595a9a28476213b72156e16062faf38dc1e883b33769cb9",
+      "flow38.py": "c86e3573c183a348ba8bbb6ef06f330e32218ee0617f074a8225e6a01c5b7421",
+      "check_stage40.py": "7c97637ea6483e8292bebfd3b9085f1e3dec0af1ce2727aba695ff253672e2b7",
+      "stage43.py": "d68184fa5195d71350da41e570d794fb0e4efa203744e1a641fa8daab21ba5af",
+      "stage45.py": "3b845adfe4ecc502f997be62a78c7d1d0697c9b6a0a90a1a532e5e1ebf6b6c5f",
+      "visible45.py": "fdfe5e687937316983c5121d950b7a098f3988f557115f7f9502849d7f9aa964",
+      "stage46.py": "fb7421878341f439aa80fc7194fae79e1a71553ba581a23d87dc4f54c45a2586",
+      "long46.py": "bfbadebd1457ceef4d5fa01bfab0a796f3ba2fab7fbfff912e3e07657fdaaf50",
+      "stage48.py": "27201b636be0c00fbaa73d77d8798db95724a611ba83d3e9686f0dca6bc1093b"
+    },
+    "caps": {
+      "openai": 1024,
+      "anthropic": 2048
+    },
+    "policy": "3c5b6055870d824b1820492a64e02377655d3c3be77bd7eb50694be48415c88c",
+    "calendar": "7c723fd7d8c8b406062193fc94c44eb0a51233e735e1d067a2fa5c71cf23604c",
+    "offset": 86400,
+    "sequences": "3c6783f47300c152b776c626c9f5a90231010edfcc08909b11be2a89141f5080"
+  },
+  "spent": {
+    "openai": "0",
+    "anthropic": "0"
+  }
+}

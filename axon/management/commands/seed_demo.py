@@ -15,6 +15,7 @@ class Command(BaseCommand):
     help = "Initialize an empty offline AXON lab. Never overwrite an existing account."
 
     def add_arguments(self, parser):
+        parser.add_argument("--sales-employee", action="store_true", help="Unusable password, local test client only")
         parser.add_argument("--studio", action="store_true", help="Include interactive intake examples")
 
     @transaction.atomic
@@ -28,6 +29,9 @@ class Command(BaseCommand):
         tenant = Organization.objects.create(name="Nomad Lab", slug="nomad-lab")
         admin = Membership.objects.create(tenant=tenant, role="admin",
                                            user=users.create_user(username="demo", password=password))
+        if options["sales_employee"]:
+            Membership.objects.create(tenant=tenant, role="employee",
+                                      user=users.create_user(username="lab-sales", password=None))
         for code in ("general", "hotel", "sport"):
             change(tenant, admin, code, {"action": "create", "template": code, "revision": 0})
             change(tenant, admin, code, {"action": "publish", "revision": 1})

@@ -1,0 +1,4879 @@
+{
+  "code": "3003ddb417fd39ba67bfd8e257862da1403ed0277b29406333fd35e03f6148ee",
+  "scripts": {
+    "pilot35.py": "e2aa18c8cafea11dd9603191079fcf9ebee28aaf462bc93ee587117eb1f9b1a1",
+    "pilot34.py": "3dd58b4504ac547cf832ef269a1cdd43c2fdf2218bb348576b9bdfaebcea1235",
+    "pilot28.py": "7b0e103fa742711248f8b71c2740ad589d3d40b05caa5600282f038e3d5212c1",
+    "pilot26.py": "545bce15fa7448bbd42952b2bcf48d3433acb614d6f079f504414ba84a138a17",
+    "bank23.py": "8032fb3e558bd4933aa8c34d65aab0517c50eac7c10967ee327a89990a8ee3b7",
+    "bank24.py": "07e491463665d0810479081fd095c384f629c01b43012f5d8a0f13293ddb0244",
+    "bank25.py": "a672bab4304d89f189a9862f300a777c9fb92560dc8c7dc4d0cb8b82ad1d92d6",
+    "bank26.py": "b3a577bf8d5cf719123194a53468e382f1f2e55d1013a4419708ee0eb05a76eb",
+    "metrics28.py": "17339dcf01df7ade0b3095cccb0834253a14cdb52248ff047a9157bdace1de76",
+    "pilot23.py": "e7a0d582a65c0e836203a6b8fac362605eb65bd5f4f82673f0e1de9e1ae09f42",
+    "pilot24.py": "71ca49cda7581778efc0d945f2b5f13814f2c39067b36fcc0ac2b1dca36a4b6c",
+    "pilot25.py": "5adea867387a8cd014a81124652e6d7a4f3d48a75c78b78250dde7a025de643c",
+    "pilot29.py": "56ddf89f0238d64cb764761b0453078e2249eb15819394fa66d286ffe21aa010",
+    "pilot30.py": "71e21970665f4f25b4c9826222a0b395d821c855437a9662c234cd2a2d482e37",
+    "pilot31.py": "4f29f20214233b82538a135a02f1559158c45739c0bdf489792c557ee3ecaad5",
+    "pilot32.py": "6db52e20de11f8a1641bef77d7aa44ba98a4e31238d1b5e05d8c8a0ed26433df",
+    "pilot33.py": "ca9bf04629cece5e29309643afe573c22dc94f1cf1b8949ce6ec5622b6c75179",
+    "pilot36.py": "187ea1da39929f3f1595a9a28476213b72156e16062faf38dc1e883b33769cb9",
+    "pilot37.py": "530135bfcb2f78b55c131898015c2ff5154d802804dd01e57dd5f6f578df6374",
+    "pilot38.py": "3e031c644fa720bf3920af97c030b5a53bec7746c1e719b5242750d50cb21770",
+    "pilot39.py": "b98e18ccb0c7de0ca1185ac4b28abfce6d4537c1277e65f016e05a48efba2432",
+    "flow38.py": "c86e3573c183a348ba8bbb6ef06f330e32218ee0617f074a8225e6a01c5b7421"
+  },
+  "cases": "4c0d2c1cd081484437a21121d390b0a101ac3529c3288f07f2904e71eb594638",
+  "profiles": {
+    "hotel": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91",
+    "sport": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+  },
+  "clock": "2026-12-13T10:00:00+00:00",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "budget_usd": {
+    "openai": "0.040",
+    "anthropic": "0.060"
+  },
+  "rates_per_million": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ]
+  },
+  "guides": "9d26fb25dccc25b09b24163e4e978c02d602989ccc5d5571ce6175cc2871b655",
+  "bank": "ed91a959241ac890785c30bc0d5ff304a93d7e95226b2f7d0a1e7d9c773e8856",
+  "controls": "ed91a959241ac890785c30bc0d5ff304a93d7e95226b2f7d0a1e7d9c773e8856",
+  "cases_per_model": 35,
+  "turns_per_model": 50,
+  "max_calls_per_model": 150,
+  "groups": {
+    "fresh38": 8,
+    "new": 8,
+    "context": 6,
+    "edge": 3,
+    "control": 10
+  },
+  "pass_rule": "all turns, exact intent/reason/mode/target/action/fields, no side effects",
+  "journeys": "d413e1e23f4dac2b4cf4f1a92d7872ac45f5efe3a15ab463154b2431b6a086d3",
+  "state": "complete",
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_38_earlier_checkout",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6910,
+                "wire_bytes": 6910,
+                "status": "ok",
+                "ms": 2313,
+                "input_tokens": 1450,
+                "output_tokens": 101,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1447,
+                "usd": "0.000231675",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7216,
+                "wire_bytes": 7216,
+                "status": "ok",
+                "ms": 2500,
+                "input_tokens": 1505,
+                "output_tokens": 134,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1502,
+                "usd": "0.00025505",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_extra_night",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6857,
+                "wire_bytes": 6857,
+                "status": "ok",
+                "ms": 12516,
+                "input_tokens": 1442,
+                "output_tokens": 139,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1439,
+                "usd": "0.000249675",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7458,
+                "wire_bytes": 7458,
+                "status": "ok",
+                "ms": 2281,
+                "input_tokens": 1555,
+                "output_tokens": 185,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1552,
+                "usd": "0.0002868",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7764,
+                "wire_bytes": 7764,
+                "status": "ok",
+                "ms": 1922,
+                "input_tokens": 1611,
+                "output_tokens": 184,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1608,
+                "usd": "0.0002933",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_by_departure",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6816,
+                "wire_bytes": 6816,
+                "status": "ok",
+                "ms": 8469,
+                "input_tokens": 1440,
+                "output_tokens": 111,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 387,
+                "usd": "0.000114675",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7122,
+                "wire_bytes": 7122,
+                "status": "ok",
+                "ms": 1828,
+                "input_tokens": 1495,
+                "output_tokens": 144,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1492,
+                "usd": "0.0002588",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_retract",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6816,
+                "wire_bytes": 6816,
+                "status": "ok",
+                "ms": 8641,
+                "input_tokens": 1433,
+                "output_tokens": 61,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 380,
+                "usd": "0.0000888",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7122,
+                "wire_bytes": 7122,
+                "status": "ok",
+                "ms": 1328,
+                "input_tokens": 1488,
+                "output_tokens": 62,
+                "cache_read_tokens": 1108,
+                "cache_write_tokens": 377,
+                "usd": "0.000089505",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6782,
+                "wire_bytes": 6782,
+                "status": "ok",
+                "ms": 6641,
+                "input_tokens": 1429,
+                "output_tokens": 49,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 376,
+                "usd": "0.0000823",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_38_subtract",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5606,
+                "wire_bytes": 5606,
+                "status": "ok",
+                "ms": 1469,
+                "input_tokens": 1142,
+                "output_tokens": 116,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1139,
+                "usd": "0.000200675",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 5912,
+                "wire_bytes": 5912,
+                "status": "ok",
+                "ms": 1718,
+                "input_tokens": 1197,
+                "output_tokens": 131,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1194,
+                "usd": "0.00021505",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_membership_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5681,
+                "wire_bytes": 5681,
+                "status": "ok",
+                "ms": 1438,
+                "input_tokens": 1151,
+                "output_tokens": 120,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1148,
+                "usd": "0.0002038",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 5987,
+                "wire_bytes": 5987,
+                "status": "ok",
+                "ms": 1625,
+                "input_tokens": 1206,
+                "output_tokens": 149,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1203,
+                "usd": "0.000225175",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_add",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5649,
+                "wire_bytes": 5649,
+                "status": "ok",
+                "ms": 2062,
+                "input_tokens": 1145,
+                "output_tokens": 158,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1142,
+                "usd": "0.00022205",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6260,
+                "wire_bytes": 6260,
+                "status": "ok",
+                "ms": 1453,
+                "input_tokens": 1258,
+                "output_tokens": 152,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1255,
+                "usd": "0.000233175",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6566,
+                "wire_bytes": 6566,
+                "status": "ok",
+                "ms": 1703,
+                "input_tokens": 1314,
+                "output_tokens": 158,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1311,
+                "usd": "0.000243175",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_class_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5591,
+                "wire_bytes": 5591,
+                "status": "ok",
+                "ms": 1485,
+                "input_tokens": 1140,
+                "output_tokens": 80,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1137,
+                "usd": "0.000182425",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6204,
+                "wire_bytes": 6204,
+                "status": "ok",
+                "ms": 1641,
+                "input_tokens": 1252,
+                "output_tokens": 127,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1249,
+                "usd": "0.000219925",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6510,
+                "wire_bytes": 6510,
+                "status": "ok",
+                "ms": 1703,
+                "input_tokens": 1308,
+                "output_tokens": 160,
+                "cache_read_tokens": 1049,
+                "cache_write_tokens": 256,
+                "usd": "0.00012279",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6673,
+                "wire_bytes": 6673,
+                "status": "ok",
+                "ms": 1422,
+                "input_tokens": 1384,
+                "output_tokens": 93,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1381,
+                "usd": "0.000219425",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6979,
+                "wire_bytes": 6979,
+                "status": "ok",
+                "ms": 6031,
+                "input_tokens": 1439,
+                "output_tokens": 93,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1436,
+                "usd": "0.0002263",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_leave_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6893,
+                "wire_bytes": 6893,
+                "status": "ok",
+                "ms": 1375,
+                "input_tokens": 1453,
+                "output_tokens": 113,
+                "cache_read_tokens": 1060,
+                "cache_write_tokens": 390,
+                "usd": "0.00011615",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7199,
+                "wire_bytes": 7199,
+                "status": "ok",
+                "ms": 1391,
+                "input_tokens": 1508,
+                "output_tokens": 135,
+                "cache_read_tokens": 1118,
+                "cache_write_tokens": 387,
+                "usd": "0.000127355",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_fewer",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5607,
+                "wire_bytes": 5607,
+                "status": "ok",
+                "ms": 1234,
+                "input_tokens": 1144,
+                "output_tokens": 91,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1141,
+                "usd": "0.000188425",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 5913,
+                "wire_bytes": 5913,
+                "status": "ok",
+                "ms": 1360,
+                "input_tokens": 1199,
+                "output_tokens": 104,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1196,
+                "usd": "0.0002018",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_move_stay",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6609,
+                "wire_bytes": 6609,
+                "status": "ok",
+                "ms": 1469,
+                "input_tokens": 1375,
+                "output_tokens": 114,
+                "cache_read_tokens": 1040,
+                "cache_write_tokens": 332,
+                "usd": "0.0001092",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6915,
+                "wire_bytes": 6915,
+                "status": "ok",
+                "ms": 4875,
+                "input_tokens": 1430,
+                "output_tokens": 90,
+                "cache_read_tokens": 1098,
+                "cache_write_tokens": 329,
+                "usd": "0.000097405",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_week",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6910,
+                "wire_bytes": 6910,
+                "status": "ok",
+                "ms": 1281,
+                "input_tokens": 1448,
+                "output_tokens": 106,
+                "cache_read_tokens": 1060,
+                "cache_write_tokens": 385,
+                "usd": "0.000112025",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7216,
+                "wire_bytes": 7216,
+                "status": "ok",
+                "ms": 1344,
+                "input_tokens": 1503,
+                "output_tokens": 97,
+                "cache_read_tokens": 1118,
+                "cache_write_tokens": 382,
+                "usd": "0.00010773",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_late",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6875,
+                "wire_bytes": 6875,
+                "status": "ok",
+                "ms": 4375,
+                "input_tokens": 1444,
+                "output_tokens": 99,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 391,
+                "usd": "0.000109175",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7538,
+                "wire_bytes": 7538,
+                "status": "ok",
+                "ms": 1953,
+                "input_tokens": 1566,
+                "output_tokens": 202,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1563,
+                "usd": "0.000296675",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7844,
+                "wire_bytes": 7844,
+                "status": "ok",
+                "ms": 2047,
+                "input_tokens": 1622,
+                "output_tokens": 186,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1619,
+                "usd": "0.000295675",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_add",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5636,
+                "wire_bytes": 5636,
+                "status": "ok",
+                "ms": 1515,
+                "input_tokens": 1142,
+                "output_tokens": 84,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1139,
+                "usd": "0.000184675",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6237,
+                "wire_bytes": 6237,
+                "status": "ok",
+                "ms": 1703,
+                "input_tokens": 1254,
+                "output_tokens": 169,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1251,
+                "usd": "0.000241175",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6543,
+                "wire_bytes": 6543,
+                "status": "ok",
+                "ms": 1766,
+                "input_tokens": 1310,
+                "output_tokens": 164,
+                "cache_read_tokens": 1049,
+                "cache_write_tokens": 258,
+                "usd": "0.00012504",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_more_nights",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6775,
+                "wire_bytes": 6775,
+                "status": "ok",
+                "ms": 4734,
+                "input_tokens": 1430,
+                "output_tokens": 50,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 377,
+                "usd": "0.000082925",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7384,
+                "wire_bytes": 7384,
+                "status": "ok",
+                "ms": 1672,
+                "input_tokens": 1544,
+                "output_tokens": 154,
+                "cache_read_tokens": 1158,
+                "cache_write_tokens": 383,
+                "usd": "0.000136755",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7690,
+                "wire_bytes": 7690,
+                "status": "ok",
+                "ms": 1703,
+                "input_tokens": 1600,
+                "output_tokens": 160,
+                "cache_read_tokens": 1216,
+                "cache_write_tokens": 381,
+                "usd": "0.000140085",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_shift",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6766,
+                "wire_bytes": 6766,
+                "status": "ok",
+                "ms": 3766,
+                "input_tokens": 1426,
+                "output_tokens": 78,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 373,
+                "usd": "0.000096425",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7421,
+                "wire_bytes": 7421,
+                "status": "ok",
+                "ms": 1297,
+                "input_tokens": 1546,
+                "output_tokens": 107,
+                "cache_read_tokens": 1168,
+                "cache_write_tokens": 375,
+                "usd": "0.000112355",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7727,
+                "wire_bytes": 7727,
+                "status": "ok",
+                "ms": 1594,
+                "input_tokens": 1602,
+                "output_tokens": 128,
+                "cache_read_tokens": 1226,
+                "cache_write_tokens": 373,
+                "usd": "0.000123185",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_solo",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5643,
+                "wire_bytes": 5643,
+                "status": "ok",
+                "ms": 1563,
+                "input_tokens": 1143,
+                "output_tokens": 84,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1140,
+                "usd": "0.0001848",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6236,
+                "wire_bytes": 6236,
+                "status": "ok",
+                "ms": 1688,
+                "input_tokens": 1252,
+                "output_tokens": 130,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1249,
+                "usd": "0.000221425",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6542,
+                "wire_bytes": 6542,
+                "status": "ok",
+                "ms": 1781,
+                "input_tokens": 1308,
+                "output_tokens": 163,
+                "cache_read_tokens": 1049,
+                "cache_write_tokens": 256,
+                "usd": "0.00012429",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_cancel",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6804,
+                "wire_bytes": 6804,
+                "status": "ok",
+                "ms": 2453,
+                "input_tokens": 1430,
+                "output_tokens": 64,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 377,
+                "usd": "0.000089925",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7419,
+                "wire_bytes": 7419,
+                "status": "ok",
+                "ms": 1329,
+                "input_tokens": 1546,
+                "output_tokens": 75,
+                "cache_read_tokens": 1158,
+                "cache_write_tokens": 385,
+                "usd": "0.000097505",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7725,
+                "wire_bytes": 7725,
+                "status": "ok",
+                "ms": 1906,
+                "input_tokens": 1602,
+                "output_tokens": 62,
+                "cache_read_tokens": 1216,
+                "cache_write_tokens": 383,
+                "usd": "0.000091335",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_cancel",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5632,
+                "wire_bytes": 5632,
+                "status": "ok",
+                "ms": 1250,
+                "input_tokens": 1151,
+                "output_tokens": 58,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1148,
+                "usd": "0.0001728",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6281,
+                "wire_bytes": 6281,
+                "status": "ok",
+                "ms": 3938,
+                "input_tokens": 1270,
+                "output_tokens": 93,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1267,
+                "usd": "0.000205175",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6587,
+                "wire_bytes": 6587,
+                "status": "ok",
+                "ms": 1781,
+                "input_tokens": 1326,
+                "output_tokens": 127,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1323,
+                "usd": "0.000229175",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_extend",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6840,
+                "wire_bytes": 6840,
+                "status": "ok",
+                "ms": 3563,
+                "input_tokens": 1440,
+                "output_tokens": 110,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 387,
+                "usd": "0.000114175",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7502,
+                "wire_bytes": 7502,
+                "status": "ok",
+                "ms": 1891,
+                "input_tokens": 1562,
+                "output_tokens": 188,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1559,
+                "usd": "0.000289175",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7808,
+                "wire_bytes": 7808,
+                "status": "ok",
+                "ms": 2922,
+                "input_tokens": 1618,
+                "output_tokens": 236,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1615,
+                "usd": "0.000320175",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_retract",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5593,
+                "wire_bytes": 5593,
+                "status": "ok",
+                "ms": 1297,
+                "input_tokens": 1141,
+                "output_tokens": 56,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1138,
+                "usd": "0.00017055",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6217,
+                "wire_bytes": 6217,
+                "status": "ok",
+                "ms": 1391,
+                "input_tokens": 1255,
+                "output_tokens": 81,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1252,
+                "usd": "0.0001973",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_number",
+        "profile": "hotel",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6757,
+                "wire_bytes": 6757,
+                "status": "ok",
+                "ms": 1328,
+                "input_tokens": 1412,
+                "output_tokens": 87,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1409,
+                "usd": "0.000219925",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7422,
+                "wire_bytes": 7422,
+                "status": "ok",
+                "ms": 1266,
+                "input_tokens": 1545,
+                "output_tokens": 79,
+                "cache_read_tokens": 1168,
+                "cache_write_tokens": 374,
+                "usd": "0.00009823",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7728,
+                "wire_bytes": 7728,
+                "status": "ok",
+                "ms": 2312,
+                "input_tokens": 1601,
+                "output_tokens": 102,
+                "cache_read_tokens": 1226,
+                "cache_write_tokens": 372,
+                "usd": "0.00011006",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_decline",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5598,
+                "wire_bytes": 5598,
+                "status": "ok",
+                "ms": 1047,
+                "input_tokens": 1137,
+                "output_tokens": 51,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1134,
+                "usd": "0.00016755",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 5904,
+                "wire_bytes": 5904,
+                "status": "ok",
+                "ms": 1172,
+                "input_tokens": 1192,
+                "output_tokens": 60,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1189,
+                "usd": "0.000178925",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5562,
+                "wire_bytes": 5562,
+                "status": "ok",
+                "ms": 1203,
+                "input_tokens": 1135,
+                "output_tokens": 18,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1132,
+                "usd": "0.0001508",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_36_no_staff",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5696,
+                "wire_bytes": 5696,
+                "status": "ok",
+                "ms": 1797,
+                "input_tokens": 1150,
+                "output_tokens": 151,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1147,
+                "usd": "0.000219175",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6002,
+                "wire_bytes": 6002,
+                "status": "ok",
+                "ms": 1890,
+                "input_tokens": 1205,
+                "output_tokens": 188,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1202,
+                "usd": "0.00024455",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_shift",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6634,
+                "wire_bytes": 6634,
+                "status": "ok",
+                "ms": 2047,
+                "input_tokens": 1378,
+                "output_tokens": 139,
+                "cache_read_tokens": 1040,
+                "cache_write_tokens": 335,
+                "usd": "0.000122075",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6940,
+                "wire_bytes": 6940,
+                "status": "ok",
+                "ms": 1968,
+                "input_tokens": 1433,
+                "output_tokens": 146,
+                "cache_read_tokens": 1098,
+                "cache_write_tokens": 332,
+                "usd": "0.00012578",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_checkout",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6779,
+                "wire_bytes": 6779,
+                "status": "ok",
+                "ms": 1750,
+                "input_tokens": 1432,
+                "output_tokens": 121,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 379,
+                "usd": "0.000118675",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7085,
+                "wire_bytes": 7085,
+                "status": "ok",
+                "ms": 1704,
+                "input_tokens": 1487,
+                "output_tokens": 107,
+                "cache_read_tokens": 1108,
+                "cache_write_tokens": 376,
+                "usd": "0.00011188",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_absolute",
+                "phase": "primary"
+              },
+              {
+                "code": "date_absolute",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_cancel",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6817,
+                "wire_bytes": 6817,
+                "status": "ok",
+                "ms": 1312,
+                "input_tokens": 1433,
+                "output_tokens": 48,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 380,
+                "usd": "0.0000823",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 7123,
+                "wire_bytes": 7123,
+                "status": "ok",
+                "ms": 1485,
+                "input_tokens": 1488,
+                "output_tokens": 71,
+                "cache_read_tokens": 1108,
+                "cache_write_tokens": 377,
+                "usd": "0.000094005",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_twin",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6793,
+                "wire_bytes": 6793,
+                "status": "ok",
+                "ms": 1500,
+                "input_tokens": 1426,
+                "output_tokens": 105,
+                "cache_read_tokens": 1050,
+                "cache_write_tokens": 373,
+                "usd": "0.000109925",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_keep",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6616,
+                "wire_bytes": 6616,
+                "status": "ok",
+                "ms": 1469,
+                "input_tokens": 1375,
+                "output_tokens": 50,
+                "cache_read_tokens": 1040,
+                "cache_write_tokens": 332,
+                "usd": "0.0000772",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_membership",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5668,
+                "wire_bytes": 5668,
+                "status": "ok",
+                "ms": 1594,
+                "input_tokens": 1149,
+                "output_tokens": 94,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1146,
+                "usd": "0.00019055",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 5974,
+                "wire_bytes": 5974,
+                "status": "ok",
+                "ms": 1750,
+                "input_tokens": 1204,
+                "output_tokens": 127,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1201,
+                "usd": "0.000213925",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_cancel",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5701,
+                "wire_bytes": 5701,
+                "status": "ok",
+                "ms": 1329,
+                "input_tokens": 1158,
+                "output_tokens": 72,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1155,
+                "usd": "0.000180675",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6007,
+                "wire_bytes": 6007,
+                "status": "ok",
+                "ms": 1281,
+                "input_tokens": 1213,
+                "output_tokens": 62,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1210,
+                "usd": "0.00018255",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_yoga",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5576,
+                "wire_bytes": 5576,
+                "status": "ok",
+                "ms": 1343,
+                "input_tokens": 1138,
+                "output_tokens": 52,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1135,
+                "usd": "0.000168175",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_keep",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5507,
+                "wire_bytes": 5507,
+                "status": "ok",
+                "ms": 1187,
+                "input_tokens": 1115,
+                "output_tokens": 43,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1112,
+                "usd": "0.0001608",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_staff",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": true,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "staff",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5676,
+                "wire_bytes": 5676,
+                "status": "ok",
+                "ms": 1141,
+                "input_tokens": 1149,
+                "output_tokens": 59,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1146,
+                "usd": "0.00017305",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 5982,
+                "wire_bytes": 5982,
+                "status": "ok",
+                "ms": 1734,
+                "input_tokens": 1204,
+                "output_tokens": 145,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1201,
+                "usd": "0.000222925",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_38_earlier_checkout",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6916,
+                "wire_bytes": 6888,
+                "status": "ok",
+                "ms": 3453,
+                "input_tokens": 2549,
+                "output_tokens": 216,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003629",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7222,
+                "wire_bytes": 7194,
+                "status": "ok",
+                "ms": 1734,
+                "input_tokens": 2636,
+                "output_tokens": 231,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003791",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_extra_night",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6863,
+                "wire_bytes": 6835,
+                "status": "ok",
+                "ms": 4078,
+                "input_tokens": 2547,
+                "output_tokens": 176,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003427",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7464,
+                "wire_bytes": 7436,
+                "status": "ok",
+                "ms": 3640,
+                "input_tokens": 2725,
+                "output_tokens": 412,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004785",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7770,
+                "wire_bytes": 7742,
+                "status": "ok",
+                "ms": 2610,
+                "input_tokens": 2813,
+                "output_tokens": 362,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004623",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_by_departure",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6822,
+                "wire_bytes": 6794,
+                "status": "ok",
+                "ms": 2500,
+                "input_tokens": 2534,
+                "output_tokens": 227,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003669",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7128,
+                "wire_bytes": 7100,
+                "status": "ok",
+                "ms": 2203,
+                "input_tokens": 2621,
+                "output_tokens": 223,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003736",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_retract",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6822,
+                "wire_bytes": 6794,
+                "status": "ok",
+                "ms": 1953,
+                "input_tokens": 2528,
+                "output_tokens": 107,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003063",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7128,
+                "wire_bytes": 7100,
+                "status": "ok",
+                "ms": 1812,
+                "input_tokens": 2615,
+                "output_tokens": 119,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000321",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6788,
+                "wire_bytes": 6760,
+                "status": "ok",
+                "ms": 1547,
+                "input_tokens": 2526,
+                "output_tokens": 84,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002946",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_38_subtract",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5612,
+                "wire_bytes": 5584,
+                "status": "ok",
+                "ms": 2234,
+                "input_tokens": 2089,
+                "output_tokens": 196,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003069",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 5918,
+                "wire_bytes": 5890,
+                "status": "ok",
+                "ms": 2250,
+                "input_tokens": 2176,
+                "output_tokens": 243,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003391",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_membership_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5687,
+                "wire_bytes": 5659,
+                "status": "ok",
+                "ms": 1969,
+                "input_tokens": 2101,
+                "output_tokens": 331,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003756",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 5993,
+                "wire_bytes": 5965,
+                "status": "ok",
+                "ms": 2218,
+                "input_tokens": 2188,
+                "output_tokens": 285,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003613",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_add",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5655,
+                "wire_bytes": 5627,
+                "status": "ok",
+                "ms": 1766,
+                "input_tokens": 2098,
+                "output_tokens": 158,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002888",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6266,
+                "wire_bytes": 6238,
+                "status": "ok",
+                "ms": 4781,
+                "input_tokens": 2279,
+                "output_tokens": 433,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004444",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6572,
+                "wire_bytes": 6544,
+                "status": "ok",
+                "ms": 4047,
+                "input_tokens": 2367,
+                "output_tokens": 633,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005532",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_class_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5597,
+                "wire_bytes": 5569,
+                "status": "ok",
+                "ms": 1484,
+                "input_tokens": 2085,
+                "output_tokens": 139,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000278",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6210,
+                "wire_bytes": 6182,
+                "status": "ok",
+                "ms": 4437,
+                "input_tokens": 2263,
+                "output_tokens": 699,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005758",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6516,
+                "wire_bytes": 6488,
+                "status": "ok",
+                "ms": 3235,
+                "input_tokens": 2351,
+                "output_tokens": 453,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004616",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6679,
+                "wire_bytes": 6651,
+                "status": "ok",
+                "ms": 3015,
+                "input_tokens": 2451,
+                "output_tokens": 278,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003841",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6985,
+                "wire_bytes": 6957,
+                "status": "ok",
+                "ms": 2110,
+                "input_tokens": 2538,
+                "output_tokens": 266,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003868",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_leave_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6899,
+                "wire_bytes": 6871,
+                "status": "ok",
+                "ms": 3078,
+                "input_tokens": 2558,
+                "output_tokens": 520,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005158",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7205,
+                "wire_bytes": 7177,
+                "status": "ok",
+                "ms": 3360,
+                "input_tokens": 2645,
+                "output_tokens": 563,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000546",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_fewer",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5613,
+                "wire_bytes": 5585,
+                "status": "ok",
+                "ms": 1766,
+                "input_tokens": 2090,
+                "output_tokens": 237,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003275",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 5919,
+                "wire_bytes": 5891,
+                "status": "ok",
+                "ms": 2297,
+                "input_tokens": 2177,
+                "output_tokens": 261,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003482",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_move_stay",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6615,
+                "wire_bytes": 6587,
+                "status": "ok",
+                "ms": 1578,
+                "input_tokens": 2434,
+                "output_tokens": 163,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003249",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6921,
+                "wire_bytes": 6893,
+                "status": "ok",
+                "ms": 1734,
+                "input_tokens": 2521,
+                "output_tokens": 186,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003451",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_week",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6916,
+                "wire_bytes": 6888,
+                "status": "ok",
+                "ms": 2390,
+                "input_tokens": 2548,
+                "output_tokens": 290,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003998",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7222,
+                "wire_bytes": 7194,
+                "status": "ok",
+                "ms": 2407,
+                "input_tokens": 2635,
+                "output_tokens": 387,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000457",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_late",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6881,
+                "wire_bytes": 6853,
+                "status": "ok",
+                "ms": 1969,
+                "input_tokens": 2551,
+                "output_tokens": 178,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003441",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7544,
+                "wire_bytes": 7516,
+                "status": "ok",
+                "ms": 3781,
+                "input_tokens": 2738,
+                "output_tokens": 494,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005208",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7850,
+                "wire_bytes": 7822,
+                "status": "ok",
+                "ms": 3375,
+                "input_tokens": 2826,
+                "output_tokens": 453,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005091",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_add",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5642,
+                "wire_bytes": 5614,
+                "status": "ok",
+                "ms": 1422,
+                "input_tokens": 2091,
+                "output_tokens": 118,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002681",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6243,
+                "wire_bytes": 6215,
+                "status": "ok",
+                "ms": 2891,
+                "input_tokens": 2267,
+                "output_tokens": 376,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004147",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6549,
+                "wire_bytes": 6521,
+                "status": "ok",
+                "ms": 3250,
+                "input_tokens": 2355,
+                "output_tokens": 422,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004465",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_more_nights",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6781,
+                "wire_bytes": 6753,
+                "status": "ok",
+                "ms": 2157,
+                "input_tokens": 2521,
+                "output_tokens": 147,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003256",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7390,
+                "wire_bytes": 7362,
+                "status": "ok",
+                "ms": 2093,
+                "input_tokens": 2701,
+                "output_tokens": 337,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004386",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7696,
+                "wire_bytes": 7668,
+                "status": "ok",
+                "ms": 2360,
+                "input_tokens": 2789,
+                "output_tokens": 401,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004794",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_shift",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6772,
+                "wire_bytes": 6744,
+                "status": "ok",
+                "ms": 2031,
+                "input_tokens": 2517,
+                "output_tokens": 178,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003407",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7427,
+                "wire_bytes": 7399,
+                "status": "ok",
+                "ms": 3532,
+                "input_tokens": 2702,
+                "output_tokens": 391,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004657",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7733,
+                "wire_bytes": 7705,
+                "status": "ok",
+                "ms": 2515,
+                "input_tokens": 2790,
+                "output_tokens": 371,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004645",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_solo",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5649,
+                "wire_bytes": 5621,
+                "status": "ok",
+                "ms": 1422,
+                "input_tokens": 2088,
+                "output_tokens": 160,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002888",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6242,
+                "wire_bytes": 6214,
+                "status": "ok",
+                "ms": 2718,
+                "input_tokens": 2262,
+                "output_tokens": 349,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004007",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6548,
+                "wire_bytes": 6520,
+                "status": "ok",
+                "ms": 2672,
+                "input_tokens": 2350,
+                "output_tokens": 311,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003905",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_cancel",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6810,
+                "wire_bytes": 6782,
+                "status": "ok",
+                "ms": 2187,
+                "input_tokens": 2522,
+                "output_tokens": 172,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003382",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7425,
+                "wire_bytes": 7397,
+                "status": "ok",
+                "ms": 1906,
+                "input_tokens": 2706,
+                "output_tokens": 236,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003886",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7731,
+                "wire_bytes": 7703,
+                "status": "ok",
+                "ms": 1969,
+                "input_tokens": 2794,
+                "output_tokens": 235,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003969",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_cancel",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5638,
+                "wire_bytes": 5610,
+                "status": "ok",
+                "ms": 1547,
+                "input_tokens": 2103,
+                "output_tokens": 163,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002918",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6287,
+                "wire_bytes": 6259,
+                "status": "ok",
+                "ms": 3407,
+                "input_tokens": 2286,
+                "output_tokens": 428,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004426",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6593,
+                "wire_bytes": 6565,
+                "status": "ok",
+                "ms": 3422,
+                "input_tokens": 2374,
+                "output_tokens": 584,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005294",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_extend",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6846,
+                "wire_bytes": 6818,
+                "status": "ok",
+                "ms": 2359,
+                "input_tokens": 2542,
+                "output_tokens": 185,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003467",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7508,
+                "wire_bytes": 7480,
+                "status": "ok",
+                "ms": 5266,
+                "input_tokens": 2729,
+                "output_tokens": 784,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0006649",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7814,
+                "wire_bytes": 7786,
+                "status": "ok",
+                "ms": 3359,
+                "input_tokens": 2817,
+                "output_tokens": 551,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005572",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_retract",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5599,
+                "wire_bytes": 5571,
+                "status": "ok",
+                "ms": 1438,
+                "input_tokens": 2087,
+                "output_tokens": 119,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002682",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6223,
+                "wire_bytes": 6195,
+                "status": "ok",
+                "ms": 2031,
+                "input_tokens": 2269,
+                "output_tokens": 135,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002944",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_number",
+        "profile": "hotel",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6763,
+                "wire_bytes": 6735,
+                "status": "ok",
+                "ms": 2219,
+                "input_tokens": 2488,
+                "output_tokens": 116,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003068",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7428,
+                "wire_bytes": 7400,
+                "status": "ok",
+                "ms": 2844,
+                "input_tokens": 2699,
+                "output_tokens": 278,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004089",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7734,
+                "wire_bytes": 7706,
+                "status": "ok",
+                "ms": 2703,
+                "input_tokens": 2787,
+                "output_tokens": 391,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004742",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_decline",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5604,
+                "wire_bytes": 5576,
+                "status": "ok",
+                "ms": 1313,
+                "input_tokens": 2082,
+                "output_tokens": 113,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002647",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 5910,
+                "wire_bytes": 5882,
+                "status": "ok",
+                "ms": 1547,
+                "input_tokens": 2169,
+                "output_tokens": 93,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002634",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5568,
+                "wire_bytes": 5540,
+                "status": "ok",
+                "ms": 1187,
+                "input_tokens": 2077,
+                "output_tokens": 80,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002477",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_36_no_staff",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5702,
+                "wire_bytes": 5674,
+                "status": "ok",
+                "ms": 2312,
+                "input_tokens": 2099,
+                "output_tokens": 335,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003774",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6008,
+                "wire_bytes": 5980,
+                "status": "ok",
+                "ms": 2219,
+                "input_tokens": 2186,
+                "output_tokens": 313,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003751",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_shift",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6640,
+                "wire_bytes": 6612,
+                "status": "ok",
+                "ms": 2531,
+                "input_tokens": 2444,
+                "output_tokens": 416,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004524",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6946,
+                "wire_bytes": 6918,
+                "status": "ok",
+                "ms": 1938,
+                "input_tokens": 2531,
+                "output_tokens": 309,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004076",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_checkout",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6785,
+                "wire_bytes": 6757,
+                "status": "ok",
+                "ms": 2250,
+                "input_tokens": 2522,
+                "output_tokens": 236,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003702",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7091,
+                "wire_bytes": 7063,
+                "status": "ok",
+                "ms": 2390,
+                "input_tokens": 2609,
+                "output_tokens": 283,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004024",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_absolute",
+                "phase": "primary"
+              },
+              {
+                "code": "date_absolute",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_cancel",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6823,
+                "wire_bytes": 6795,
+                "status": "ok",
+                "ms": 2797,
+                "input_tokens": 2529,
+                "output_tokens": 137,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003214",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 7129,
+                "wire_bytes": 7101,
+                "status": "ok",
+                "ms": 2078,
+                "input_tokens": 2616,
+                "output_tokens": 193,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003581",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_twin",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6799,
+                "wire_bytes": 6771,
+                "status": "ok",
+                "ms": 1953,
+                "input_tokens": 2517,
+                "output_tokens": 159,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003312",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_keep",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6622,
+                "wire_bytes": 6594,
+                "status": "ok",
+                "ms": 1140,
+                "input_tokens": 2443,
+                "output_tokens": 77,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002828",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_membership",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5674,
+                "wire_bytes": 5646,
+                "status": "ok",
+                "ms": 2110,
+                "input_tokens": 2097,
+                "output_tokens": 275,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003472",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 5980,
+                "wire_bytes": 5952,
+                "status": "ok",
+                "ms": 1859,
+                "input_tokens": 2184,
+                "output_tokens": 239,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003379",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_cancel",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5707,
+                "wire_bytes": 5679,
+                "status": "ok",
+                "ms": 2281,
+                "input_tokens": 2119,
+                "output_tokens": 285,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003544",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6013,
+                "wire_bytes": 5985,
+                "status": "ok",
+                "ms": 2328,
+                "input_tokens": 2206,
+                "output_tokens": 313,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003771",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_yoga",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5582,
+                "wire_bytes": 5554,
+                "status": "ok",
+                "ms": 1390,
+                "input_tokens": 2082,
+                "output_tokens": 118,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002672",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_keep",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5513,
+                "wire_bytes": 5485,
+                "status": "ok",
+                "ms": 2593,
+                "input_tokens": 2041,
+                "output_tokens": 105,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002566",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_staff",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": true,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "staff",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5682,
+                "wire_bytes": 5654,
+                "status": "ok",
+                "ms": 2250,
+                "input_tokens": 2100,
+                "output_tokens": 85,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002525",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 5988,
+                "wire_bytes": 5960,
+                "status": "ok",
+                "ms": 1516,
+                "input_tokens": 2187,
+                "output_tokens": 93,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002652",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mode": "live",
+  "python": "3.12.10",
+  "django": "5.2.20",
+  "postgres": "18.0",
+  "psycopg": "3.3.10",
+  "stopped": {
+    "openai": null,
+    "anthropic": null
+  },
+  "time": "2026-12-18T14:13:44.510027+00:00"
+}

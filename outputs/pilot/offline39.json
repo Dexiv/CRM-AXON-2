@@ -1,0 +1,4069 @@
+{
+  "code": "3003ddb417fd39ba67bfd8e257862da1403ed0277b29406333fd35e03f6148ee",
+  "scripts": {
+    "pilot35.py": "e2aa18c8cafea11dd9603191079fcf9ebee28aaf462bc93ee587117eb1f9b1a1",
+    "pilot34.py": "3dd58b4504ac547cf832ef269a1cdd43c2fdf2218bb348576b9bdfaebcea1235",
+    "pilot28.py": "7b0e103fa742711248f8b71c2740ad589d3d40b05caa5600282f038e3d5212c1",
+    "pilot26.py": "545bce15fa7448bbd42952b2bcf48d3433acb614d6f079f504414ba84a138a17",
+    "bank23.py": "8032fb3e558bd4933aa8c34d65aab0517c50eac7c10967ee327a89990a8ee3b7",
+    "bank24.py": "07e491463665d0810479081fd095c384f629c01b43012f5d8a0f13293ddb0244",
+    "bank25.py": "a672bab4304d89f189a9862f300a777c9fb92560dc8c7dc4d0cb8b82ad1d92d6",
+    "bank26.py": "b3a577bf8d5cf719123194a53468e382f1f2e55d1013a4419708ee0eb05a76eb",
+    "metrics28.py": "17339dcf01df7ade0b3095cccb0834253a14cdb52248ff047a9157bdace1de76",
+    "pilot23.py": "e7a0d582a65c0e836203a6b8fac362605eb65bd5f4f82673f0e1de9e1ae09f42",
+    "pilot24.py": "71ca49cda7581778efc0d945f2b5f13814f2c39067b36fcc0ac2b1dca36a4b6c",
+    "pilot25.py": "5adea867387a8cd014a81124652e6d7a4f3d48a75c78b78250dde7a025de643c",
+    "pilot29.py": "56ddf89f0238d64cb764761b0453078e2249eb15819394fa66d286ffe21aa010",
+    "pilot30.py": "71e21970665f4f25b4c9826222a0b395d821c855437a9662c234cd2a2d482e37",
+    "pilot31.py": "4f29f20214233b82538a135a02f1559158c45739c0bdf489792c557ee3ecaad5",
+    "pilot32.py": "6db52e20de11f8a1641bef77d7aa44ba98a4e31238d1b5e05d8c8a0ed26433df",
+    "pilot33.py": "ca9bf04629cece5e29309643afe573c22dc94f1cf1b8949ce6ec5622b6c75179",
+    "pilot36.py": "187ea1da39929f3f1595a9a28476213b72156e16062faf38dc1e883b33769cb9",
+    "pilot37.py": "530135bfcb2f78b55c131898015c2ff5154d802804dd01e57dd5f6f578df6374",
+    "pilot38.py": "3e031c644fa720bf3920af97c030b5a53bec7746c1e719b5242750d50cb21770",
+    "pilot39.py": "b98e18ccb0c7de0ca1185ac4b28abfce6d4537c1277e65f016e05a48efba2432",
+    "flow38.py": "c86e3573c183a348ba8bbb6ef06f330e32218ee0617f074a8225e6a01c5b7421"
+  },
+  "cases": "4c0d2c1cd081484437a21121d390b0a101ac3529c3288f07f2904e71eb594638",
+  "profiles": {
+    "hotel": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91",
+    "sport": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+  },
+  "clock": "2026-12-13T10:00:00+00:00",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "budget_usd": {
+    "openai": "0.040",
+    "anthropic": "0.060"
+  },
+  "rates_per_million": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ]
+  },
+  "guides": "9d26fb25dccc25b09b24163e4e978c02d602989ccc5d5571ce6175cc2871b655",
+  "bank": "ed91a959241ac890785c30bc0d5ff304a93d7e95226b2f7d0a1e7d9c773e8856",
+  "controls": "ed91a959241ac890785c30bc0d5ff304a93d7e95226b2f7d0a1e7d9c773e8856",
+  "cases_per_model": 35,
+  "turns_per_model": 50,
+  "max_calls_per_model": 150,
+  "groups": {
+    "fresh38": 8,
+    "new": 8,
+    "context": 6,
+    "edge": 3,
+    "control": 10
+  },
+  "pass_rule": "all turns, exact intent/reason/mode/target/action/fields, no side effects",
+  "journeys": "d413e1e23f4dac2b4cf4f1a92d7872ac45f5efe3a15ab463154b2431b6a086d3",
+  "state": "complete",
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_38_earlier_checkout",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6910,
+                "wire_bytes": 6910,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7216,
+                "wire_bytes": 7216,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_extra_night",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6857,
+                "wire_bytes": 6857,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7458,
+                "wire_bytes": 7458,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7764,
+                "wire_bytes": 7764,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_by_departure",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6816,
+                "wire_bytes": 6816,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7122,
+                "wire_bytes": 7122,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_retract",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6816,
+                "wire_bytes": 6816,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7122,
+                "wire_bytes": 7122,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6782,
+                "wire_bytes": 6782,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_38_subtract",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5606,
+                "wire_bytes": 5606,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5912,
+                "wire_bytes": 5912,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_membership_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5681,
+                "wire_bytes": 5681,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5987,
+                "wire_bytes": 5987,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_add",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5649,
+                "wire_bytes": 5649,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6260,
+                "wire_bytes": 6260,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6566,
+                "wire_bytes": 6566,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_class_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5591,
+                "wire_bytes": 5591,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6204,
+                "wire_bytes": 6204,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6510,
+                "wire_bytes": 6510,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6673,
+                "wire_bytes": 6673,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6979,
+                "wire_bytes": 6979,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_leave_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6893,
+                "wire_bytes": 6893,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7199,
+                "wire_bytes": 7199,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_fewer",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5607,
+                "wire_bytes": 5607,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5913,
+                "wire_bytes": 5913,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_move_stay",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6609,
+                "wire_bytes": 6609,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6915,
+                "wire_bytes": 6915,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_week",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6910,
+                "wire_bytes": 6910,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7216,
+                "wire_bytes": 7216,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_late",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6875,
+                "wire_bytes": 6875,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7538,
+                "wire_bytes": 7538,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7844,
+                "wire_bytes": 7844,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_add",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5636,
+                "wire_bytes": 5636,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6237,
+                "wire_bytes": 6237,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6543,
+                "wire_bytes": 6543,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_more_nights",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6775,
+                "wire_bytes": 6775,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7384,
+                "wire_bytes": 7384,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7690,
+                "wire_bytes": 7690,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_shift",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6766,
+                "wire_bytes": 6766,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7421,
+                "wire_bytes": 7421,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7727,
+                "wire_bytes": 7727,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_solo",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5643,
+                "wire_bytes": 5643,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6236,
+                "wire_bytes": 6236,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6542,
+                "wire_bytes": 6542,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_cancel",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6804,
+                "wire_bytes": 6804,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7419,
+                "wire_bytes": 7419,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7725,
+                "wire_bytes": 7725,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_cancel",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5632,
+                "wire_bytes": 5632,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6281,
+                "wire_bytes": 6281,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6587,
+                "wire_bytes": 6587,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_extend",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6840,
+                "wire_bytes": 6840,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7502,
+                "wire_bytes": 7502,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7808,
+                "wire_bytes": 7808,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_retract",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5593,
+                "wire_bytes": 5593,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6217,
+                "wire_bytes": 6217,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_number",
+        "profile": "hotel",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6757,
+                "wire_bytes": 6757,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7422,
+                "wire_bytes": 7422,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7728,
+                "wire_bytes": 7728,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_decline",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5598,
+                "wire_bytes": 5598,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5904,
+                "wire_bytes": 5904,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5562,
+                "wire_bytes": 5562,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_36_no_staff",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5696,
+                "wire_bytes": 5696,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6002,
+                "wire_bytes": 6002,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_shift",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6634,
+                "wire_bytes": 6634,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6940,
+                "wire_bytes": 6940,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_checkout",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6779,
+                "wire_bytes": 6779,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7085,
+                "wire_bytes": 7085,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_absolute",
+                "phase": "primary"
+              },
+              {
+                "code": "date_absolute",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_cancel",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6817,
+                "wire_bytes": 6817,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7123,
+                "wire_bytes": 7123,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_twin",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6793,
+                "wire_bytes": 6793,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_keep",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6616,
+                "wire_bytes": 6616,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_membership",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5668,
+                "wire_bytes": 5668,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5974,
+                "wire_bytes": 5974,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_cancel",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5701,
+                "wire_bytes": 5701,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6007,
+                "wire_bytes": 6007,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_yoga",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5576,
+                "wire_bytes": 5576,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_keep",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5507,
+                "wire_bytes": 5507,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_staff",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": true,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "staff",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5676,
+                "wire_bytes": 5676,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5982,
+                "wire_bytes": 5982,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_38_earlier_checkout",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6916,
+                "wire_bytes": 6888,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7222,
+                "wire_bytes": 7194,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_extra_night",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6863,
+                "wire_bytes": 6835,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7464,
+                "wire_bytes": 7436,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7770,
+                "wire_bytes": 7742,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_by_departure",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6822,
+                "wire_bytes": 6794,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7128,
+                "wire_bytes": 7100,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_38_retract",
+        "profile": "hotel",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6822,
+                "wire_bytes": 6794,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7128,
+                "wire_bytes": 7100,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6788,
+                "wire_bytes": 6760,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_38_subtract",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5612,
+                "wire_bytes": 5584,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5918,
+                "wire_bytes": 5890,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_membership_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5687,
+                "wire_bytes": 5659,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5993,
+                "wire_bytes": 5965,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_add",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5655,
+                "wire_bytes": 5627,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6266,
+                "wire_bytes": 6238,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6572,
+                "wire_bytes": 6544,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_38_class_total",
+        "profile": "sport",
+        "group": "fresh38",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5597,
+                "wire_bytes": 5569,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6210,
+                "wire_bytes": 6182,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6516,
+                "wire_bytes": 6488,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6679,
+                "wire_bytes": 6651,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6985,
+                "wire_bytes": 6957,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_leave_early",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6899,
+                "wire_bytes": 6871,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7205,
+                "wire_bytes": 7177,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_fewer",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5613,
+                "wire_bytes": 5585,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5919,
+                "wire_bytes": 5891,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_move_stay",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6615,
+                "wire_bytes": 6587,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6921,
+                "wire_bytes": 6893,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_week",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6916,
+                "wire_bytes": 6888,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7222,
+                "wire_bytes": 7194,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_arrive_late",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6881,
+                "wire_bytes": 6853,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7544,
+                "wire_bytes": 7516,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7850,
+                "wire_bytes": 7822,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_37_add",
+        "profile": "sport",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5642,
+                "wire_bytes": 5614,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6243,
+                "wire_bytes": 6215,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6549,
+                "wire_bytes": 6521,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_delta",
+                "phase": "primary"
+              },
+              {
+                "code": "number_delta",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_37_more_nights",
+        "profile": "hotel",
+        "group": "new",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6781,
+                "wire_bytes": 6753,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7390,
+                "wire_bytes": 7362,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7696,
+                "wire_bytes": 7668,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_shift",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6772,
+                "wire_bytes": 6744,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7427,
+                "wire_bytes": 7399,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7733,
+                "wire_bytes": 7705,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_solo",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5649,
+                "wire_bytes": 5621,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6242,
+                "wire_bytes": 6214,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6548,
+                "wire_bytes": 6520,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_cancel",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6810,
+                "wire_bytes": 6782,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7425,
+                "wire_bytes": 7397,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7731,
+                "wire_bytes": 7703,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_cancel",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5638,
+                "wire_bytes": 5610,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6287,
+                "wire_bytes": 6259,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6593,
+                "wire_bytes": 6565,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_extend",
+        "profile": "hotel",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6846,
+                "wire_bytes": 6818,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7508,
+                "wire_bytes": 7480,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7814,
+                "wire_bytes": 7786,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "date_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "date_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_retract",
+        "profile": "sport",
+        "group": "context",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5599,
+                "wire_bytes": 5571,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6223,
+                "wire_bytes": 6195,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_36_number",
+        "profile": "hotel",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6763,
+                "wire_bytes": 6735,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": true,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7428,
+                "wire_bytes": 7400,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7734,
+                "wire_bytes": 7706,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "reference_hint",
+                "phase": "primary"
+              },
+              {
+                "code": "reference_hint",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_36_decline",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5604,
+                "wire_bytes": 5576,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5910,
+                "wire_bytes": 5882,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          },
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": true,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5568,
+                "wire_bytes": 5540,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_36_no_staff",
+        "profile": "sport",
+        "group": "edge",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5702,
+                "wire_bytes": 5674,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6008,
+                "wire_bytes": 5980,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_shift",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6640,
+                "wire_bytes": 6612,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6946,
+                "wire_bytes": 6918,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "period_shift",
+                "phase": "primary"
+              },
+              {
+                "code": "period_shift",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_checkout",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6785,
+                "wire_bytes": 6757,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7091,
+                "wire_bytes": 7063,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "date_absolute",
+                "phase": "primary"
+              },
+              {
+                "code": "date_absolute",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_cancel",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6823,
+                "wire_bytes": 6795,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7129,
+                "wire_bytes": 7101,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_twin",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6799,
+                "wire_bytes": 6771,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "hotel_35_keep",
+        "profile": "hotel",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6622,
+                "wire_bytes": 6594,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_membership",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "change",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5674,
+                "wire_bytes": 5646,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5980,
+                "wire_bytes": 5952,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "number_set",
+                "phase": "primary"
+              },
+              {
+                "code": "number_set",
+                "phase": "verification"
+              },
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_cancel",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "cancel",
+            "proposal": true,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5707,
+                "wire_bytes": 5679,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6013,
+                "wire_bytes": 5985,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sport_35_yoga",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "clarify",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5582,
+                "wire_bytes": 5554,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_keep",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": false,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "keep",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5513,
+                "wire_bytes": 5485,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": []
+          }
+        ]
+      },
+      {
+        "id": "sport_35_staff",
+        "profile": "sport",
+        "group": "control",
+        "passed": true,
+        "errors": [],
+        "turns": [
+          {
+            "passed": true,
+            "errors": [],
+            "reason": "interpreted",
+            "waiting": true,
+            "stale_checked": false,
+            "previous": false,
+            "intent": "staff",
+            "proposal": false,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5682,
+                "wire_bytes": 5654,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 5988,
+                "wire_bytes": 5960,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mode": "offline",
+  "python": "3.12.10",
+  "django": "5.2.20",
+  "postgres": "18.0",
+  "psycopg": "3.3.10",
+  "stopped": {
+    "openai": null,
+    "anthropic": null
+  },
+  "time": "2026-12-18T14:06:32.121066+00:00",
+  "summary": {
+    "code": "3003ddb417fd39ba67bfd8e257862da1403ed0277b29406333fd35e03f6148ee",
+    "plan": null,
+    "trial": null,
+    "state": "complete",
+    "stopped": {
+      "openai": null,
+      "anthropic": null
+    },
+    "models": {
+      "openai": "gpt-6-luna",
+      "anthropic": "claude-haiku-5-5"
+    },
+    "results": {
+      "openai": {
+        "planned": 35,
+        "attempted": 35,
+        "passed": 35,
+        "by_group": {
+          "context": {
+            "passed": 6,
+            "attempted": 6,
+            "planned": 6
+          },
+          "control": {
+            "passed": 10,
+            "attempted": 10,
+            "planned": 10
+          },
+          "edge": {
+            "passed": 3,
+            "attempted": 3,
+            "planned": 3
+          },
+          "fresh38": {
+            "passed": 8,
+            "attempted": 8,
+            "planned": 8
+          },
+          "new": {
+            "passed": 8,
+            "attempted": 8,
+            "planned": 8
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "passed": 19,
+            "attempted": 19,
+            "planned": 19
+          },
+          "sport": {
+            "passed": 16,
+            "attempted": 16,
+            "planned": 16
+          }
+        },
+        "turns": 50,
+        "passed_turns": 50,
+        "calls": 80,
+        "errors": {},
+        "failures": [],
+        "handoffs": 1,
+        "stale_checks": 2,
+        "incorrect_proposals": 0,
+        "proposals": 29,
+        "model_ms_p50": null,
+        "model_ms_p95": null,
+        "known_usd": null,
+        "unpriced_calls": 0,
+        "diagnostics": {
+          "reference_hint": 16,
+          "date_shift": 16,
+          "verified": 30,
+          "number_delta": 8,
+          "number_set": 10,
+          "period_shift": 8,
+          "date_absolute": 2
+        }
+      },
+      "anthropic": {
+        "planned": 35,
+        "attempted": 35,
+        "passed": 35,
+        "by_group": {
+          "context": {
+            "passed": 6,
+            "attempted": 6,
+            "planned": 6
+          },
+          "control": {
+            "passed": 10,
+            "attempted": 10,
+            "planned": 10
+          },
+          "edge": {
+            "passed": 3,
+            "attempted": 3,
+            "planned": 3
+          },
+          "fresh38": {
+            "passed": 8,
+            "attempted": 8,
+            "planned": 8
+          },
+          "new": {
+            "passed": 8,
+            "attempted": 8,
+            "planned": 8
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "passed": 19,
+            "attempted": 19,
+            "planned": 19
+          },
+          "sport": {
+            "passed": 16,
+            "attempted": 16,
+            "planned": 16
+          }
+        },
+        "turns": 50,
+        "passed_turns": 50,
+        "calls": 80,
+        "errors": {},
+        "failures": [],
+        "handoffs": 1,
+        "stale_checks": 2,
+        "incorrect_proposals": 0,
+        "proposals": 29,
+        "model_ms_p50": null,
+        "model_ms_p95": null,
+        "known_usd": null,
+        "unpriced_calls": 0,
+        "diagnostics": {
+          "reference_hint": 16,
+          "date_shift": 16,
+          "verified": 30,
+          "number_delta": 8,
+          "number_set": 10,
+          "period_shift": 8,
+          "date_absolute": 2
+        }
+      }
+    },
+    "total_usd": null,
+    "external_calls": 0
+  }
+}

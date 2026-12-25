@@ -1,0 +1,271 @@
+[
+  {
+    "id": "hotel_32_shift", "profile": "hotel", "language": "ru", "style": "casual",
+    "turns": [
+      {
+        "text": "Хотим приехать 2027-08-09 и уехать 2027-08-11.",
+        "facts": {"check_in": "2027-08-09", "check_out": "2027-08-11"},
+        "ask": ["adults", "rooms", "children_ages"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "check_in", "value": "2027-08-09", "evidence": "2027-08-09"}, {"field": "check_out", "value": "2027-08-11", "evidence": "2027-08-11"}]}
+      },
+      {
+        "text": "Нас двое взрослых, поедем без детей.",
+        "facts": {"check_in": "2027-08-09", "check_out": "2027-08-11", "adults": 2, "children_ages": "none"},
+        "ask": ["rooms"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "adults", "value": "2", "evidence": "двое взрослых"}, {"field": "children_ages", "value": "none", "evidence": "без детей"}]}
+      },
+      {
+        "text": "А какие вообще есть категории номеров и как выбрать подходящую?",
+        "facts": {"check_in": "2027-08-09", "check_out": "2027-08-11", "adults": 2, "children_ages": "none"},
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "consult": "category",
+        "locale": "ru",
+        "script": {"intent": "consult", "ask": "category@ru", "changes": []}
+      },
+      {
+        "text": "Переносим всю поездку. Теперь заезд 2027-08-23, выезд 2027-08-28.",
+        "facts": {"check_in": "2027-08-23", "check_out": "2027-08-28", "adults": 2, "children_ages": "none"},
+        "ask": ["rooms", "category"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "check_in", "value": "2027-08-23", "evidence": "2027-08-23"}, {"field": "check_out", "value": "2027-08-28", "evidence": "2027-08-28"}]}
+      },
+      {
+        "text": "Давайте один номер Twin. Во сколько обойдётся проживание за весь срок?",
+        "facts": {"check_in": "2027-08-23", "check_out": "2027-08-28", "adults": 2, "children_ages": "none", "rooms": 1, "category": "Twin"},
+        "ask": [],
+        "stage": "offered",
+        "mode": "auto",
+        "reaction": null,
+        "quote_kgs": "25000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"],
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "rooms", "value": "1", "evidence": "один номер"}, {"field": "category", "value": "Twin", "evidence": "Twin"}]}
+      }
+    ]
+  },
+  {
+    "id": "hotel_32_shorter", "profile": "hotel", "language": "en", "style": "casual",
+    "turns": [
+      {
+        "text": "One Twin room for two adults, no children.",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none"},
+        "ask": ["check_in", "check_out"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "rooms", "value": "1", "evidence": "One"}, {"field": "category", "value": "Twin", "evidence": "Twin"}, {"field": "adults", "value": "2", "evidence": "two adults"}, {"field": "children_ages", "value": "none", "evidence": "no children"}]}
+      },
+      {
+        "text": "We'll arrive on 2027-09-29 and leave on 2027-10-04. How much is that?",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-09-29", "check_out": "2027-10-04"},
+        "ask": [],
+        "stage": "offered",
+        "mode": "auto",
+        "reaction": null,
+        "quote_kgs": "25000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"],
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "check_in", "value": "2027-09-29", "evidence": "2027-09-29"}, {"field": "check_out", "value": "2027-10-04", "evidence": "2027-10-04"}]}
+      },
+      {
+        "text": "Our return flight has changed. Keep the arrival date and move checkout to 2027-10-01. What's the new total?",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-09-29", "check_out": "2027-10-01"},
+        "ask": [],
+        "stage": "offered",
+        "mode": "auto",
+        "reaction": null,
+        "quote_kgs": "10000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"],
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "check_out", "value": "2027-10-01", "evidence": "2027-10-01"}]}
+      }
+    ]
+  },
+  {
+    "id": "hotel_32_ky_alone", "profile": "hotel", "language": "ky", "style": "casual",
+    "turns": [
+      {
+        "text": "Эки чоң киши барабыз. Бизге бир бөлмө керек, Twin ылайыктуу.",
+        "facts": {"adults": 2, "rooms": 1, "category": "Twin"},
+        "ask": ["check_in", "check_out", "children_ages"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "adults", "value": "2", "evidence": "Эки чоң киши"}, {"field": "rooms", "value": "1", "evidence": "бир бөлмө"}, {"field": "category", "value": "Twin", "evidence": "Twin"}]}
+      },
+      {
+        "text": "2027-04-12 күнү келебиз, 2027-04-15 күнү кетебиз.",
+        "facts": {"adults": 2, "rooms": 1, "category": "Twin", "check_in": "2027-04-12", "check_out": "2027-04-15"},
+        "ask": ["children_ages"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "check_in", "value": "2027-04-12", "evidence": "2027-04-12"}, {"field": "check_out", "value": "2027-04-15", "evidence": "2027-04-15"}]}
+      },
+      {
+        "text": "Бала кошулса, баасын эсептеш үчүн жашын айтыш керекпи?",
+        "facts": {"adults": 2, "rooms": 1, "category": "Twin", "check_in": "2027-04-12", "check_out": "2027-04-15"},
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "consult": "children_ages",
+        "locale": "ky",
+        "script": {"intent": "consult", "ask": "children_ages@ky", "changes": []}
+      },
+      {
+        "text": "Баласыз барабыз.",
+        "facts": {"adults": 2, "rooms": 1, "category": "Twin", "check_in": "2027-04-12", "check_out": "2027-04-15", "children_ages": "none"},
+        "ask": [],
+        "stage": "offered",
+        "mode": "auto",
+        "reaction": null,
+        "quote_kgs": "15000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"],
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "children_ages", "value": "none", "evidence": "Баласыз барабыз"}]}
+      }
+    ]
+  },
+  {
+    "id": "hotel_32_mixed_decided", "profile": "hotel", "language": "mixed", "style": "casual",
+    "turns": [
+      {
+        "text": "Подберите один номер Twin для двух взрослых.",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2},
+        "ask": ["check_in", "check_out", "children_ages"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "rooms", "value": "1", "evidence": "один номер"}, {"field": "category", "value": "Twin", "evidence": "Twin"}, {"field": "adults", "value": "2", "evidence": "двух взрослых"}]}
+      },
+      {
+        "text": "Если взять с собой детей, какие данные о них нужны для расчёта?",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2},
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "consult": "children_ages",
+        "locale": "ru",
+        "script": {"intent": "consult", "ask": "children_ages@ru", "changes": []}
+      },
+      {
+        "text": "Балдар барабы же жокпу, азырынча билбейбиз. Подождите немного.",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2},
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": "pause",
+        "script": {"intent": "pause", "ask": "", "changes": []}
+      },
+      {
+        "text": "Уточнили у родных. Балдарды ээрчитип барбайбыз.",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none"},
+        "ask": ["check_in", "check_out"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "children_ages", "value": "none", "evidence": "Балдарды ээрчитип барбайбыз"}]}
+      },
+      {
+        "text": "Приезжаем 2027-05-07, уезжаем 2027-05-08. Сколько с нас?",
+        "facts": {"rooms": 1, "category": "Twin", "adults": 2, "children_ages": "none", "check_in": "2027-05-07", "check_out": "2027-05-08"},
+        "ask": [],
+        "stage": "offered",
+        "mode": "auto",
+        "reaction": null,
+        "quote_kgs": "5000.00",
+        "offer_check": ["rate-a", "Демо · Twin", "За номер за ночь, два взрослых"],
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "check_in", "value": "2027-05-07", "evidence": "2027-05-07"}, {"field": "check_out", "value": "2027-05-08", "evidence": "2027-05-08"}]}
+      }
+    ]
+  },
+  {
+    "id": "sport_32_fewer", "profile": "sport", "language": "ru", "style": "casual",
+    "turns": [
+      {
+        "text": "Трое участников хотят заниматься йогой.",
+        "facts": {"participants": 3, "service": "yoga"},
+        "ask": ["kind"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "participants", "value": "3", "evidence": "Трое участников"}, {"field": "service", "value": "yoga", "evidence": "йогой"}]}
+      },
+      {
+        "text": "Для регулярных занятий что подойдёт лучше, абонемент или разовые визиты?",
+        "facts": {"participants": 3, "service": "yoga"},
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "consult": "kind",
+        "locale": "ru",
+        "script": {"intent": "consult", "ask": "kind@ru", "changes": []}
+      },
+      {
+        "text": "Один из нас передумал. В итоге будет два участника.",
+        "facts": {"participants": 2, "service": "yoga"},
+        "ask": ["kind"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "participants", "value": "2", "evidence": "В итоге будет два участника"}]}
+      },
+      {
+        "text": "Тогда берём по абонементу на каждого. Сколько получится?",
+        "facts": {"participants": 2, "service": "yoga", "kind": "membership"},
+        "ask": [],
+        "stage": "offered",
+        "mode": "auto",
+        "reaction": null,
+        "quote_kgs": "6000.00",
+        "offer_check": ["yoga-membership", "Демо · Абонемент на йогу", "8 занятий на участника"],
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "kind", "value": "membership", "evidence": "по абонементу"}]}
+      }
+    ]
+  },
+  {
+    "id": "hotel_32_staff", "profile": "hotel", "language": "mixed", "style": "casual",
+    "turns": [
+      {
+        "text": "Двое взрослых, один номер. Заезд 2027-10-17, выезд 2027-10-19.",
+        "facts": {"adults": 2, "rooms": 1, "check_in": "2027-10-17", "check_out": "2027-10-19"},
+        "ask": ["children_ages"],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {"intent": "update", "ask": "", "changes": [{"field": "adults", "value": "2", "evidence": "Двое взрослых"}, {"field": "rooms", "value": "1", "evidence": "один номер"}, {"field": "check_in", "value": "2027-10-17", "evidence": "2027-10-17"}, {"field": "check_out", "value": "2027-10-19", "evidence": "2027-10-19"}]}
+      },
+      {
+        "text": "Не подключайте пока оператора. Объясните, зачем при расчёте нужен возраст детей?",
+        "facts": {"adults": 2, "rooms": 1, "check_in": "2027-10-17", "check_out": "2027-10-19"},
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "consult": "children_ages",
+        "locale": "ru",
+        "script": {"intent": "consult", "ask": "children_ages@ru", "changes": []}
+      },
+      {
+        "text": "Мен администратор менен сүйлөшкүм келет. Аны ушул чатка кошуп коюңузчу.",
+        "facts": {"adults": 2, "rooms": 1, "check_in": "2027-10-17", "check_out": "2027-10-19"},
+        "ask": [],
+        "stage": "intake",
+        "mode": "waiting",
+        "reaction": null,
+        "handoff_reason": "model_handoff",
+        "script": {"intent": "handoff", "ask": "", "changes": []}
+      }
+    ]
+  }
+]

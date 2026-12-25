@@ -93,17 +93,21 @@ def create(chat, actor, data, thread):
     return allocate(chat, cases, event, key, signature)
 
 
-def allocate(chat, cases, event, key, signature, *, actor=None, reason=None, input_id=None):
-    """Both entry points have already locked the conversation and checked replay."""
-    tenant = chat.tenant
+def new_empty(chat, cases):
+    """Call only while holding the conversation lock."""
     number = cases.order_by("-number").values_list("number", flat=True).first()
     if not number:
         raise Conflict("projection_mismatch")
     if number >= settings.AXON_CASES_PER_CHAT:
         raise Conflict("case_limit")
     version = chat.version
-    case = cases.create(tenant=tenant, conversation=chat, number=number + 1,
+    return cases.create(tenant=chat.tenant, conversation=chat, number=number + 1,
                         stage=turn_class(version.config).initial(version.config))
+
+
+def allocate(chat, cases, event, key, signature, *, actor=None, reason=None, input_id=None):
+    tenant = chat.tenant
+    case = new_empty(chat, cases)
     payload = {"case": str(case.pk), "case_number": case.number, "event": event, "action": "new_case",
                "from": None, "to": case.stage, "mode": chat.mode, "revision": 0, "digest": signature}
     if actor:

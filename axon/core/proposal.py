@@ -1,8 +1,20 @@
 """No intent can create an operation. Only the workflow can commit a field change."""
 from dataclasses import dataclass, field
 from typing import Literal
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .alternatives import Query
 
 from .common import digest
+
+
+class MisplacedGuide(ValueError):
+    """A clarification without changes used a guide reference instead of a missing field."""
+
+    def __init__(self, message="misplaced_guide", *, topic=None):
+        super().__init__(message)
+        self.topic = topic
 
 
 class UnquotedEvidence(ValueError):
@@ -19,6 +31,21 @@ class UnquotedEvidence(ValueError):
 
     def matches(self, changes):
         return self.signature == self._signature(changes)
+
+
+@dataclass(frozen=True)
+class IncompleteRead:
+    """A candidate for one further blind check. No field is approved yet."""
+    changes: list
+    # Local offsets only. Never disclose either proposed number to the reader.
+    alternate_span: tuple[str, int, int] | None = None
+    literal_choice: str = ""
+
+
+@dataclass(frozen=True)
+class VerifiedAdditions:
+    """Only the common, fresh fields may advance this turn."""
+    keys: frozenset[str]
 
 
 @dataclass(frozen=True)
@@ -50,4 +77,20 @@ class Proposal:
     coverage_gap: bool = False
     dismissed: str = ""
     consult: str = ""
+    withheld: str = ""
+    # A possible subject for a question, never authority to reuse the text.
+    topic: str = ""
+    unbind: str = ""
+    verified_correction: bool = False
+    review_period: tuple[str, ...] = ()
+    period: dict = field(default_factory=dict)
+    price_reply: tuple[str, ...] = ()
+    preview_end: str = ""
+    privacy_language: str = ""
+    salutation: tuple[str, ...] = ()
+    comparison: "Query | None" = None
+    discussing_lapsed_quote: bool = False
+    estimate_only: bool = False
+    reply_language: str = ""
+    price_inquiry: bool = False
 

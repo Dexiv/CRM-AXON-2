@@ -19,6 +19,7 @@ from django.views.decorators.http import require_http_methods
 
 from architecture.profiles.validator import keys, require
 from ..core.common import Conflict
+from ..core.limits import MESSAGE_CHARS
 from ..models import (Audit, Channel, ChannelInput, ChannelSource,
                       Organization, Profile)
 from ..views import endpoint, member, read_json
@@ -240,7 +241,7 @@ def ingest(channel, payload):
         if event.public:
             eid = "comment:" + eid
         require(0 < len(eid) <= 256 and 0 < len(event.sender) <= 200 and
-                len(event.text) <= 8000 and len(event.references) <= 32, "bounds")
+                len(event.text) <= MESSAGE_CHARS and len(event.references) <= 32, "bounds")
         when = datetime.fromtimestamp(event.timestamp, tz=utc.utc) if event.timestamp else None
         values = dict(sender=event.sender, body=event.text, occurred_at=when,
                       kind=event.kind, refs=[asdict(r) for r in event.references],

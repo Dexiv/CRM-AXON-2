@@ -1,0 +1,1102 @@
+{
+  "code": "5251ae95b2b0c91e425e4cbe85c94f7ea817eb2d34fb2328bd3d2b6571096138",
+  "mode": "live",
+  "rates": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "gemini": [
+      "gemini-3.8-flash",
+      "0.75",
+      "3.75",
+      "0.075",
+      null
+    ],
+    "qwen": [
+      "qwen3.8-flash",
+      "0.15",
+      "0.47",
+      "0.016",
+      null
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "openai_terra": [
+      "gpt-6.1-terra",
+      "1.00",
+      "5.00",
+      "0.05",
+      "1.25"
+    ]
+  },
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "86ec684498b81ac395583c16a84449f567c83386d5501a7350b9454961127a4a",
+    "sport": "8edd7d9678f0e70bfbbd455d1c927b2f5f0986824e839c5feb39866534cd4e6a"
+  },
+  "postgres": "18.0",
+  "time": "2026-12-16T15:16:32.982322+00:00",
+  "script": "c26fb008f3cc7cfeddf2092f4ec59a14b3356ee351bfd454f584e6b7d06768c8",
+  "rows": {
+    "openai": [
+      {
+        "id": "apparel_20_probe",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 1813,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8570,
+                "status": "ok",
+                "ms": 1781,
+                "input_tokens": 1549,
+                "output_tokens": 137,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1546,
+                "usd": "0.00026205",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": "quantity",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 1719,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9022,
+                "status": "ok",
+                "ms": 1703,
+                "input_tokens": 1629,
+                "output_tokens": 85,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1626,
+                "usd": "0.00024605",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "deferred_question": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": "quantity",
+            "asked": null,
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 1594,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8966,
+                "status": "ok",
+                "ms": 1578,
+                "input_tokens": 1621,
+                "output_tokens": 85,
+                "cache_read_tokens": 1215,
+                "cache_write_tokens": 403,
+                "usd": "0.000105325",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_20_probe",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 4578,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7824,
+                "status": "ok",
+                "ms": 1953,
+                "input_tokens": 1415,
+                "output_tokens": 174,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1412,
+                "usd": "0.0002638",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6336,
+                "status": "ok",
+                "ms": 2610,
+                "input_tokens": 1121,
+                "output_tokens": 106,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1118,
+                "usd": "0.00019305",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "service",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 8547,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8270,
+                "status": "ok",
+                "ms": 4282,
+                "input_tokens": 1492,
+                "output_tokens": 204,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1489,
+                "usd": "0.000288425",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6798,
+                "status": "ok",
+                "ms": 4234,
+                "input_tokens": 1204,
+                "output_tokens": 538,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1201,
+                "usd": "0.000419425",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "deferred_question": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": "service",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 4453,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8173,
+                "status": "ok",
+                "ms": 1391,
+                "input_tokens": 1479,
+                "output_tokens": 88,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1476,
+                "usd": "0.0002288",
+                "resolved_model": "gpt-6-luna"
+              },
+              {
+                "verification": true,
+                "bytes": 6733,
+                "status": "ok",
+                "ms": 3047,
+                "input_tokens": 1193,
+                "output_tokens": 260,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1190,
+                "usd": "0.00027905",
+                "resolved_model": "gpt-6-luna"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "apparel_20_probe",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 2735,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8576,
+                "status": "ok",
+                "ms": 2719,
+                "input_tokens": 2741,
+                "output_tokens": 313,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004306",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": "quantity",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 2360,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9028,
+                "status": "ok",
+                "ms": 2328,
+                "input_tokens": 2889,
+                "output_tokens": 356,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004669",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "deferred_question": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": "quantity",
+            "asked": null,
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 2375,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8972,
+                "status": "ok",
+                "ms": 2344,
+                "input_tokens": 2871,
+                "output_tokens": 86,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003301",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_20_probe",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 4718,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 7830,
+                "status": "ok",
+                "ms": 2313,
+                "input_tokens": 2506,
+                "output_tokens": 202,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003516",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6342,
+                "status": "ok",
+                "ms": 2375,
+                "input_tokens": 2028,
+                "output_tokens": 179,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002923",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": "service",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 6281,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8276,
+                "status": "ok",
+                "ms": 2578,
+                "input_tokens": 2648,
+                "output_tokens": 309,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004193",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6804,
+                "status": "ok",
+                "ms": 3641,
+                "input_tokens": 2179,
+                "output_tokens": 501,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004684",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "deferred_question": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": "service",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 3125,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8179,
+                "status": "ok",
+                "ms": 1500,
+                "input_tokens": 2619,
+                "output_tokens": 134,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003289",
+                "resolved_model": "claude-haiku-5-5"
+              },
+              {
+                "verification": true,
+                "bytes": 6739,
+                "status": "ok",
+                "ms": 1609,
+                "input_tokens": 2159,
+                "output_tokens": 149,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0002904",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ]
+  },
+  "summary": [
+    {
+      "provider": "openai",
+      "candidate": "openai",
+      "model": "gpt-6-luna",
+      "complete": true,
+      "stopped": null,
+      "planned": 2,
+      "attempted": 2,
+      "passed": 2,
+      "turns": 6,
+      "repeats": 1,
+      "distinct_cases": 2,
+      "passed_every_repeat": null,
+      "skipped_turns": 0,
+      "issues": {},
+      "dialogue_metrics": {
+        "denominators": {
+          "context_loss": "retainable_fields",
+          "dropped": "retainable_fields",
+          "overwritten": "retainable_fields",
+          "missed_correction": "corrections",
+          "wrong_correction": "corrections",
+          "uncleared": "required_removals",
+          "new_field_error": "required_additions",
+          "unexpected_field_turn": "diagnosed_turns",
+          "extra_question": "questions",
+          "asked_known": "questions",
+          "repeated_question": "questions",
+          "missing_question": "expected_question_turns",
+          "unexpected_handoff": "expected_auto_turns",
+          "missed_handoff": "expected_handoffs",
+          "wrong_handoff_reason": "matched_handoffs"
+        },
+        "overall": {
+          "coverage": {
+            "planned_turns": 6,
+            "observed_turns": 6,
+            "skipped_turns": 0,
+            "diagnosed_turns": 6
+          },
+          "counts": {
+            "asked_known": 0,
+            "context_loss": 0,
+            "corrections": 0,
+            "deferred_question": 2,
+            "diagnosed_turns": 6,
+            "dropped": 0,
+            "expected_auto_turns": 6,
+            "expected_handoffs": 0,
+            "expected_question_turns": 4,
+            "extra_question": 0,
+            "matched_handoffs": 0,
+            "missed_correction": 0,
+            "missed_handoff": 0,
+            "missing_question": 0,
+            "new_field_error": 0,
+            "overwritten": 0,
+            "persisting_field_errors": 0,
+            "questions": 2,
+            "repeated_question": 0,
+            "required_additions": 8,
+            "required_removals": 0,
+            "retainable_fields": 10,
+            "uncleared": 0,
+            "unexpected_field_turn": 0,
+            "unexpected_handoff": 0,
+            "wrong_correction": 0,
+            "wrong_handoff_reason": 0
+          },
+          "rates": {
+            "context_loss": 0.0,
+            "dropped": 0.0,
+            "overwritten": 0.0,
+            "missed_correction": null,
+            "wrong_correction": null,
+            "uncleared": null,
+            "new_field_error": 0.0,
+            "unexpected_field_turn": 0.0,
+            "extra_question": 0.0,
+            "asked_known": 0.0,
+            "repeated_question": 0.0,
+            "missing_question": 0.0,
+            "unexpected_handoff": 0.0,
+            "missed_handoff": null,
+            "wrong_handoff_reason": null
+          }
+        },
+        "by_profile": {
+          "apparel": {
+            "coverage": {
+              "planned_turns": 3,
+              "observed_turns": 3,
+              "skipped_turns": 0,
+              "diagnosed_turns": 3
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 0,
+              "deferred_question": 1,
+              "diagnosed_turns": 3,
+              "dropped": 0,
+              "expected_auto_turns": 3,
+              "expected_handoffs": 0,
+              "expected_question_turns": 2,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 1,
+              "repeated_question": 0,
+              "required_additions": 5,
+              "required_removals": 0,
+              "retainable_fields": 7,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": null,
+              "wrong_correction": null,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.0,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          },
+          "sport": {
+            "coverage": {
+              "planned_turns": 3,
+              "observed_turns": 3,
+              "skipped_turns": 0,
+              "diagnosed_turns": 3
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 0,
+              "deferred_question": 1,
+              "diagnosed_turns": 3,
+              "dropped": 0,
+              "expected_auto_turns": 3,
+              "expected_handoffs": 0,
+              "expected_question_turns": 2,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 1,
+              "repeated_question": 0,
+              "required_additions": 3,
+              "required_removals": 0,
+              "retainable_fields": 3,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": null,
+              "wrong_correction": null,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.0,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "overall": {
+          "complete": true,
+          "planned": 2,
+          "attempted": 2,
+          "finished": 2,
+          "passed": 2,
+          "failed": 0,
+          "passed_auto": 2,
+          "passed_expected_handoff": 0,
+          "passed_quote": 1,
+          "planned_turns": 6,
+          "observed_turns": 6,
+          "skipped_turns": 0,
+          "error_turns": 0,
+          "total_usd": "0.002285975",
+          "usd_per_scenario": "0.00114299",
+          "usd_per_success": "0.00114299",
+          "usd_per_quote": "0.00228598"
+        },
+        "by_language": {},
+        "by_style": {}
+      },
+      "passed_by_profile": {
+        "apparel": 1,
+        "sport": 1
+      },
+      "calls": 9,
+      "second_reads": 3,
+      "p50_turn_ms": 1813,
+      "p95_turn_ms": 8547,
+      "p50_api_ms": 1953,
+      "p95_api_ms": 4282,
+      "known_subtotal_usd": "0.002285975",
+      "total_usd": "0.002285975",
+      "usd_per_success": "0.00114299"
+    },
+    {
+      "provider": "anthropic",
+      "candidate": "anthropic",
+      "model": "claude-haiku-5-5",
+      "complete": true,
+      "stopped": null,
+      "planned": 2,
+      "attempted": 2,
+      "passed": 2,
+      "turns": 6,
+      "repeats": 1,
+      "distinct_cases": 2,
+      "passed_every_repeat": null,
+      "skipped_turns": 0,
+      "issues": {},
+      "dialogue_metrics": {
+        "denominators": {
+          "context_loss": "retainable_fields",
+          "dropped": "retainable_fields",
+          "overwritten": "retainable_fields",
+          "missed_correction": "corrections",
+          "wrong_correction": "corrections",
+          "uncleared": "required_removals",
+          "new_field_error": "required_additions",
+          "unexpected_field_turn": "diagnosed_turns",
+          "extra_question": "questions",
+          "asked_known": "questions",
+          "repeated_question": "questions",
+          "missing_question": "expected_question_turns",
+          "unexpected_handoff": "expected_auto_turns",
+          "missed_handoff": "expected_handoffs",
+          "wrong_handoff_reason": "matched_handoffs"
+        },
+        "overall": {
+          "coverage": {
+            "planned_turns": 6,
+            "observed_turns": 6,
+            "skipped_turns": 0,
+            "diagnosed_turns": 6
+          },
+          "counts": {
+            "asked_known": 0,
+            "context_loss": 0,
+            "corrections": 0,
+            "deferred_question": 2,
+            "diagnosed_turns": 6,
+            "dropped": 0,
+            "expected_auto_turns": 6,
+            "expected_handoffs": 0,
+            "expected_question_turns": 4,
+            "extra_question": 0,
+            "matched_handoffs": 0,
+            "missed_correction": 0,
+            "missed_handoff": 0,
+            "missing_question": 0,
+            "new_field_error": 0,
+            "overwritten": 0,
+            "persisting_field_errors": 0,
+            "questions": 2,
+            "repeated_question": 0,
+            "required_additions": 8,
+            "required_removals": 0,
+            "retainable_fields": 10,
+            "uncleared": 0,
+            "unexpected_field_turn": 0,
+            "unexpected_handoff": 0,
+            "wrong_correction": 0,
+            "wrong_handoff_reason": 0
+          },
+          "rates": {
+            "context_loss": 0.0,
+            "dropped": 0.0,
+            "overwritten": 0.0,
+            "missed_correction": null,
+            "wrong_correction": null,
+            "uncleared": null,
+            "new_field_error": 0.0,
+            "unexpected_field_turn": 0.0,
+            "extra_question": 0.0,
+            "asked_known": 0.0,
+            "repeated_question": 0.0,
+            "missing_question": 0.0,
+            "unexpected_handoff": 0.0,
+            "missed_handoff": null,
+            "wrong_handoff_reason": null
+          }
+        },
+        "by_profile": {
+          "apparel": {
+            "coverage": {
+              "planned_turns": 3,
+              "observed_turns": 3,
+              "skipped_turns": 0,
+              "diagnosed_turns": 3
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 0,
+              "deferred_question": 1,
+              "diagnosed_turns": 3,
+              "dropped": 0,
+              "expected_auto_turns": 3,
+              "expected_handoffs": 0,
+              "expected_question_turns": 2,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 1,
+              "repeated_question": 0,
+              "required_additions": 5,
+              "required_removals": 0,
+              "retainable_fields": 7,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": null,
+              "wrong_correction": null,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.0,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          },
+          "sport": {
+            "coverage": {
+              "planned_turns": 3,
+              "observed_turns": 3,
+              "skipped_turns": 0,
+              "diagnosed_turns": 3
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 0,
+              "deferred_question": 1,
+              "diagnosed_turns": 3,
+              "dropped": 0,
+              "expected_auto_turns": 3,
+              "expected_handoffs": 0,
+              "expected_question_turns": 2,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 1,
+              "repeated_question": 0,
+              "required_additions": 3,
+              "required_removals": 0,
+              "retainable_fields": 3,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": null,
+              "wrong_correction": null,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.0,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "overall": {
+          "complete": true,
+          "planned": 2,
+          "attempted": 2,
+          "finished": 2,
+          "passed": 2,
+          "failed": 0,
+          "passed_auto": 2,
+          "passed_expected_handoff": 0,
+          "passed_quote": 1,
+          "planned_turns": 6,
+          "observed_turns": 6,
+          "skipped_turns": 0,
+          "error_turns": 0,
+          "total_usd": "0.0033785",
+          "usd_per_scenario": "0.00168925",
+          "usd_per_success": "0.00168925",
+          "usd_per_quote": "0.00337850"
+        },
+        "by_language": {},
+        "by_style": {}
+      },
+      "passed_by_profile": {
+        "apparel": 1,
+        "sport": 1
+      },
+      "calls": 9,
+      "second_reads": 3,
+      "p50_turn_ms": 2735,
+      "p95_turn_ms": 6281,
+      "p50_api_ms": 2344,
+      "p95_api_ms": 3641,
+      "known_subtotal_usd": "0.0033785",
+      "total_usd": "0.0033785",
+      "usd_per_success": "0.00168925"
+    }
+  ],
+  "outcomes": {
+    "openai": {
+      "apparel_20_probe": true,
+      "sport_20_probe": true
+    },
+    "anthropic": {
+      "apparel_20_probe": true,
+      "sport_20_probe": true
+    }
+  }
+}

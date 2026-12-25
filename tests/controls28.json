@@ -1,0 +1,196 @@
+[
+  {
+    "id": "hotel_28_return",
+    "profile": "hotel",
+    "language": "mixed",
+    "style": "casual",
+    "turns": [
+      {
+        "text": "Заезд 2027-05-12, выезд 2027-05-15",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15"
+        },
+        "ask": [
+          "adults"
+        ],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "update",
+          "ask": "",
+          "changes": [
+            {
+              "field": "check_in",
+              "value": "2027-05-12",
+              "evidence": "2027-05-12"
+            },
+            {
+              "field": "check_out",
+              "value": "2027-05-15",
+              "evidence": "2027-05-15"
+            }
+          ]
+        }
+      },
+      {
+        "text": "А чем в целом различаются варианты размещения?",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15"
+        },
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "consult",
+          "ask": "category@ru",
+          "changes": []
+        },
+        "consult": "category",
+        "locale": "ru"
+      },
+      {
+        "text": "If a child joins, what details do you need to work out the price?",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15"
+        },
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "consult",
+          "ask": "children_ages@en",
+          "changes": []
+        },
+        "consult": "children_ages",
+        "locale": "en"
+      },
+      {
+        "text": "Бөлмөнүн кандай түрлөрү бар?",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15"
+        },
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "consult",
+          "ask": "category@ky",
+          "changes": []
+        },
+        "consult": "category",
+        "locale": "ky"
+      },
+      {
+        "text": "От чего зависит расчёт, если без детей?",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15"
+        },
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "consult",
+          "ask": "children_ages@ru",
+          "changes": []
+        },
+        "consult": "children_ages",
+        "locale": "ru"
+      },
+      {
+        "text": "What room types could we consider other than Twin?",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15"
+        },
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "consult",
+          "ask": "category@en",
+          "changes": []
+        },
+        "consult": "category",
+        "locale": "en"
+      },
+      {
+        "text": "Напомните, какие у вас вообще категории?",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15"
+        },
+        "ask": [],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "consult",
+          "ask": "category@ru",
+          "changes": []
+        },
+        "consult": "category",
+        "locale": "ru"
+      },
+      {
+        "text": "2",
+        "facts": {
+          "check_in": "2027-05-12",
+          "check_out": "2027-05-15",
+          "adults": 2
+        },
+        "ask": [
+          "rooms",
+          "children_ages",
+          "category"
+        ],
+        "stage": "intake",
+        "mode": "auto",
+        "reaction": null,
+        "script": {
+          "intent": "update",
+          "ask": "",
+          "changes": [
+            {
+              "field": "adults",
+              "value": "2",
+              "evidence": "2"
+            }
+          ]
+        },
+        "after_seconds": 180
+      }
+    ]
+  },
+  {
+    "id": "sport_28_staff",
+    "profile": "sport",
+    "language": "ky",
+    "style": "casual",
+    "turns": [
+      {
+        "text": "Сураныч, мени кызматкер менен байланыштырып коюңузчу.",
+        "facts": {},
+        "ask": [],
+        "stage": "intake",
+        "mode": "waiting",
+        "reaction": null,
+        "script": {
+          "intent": "handoff",
+          "ask": "",
+          "changes": []
+        }
+      }
+    ]
+  }
+]

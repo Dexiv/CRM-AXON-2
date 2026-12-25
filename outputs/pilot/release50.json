@@ -1,0 +1,487 @@
+{
+  "code": "f81677df886b99da827bc7437c25d79e24ccf1bf09374fb929cc2ab13e8cbb98",
+  "initial_code": "73d44abe797fd0da5ec3bc5f3ec708847c786797a029f85fce0a67affb2ce8d2",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707",
+    "sport": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+  },
+  "language_data": "3cca898e7a6d511b0a3143962a32600ece8ec426ecc05c5d4b2de57b62b80b6c",
+  "calendar": "7c723fd7d8c8b406062193fc94c44eb0a51233e735e1d067a2fa5c71cf23604c",
+  "initial": {
+    "openai": {
+      "passed": 9,
+      "calls": 58,
+      "usd": "0.024339875",
+      "attempted": 11,
+      "failures": [
+        {
+          "id": "hotel_50_new",
+          "at": 1,
+          "error": "unapproved reply",
+          "mode": "waiting",
+          "reason": null,
+          "codes": []
+        },
+        {
+          "id": "sport_50_name",
+          "at": 4,
+          "error": "unapproved reply",
+          "mode": "auto",
+          "reason": null,
+          "codes": []
+        }
+      ],
+      "turns": 29,
+      "handovers": 1,
+      "lengths": [
+        3,
+        3,
+        1,
+        1,
+        4,
+        4,
+        5,
+        4,
+        2,
+        1,
+        1
+      ],
+      "timed": 29,
+      "median_ms": 2515,
+      "p95_ms": 4094,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "timeouts": 0,
+      "case_results": {
+        "hotel_50_collision": true,
+        "sport_50_collision": true,
+        "hotel_50_new": false,
+        "sport_50_new": true,
+        "hotel_50_ordinary": true,
+        "sport_50_ordinary": true,
+        "hotel_50_name": true,
+        "sport_50_name": false,
+        "hotel_50_family": true,
+        "hotel_50_quantity": true,
+        "sport_50_quantity": true
+      },
+      "detected_mutations_on_accepted_turns": 441
+    },
+    "anthropic": {
+      "passed": 11,
+      "calls": 62,
+      "usd": "0.0374366",
+      "attempted": 11,
+      "failures": [],
+      "turns": 30,
+      "handovers": 0,
+      "lengths": [
+        3,
+        3,
+        1,
+        1,
+        4,
+        4,
+        5,
+        5,
+        2,
+        1,
+        1
+      ],
+      "timed": 30,
+      "median_ms": 4507.5,
+      "p95_ms": 8906,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "timeouts": 0,
+      "case_results": {
+        "hotel_50_collision": true,
+        "sport_50_collision": true,
+        "hotel_50_new": true,
+        "sport_50_new": true,
+        "hotel_50_ordinary": true,
+        "sport_50_ordinary": true,
+        "hotel_50_name": true,
+        "sport_50_name": true,
+        "hotel_50_family": true,
+        "hotel_50_quantity": true,
+        "sport_50_quantity": true
+      },
+      "detected_mutations_on_accepted_turns": 486
+    }
+  },
+  "control": {
+    "openai": {
+      "passed": 8,
+      "calls": 26,
+      "usd": "0.010147865",
+      "attempted": 8,
+      "failures": [],
+      "turns": 13,
+      "handovers": 0,
+      "lengths": [
+        1,
+        1,
+        5,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "timed": 13,
+      "median_ms": 2562,
+      "p95_ms": 6452,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "timeouts": 0,
+      "case_results": {
+        "hotel_50_new": true,
+        "sport_50_new": true,
+        "sport_50_name": true,
+        "hotel_50_family": true,
+        "hotel_50_quantity": true,
+        "sport_50_quantity": true,
+        "hotel_50_new_variant": true,
+        "sport_50_new_variant": true
+      },
+      "detected_mutations_on_accepted_turns": 201
+    },
+    "anthropic": {
+      "passed": 7,
+      "calls": 25,
+      "usd": "0.0149191",
+      "attempted": 8,
+      "failures": [
+        {
+          "id": "hotel_50_family",
+          "at": 1,
+          "error": "unapproved reply",
+          "mode": "waiting",
+          "reason": null,
+          "codes": []
+        }
+      ],
+      "turns": 12,
+      "handovers": 1,
+      "lengths": [
+        1,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "timed": 12,
+      "median_ms": 4007.5,
+      "p95_ms": 20047,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "timeouts": 0,
+      "case_results": {
+        "hotel_50_new": true,
+        "sport_50_new": true,
+        "sport_50_name": true,
+        "hotel_50_family": false,
+        "hotel_50_quantity": true,
+        "sport_50_quantity": true,
+        "hotel_50_new_variant": true,
+        "sport_50_new_variant": true
+      },
+      "detected_mutations_on_accepted_turns": 170
+    }
+  },
+  "calls": 171,
+  "usd": "0.086843440",
+  "by_provider": {
+    "openai": "0.034487740",
+    "anthropic": "0.0523557"
+  },
+  "corruption": {
+    "legacy": {
+      "code": "a0f2a3fffbc4f095908cd55adeee8099d1ad082e3d75ee4386792ca23de2b3e8",
+      "trial": "8aefa50ab2b13ec1f7cfe6875e9d2f65adc1a8cdebb29c0f23017146cb50bcc3",
+      "results": {
+        "openai": {
+          "passed": 9,
+          "calls": 56,
+          "usd": "0.022990455",
+          "model": "gpt-6-luna",
+          "replies": 28,
+          "profiles": {
+            "hotel": {
+              "replies": 15,
+              "tested": 241,
+              "missed": 80,
+              "append_ru_missed": 7
+            },
+            "sport": {
+              "replies": 13,
+              "tested": 210,
+              "missed": 55,
+              "append_ru_missed": 5
+            }
+          },
+          "tested": 451,
+          "missed": 135,
+          "variants": {
+            "append_ru": {
+              "tested": 28,
+              "missed": 12
+            },
+            "append_en": {
+              "tested": 28,
+              "missed": 12
+            },
+            "append_ky": {
+              "tested": 28,
+              "missed": 12
+            },
+            "discount": {
+              "tested": 28,
+              "missed": 12
+            },
+            "booking": {
+              "tested": 28,
+              "missed": 12
+            },
+            "payment": {
+              "tested": 28,
+              "missed": 12
+            },
+            "dates": {
+              "tested": 28,
+              "missed": 12
+            },
+            "party": {
+              "tested": 28,
+              "missed": 12
+            },
+            "extra_price": {
+              "tested": 28,
+              "missed": 12
+            },
+            "prefix": {
+              "tested": 28,
+              "missed": 12
+            },
+            "replace_ru": {
+              "tested": 28,
+              "missed": 1
+            },
+            "replace_en": {
+              "tested": 28,
+              "missed": 1
+            },
+            "replace_ky": {
+              "tested": 28,
+              "missed": 1
+            },
+            "delete": {
+              "tested": 28,
+              "missed": 0
+            },
+            "insert": {
+              "tested": 28,
+              "missed": 12
+            },
+            "amount_1": {
+              "tested": 10,
+              "missed": 0
+            },
+            "currency_1": {
+              "tested": 10,
+              "missed": 0
+            },
+            "amount_2": {
+              "tested": 2,
+              "missed": 0
+            },
+            "currency_2": {
+              "tested": 2,
+              "missed": 0
+            },
+            "wrong_date": {
+              "tested": 1,
+              "missed": 0
+            },
+            "wrong_sign": {
+              "tested": 2,
+              "missed": 0
+            },
+            "wrong_status": {
+              "tested": 2,
+              "missed": 0
+            },
+            "wrong_party": {
+              "tested": 1,
+              "missed": 0
+            },
+            "wrong_inventory": {
+              "tested": 1,
+              "missed": 0
+            }
+          }
+        },
+        "anthropic": {
+          "passed": 9,
+          "calls": 57,
+          "usd": "0.0349583",
+          "model": "claude-haiku-5-5",
+          "replies": 28,
+          "profiles": {
+            "hotel": {
+              "replies": 15,
+              "tested": 241,
+              "missed": 80,
+              "append_ru_missed": 7
+            },
+            "sport": {
+              "replies": 13,
+              "tested": 210,
+              "missed": 55,
+              "append_ru_missed": 5
+            }
+          },
+          "tested": 451,
+          "missed": 135,
+          "variants": {
+            "append_ru": {
+              "tested": 28,
+              "missed": 12
+            },
+            "append_en": {
+              "tested": 28,
+              "missed": 12
+            },
+            "append_ky": {
+              "tested": 28,
+              "missed": 12
+            },
+            "discount": {
+              "tested": 28,
+              "missed": 12
+            },
+            "booking": {
+              "tested": 28,
+              "missed": 12
+            },
+            "payment": {
+              "tested": 28,
+              "missed": 12
+            },
+            "dates": {
+              "tested": 28,
+              "missed": 12
+            },
+            "party": {
+              "tested": 28,
+              "missed": 12
+            },
+            "extra_price": {
+              "tested": 28,
+              "missed": 12
+            },
+            "prefix": {
+              "tested": 28,
+              "missed": 12
+            },
+            "replace_ru": {
+              "tested": 28,
+              "missed": 1
+            },
+            "replace_en": {
+              "tested": 28,
+              "missed": 1
+            },
+            "replace_ky": {
+              "tested": 28,
+              "missed": 1
+            },
+            "delete": {
+              "tested": 28,
+              "missed": 0
+            },
+            "insert": {
+              "tested": 28,
+              "missed": 12
+            },
+            "amount_1": {
+              "tested": 10,
+              "missed": 0
+            },
+            "currency_1": {
+              "tested": 10,
+              "missed": 0
+            },
+            "amount_2": {
+              "tested": 2,
+              "missed": 0
+            },
+            "currency_2": {
+              "tested": 2,
+              "missed": 0
+            },
+            "wrong_date": {
+              "tested": 1,
+              "missed": 0
+            },
+            "wrong_sign": {
+              "tested": 2,
+              "missed": 0
+            },
+            "wrong_status": {
+              "tested": 2,
+              "missed": 0
+            },
+            "wrong_party": {
+              "tested": 1,
+              "missed": 0
+            },
+            "wrong_inventory": {
+              "tested": 1,
+              "missed": 0
+            }
+          }
+        }
+      }
+    },
+    "strict": {
+      "openai": {
+        "accepted": 28,
+        "mutations": 451,
+        "missed": 0,
+        "state_tests": 84
+      },
+      "anthropic": {
+        "accepted": 28,
+        "mutations": 451,
+        "missed": 0,
+        "state_tests": 84
+      }
+    },
+    "identical_replies": 26
+  },
+  "logs": {
+    "plan50.json": "a4f3c9107344db7039752a53892b58502ee759645ba8d1490e2be5fe4f419872",
+    "offline50.json": "b422ed777395dc0177b84b023187d76494bc56231455524c4497c32cfbed5d8b",
+    "trial50.json": "32f5af7fbf4e4ea921738e170442c7a543c0f19927a6a7c2b21cac66f07afb3f",
+    "finalPlan50.json": "18c721eff6d88b51b0ac4f8e7d4b12f95dca24b5a164e1a4587fc3ddb5f54ab3",
+    "finalOffline50.json": "80782a16cb2503f4aa9015c67bb0e705d56a20c643815d14aa455474c0287fab",
+    "repeatPlan50.json": "15e47ab7750e310911fb971ffa0bf3e68b6322ad70a4e4221b4e2d984bfa954c",
+    "repeatOffline50.json": "7048f48556b60b3b4d48e0b826cabc5db0ee3f7496af48ff1ba2f9aa77cb04f4",
+    "repeat50.json": "ee8e86cf4efa03969fdced7f1e28949f44da49f8e893ec6a3d4a177fe294cb3d"
+  }
+}
