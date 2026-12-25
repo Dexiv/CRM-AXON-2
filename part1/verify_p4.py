@@ -4,6 +4,7 @@ part 1 routes and closed by role (package 2 of the 0.77 plan). Later packages ad
 Called from verify.verify after verify_p3.run_p3 with the same page and helpers (and alone with
 PART1_VERIFY_ONLY=p4 while debugging).
 """
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 from playwright.sync_api import expect
@@ -173,6 +174,107 @@ def check_booking_unresolved(s):
     expect(panel).to_contain_text("Подтверждена у поставщика · № R-P4-9")
 
 
+def guest_requests(s):
+    """The guest's «Изменение заявки» block right after submitting (the page is still on «Путь гостя»)."""
+    return s.page.get_by_role("region", name="Изменение заявки гостем")
+
+
+def row_of(s, case):
+    return next(r for r in queue_rows(s, profile="hotel", closed="all") if r["id"] == case)
+
+
+def decide(s, case, button, reason):
+    panel = open_card_of(s, case).page.get_by_role("region", name="Запрос гостя после подачи")
+    panel.get_by_label("Основание решения по запросу").fill(reason)
+    panel.get_by_role("button", name=button).click()
+    return panel
+
+
+def check_cancel_approved(s):
+    """Package 5: the guest asks to cancel, the administrator approves; the card offers «Отказ» with a reason."""
+    page = s.page
+    chat = submitted_by_guest(s)
+    case = chat["case_id"]
+    guest = guest_requests(s)
+    guest.get_by_role("button", name="Отменить заявку").click()
+    expect(guest).to_contain_text("Запрос на отмену отправлен")
+    s.click("Заявки")
+    page.get_by_label("Профиль").select_option("hotel")
+    expect(page.get_by_role("region", name="Запросы гостей после подачи")).to_contain_text(case[:8])
+    assert row_of(s, case)["next"] == "Решить запрос гостя: отмена"
+    panel = decide(s, case, "Одобрить", "Гость позвонил и подтвердил отмену")
+    expect(panel).to_contain_text("Отмена одобрена")
+    panel.get_by_role("button", name="Перевести в «Отказ»").click()
+    confirm = page.get_by_role("form", name="Подтверждение перехода")
+    expect(confirm.get_by_label("Причина")).to_have_value("Гость отменил заявку после подачи (отмена одобрена)")
+    confirm.get_by_role("button", name="Подтвердить переход").click()
+    s.has("Этап изменён")
+    row = row_of(s, case)
+    assert row["lifecycle"] == "cancelled" and row["next"] == "Отказ", row
+
+
+def check_change_approved(s):
+    """The guest changes the dates: a replacement is quoted and confirmed by the guest; the administrator approves it."""
+    page = s.page
+    chat = submitted_by_guest(s)
+    case = chat["case_id"]
+    guest = guest_requests(s)
+    # A week later keeps the length of stay and leaves the stand's package dates (they refuse an extension).
+    for label in ("Новая дата заезда", "Новая дата выезда"):
+        field = guest.get_by_label(label)
+        field.fill((datetime.fromisoformat(field.input_value()) + timedelta(days=7)).date().isoformat())
+    guest.get_by_role("button", name="Изменить заявку").click()
+    expect(guest).to_contain_text("Изменённая заявка")
+    guest.get_by_role("button", name="Подтвердить изменённую заявку").click()
+    expect(guest).to_contain_text("ждёт решения администратора")
+    s.click("Заявки")
+    page.get_by_label("Профиль").select_option("hotel")
+    assert row_of(s, case)["next"] == "Решить запрос гостя: изменение"
+    panel = decide(s, case, "Одобрить", "Даты подтверждены")
+    expect(panel).to_contain_text("Заменена заявкой №2")
+    original, replacement = row_of(s, case), next(r for r in queue_rows(s, profile="hotel", closed="all")
+                                                 if r["chat_id"] == chat["id"] and r["case_number"] == 2)
+    assert original["lifecycle"] == "replaced" and original["replaced_by"] == 2, original
+    assert replacement["replaces"] == 1, replacement
+
+
+def check_reject_and_withdraw(s):
+    """A rejected cancellation leaves the request current; a request withdrawn by the guest leaves the queue."""
+    page = s.page
+    chat = submitted_by_guest(s)
+    guest_requests(s).get_by_role("button", name="Отменить заявку").click()
+    expect(guest_requests(s)).to_contain_text("Запрос на отмену отправлен")
+    panel = decide(s, chat["case_id"], "Отклонить", "Бронь уже оплачена, отмена по правилам невозможна")
+    expect(panel).to_contain_text("Запрос гостя отклонён")
+    assert row_of(s, chat["case_id"])["lifecycle"] == "current"
+    other = submitted_by_guest(s)
+    guest = guest_requests(s)
+    guest.get_by_role("button", name="Отменить заявку").click()
+    expect(guest).to_contain_text("Запрос на отмену отправлен")
+    guest.get_by_role("button", name="Отозвать запрос").click()
+    expect(guest).to_contain_text("Запрос отозван")
+    assert all(r["case_id"] != other["case_id"] for r in get(s, "aftercare")["requests"])
+    assert row_of(s, other["case_id"])["lifecycle"] == "current"
+
+
+def check_guest_sees_decision(s):
+    """The guest reads the decision again: a rejection taken meanwhile brings back «Отменить заявку». Enter in a date
+    field does not call a person (the change block is outside the guest form)."""
+    chat = submitted_by_guest(s)
+    guest = guest_requests(s)
+    guest.get_by_label("Новая дата выезда").press("Enter")
+    assert get(s, f"chats/{chat['id']}?case_id={chat['case_id']}")["mode"] == "auto"
+    guest.get_by_role("button", name="Отменить заявку").click()
+    expect(guest).to_contain_text("Запрос на отмену отправлен")
+    snap = get(s, f"cases/{chat['case_id']}/aftercare")["aftercare"]
+    rejected = s.post(f"cases/{chat['case_id']}/aftercare", {"event_id": str(uuid4()), "action": "reject", "offer_id": snap["offer_id"],
+                                                             "expected_revision": snap["revision"], "reason": "Отмена невозможна"})
+    assert rejected.status == 200, rejected.text()
+    guest.get_by_role("button", name="Проверить решение").click()
+    expect(guest).to_contain_text("Администратор отклонил запрос")
+    expect(guest.get_by_role("button", name="Отменить заявку")).to_be_visible()
+
+
 def run_p4(s):
     relogin(s, "demo")
     case = check_core_routes(s)
@@ -181,6 +283,10 @@ def run_p4(s):
     check_sales_queue(s)
     check_booking_confirmed(s)
     check_booking_unresolved(s)
+    check_cancel_approved(s)
+    check_change_approved(s)
+    check_reject_and_withdraw(s)
+    check_guest_sees_decision(s)
     print("PASS: AXON 0.77 routes in part 1: confirmations and aftercare queues and case views for the administrator, "
           "refused to the guest token, an employee and the other tenant; the guest session end refuses the old token; "
           "sales queue: an employee sees a submitted request without an owner depersonalized and cannot open its card, "
@@ -188,6 +294,11 @@ def run_p4(s):
           "queue, «Взять заявку» in the browser makes them the owner, the administrator sees it with another employee "
           "and opens a waiting request without taking it; booking: the administrator confirms it in the card under an "
           "external number, a second confirmation is refused, the summary counts bookings apart, another employee gets 404 and "
-          "the other tenant 403, a seeded stalled supplier reserve is listed for review, marked unknown and reconciled, "
+          "the other tenant 403, a seeded stalled supplier reserve is listed for review, marked unknown and reconciled; "
+          "after submission: the guest asks to cancel, the administrator approves it and moves the deal to «Отказ» with "
+          "the prepared reason; the guest changes the dates, confirms the replacement, the administrator approves it "
+          "and the queue links «Заменена заявкой №2» and «Замена заявки №1»; a rejected cancellation leaves the request "
+          "current; a request withdrawn by the guest leaves the review queue; the guest reads a rejection taken meanwhile "
+          "and may ask again; Enter in a date field does not call a person, "
           "closed to the other tenant",
           flush=True)

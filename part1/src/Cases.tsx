@@ -15,10 +15,12 @@ import {dueLabel} from './serviceRecords'
 import {StaffIntake} from './StaffIntake'
 import {IntakeRecord} from './IntakeRecord'
 import {BookingPanel, UnresolvedBookings} from './BookingPanel'
+import {AftercarePanel, GuestRequests} from './AftercarePanel'
+import type {Lifecycle} from './aftercareRules'
 
 type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number, due_at?: string | null, overdue?: boolean | null,
   /** AXON 0.77 sales queue: a submitted request without an owner that a staff member may take. */
-  sale?: boolean}
+  sale?: boolean, lifecycle?: Lifecycle | null, replaces?: number | null, replaced_by?: number | null, booking_blocked?: boolean | null}
 type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
 type Selected = {row: QueueRow, chat: Chat, deal: Deal, form?: Form}
 
@@ -65,6 +67,11 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     return page.cases
   }
   async function load() { await fetchRows() }
+  /** The card's own row read again (it may be beyond the loaded page or filtered out of the list). */
+  async function rowById(id: string) {
+    return (await api<Page>(root + '/part1/queue?' + new URLSearchParams({case: id, closed: 'all', limit: '1'}))).cases[0]
+  }
+  async function refreshCard(row: QueueRow) { await load(); await read((await rowById(row.id)) ?? row) }
   /** E01: after a staff intake the queue is reloaded and the new case opens in the card. */
   async function created(caseId: string) {
     setCreating(false)
@@ -134,6 +141,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   // E05: an administrator hands over any conversation with an owner; an employee only their own.
   const movable = (r: QueueRow) => r.mode === 'human' && !r.closed_at && (user.role === 'admin' || r.assignee === user.member)
   const contact = selected && contactLine(selected.chat.contacts, selected.chat.contact_source)
+  // Decision 2 of the 0.77 plan: after an approved cancellation the card offers «Отказ»; the server never closes the deal itself.
+  const lostOption = selected?.deal.enabled ? selected.deal.available.find(o => o.kind === 'lost') : undefined
   const take = (r: QueueRow) => <button className="primary" onClick={() => run(() => command(r, {action: 'take'}))}>Взять диалог</button>
   /** The server decides: a request that left the sales queue meanwhile (taken by someone else, changed or cancelled
    *  by the guest, a person called, the chat closed) is refused, so the queue is reloaded and says why it may be. */
@@ -183,6 +192,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
     </div>
     <Notifications fetch={fetch} stamp={String(stamp)} overdueOnly={overdue} toggleOverdue={() => setOverdue(o => !o)}/>
     {user.role === 'admin' && <UnresolvedBookings fetch={fetch} stamp={stamp}/>}
+    {user.role === 'admin' && <GuestRequests fetch={fetch} stamp={stamp}/>}
     {picked.length > 0 && <Transfer chats={picked} me={user.member} run={run} fetch={fetch} note={note} clear={() => pick([])}
       done={async () => { await load(); if (selected) await read(selected.row).catch(() => select(undefined)) }}/>}
     <p>Подпись этапа берётся из версии разговора. Взятие диалога назначает вам все его заявки, этап каждой меняется отдельно.</p>
@@ -226,7 +236,12 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
           open={async row => { showCustomer(undefined); why(''); text(''); await read(row) }}/>}
         <CaseSummary chat={selected.chat} deal={selected.deal} form={selected.form} version={selected.row.version} me={user.member} role={user.role}/>
         <BookingPanel key={'booking-' + selected.row.id} caseId={selected.row.id} admin={user.role === 'admin'} run={run} fetch={fetch} note={note}
-          stamp={[selected.chat.revision, selected.deal.revision, stamp].join(':')} changed={async () => { await load(); await read(selected.row) }}/>
+          stamp={[selected.chat.revision, selected.deal.revision, stamp].join(':')} changed={() => refreshCard(selected.row)}
+          blocked={!!selected.row.booking_blocked}/>
+        <AftercarePanel key={'aftercare-' + selected.row.id} row={selected.row} admin={user.role === 'admin'}
+          run={run} fetch={fetch} note={note} stamp={[selected.chat.revision, selected.deal.revision, stamp].join(':')}
+          changed={() => refreshCard(selected.row)}
+          offerLost={lostOption ? () => { intentOpener.current = null; choose(lostOption); why('Гость отменил заявку после подачи (отмена одобрена)') } : null}/>
         <IntakeRecord key={'intake-' + selected.row.id} caseId={selected.row.id} run={run} fetch={fetch} note={note}/>
         {selected.deal.enabled && <>
           <h3>Куда можно перевести</h3>

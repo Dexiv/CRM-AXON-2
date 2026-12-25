@@ -27,6 +27,8 @@ describe('bookingActions', () => {
     expect(bookingActions({...base, status: 'confirmed'}, {admin: true, submitted: true}).confirm).toBe(false)
     // The core refuses a new confirmation once any booking operation exists, a failed one included (operation_exists).
     expect(bookingActions({...base, status: 'failed'}, {admin: true, submitted: true}).confirm).toBe(false)
+    // aftercare_state.available: no booking while the guest's request is open or once the request is cancelled or replaced.
+    expect(bookingActions(base, {admin: true, submitted: true, blocked: true}).confirm).toBe(false)
   })
   it('a stalled pending reserve may be marked unknown, an unknown one resolved; a fresh one waits', () => {
     const b = {...base, status: 'unresolved' as const, open: [op('pending', false), op('pending', true), op('unknown', true)]}

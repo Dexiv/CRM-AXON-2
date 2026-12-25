@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 import stand  # noqa: F401  puts the CRM core on the path
-from queue_view import decode_cursor, encode_cursor, next_step
+from queue_view import booking_blocked, decode_cursor, encode_cursor, next_step
 
 
 class Cursor(unittest.TestCase):
@@ -20,7 +20,7 @@ class Cursor(unittest.TestCase):
 
 class NextStep(unittest.TestCase):
     def step(self, **kw):
-        base = dict(mode="human", assignee="me", me="me", role="employee", closed=False, review=False, kind="open", sale=False)
+        base = dict(mode="human", assignee="me", me="me", role="employee", closed=False, review=False, kind="open", sale=False, lifecycle="current")
         return next_step(**{**base, **kw})
 
     def test_closed_and_finished_cases_need_nothing(self):
@@ -40,6 +40,45 @@ class NextStep(unittest.TestCase):
         self.assertEqual(self.step(mode="auto", assignee=None, sale=True), "Взять заявку")
         self.assertEqual(self.step(mode="auto", assignee=None, sale=True, role="admin"), "Заявка ждёт сотрудника")
         self.assertEqual(self.step(mode="auto", assignee=None, sale=True, closed=True), "Закрыто")
+
+    def test_requests_after_submission(self):
+        # AXON 0.77 aftercare_state.disposition of the case, shown to who may open it.
+        self.assertEqual(self.step(lifecycle="cancel_pending", role="admin"), "Решить запрос гостя: отмена")
+        self.assertEqual(self.step(lifecycle="change_pending", role="admin"), "Решить запрос гостя: изменение")
+        self.assertEqual(self.step(lifecycle="cancel_pending"), "Ждёт решения администратора по запросу гостя")
+        self.assertEqual(self.step(lifecycle="cancelled"), "Отмена одобрена: переведите сделку в «Отказ»")
+        self.assertEqual(self.step(lifecycle="cancelled", kind="lost"), "Отказ")
+        self.assertEqual(self.step(lifecycle="replaced"), "Заменена новой заявкой")
+        self.assertEqual(self.step(lifecycle="replacement_pending"), "Изменённая заявка ждёт решения администратора")
+        self.assertEqual(self.step(lifecycle="rejected"), "Изменение отклонено")
+        self.assertEqual(self.step(lifecycle="withdrawn"), "Гость отозвал изменение")
+        self.assertEqual(self.step(lifecycle="reconciling"), "Сверить незавершённую операцию")
+
+    def test_a_waiting_dialogue_is_taken_first(self):
+        self.assertEqual(self.step(mode="waiting", assignee=None, lifecycle="withdrawn"), "Взять диалог")
+        self.assertEqual(self.step(mode="waiting", assignee=None, lifecycle="cancel_pending", role="admin"),
+                         "Решить запрос гостя: отмена")
+
+
+class BookingBlocked(unittest.TestCase):
+    """aftercare_state.restrictions: an open request, or a retired one, takes no booking."""
+
+    def test_open_or_retired_requests_block_a_booking(self):
+        for latest, previous in (("draft", None), ("pending", None), ("approved", None), (None, "draft"),
+                                 (None, "pending"), (None, "rejected"), (None, "withdrawn")):
+            with self.subTest(latest=latest, previous=previous):
+                self.assertTrue(booking_blocked(latest, previous))
+
+    def test_a_current_request_may_be_booked(self):
+        for latest, previous in ((None, None), ("rejected", None), ("withdrawn", None), (None, "approved")):
+            with self.subTest(latest=latest, previous=previous):
+                self.assertFalse(booking_blocked(latest, previous))
+
+
+class NextStepOwner(unittest.TestCase):
+    def step(self, **kw):
+        base = dict(mode="human", assignee="me", me="me", role="employee", closed=False, review=False, kind="open")
+        return next_step(**{**base, **kw})
 
     def test_owner_and_others(self):
         self.assertEqual(self.step(), "Ответить гостю и перевести этап")

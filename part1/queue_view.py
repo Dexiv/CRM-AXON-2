@@ -27,7 +27,13 @@ def decode_cursor(text):
     return when, UUID(key)
 
 
-def next_step(*, mode, assignee, me, role, closed, review, kind, sale=False):
+# AXON 0.77 aftercare_state.disposition: what happened to a submitted request after the guest asked to change it.
+LIFECYCLE = {"cancelled": "Отмена одобрена: переведите сделку в «Отказ»", "replaced": "Заменена новой заявкой",
+             "replacement_pending": "Изменённая заявка ждёт решения администратора", "rejected": "Изменение отклонено",
+             "withdrawn": "Гость отозвал изменение", "reconciling": "Сверить незавершённую операцию"}
+
+
+def next_step(*, mode, assignee, me, role, closed, review, kind, sale=False, lifecycle="current"):
     """One action or one concrete reason to wait, as the queue's «Дальше» column."""
     if closed:
         return "Закрыто"
@@ -37,10 +43,16 @@ def next_step(*, mode, assignee, me, role, closed, review, kind, sale=False):
         return "Завершена"
     if kind == "lost":
         return "Отказ"
-    if sale and assignee is None:
-        return "Взять заявку" if role == "employee" else "Заявка ждёт сотрудника"
+    if lifecycle in ("cancel_pending", "change_pending"):
+        if role != "admin":
+            return "Ждёт решения администратора по запросу гостя"
+        return "Решить запрос гостя: " + ("отмена" if lifecycle == "cancel_pending" else "изменение")
     if mode == "waiting" and assignee is None:
         return "Взять диалог" if role == "employee" else "Ждёт сотрудника"
+    if lifecycle in LIFECYCLE:
+        return LIFECYCLE[lifecycle]
+    if sale and assignee is None:
+        return "Взять заявку" if role == "employee" else "Заявка ждёт сотрудника"
     if mode == "auto":
         return "Ассистент ведёт диалог"
     if assignee == me:
@@ -48,7 +60,12 @@ def next_step(*, mode, assignee, me, role, closed, review, kind, sale=False):
     return "У другого сотрудника"
 
 
-FILTERS = ("profile", "version", "closed", "mode", "deal_stage", "overdue", "q", "cursor", "limit")
+FILTERS = ("profile", "version", "closed", "mode", "deal_stage", "overdue", "q", "cursor", "limit", "case")
+
+
+def booking_blocked(latest_change, previous_change) -> bool:
+    """aftercare_state.restrictions on the queue's annotations: an open request or a retired one takes no booking."""
+    return latest_change in ("draft", "pending", "approved") or previous_change in ("draft", "pending", "rejected", "withdrawn")
 
 
 def filtered(query, tenant, actor):
@@ -75,6 +92,12 @@ def filtered(query, tenant, actor):
     require(closed in ("0", "1", "all"), "closed")
     if closed != "all":
         rows = rows.filter(conversation__channel_thread__closed_at__isnull=closed == "0")
+    if case := query.get("case"):
+        # One row again (the card after a decision); the same access rules as the whole queue.
+        try:
+            rows = rows.filter(pk=UUID(case))
+        except ValueError:
+            raise ValueError("case") from None
     if mode := query.get("mode"):
         require(mode in ("auto", "waiting", "human"), "mode")
         rows = rows.filter(conversation__mode=mode)
@@ -109,6 +132,22 @@ def slice_page(rows, query, largest):
     return found, encode_cursor(found[-1].updated_at, found[-1].id) if more else None
 
 
+def lifecycle_of(row) -> str:
+    """The core's disposition when the page annotated it (page), «current» for other callers (CSV export)."""
+    from axon.aftercare_state import disposition
+    return disposition(row) if hasattr(row, "latest_change") else "current"
+
+
+def with_links(rows):
+    """aftercare_state.with_lifecycle plus the numbers of the original and the replacement case."""
+    from axon.aftercare_state import with_lifecycle
+    from axon.models import Aftercare
+    incoming = Aftercare.objects.filter(tenant_id=OuterRef("tenant_id"), replacement_id=OuterRef("pk")).order_by("-revision")
+    outgoing = Aftercare.objects.filter(tenant_id=OuterRef("tenant_id"), case_id=OuterRef("pk")).order_by("-revision")
+    return with_lifecycle(rows).annotate(origin_number=Subquery(incoming.values("case__number")[:1]),
+                                         successor_number=Subquery(outgoing.values("replacement__number")[:1]))
+
+
 def present(found, tenant, actor):
     """Queue rows: labels from each conversation's version; case content only for own cases."""
     from django.utils import timezone
@@ -129,6 +168,7 @@ def present(found, tenant, actor):
         stage = stages.get(r.deal_stage) if mine else None
         closed_at = workflow.closed_at(r.conversation)
         due = dues.get(str(r.id))
+        life = lifecycle_of(r) if mine else "current"
         return {
             "id": r.id, "case_number": r.number, "chat_id": r.conversation_id,
             "profile": r.conversation.version.profile.code, "version": r.conversation.version.number,
@@ -137,11 +177,15 @@ def present(found, tenant, actor):
             "deal_stage": r.deal_stage if mine else None, "deal_review": r.deal_review if mine else None,
             "stage_title": stage["title"] if stage else None, "updated_at": r.updated_at,
             "cases_in_chat": getattr(r, "cases_in_chat", None), "sale": r.id in sales,
+            "lifecycle": life if mine else None,
+            "replaces": getattr(r, "origin_number", None) if mine else None,
+            "replaced_by": getattr(r, "successor_number", None) if mine else None,
+            "booking_blocked": booking_blocked(getattr(r, "latest_change", None), getattr(r, "previous_change", None)) if mine else None,
             "due_at": due if mine else None,
             "overdue": is_overdue(due, now, closed=closed_at is not None, kind=r.deal_kind) if mine else None,
             "next": next_step(mode=r.conversation.mode, assignee=r.assignee_id, me=actor.pk, role=actor.role,
                               closed=closed_at is not None, review=bool(r.deal_review) and mine,
-                              kind=stage["kind"] if stage else "open", sale=r.id in sales),
+                              kind=stage["kind"] if stage else "open", sale=r.id in sales, lifecycle=life),
         }
     return [row(r) for r in found]
 
@@ -154,7 +198,7 @@ def page(request, tenant):
     # The number of cases in the conversation, never their content (spec C02).
     siblings = (Case.objects.filter(tenant_id=OuterRef("tenant_id"), conversation_id=OuterRef("conversation_id"))
                 .values("conversation_id").annotate(n=Count("id")).values("n"))
-    rows = filtered(query, tenant, actor).annotate(cases_in_chat=Subquery(siblings))
+    rows = with_links(filtered(query, tenant, actor)).annotate(cases_in_chat=Subquery(siblings))
     found, after = slice_page(rows, query, 100)
     result = {"cases": present(found, tenant, actor), "next": after}
     code = query.get("profile")

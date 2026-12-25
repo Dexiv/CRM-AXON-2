@@ -6,7 +6,9 @@ import type {Booking, OpAction} from './booking'
 
 type Described = {case_id: string, case_revision: number, deal_revision: number, submitted: boolean, offer_id: string | null}
 /** stamp: the card's revisions, so the panel reloads with the card; changed: reload the card after a decision. */
-type Props = {caseId: string, admin: boolean, run: Run, fetch: Run, note: (s: string) => void, stamp: string, changed: () => Promise<void>}
+type Props = {caseId: string, admin: boolean, run: Run, fetch: Run, note: (s: string) => void, stamp: string, changed: () => Promise<void>,
+  /** The guest's request after submission is open, or the request was cancelled or replaced (aftercare). */
+  blocked: boolean}
 const REFERENCE = '[A-Za-z0-9][A-Za-z0-9_.\\-]{0,119}'
 const REFERENCE_HINT = 'Латинские буквы, цифры и знаки _ . -, до 120 символов'
 
@@ -31,7 +33,7 @@ function Review({op, reason, setReason, send}: {op: OpAction, reason: string, se
 }
 
 /** AXON 0.77 booking of a case: its state for whoever opens the card; the decisions for the administrator only. */
-export function BookingPanel({caseId, admin, run, fetch, note, stamp, changed}: Props) {
+export function BookingPanel({caseId, admin, run, fetch, note, stamp, changed, blocked}: Props) {
   const [booking, setBooking] = useState<Booking | null>(null)
   const [info, setInfo] = useState<Described | null>(null)
   const [reference, setReference] = useState('')
@@ -56,7 +58,7 @@ export function BookingPanel({caseId, admin, run, fetch, note, stamp, changed}: 
     }
     last.current = null; setReference(''); setReason(''); await changed(); note(done)
   }
-  const acts = bookingActions(booking, {admin, submitted: !!info?.submitted})
+  const acts = bookingActions(booking, {admin, submitted: !!info?.submitted, blocked})
   const waiting = acts.open.some(o => o.action === null)
   return <section className="confirm" aria-label="Бронь">
     <b>Бронь</b>
@@ -69,6 +71,8 @@ export function BookingPanel({caseId, admin, run, fetch, note, stamp, changed}: 
         onChange={e => setReference(e.target.value)}/></label>
       <label>Основание подтверждения<textarea required maxLength={500} value={reason} onChange={e => setReason(e.target.value)}/></label>
       <button className="primary" disabled={!reference.trim() || !reason.trim()}>Подтвердить бронь</button></form>}
+    {blocked && admin && booking.status === 'none' && <small>Пока гость меняет или отменяет заявку, а также после её
+      отмены или замены, бронь по ней не подтверждается.</small>}
     {booking.status === 'failed' && admin && <small>Резерв по этой заявке не удался. Новое подтверждение этой же заявки
       сервер не примет: оформите бронь заново через гостя или новую заявку.</small>}
     {info && acts.open.filter(o => o.action).map(o => <Review key={o.id + o.state} op={o} reason={reason} setReason={setReason}

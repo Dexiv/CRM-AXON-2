@@ -6,7 +6,12 @@ import sys
 import threading
 import webbrowser
 from pathlib import Path
-from wsgiref.simple_server import make_server
+from wsgiref.simple_server import WSGIServer, make_server
+
+
+class StandServer(WSGIServer):
+    # The card loads several panels at once; the default backlog of 5 made Windows refuse extra connections.
+    request_queue_size = 64
 
 HERE = Path(__file__).resolve().parent
 # Inside the repository (CRM-AXON-2/part1) the CRM core is the parent folder; the old lab sat next to CRM-AXON-2.
@@ -150,7 +155,7 @@ def main():
         started = datetime.now(timezone.utc).isoformat()
         from django.db import connections
         try:
-            with make_server("127.0.0.1", 0, app) as http:
+            with make_server("127.0.0.1", 0, app, server_class=StandServer) as http:
                 url = f"http://127.0.0.1:{http.server_port}/part1/"
                 if "--verify-experiment" in sys.argv:
                     from verify import verify_experiment

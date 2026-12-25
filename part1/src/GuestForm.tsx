@@ -2,6 +2,7 @@ import {useState,useEffect} from 'react'
 import {api,ApiError,root} from './api'
 import type {Guest,Offer,Profile} from './api'
 import type {Props,Tab} from './shared'
+import {GuestAftercare} from './GuestAftercare'
 
 export function GuestForm({run,fetch=run,code,go,arrival}:Props&{go:(tab:Tab)=>void,arrival:string}){
  const [chat,setChat]=useState<Guest>()
@@ -61,7 +62,7 @@ export function GuestForm({run,fetch=run,code,go,arrival}:Props&{go:(tab:Tab)=>v
  }
  return <><h1>Путь гостя</h1><p>Оформите учебное обращение и позовите сотрудника. После ухода со страницы гостевая сессия завершится.</p>
  <div className="split"><aside>{['Расчёт','Подтверждение','Передача','Очередь'].map((x,i)=><div key={x} className={['start','offered','submitted','waiting'][i]===phase?'selected':''}>{i+1}. {x}</div>)}</aside>
- <form className="panel" onSubmit={ev=>{ev.preventDefault();run(submit)}}>
+ <div className="stack-tight"><form className="panel" onSubmit={ev=>{ev.preventDefault();run(submit)}}>
  <h2>{hotel?'Номер Twin':'Йога'} {chat?'· v'+chat.version:''}</h2>
  {phase==='start'&&<>
  {hotel?<><div className="row"><label>Заезд<input type="date" required value={start} onChange={e=>from(e.target.value)}/></label><label>Выезд<input type="date" required value={end} onChange={e=>to(e.target.value)}/></label></div>
@@ -82,6 +83,10 @@ export function GuestForm({run,fetch=run,code,go,arrival}:Props&{go:(tab:Tab)=>v
  <div className="row"><button type="button" onClick={()=>run(checkMode)}>Проверить состояние диалога</button>
  <button type="button" onClick={()=>run(requote)}>Запросить новый расчёт</button></div>
  <button type="button" className="primary" onClick={()=>go('cases')}>Открыть очередь</button></>}</>}
- </form></div></>
+ </form>
+ {/* Outside the form: Enter in a date field must not submit «Позвать сотрудника». The core accepts cancel and withdraw
+     in any mode, a change only while the assistant leads the dialogue. */}
+ {chat&&offer&&(phase==='submitted'||phase==='waiting')&&<GuestAftercare chat={chat} offer={offer} contact={contact}
+  checkIn={hotel?start:null} checkOut={hotel?end:null} canChange={mode==='auto'} run={run}/>}</div></div></>
 }
 

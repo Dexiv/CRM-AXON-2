@@ -17,9 +17,9 @@ export function bookingLabel(b: Booking): string {
 export type OpAction = BookingOp & {action: 'mark_unknown' | 'resolve' | null}
 
 /** What the administrator may do; the server checks it again (axon.confirmations). */
-export function bookingActions(b: Booking, who: {admin: boolean, submitted: boolean}) {
+export function bookingActions(b: Booking, who: {admin: boolean, submitted: boolean, blocked?: boolean}) {
   // The core refuses a new confirmation once any booking operation exists, a failed one included (operation_exists).
-  const confirm = who.admin && who.submitted && b.status === 'none'
+  const confirm = who.admin && who.submitted && !who.blocked && b.status === 'none'
   const open: OpAction[] = b.open.map(o => ({...o, action: !who.admin ? null
     : o.state === 'unknown' ? 'resolve' : o.state === 'pending' && o.stalled ? 'mark_unknown' : null}))
   return {confirm, open}

@@ -176,9 +176,10 @@ def summary(request, tenant):
 
 def export_queue(request, tenant):
     """One CSV page of the queue (up to 500 rows); the client follows `next` until it is empty."""
-    from queue_view import filtered, present, slice_page
+    from queue_view import filtered, present, slice_page, with_links
     actor = _actor(request, tenant)
-    found, after = slice_page(filtered(request.GET, tenant, actor), request.GET, CSV_PAGE)
+    # with_links: the «Дальше» column says what the queue says about requests after submission.
+    found, after = slice_page(with_links(filtered(request.GET, tenant, actor)), request.GET, CSV_PAGE)
     lines = [[r["id"], r["case_number"], r["chat_id"], r["profile"], r["version"], r["mode"],
               r["stage_title"] or r["deal_stage"], r["customer"], r["due_at"].isoformat() if r["due_at"] else None,
               r["overdue"], r["next"], r["closed_at"].isoformat() if r["closed_at"] else None, r["updated_at"].isoformat()]
