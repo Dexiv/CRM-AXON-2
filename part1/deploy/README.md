@@ -112,6 +112,16 @@ migrate (однократно, роль axon_owner): migrate → роль axon_r
 
    Адрес уведомлений для кабинета провайдера: `https://<домен>` плюс путь, который показан в карточке канала (`/hooks/<org>/<id>`).
 
+7. **Команда организации.** Веб-роль только читает реестр участников, поэтому страница «Команда» проверяет изменение и показывает команду, а применяет её оператор (под учётной записью владельца, с той же проверкой «организация не может остаться без активного администратора» и записью в журнал):
+
+   ```bash
+   docker compose -f part1/deploy/docker-compose.yml run --rm migrate team --org <org> disable <логин>
+   docker compose -f part1/deploy/docker-compose.yml run --rm migrate team --org <org> role <логин> admin
+   docker compose -f part1/deploy/docker-compose.yml run --rm -e TEAM_PASSWORD migrate team --org <org> invite <логин> employee
+   ```
+
+   `TEAM_PASSWORD` (от 12 символов) нужен только для новой учётной записи; у существующей пароль не меняется, команда об этом сообщает. На настоящем сервере эти команды не запускались: на стенде проверена та же функция `team_admin.apply_change` (verify_p3).
+
 ## 5. Резервное копирование
 
 Копию снимает владелец через `pg_dump` в контейнере `db`: версия утилиты совпадает с сервером, PostgreSQL 18.

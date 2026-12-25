@@ -2,6 +2,7 @@
 # One image, several roles. Each role checks its own mandatory secrets before it starts.
 #   migrate          migrations as the table owner, then the runtime role, grants and the RLS report
 #   bootstrap        first organization and administrator (owner role, run once)
+#   team             change the team of an organization: part1/team_admin.py under the owner role
 #   web              gunicorn under axon_runtime
 #   channel-worker   incoming events of one channel, one bounded batch per tick
 #   delivery-worker  the same plus outbound delivery (--send)
@@ -53,6 +54,12 @@ case "$role" in
     bootstrap)
         need BOOTSTRAP_ORG_SLUG BOOTSTRAP_ORG_NAME BOOTSTRAP_ADMIN BOOTSTRAP_ADMIN_PASSWORD
         as_owner python /app/part1/deploy/bootstrap_org.py
+        ;;
+    team)
+        # The web role may only read memberships; the last-administrator rule is checked under a lock.
+        need AXON_OWNER_USER AXON_OWNER_PASSWORD
+        shift
+        exec python /app/part1/team_admin.py "$@"
         ;;
     web)
         check_runtime_role

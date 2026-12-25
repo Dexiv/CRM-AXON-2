@@ -50,14 +50,16 @@ class Redact(unittest.TestCase):
 
     def test_hides_other_spellings_of_secret_keys(self):
         for key in ("accessToken", "botToken", "refresh_token", "tokens", "access_tokens", "api-key", "x-api-key",
-                    "apiKey", "private_key", "privateKey", "pwd", "session", "sessionId", "clientSecret", "Set-Cookie"):
+                    "apiKey", "private_key", "privateKey", "pwd", "session", "clientSecret", "Set-Cookie",
+                    "cookies", "passwords", "userpassword", "clientsecret", "signatures", "digests"):
             with self.subTest(key=key):
                 self.assertEqual(redact({key: "v"}), {key: HIDDEN})
 
     def test_keeps_ordinary_service_fields(self):
         payload = {"case": "c", "action": "transfer", "owner": "o", "submission_verified": True, "text": "Заметка",
                    "calls": [{"input_tokens": 120, "output_tokens": 30, "total_tokens": 150}],
-                   "keyword": "k", "monkey": 1, "tokenizer_name": "x", "possession": "p"}
+                   "keyword": "k", "monkey": 1, "tokenizer_name": "x", "possession": "p",
+                   "facts": {"session_id": "yoga-1", "service": "yoga"}}
         self.assertEqual(redact(payload), payload)
 
 

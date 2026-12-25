@@ -8,7 +8,7 @@ export type OfferRecord = {id: string, total: string, currency: string, expires_
   evidence?: {item?: {label?: string, terms?: string, total?: string}, calculation?: Calculation, rate_id?: string, campaign?: string | null}}
 export type Operation = {kind: string, state: string, id: string, offer_id?: string | null}
 export type Change = {actor_id: string | null, created_at: string, payload: {action: string, from?: string | null, to?: string | null,
-  mode?: string, revision?: number, scope?: string, handoff_reason?: string, related_cases?: string[], reason?: string}}
+  mode?: string, revision?: number, scope?: string, handoff_reason?: string, related_cases?: string[], reason?: string, source?: string, changed?: string[]}}
 export type Form = {schema: 1 | 2, fields: {id: string, title: string, type: string}[], private: string[]}
 export type FieldLine = {key: string, label: string, value: string, private: boolean}
 
@@ -92,7 +92,9 @@ export const expired = (offer: {expires_at: string}, now: number) => now > Date.
 
 const ACTIONS: Record<string, string> = {quote: 'Расчёт', accept: 'Подтверждение гостя', handoff: 'Передача сотруднику', take: 'Сотрудник принял диалог',
   reply: 'Ответ сотрудника', update: 'Гость уточнил данные', submit: 'Гость отправил заявку', message: 'Сообщение гостя', new_case: 'Новая заявка',
-  open_channel_case: 'Новая заявка из канала', recover_owner: 'Администратор забрал диалог', transfer: 'Диалог передан коллеге', close: 'Разговор закрыт', grant: 'Право гостя'}
+  open_channel_case: 'Новая заявка из канала', recover_owner: 'Администратор забрал диалог', transfer: 'Диалог передан коллеге', close: 'Разговор закрыт', grant: 'Право гостя',
+  staff_intake: 'Обращение создано сотрудником', staff_amend: 'Сотрудник исправил данные обращения', staff_submit: 'Сотрудник подал обращение заново'}
+const SOURCE_NAMES: Record<string, string> = {phone: 'телефон', visit: 'визит', channel: 'канал'}
 
 /** One line of the case's action history. Conversation-wide entries never carry another case's content. */
 export function changeLine(change: Change, stageName: (id: string) => string) {
@@ -101,5 +103,7 @@ export function changeLine(change: Change, stageName: (id: string) => string) {
   if (p.scope === 'conversation') return what + ' · для всего разговора'
   const move = p.from && p.to && p.from !== p.to ? ' · ' + stageName(p.from) + ' → ' + stageName(p.to) : ''
   const related = p.related_cases?.length ? ' · затронуто других заявок разговора: ' + p.related_cases.length : ''
-  return what + move + (p.revision !== undefined ? ' · ревизия ' + p.revision : '') + related
+  const source = p.source ? ' · источник: ' + (SOURCE_NAMES[p.source] ?? p.source) : ''
+  const changed = p.changed?.length ? ' · изменено полей: ' + p.changed.length : ''
+  return what + move + source + changed + (p.revision !== undefined ? ' · ревизия ' + p.revision : '') + related
 }

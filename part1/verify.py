@@ -8,6 +8,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 from verify_flows import Stand, run_all
 from verify_p2 import run_p2
+from verify_p3 import run_p3
 
 
 def verify(url, pin, owner_sql):
@@ -53,6 +54,12 @@ def verify(url, pin, owner_sql):
             login("demo")
             has("Действует v2")
             base = url.split("/part1/")[0]
+            if os.environ.get("PART1_VERIFY_ONLY") == "p3":
+                # Debugging shortcut for the last block; check_all.py and the full run never set it.
+                run_p3(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click,
+                             has=has, login=login, owner_sql=owner_sql, channel_id=""))
+                assert not errors, errors
+                return
             mine = page.request.get(base + "/api/part1/memberships").json()["memberships"]
             assert [(m["slug"], m["role"]) for m in mine] == [("nomad-lab", "admin"), ("steppe-hostel", "employee")], mine
             page.get_by_label("Организация").select_option("steppe-hostel")
@@ -540,6 +547,9 @@ def verify(url, pin, owner_sql):
                           login=login, owner_sql=owner_sql, channel_id=channel["id"]))
             # E03, E05, E06 and the login field: see verify_p2.
             run_p2(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click, has=has,
+                         login=login, owner_sql=owner_sql, channel_id=channel["id"]))
+            # E01, E04, accessibility (5.3) and review fixes: see verify_p3.
+            run_p3(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click, has=has,
                          login=login, owner_sql=owner_sql, channel_id=channel["id"]))
             assert not errors, errors
             print("PASS: Django, CSRF, PostgreSQL, guest categories from profile + no-offer, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals, customer card with case/shared contact, server search, no contact in export, search/URL closed to another employee and tenant, channel connect with secrets check, collect window 0-5, review queue route / new case / handoff without spending the input, two-case routing with a queued follow-up and a queue change refused then retried, stale history, channels closed to employee and other tenant")

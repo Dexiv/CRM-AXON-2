@@ -1,4 +1,5 @@
 import {useState, useRef, useEffect} from 'react'
+import {focusSoon} from './focus'
 import {api, ApiError, root, explain} from './api'
 import type {User, Row, Deal, Chat, Option, Stage} from './api'
 import {modeName, stageNames} from './shared'
@@ -11,6 +12,8 @@ import {CaseService} from './CaseService'
 import {Notifications} from './Notifications'
 import {Transfer} from './Transfer'
 import {dueLabel} from './serviceRecords'
+import {StaffIntake} from './StaffIntake'
+import {IntakeRecord} from './IntakeRecord'
 
 type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number, due_at?: string | null, overdue?: boolean | null}
 type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
@@ -36,7 +39,10 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   const [overdue, setOverdue] = useState(false)
   const [picked, pick] = useState<string[]>([])
   const [stamp, touch] = useState(0)
+  const [creating, setCreating] = useState(false)
   const last = useRef<{body: string, id: string} | null>(null)
+  const intentOpener = useRef<HTMLButtonElement | null>(null)
+  const createOpener = useRef<HTMLButtonElement>(null)
 
   function query(after?: string) {
     const p = new URLSearchParams({profile: code, closed, limit: '50'})
@@ -50,10 +56,19 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   function remember(list: QueueRow[]) {
     setKnown(k => [...new Set([...k, ...list.map(r => r.version)])].sort((a, b) => b - a))
   }
-  async function load() {
+  async function fetchRows() {
     const page = await api<Page>(query())
     setRows(page.cases); setCursor(page.next); setStages(page.stages ?? []); remember(page.cases); setLoaded(true); touch(t => t + 1)
+    return page.cases
   }
+  async function load() { await fetchRows() }
+  /** E01: after a staff intake the queue is reloaded and the new case opens in the card. */
+  async function created(caseId: string) {
+    setCreating(false)
+    const row = (await fetchRows()).find(r => r.id === caseId)
+    if (row) await read(row)
+  }
+  function closeIntent() { choose(undefined); why(''); focusSoon(() => intentOpener.current) }
   async function more() {
     if (!cursor) return
     const page = await api<Page>(query(cursor))
@@ -61,6 +76,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   }
   useEffect(() => { fetch(load) }, [code, version, mode, closed, search, overdue])
   useEffect(() => { if (!version) setView('list') }, [version])
+  // Keyboard users land in the confirmation, where Escape cancels it and returns to the chosen transition.
+  useEffect(() => { if (intent) focusSoon(() => document.querySelector<HTMLElement>('form[aria-label="Подтверждение перехода"] :is(textarea, button)')) }, [intent])
 
   async function read(row: QueueRow): Promise<Deal> {
     const chat = await api<Chat>(root + '/chats/' + row.chat_id + '?case_id=' + row.id)
@@ -106,7 +123,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   function openToMove(row: QueueRow) {
     run(async () => {
       await read(row)
-      requestAnimationFrame(() => document.querySelector<HTMLElement>('.transitions button')?.focus())
+      focusSoon(() => document.querySelector<HTMLElement>('.transitions button'))
     })
   }
 
@@ -134,7 +151,10 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
       {version && <div className="row" role="group" aria-label="Вид очереди">
         <button aria-pressed={view === 'list'} onClick={() => setView('list')}>Список</button>
         <button aria-pressed={view === 'board'} onClick={() => setView('board')}>Доска</button></div>}
+      <button ref={createOpener} aria-expanded={creating} onClick={() => setCreating(c => !c)}>Новое обращение</button>
       <button onClick={() => run(async () => { await load(); if (selected) await read(selected.row) })}>Обновить</button></div></div>
+    {creating && <StaffIntake code={code} run={run} fetch={fetch} note={note} done={created}
+      close={() => { setCreating(false); focusSoon(() => createOpener.current) }}/>}
     <div className="row">
       <label>Версия<select value={version} onChange={e => setVersion(e.target.value)}>
         <option value="">Все версии</option>{known.map(v => <option key={v} value={v}>v{v}</option>)}</select></label>
@@ -187,13 +207,15 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
           fetch={fetch} run={run} close={() => showCustomer(undefined)}
           open={async row => { showCustomer(undefined); why(''); text(''); await read(row) }}/>}
         <CaseSummary chat={selected.chat} deal={selected.deal} form={selected.form} version={selected.row.version} me={user.member} role={user.role}/>
+        <IntakeRecord key={selected.row.id} caseId={selected.row.id} run={run} fetch={fetch} note={note}/>
         {selected.deal.enabled && <>
           <h3>Куда можно перевести</h3>
-          <div className="row transitions">{selected.deal.available.map(x => <button key={x.to} aria-pressed={intent?.to === x.to} onClick={() => { choose(x); why('') }}>{x.title}</button>)}</div>
+          <div className="row transitions">{selected.deal.available.map(x => <button key={x.to} aria-pressed={intent?.to === x.to} onClick={e => { intentOpener.current = e.currentTarget; choose(x); why('') }}>{x.title}</button>)}</div>
           {!selected.deal.available.length && <small>Для вашей роли нет доступного перехода.</small>}
           {selected.deal.unavailable.map(x => <small key={x.to}>{x.title} · {explain[x.blocked_by!]}</small>)}
-          {intent && <form className="confirm" onSubmit={e => { e.preventDefault(); run(() => command(selected.row, {to: intent.to, expected_revision: selected.deal.revision, expected_case_revision: selected.deal.case_revision, ...(intent.reason_required ? {reason: reason.trim()} : {})}, true)) }}>
-            <b>{selected.deal.title} → {intent.title}</b>
+          {intent && <form className="confirm" aria-label="Подтверждение перехода" onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); closeIntent() } }}
+            onSubmit={e => { e.preventDefault(); run(() => command(selected.row, {to: intent.to, expected_revision: selected.deal.revision, expected_case_revision: selected.deal.case_revision, ...(intent.reason_required ? {reason: reason.trim()} : {})}, true)) }}>
+            <b>{selected.deal.title} → {intent.title}</b><small>Escape — отменить переход.</small>
             {intent.reason_required && <label>Причина<textarea required maxLength={500} value={reason} onChange={e => why(e.target.value)}/></label>}
             <button className="primary" disabled={intent.reason_required && !reason.trim()}>Подтвердить переход</button></form>}
           <details><summary>История переходов · {selected.deal.history.length}</summary>{selected.deal.history.map(h => <p key={h.revision}>{stages.find(x => x.id === h.source)?.title ?? stageNames[h.source] ?? h.source} → {stages.find(x => x.id === h.target)?.title ?? stageNames[h.target] ?? h.target} {h.reason}</p>)}</details></>}

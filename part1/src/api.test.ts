@@ -24,6 +24,13 @@ describe('api errors', () => {
     expect(error.detail).toBe('scenarios[1].name')
   })
 
+  it('shows the server explanation of a code the page does not know', async () => {
+    vi.stubGlobal('fetch', reply(409, {error: 'last_admin', detail: 'Нельзя: в организации не останется администратора.'}))
+    const error = await api('/api/x').catch((e: ApiError) => e) as ApiError
+    expect(error.code).toBe('last_admin')
+    expect(error.message).toBe('Нельзя: в организации не останется администратора.')
+  })
+
   it('returns the payload on success', async () => {
     vi.stubGlobal('fetch', reply(200, {ok: true}))
     expect(await api<{ok: boolean}>('/api/x')).toEqual({ok: true})

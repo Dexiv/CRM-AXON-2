@@ -169,6 +169,8 @@ def main():
                         with local.connect(owner) as db:
                             cursor = db.execute(query)
                             return cursor.fetchall() if cursor.description else None
+                    # E04: the operator's team command needs one owner connection for its transaction.
+                    owner_sql.connect = lambda: local.connect(owner)
                     try:
                         verify(url, pin, owner_sql)
                     finally:

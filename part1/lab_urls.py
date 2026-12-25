@@ -23,8 +23,12 @@ from exchange import apply_import, export_snapshot, parse_import
 from funnel import check_boundary, contract_fields, diagnose, public_fields
 from general import profile_entries
 from case_form import case_form
+from detail import explained
+import directory
 import report
 import service
+import staff_intake
+import team_admin
 import transfer
 
 DIST = Path(__file__).parent / "dist"
@@ -279,6 +283,53 @@ def journal(request, data, tenant):
     return report.journal(request, tenant)
 
 
+@explained
+@views.endpoint("GET", "POST")
+def intake(request, data, tenant):
+    """E01: an employee creates a conversation on behalf of a new or existing customer: see staff_intake."""
+    return staff_intake.intake(request, data, tenant)
+
+
+@explained
+@views.endpoint("GET", "POST")
+def case_intake(request, data, tenant, case_id):
+    """E01: the staff snapshot of a case, its correction and new submission."""
+    return staff_intake.case_intake(request, data, tenant, case_id)
+
+
+@views.endpoint("GET")
+def customer_list(request, data, tenant):
+    """E04: customers this member may see, with contacts only where the core's contact rule allows."""
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
+    return directory.directory(request, tenant, views.member(request, tenant))
+
+
+@explained
+@views.endpoint("GET", "POST")
+def customer_editor(request, data, tenant, customer_id):
+    """E04: one customer; POST edits name and contact on the version it was read at."""
+    return directory.customer_view(request, data, tenant, customer_id)
+
+
+@views.endpoint("GET")
+def members(request, data, tenant):
+    """E04: the organization's members for the administrator. The runtime role cannot write them: see team_admin."""
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
+    return team_admin.listing(tenant, views.member(request, tenant, admin=True))
+
+
+@explained
+@views.endpoint("POST")
+def member_check(request, data, tenant):
+    """E04: dry run of a team change against the last-administrator rule; nothing is written."""
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
+    views.member(request, tenant, admin=True)
+    return team_admin.check(tenant, data)
+
+
 @never_cache
 def index(request):
     return FileResponse((DIST / "index.html").open("rb"), content_type="text/html")
@@ -301,6 +352,12 @@ urlpatterns = [
     path("api/<slug:slug>/part1/summary", summary),
     path("api/<slug:slug>/part1/export/queue", export_queue),
     path("api/<slug:slug>/part1/journal", journal),
+    path("api/<slug:slug>/part1/intake", intake),
+    path("api/<slug:slug>/part1/intake/<uuid:case_id>", case_intake),
+    path("api/<slug:slug>/part1/customers", customer_list),
+    path("api/<slug:slug>/part1/customers/<uuid:customer_id>", customer_editor),
+    path("api/<slug:slug>/part1/members", members),
+    path("api/<slug:slug>/part1/members/check", member_check),
     path("api/<slug:slug>/part1/<slug:code>/export", export_profile),
     path("api/<slug:slug>/part1/<slug:code>/import", import_profile),
     path("api/csrf", views.csrf),

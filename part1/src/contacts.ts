@@ -15,6 +15,14 @@ export function contactLine(contacts?: {contact?: string}, source?: ContactSourc
   return {label: LABELS[source], value}
 }
 
+/** A v1 guest contact typed before any accepted request: shown as unconfirmed, never as the request contact.
+ *  The server sends the fields only to the owner or an administrator; the mask here is presentation only. */
+export function unconfirmedContact(fields: Record<string, unknown>, source: ContactSource | undefined, schema: 1 | 2 | undefined, mayRead: boolean) {
+  const value = fields.contact
+  if (schema === 2 || source === 'case' || typeof value !== 'string' || !value.trim()) return null
+  return {label: 'Неподтверждённый контакт', value: mayRead ? value : 'скрыто'}
+}
+
 /** A customer card case as a queue row, so it opens through the same card and the same checks. */
 export function caseRow(item: CustomerCase, chats: CustomerChat[], customer: string) {
   const chat = chats.find(c => c.chat_id === item.chat_id)

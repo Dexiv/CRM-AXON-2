@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest'
-import {contactLine, caseRow} from './contacts'
+import {contactLine, caseRow, unconfirmedContact} from './contacts'
 
 describe('contactLine', () => {
   it('names a contact taken from an accepted request as the request contact', () => {
@@ -14,6 +14,27 @@ describe('contactLine', () => {
     expect(contactLine({}, null)).toBeNull()
     expect(contactLine(undefined, undefined)).toBeNull()
     expect(contactLine({contact: ''}, 'case')).toBeNull()
+  })
+})
+
+describe('unconfirmedContact', () => {
+  it('shows a v1 guest contact without an accepted request as unconfirmed', () => {
+    expect(unconfirmedContact({contact: 'typed@example.invalid'}, null, 1, true)).toEqual({label: 'Неподтверждённый контакт', value: 'typed@example.invalid'})
+    expect(unconfirmedContact({contact: 'typed@example.invalid'}, 'customer', 1, true)?.label).toBe('Неподтверждённый контакт')
+  })
+
+  it('shows nothing once the request with this contact was accepted', () => {
+    expect(unconfirmedContact({contact: 'typed@example.invalid'}, 'case', 1, true)).toBeNull()
+  })
+
+  it('hides the value from someone who may not read private fields', () => {
+    expect(unconfirmedContact({contact: 'typed@example.invalid'}, null, 1, false)).toEqual({label: 'Неподтверждённый контакт', value: 'скрыто'})
+  })
+
+  it('leaves a v2 field called contact to the ordinary field list, and ignores empty values', () => {
+    expect(unconfirmedContact({contact: 'x'}, null, 2, true)).toBeNull()
+    expect(unconfirmedContact({contact: ' '}, null, 1, true)).toBeNull()
+    expect(unconfirmedContact({}, null, 1, true)).toBeNull()
   })
 })
 

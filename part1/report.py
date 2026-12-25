@@ -13,10 +13,13 @@ from decimal import Decimal
 HIDDEN = "[скрыто]"
 # A key is split into words first (accessToken, x-api-key, private_key → access/token, x/api/key, private/key),
 # so a secret is recognised however it is spelled; the counters of model usage are not secrets.
-SECRET_WORDS = frozenset({"secret", "secrets", "token", "tokens", "password", "passwd", "pwd", "credential",
-                          "credentials", "signature", "digest", "authorization", "cookie", "session", "apikey"})
+SECRET_WORDS = frozenset({"token", "tokens", "pwd", "signature", "signatures", "digest", "digests", "authorization",
+                          "cookie", "cookies", "session", "sessions", "apikey"})
+# Unambiguous fragments are found inside any word too (userpassword, clientsecret).
+SECRET_FRAGMENTS = ("password", "passwd", "secret", "credential")
 SECRET_PAIRS = ("api_key", "private_key", "access_key")
-USAGE_COUNTERS = frozenset({"input_tokens", "output_tokens", "total_tokens", "cached_tokens"})
+# Not secrets: counters of model usage, and the sport profile's class id among a staff record's facts.
+PUBLIC_KEYS = frozenset({"input_tokens", "output_tokens", "total_tokens", "cached_tokens", "session_id"})
 FORMULA = ("=", "+", "-", "@", "\t", "\r", "\n", "＝", "＋", "－", "＠")
 CSV_PAGE = 500
 JOURNAL_PAGE = 200
@@ -50,10 +53,12 @@ def csv_text(columns: list, rows: list, *, header: bool = True) -> str:
 
 def secret_key(key) -> bool:
     name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", str(key)).replace("-", "_").lower()
-    if name in USAGE_COUNTERS:
+    if name in PUBLIC_KEYS:
         return False
     words = [w for w in name.split("_") if w]
-    return any(w in SECRET_WORDS for w in words) or any(pair in "_".join(words) for pair in SECRET_PAIRS)
+    joined = "_".join(words)
+    return (any(w in SECRET_WORDS for w in words) or any(pair in joined for pair in SECRET_PAIRS)
+            or any(fragment in name for fragment in SECRET_FRAGMENTS))
 
 
 def redact(value):

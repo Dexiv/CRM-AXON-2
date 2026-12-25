@@ -2,6 +2,7 @@ import type {Chat, Deal, Role} from './api'
 import {modeName} from './shared'
 import {authorLabel, changeLine, collectionLabel, confirmation, expired, offerLines, ownerLabel, splitMessages, visibleFields} from './caseCard'
 import type {Form} from './caseCard'
+import {unconfirmedContact} from './contacts'
 
 const FIELDS: Record<string, string> = {adults: 'Взрослых', rooms: 'Номеров', children_ages: 'Дети', category: 'Категория',
   check_in: 'Заезд', check_out: 'Выезд', kind: 'Тип услуги', service: 'Услуга', participants: 'Участников', session_id: 'Занятие'}
@@ -24,7 +25,9 @@ export function CaseSummary({chat, deal, form, version, me, role}: Props) {
   const offer = chat.offer_history?.[0]
   const state = confirmation({mode: chat.mode, stage: chat.stage, verified: !!deal.submission_verified, submission: chat.submission,
     operations: chat.operations, available: deal.enabled ? deal.available : [], unavailable: deal.enabled ? deal.unavailable : []})
-  const fields = visibleFields(chat.fields, form, FIELDS, role === 'admin' || chat.owner === me)
+  const mayRead = role === 'admin' || chat.owner === me
+  const fields = visibleFields(chat.fields, form, FIELDS, mayRead)
+  const typed = unconfirmedContact(chat.fields, chat.contact_source, form?.schema, mayRead)
   return <>
     <dl className="facts" aria-label="Состояние заявки">
       <dt>Состояние сбора</dt><dd>{collectionLabel(chat.stage, form)}</dd>
@@ -35,6 +38,8 @@ export function CaseSummary({chat, deal, form, version, me, role}: Props) {
       <dt>Подтверждение</dt><dd>{state.verified ? 'Подача подтверждена' : 'Нет подтверждения'}</dd>
       <dt>Срок предложения</dt><dd>{offerStatus(chat)}</dd>
     </dl>
+    {typed && <div className="line">{typed.label}<b>{typed.value}</b>
+      <small>Гость указал его до принятия заявки; сервер не считает его контактом заявки.</small></div>}
     {!state.verified && <section className="confirm" aria-label="Почему нет подтверждения">
       <b>Почему нет подтверждения</b><small>{state.reason}</small>
       <ol>{state.order.map(step => <li key={step}>{step}</li>)}</ol></section>}
