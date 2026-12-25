@@ -86,7 +86,7 @@ class ProviderTests(TestCase):
 
     def test_no_network_for_sensitive_oversized_or_unconfigured_input(self):
         for value in ("+996 (555) 11-22-33", "１２３４５６７８９", "a@example.invalid",
-                      "https://example.invalid/token", "мой пароль: demo", "x" * 2001):
+                      "https://example.invalid/token", "мой пароль: demo", "x" * 8001):
             with self.subTest(value=value[:20]), self.assertRaises(ValueError):
                 openai_provider.provide(context(text=value))
         with self.assertRaises(ValueError):

@@ -36,7 +36,7 @@ QUESTIONS = {
     "bouquets": "Сколько букетов подготовить?",
     "service": "Уточните, пожалуйста, «Услуга».",
     "kind": "Вас интересует разовое посещение или абонемент?",
-    "check_in": "Если день и месяц уже указали, достаточно года. Когда планируете заехать?",
+    "check_in": "Когда планируете заехать?",
     "check_out": "Какая дата выезда с учётом года?",
     "adults": "Сколько взрослых приедет?",
     "children_ages": "Если с вами будут дети, сколько лет каждому?",
@@ -64,6 +64,9 @@ def bind(cases, *, holdout=False, continuity=False):
         raise ValueError("incompatible pilot banks")
     for case in cases:
         turns = case["turns"]
+        # This bank's first message supplies a month and two days, without a year.
+        if case.get("id") == "hotel_year_in_context":
+            turns[0]["year_only"] = True
         if continuity:
             stages = [step.get("stage") for step in turns]
             if (case.get("profile") not in ("hotel", "sport")
@@ -108,8 +111,12 @@ def reaction(step):
 
 
 def expected_reply(step, asked):
+    if step.get("year_only") and asked == "check_in" and asked in step["ask"]:
+        return "Какой год вы имеете в виду?"
     if step["mode"] == "waiting":
         return None
+    if step.get("reaction") == "period_year" and asked in step["ask"]:
+        return "Уточните, пожалуйста, год для новых дат."
     if step["ask"]:
         return QUESTIONS[asked] if asked in step["ask"] else None
     intent = reaction(step)
@@ -117,22 +124,33 @@ def expected_reply(step, asked):
         return "Хорошо, напишите, когда будете готовы."
     if intent == "acknowledge":
         return "Пожалуйста!"
+    if intent == "deferred_detail":
+        return "Спасибо, учту. К остальным деталям можно вернуться позже."
     if intent == "handoff":
         return None
     if step.get("quote_kgs"):
-        _, label, terms = step["offer_check"]
+        rate, label, terms = step["offer_check"]
+        # Independent fixture prices. Validate both the unit and the total.
+        prices = {"rate-a":5000, "yoga-class":500, "yoga-membership":3000}
+        def money(n):
+            return format(n,",").replace(",", " ") + " KGS"
         facts = step["facts"]
         if "check_in" in facts:
             from datetime import date
-            nights = (date.fromisoformat(facts["check_out"]) - date.fromisoformat(facts["check_in"])).days
-            scope = (f"Заезд {facts['check_in']}, выезд {facts['check_out']}. "
-                     f"Ночей — {nights}, номеров — 1, взрослых — 2. Без детей.")
+            start = date.fromisoformat(facts["check_in"])
+            end = date.fromisoformat(facts["check_out"])
+            count = (end - start).days
+            scope = (f"Заезд {start:%d.%m.%Y}, выезд {end:%d.%m.%Y}. "
+                     f"Номеров — {facts['rooms']}, взрослых — {facts['adults']}, без детей.")
         else:
-            scope = "Участников — 2."
+            count = facts["participants"]
+            scope = f"Участников — {count}."
             if "session_id" in facts:
-                scope += " Код занятия — slot-1."
-        return (f"Тестовый расчёт. {label}. {scope} Итого {step['quote_kgs']} KGS. "
-                f"{terms}. Можно отправить заявку на проверку.")
+                scope += f" Код занятия — {facts['session_id']}."
+        unit = prices[rate]
+        price = " — " + money(unit) if count>1 else ""
+        return (f"{label}. {scope} {terms}{price}. Итого {money(unit*count)}. "
+                "Если всё подходит, подтвердите отправку заявки.")
     if step["stage"] == "delivery":
         return "Заполните поле «Адрес доставки» в форме."
     return "Проверьте заполненные данные. После вашего подтверждения отправлю заявку."

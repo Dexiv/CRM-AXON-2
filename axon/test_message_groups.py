@@ -173,11 +173,11 @@ class MessageGroups(GroupSetup, Lab, TestCase):
         self.model.assert_not_called()
         self.assertEqual(ChannelInput.objects.get(external_id="earlier").thread.conversation.mode, "waiting")
 
-    def test_transport_text_limit_splits_before_2000_without_truncating(self):
+    def test_five_short_messages_stay_together_past_2000_without_truncating(self):
         parts = [self.part(str(i), letter * 512) for i, letter in enumerate("abcde")]
         packet = self.interpret(answer("clarify", [], "check_in"))
-        self.assertEqual(packet["text"], "\n".join(item.body for item in parts[:3]))
-        self.assertEqual(ChannelInput.objects.filter(state="queued").count(), 2)
+        self.assertEqual(packet["text"], "\n".join(item.body for item in parts))
+        self.assertFalse(ChannelInput.objects.filter(state="queued").exists())
 
     def test_sustained_traffic_cannot_starve_the_oldest_turn(self):
         for i in range(7):

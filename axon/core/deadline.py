@@ -8,12 +8,21 @@ from time import monotonic
 
 TURN_SECONDS = 60
 _end = ContextVar("axon_turn_deadline", default=None)
+_reconnected = ContextVar("axon_reconnected", default=False)
 # Bound even workers blocked in DNS. Never queue a paid request for later.
 _slots = BoundedSemaphore(16)
 
 
 class NotSent(ValueError):
     """An adapter rejected this request locally, before transport."""
+
+
+class ConnectFailed(NotSent):
+    """The connection failed before any HTTP request could be submitted."""
+
+
+class PermanentConnect(ConnectFailed):
+    """TLS, permission or permanent name resolution failure. Do not invite a retry."""
 
 
 class CapacityError(ConnectionError):
@@ -35,10 +44,25 @@ def turn(expires_at=None):
         end = min(end, expires_at)
     parent = _end.get()
     token = _end.set(end if parent is None else min(parent, end))
+    retry_token = _reconnected.set(False) if parent is None else None
     try:
         yield
     finally:
+        if retry_token is not None:
+            _reconnected.reset(retry_token)
         _end.reset(token)
+
+
+def reconnected():
+    return _reconnected.get()
+
+
+def take_reconnect():
+    """One pre-POST reconnect across all reads, including independent verification."""
+    if _end.get() is None or _reconnected.get() or remaining() < 1:
+        return False
+    _reconnected.set(True)
+    return True
 
 
 def expired():

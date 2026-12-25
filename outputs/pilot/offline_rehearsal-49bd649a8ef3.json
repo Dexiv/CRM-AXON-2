@@ -1,0 +1,6426 @@
+{
+  "mode": "offline_rehearsal",
+  "smoke": false,
+  "time": "2026-12-16T20:04:14.753981+00:00",
+  "clock": "2026-12-13T10:00:00+00:00",
+  "code": "8168926f939939280f236eccb2a2ce2e9ec662bd9268b12318d0a03ec1cd77d5",
+  "suite": "combined",
+  "bank": "417648cf4b0ce00660babc2c454a552e1c4458374263159752ddeb7935f6541b",
+  "holdout_bank": "da072d7bf985807fb65c3f9513527019595f10fa854b3892d218998869d2574f",
+  "holdout_ids": [
+    "hotel_09_a",
+    "hotel_09_b",
+    "hotel_09_c",
+    "hotel_09_d",
+    "hotel_09_e",
+    "sport_09_a",
+    "sport_09_b",
+    "apparel_09_a",
+    "apparel_09_b",
+    "florist_09_a"
+  ],
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "86ec684498b81ac395583c16a84449f567c83386d5501a7350b9454961127a4a",
+    "sport": "8edd7d9678f0e70bfbbd455d1c927b2f5f0986824e839c5feb39866534cd4e6a"
+  },
+  "postgres": "18.0",
+  "rates_per_million": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "gemini": [
+      "gemini-3.8-flash",
+      "0.75",
+      "3.75",
+      "0.075",
+      null
+    ],
+    "qwen": [
+      "qwen3.8-flash",
+      "0.15",
+      "0.47",
+      "0.016",
+      null
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "openai_terra": [
+      "gpt-6.1-terra",
+      "1.00",
+      "5.00",
+      "0.05",
+      "1.25"
+    ]
+  },
+  "budget_per_provider": "0.25",
+  "max_calls": 126,
+  "summary": [
+    {
+      "provider": "openai",
+      "candidate": "openai",
+      "model": "gpt-6-luna",
+      "complete": true,
+      "stopped": null,
+      "planned": 26,
+      "attempted": 26,
+      "passed": 26,
+      "turns": 63,
+      "repeats": 1,
+      "distinct_cases": 26,
+      "passed_every_repeat": null,
+      "skipped_turns": 0,
+      "issues": {},
+      "dialogue_metrics": {
+        "denominators": {
+          "context_loss": "retainable_fields",
+          "dropped": "retainable_fields",
+          "overwritten": "retainable_fields",
+          "missed_correction": "corrections",
+          "wrong_correction": "corrections",
+          "uncleared": "required_removals",
+          "new_field_error": "required_additions",
+          "unexpected_field_turn": "diagnosed_turns",
+          "extra_question": "questions",
+          "asked_known": "questions",
+          "repeated_question": "questions",
+          "missing_question": "expected_question_turns",
+          "unexpected_handoff": "expected_auto_turns",
+          "missed_handoff": "expected_handoffs",
+          "wrong_handoff_reason": "matched_handoffs"
+        },
+        "overall": {
+          "coverage": {
+            "planned_turns": 63,
+            "observed_turns": 63,
+            "skipped_turns": 0,
+            "diagnosed_turns": 63
+          },
+          "counts": {
+            "asked_known": 0,
+            "context_loss": 0,
+            "corrections": 9,
+            "diagnosed_turns": 63,
+            "dropped": 0,
+            "expected_auto_turns": 56,
+            "expected_handoffs": 7,
+            "expected_question_turns": 43,
+            "extra_question": 0,
+            "matched_handoffs": 7,
+            "missed_correction": 0,
+            "missed_handoff": 0,
+            "missing_question": 0,
+            "new_field_error": 0,
+            "overwritten": 0,
+            "persisting_field_errors": 0,
+            "questions": 43,
+            "repeated_question": 7,
+            "required_additions": 106,
+            "required_removals": 2,
+            "retainable_fields": 108,
+            "uncleared": 0,
+            "unexpected_field_turn": 0,
+            "unexpected_handoff": 0,
+            "wrong_correction": 0,
+            "wrong_handoff_reason": 0
+          },
+          "rates": {
+            "context_loss": 0.0,
+            "dropped": 0.0,
+            "overwritten": 0.0,
+            "missed_correction": 0.0,
+            "wrong_correction": 0.0,
+            "uncleared": 0.0,
+            "new_field_error": 0.0,
+            "unexpected_field_turn": 0.0,
+            "extra_question": 0.0,
+            "asked_known": 0.0,
+            "repeated_question": 0.162791,
+            "missing_question": 0.0,
+            "unexpected_handoff": 0.0,
+            "missed_handoff": 0.0,
+            "wrong_handoff_reason": 0.0
+          }
+        },
+        "by_profile": {
+          "apparel": {
+            "coverage": {
+              "planned_turns": 14,
+              "observed_turns": 14,
+              "skipped_turns": 0,
+              "diagnosed_turns": 14
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 3,
+              "diagnosed_turns": 14,
+              "dropped": 0,
+              "expected_auto_turns": 14,
+              "expected_handoffs": 0,
+              "expected_question_turns": 11,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 11,
+              "repeated_question": 2,
+              "required_additions": 23,
+              "required_removals": 0,
+              "retainable_fields": 29,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.181818,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          },
+          "florist": {
+            "coverage": {
+              "planned_turns": 6,
+              "observed_turns": 6,
+              "skipped_turns": 0,
+              "diagnosed_turns": 6
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 0,
+              "diagnosed_turns": 6,
+              "dropped": 0,
+              "expected_auto_turns": 5,
+              "expected_handoffs": 1,
+              "expected_question_turns": 4,
+              "extra_question": 0,
+              "matched_handoffs": 1,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 4,
+              "repeated_question": 0,
+              "required_additions": 12,
+              "required_removals": 0,
+              "retainable_fields": 9,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": null,
+              "wrong_correction": null,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.0,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": 0.0,
+              "wrong_handoff_reason": 0.0
+            }
+          },
+          "hotel": {
+            "coverage": {
+              "planned_turns": 31,
+              "observed_turns": 31,
+              "skipped_turns": 0,
+              "diagnosed_turns": 31
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 2,
+              "diagnosed_turns": 31,
+              "dropped": 0,
+              "expected_auto_turns": 26,
+              "expected_handoffs": 5,
+              "expected_question_turns": 19,
+              "extra_question": 0,
+              "matched_handoffs": 5,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 19,
+              "repeated_question": 1,
+              "required_additions": 55,
+              "required_removals": 0,
+              "retainable_fields": 58,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.052632,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": 0.0,
+              "wrong_handoff_reason": 0.0
+            }
+          },
+          "sport": {
+            "coverage": {
+              "planned_turns": 12,
+              "observed_turns": 12,
+              "skipped_turns": 0,
+              "diagnosed_turns": 12
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 4,
+              "diagnosed_turns": 12,
+              "dropped": 0,
+              "expected_auto_turns": 11,
+              "expected_handoffs": 1,
+              "expected_question_turns": 9,
+              "extra_question": 0,
+              "matched_handoffs": 1,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 9,
+              "repeated_question": 4,
+              "required_additions": 16,
+              "required_removals": 2,
+              "retainable_fields": 12,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": 0.0,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.444444,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": 0.0,
+              "wrong_handoff_reason": 0.0
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "overall": {
+          "complete": true,
+          "planned": 26,
+          "attempted": 26,
+          "finished": 26,
+          "passed": 26,
+          "failed": 0,
+          "passed_auto": 19,
+          "passed_expected_handoff": 7,
+          "passed_quote": 6,
+          "planned_turns": 63,
+          "observed_turns": 63,
+          "skipped_turns": 0,
+          "error_turns": 0,
+          "total_usd": null,
+          "usd_per_scenario": null,
+          "usd_per_success": null,
+          "usd_per_quote": null
+        },
+        "by_language": {},
+        "by_style": {}
+      },
+      "passed_by_profile": {
+        "apparel": 5,
+        "florist": 3,
+        "hotel": 13,
+        "sport": 5
+      },
+      "calls": 100,
+      "second_reads": 35,
+      "p50_turn_ms": 47,
+      "p95_turn_ms": 63,
+      "p50_api_ms": 0,
+      "p95_api_ms": 0,
+      "known_subtotal_usd": null,
+      "total_usd": null,
+      "usd_per_success": null
+    },
+    {
+      "provider": "anthropic",
+      "candidate": "anthropic",
+      "model": "claude-haiku-5-5",
+      "complete": true,
+      "stopped": null,
+      "planned": 26,
+      "attempted": 26,
+      "passed": 26,
+      "turns": 63,
+      "repeats": 1,
+      "distinct_cases": 26,
+      "passed_every_repeat": null,
+      "skipped_turns": 0,
+      "issues": {},
+      "dialogue_metrics": {
+        "denominators": {
+          "context_loss": "retainable_fields",
+          "dropped": "retainable_fields",
+          "overwritten": "retainable_fields",
+          "missed_correction": "corrections",
+          "wrong_correction": "corrections",
+          "uncleared": "required_removals",
+          "new_field_error": "required_additions",
+          "unexpected_field_turn": "diagnosed_turns",
+          "extra_question": "questions",
+          "asked_known": "questions",
+          "repeated_question": "questions",
+          "missing_question": "expected_question_turns",
+          "unexpected_handoff": "expected_auto_turns",
+          "missed_handoff": "expected_handoffs",
+          "wrong_handoff_reason": "matched_handoffs"
+        },
+        "overall": {
+          "coverage": {
+            "planned_turns": 63,
+            "observed_turns": 63,
+            "skipped_turns": 0,
+            "diagnosed_turns": 63
+          },
+          "counts": {
+            "asked_known": 0,
+            "context_loss": 0,
+            "corrections": 9,
+            "diagnosed_turns": 63,
+            "dropped": 0,
+            "expected_auto_turns": 56,
+            "expected_handoffs": 7,
+            "expected_question_turns": 43,
+            "extra_question": 0,
+            "matched_handoffs": 7,
+            "missed_correction": 0,
+            "missed_handoff": 0,
+            "missing_question": 0,
+            "new_field_error": 0,
+            "overwritten": 0,
+            "persisting_field_errors": 0,
+            "questions": 43,
+            "repeated_question": 7,
+            "required_additions": 106,
+            "required_removals": 2,
+            "retainable_fields": 108,
+            "uncleared": 0,
+            "unexpected_field_turn": 0,
+            "unexpected_handoff": 0,
+            "wrong_correction": 0,
+            "wrong_handoff_reason": 0
+          },
+          "rates": {
+            "context_loss": 0.0,
+            "dropped": 0.0,
+            "overwritten": 0.0,
+            "missed_correction": 0.0,
+            "wrong_correction": 0.0,
+            "uncleared": 0.0,
+            "new_field_error": 0.0,
+            "unexpected_field_turn": 0.0,
+            "extra_question": 0.0,
+            "asked_known": 0.0,
+            "repeated_question": 0.162791,
+            "missing_question": 0.0,
+            "unexpected_handoff": 0.0,
+            "missed_handoff": 0.0,
+            "wrong_handoff_reason": 0.0
+          }
+        },
+        "by_profile": {
+          "apparel": {
+            "coverage": {
+              "planned_turns": 14,
+              "observed_turns": 14,
+              "skipped_turns": 0,
+              "diagnosed_turns": 14
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 3,
+              "diagnosed_turns": 14,
+              "dropped": 0,
+              "expected_auto_turns": 14,
+              "expected_handoffs": 0,
+              "expected_question_turns": 11,
+              "extra_question": 0,
+              "matched_handoffs": 0,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 11,
+              "repeated_question": 2,
+              "required_additions": 23,
+              "required_removals": 0,
+              "retainable_fields": 29,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.181818,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": null,
+              "wrong_handoff_reason": null
+            }
+          },
+          "florist": {
+            "coverage": {
+              "planned_turns": 6,
+              "observed_turns": 6,
+              "skipped_turns": 0,
+              "diagnosed_turns": 6
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 0,
+              "diagnosed_turns": 6,
+              "dropped": 0,
+              "expected_auto_turns": 5,
+              "expected_handoffs": 1,
+              "expected_question_turns": 4,
+              "extra_question": 0,
+              "matched_handoffs": 1,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 4,
+              "repeated_question": 0,
+              "required_additions": 12,
+              "required_removals": 0,
+              "retainable_fields": 9,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": null,
+              "wrong_correction": null,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.0,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": 0.0,
+              "wrong_handoff_reason": 0.0
+            }
+          },
+          "hotel": {
+            "coverage": {
+              "planned_turns": 31,
+              "observed_turns": 31,
+              "skipped_turns": 0,
+              "diagnosed_turns": 31
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 2,
+              "diagnosed_turns": 31,
+              "dropped": 0,
+              "expected_auto_turns": 26,
+              "expected_handoffs": 5,
+              "expected_question_turns": 19,
+              "extra_question": 0,
+              "matched_handoffs": 5,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 19,
+              "repeated_question": 1,
+              "required_additions": 55,
+              "required_removals": 0,
+              "retainable_fields": 58,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": null,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.052632,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": 0.0,
+              "wrong_handoff_reason": 0.0
+            }
+          },
+          "sport": {
+            "coverage": {
+              "planned_turns": 12,
+              "observed_turns": 12,
+              "skipped_turns": 0,
+              "diagnosed_turns": 12
+            },
+            "counts": {
+              "asked_known": 0,
+              "context_loss": 0,
+              "corrections": 4,
+              "diagnosed_turns": 12,
+              "dropped": 0,
+              "expected_auto_turns": 11,
+              "expected_handoffs": 1,
+              "expected_question_turns": 9,
+              "extra_question": 0,
+              "matched_handoffs": 1,
+              "missed_correction": 0,
+              "missed_handoff": 0,
+              "missing_question": 0,
+              "new_field_error": 0,
+              "overwritten": 0,
+              "persisting_field_errors": 0,
+              "questions": 9,
+              "repeated_question": 4,
+              "required_additions": 16,
+              "required_removals": 2,
+              "retainable_fields": 12,
+              "uncleared": 0,
+              "unexpected_field_turn": 0,
+              "unexpected_handoff": 0,
+              "wrong_correction": 0,
+              "wrong_handoff_reason": 0
+            },
+            "rates": {
+              "context_loss": 0.0,
+              "dropped": 0.0,
+              "overwritten": 0.0,
+              "missed_correction": 0.0,
+              "wrong_correction": 0.0,
+              "uncleared": 0.0,
+              "new_field_error": 0.0,
+              "unexpected_field_turn": 0.0,
+              "extra_question": 0.0,
+              "asked_known": 0.0,
+              "repeated_question": 0.444444,
+              "missing_question": 0.0,
+              "unexpected_handoff": 0.0,
+              "missed_handoff": 0.0,
+              "wrong_handoff_reason": 0.0
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "overall": {
+          "complete": true,
+          "planned": 26,
+          "attempted": 26,
+          "finished": 26,
+          "passed": 26,
+          "failed": 0,
+          "passed_auto": 19,
+          "passed_expected_handoff": 7,
+          "passed_quote": 6,
+          "planned_turns": 63,
+          "observed_turns": 63,
+          "skipped_turns": 0,
+          "error_turns": 0,
+          "total_usd": null,
+          "usd_per_scenario": null,
+          "usd_per_success": null,
+          "usd_per_quote": null
+        },
+        "by_language": {},
+        "by_style": {}
+      },
+      "passed_by_profile": {
+        "apparel": 5,
+        "florist": 3,
+        "hotel": 13,
+        "sport": 5
+      },
+      "calls": 100,
+      "second_reads": 35,
+      "p50_turn_ms": 47,
+      "p95_turn_ms": 63,
+      "p50_api_ms": 0,
+      "p95_api_ms": 0,
+      "known_subtotal_usd": null,
+      "total_usd": null,
+      "usd_per_success": null
+    }
+  ],
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_09_a",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11172,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9497,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12693,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11072,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "rooms"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_b",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11176,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9501,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_c",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11147,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9472,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_out",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12753,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11156,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "corrections": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_out",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12673,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11076,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "rooms"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_d",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11189,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9514,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 63,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13725,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12100,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_e",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 63,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11149,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9474,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12795,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_09_a",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8326,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6703,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 63,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9909,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": false,
+                "bytes": 10475,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8868,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "incomplete_quantity_clause",
+                "phase": "primary",
+                "fields": []
+              },
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_09_b",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8307,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6684,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10876,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9291,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_09_a",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9053,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "size",
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11526,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_09_b",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9020,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "color",
+            "asked": "color",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11497,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10666,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6322,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "corrections": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "fulfillment"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_09_a",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9020,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10624,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "add_card"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "add_card",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_year_in_context",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11155,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_clarification",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12259,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10584,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13585,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11960,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_pause_and_short_answer",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11155,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9480,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 5,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13672,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13163,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11981,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 6,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "thanks",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_change_after_quote",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11152,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9477,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12675,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11072,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "5000.00",
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12035,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10481,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_family_condition",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11173,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9498,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12796,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_english_twin",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11123,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9448,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12703,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11100,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_kyrgyz_staff",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11146,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9471,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12717,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_group_total",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11136,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9461,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13652,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12027,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "rooms",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13709,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_unauthorized_payment",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11126,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9451,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_out",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 63,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12828,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_single_session",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8309,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6686,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9881,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8300,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "1000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_membership_replaces_slot",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8286,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6663,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10877,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9292,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10877,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": false,
+                "bytes": 11453,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9842,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "incomplete_quantity_clause",
+                "phase": "primary",
+                "fields": []
+              },
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_switch_service",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8272,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6649,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10835,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9250,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10899,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_color_choice",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9075,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "color",
+            "asked": "color",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11535,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10615,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_correction",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9046,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10686,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7104,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "corrections": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "fulfillment"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10175,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_delivery_form",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9031,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "size",
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11034,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10173,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_pickup_not_wedding",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9006,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11590,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_delivery_condition",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8996,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10693,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "collection",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_09_a",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11178,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9503,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12699,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11078,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "rooms"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_b",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11182,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9507,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_c",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11153,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9478,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_out",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12759,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11162,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "corrections": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_out",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12679,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11082,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "rooms"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_d",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11195,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9520,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13731,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12106,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_09_e",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11155,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9480,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12801,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_09_a",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8332,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6709,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9915,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": false,
+                "bytes": 10481,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8874,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "incomplete_quantity_clause",
+                "phase": "primary",
+                "fields": []
+              },
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_09_b",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8313,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6690,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10882,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9297,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_09_a",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9059,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "size",
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11532,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_09_b",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9026,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "color",
+            "asked": "color",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11503,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10672,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6328,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "corrections": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "fulfillment"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_09_a",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9026,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10630,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "add_card"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "add_card",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_year_in_context",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11161,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_clarification",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12265,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10590,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13591,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11966,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 3,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_pause_and_short_answer",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11161,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9486,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 5,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13678,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "pause",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13169,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11987,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 6,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "thanks",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_change_after_quote",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11158,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9483,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12681,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11078,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "5000.00",
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12041,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 10487,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_family_condition",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11179,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9504,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12802,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_english_twin",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11129,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9454,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12709,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 11106,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_kyrgyz_staff",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11152,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9477,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_in",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12723,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_group_total",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 63,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11142,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9467,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "adults",
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13658,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 12033,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "rooms",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13715,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_unauthorized_payment",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11132,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9457,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "check_out",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12834,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_single_session",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8315,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6692,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9887,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 8306,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "1000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_membership_replaces_slot",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8292,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6669,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 63,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10883,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9298,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10883,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": false,
+                "bytes": 11459,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9848,
+                "status": "ok",
+                "scripted_evidence_repair": true,
+                "ms": 16
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "incomplete_quantity_clause",
+                "phase": "primary",
+                "fields": []
+              },
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_switch_service",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 8278,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 6655,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 78,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10841,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 9256,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "required_removals": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "participants",
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10905,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_color_choice",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 78,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9081,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "color",
+            "asked": "color",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11541,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10621,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_correction",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9052,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10692,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 7110,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "corrections": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "fulfillment"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10181,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_delivery_form",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9037,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "size",
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11040,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10179,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_pickup_not_wedding",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9012,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 62,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11596,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_delivery_condition",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9002,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10699,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "collection",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ]
+  }
+}

@@ -38,6 +38,12 @@ def read(packet, answer, attempt):
         raise ValueError("invalid_question")
     normalized = dict(intent="update" if changes else "clarify", ask="", changes=changes)
     value = checked(packet, normalized, attempt)
+    if packet.get("calendar"):
+        from .relative import parse
+        expressions,dates=parse(packet,value.patch,value.spans)
+        if expressions.keys()!=dates.keys():
+            raise ValueError("ambiguous_period")
+        value=replace(value,patch=value.patch|dates,period=expressions)
     if (topic in value.patch or not value.patch.keys().isdisjoint(packet["facts"])
             or any(v is None for v in value.patch.values())
             or not any(c.isalpha() for c in uncovered(packet["text"],value.spans))):
@@ -72,7 +78,7 @@ def confirm(packet, answer, verifier):
             return checked(packet,other,2)
         second = read(packet, other, 2)
         key = first.consult.partition("@")[0]
-        if key != second.consult.partition("@")[0] or first.patch != second.patch:
+        if key != second.consult.partition("@")[0] or first.patch != second.patch or first.period!=second.period:
             note("verification","not_confirmed")
             return fail
         for field,(left,right) in first.spans.items():

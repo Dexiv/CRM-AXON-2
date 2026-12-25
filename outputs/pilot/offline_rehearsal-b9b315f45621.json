@@ -1,0 +1,3317 @@
+{
+  "mode": "offline_rehearsal",
+  "smoke": false,
+  "time": "2026-12-13T15:10:04.397361+00:00",
+  "clock": "2026-12-13T10:00:00+00:00",
+  "code": "af44b77034e2afe9e6fd13224b9a3a9361096215db3a092565c13801670c1fab",
+  "bank": "417648cf4b0ce00660babc2c454a552e1c4458374263159752ddeb7935f6541b",
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "4584893a96d0264984a264250025aaba6ac2ec3d31dd2c05f3872cdde38aae67",
+    "sport": "8edd7d9678f0e70bfbbd455d1c927b2f5f0986824e839c5feb39866534cd4e6a"
+  },
+  "postgres": "18.0",
+  "rates_per_million": {
+    "openai": [
+      "gpt-5.4-nano-2026-03-17",
+      "0.20",
+      "1.25",
+      "0.02",
+      null
+    ],
+    "gemini": [
+      "gemini-3.5-flash-lite",
+      "0.30",
+      "2.50",
+      "0.03",
+      null
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ]
+  },
+  "budget_per_provider": "0.25",
+  "max_calls": 126,
+  "summary": [
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "complete": true,
+      "stopped": null,
+      "planned": 16,
+      "attempted": 16,
+      "passed": 16,
+      "turns": 42,
+      "skipped_turns": 0,
+      "issues": {},
+      "calls": 63,
+      "second_reads": 21,
+      "p50_turn_ms": 31,
+      "p95_turn_ms": 32,
+      "p50_api_ms": 0,
+      "p95_api_ms": 0,
+      "known_subtotal_usd": null,
+      "total_usd": null,
+      "usd_per_success": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "complete": true,
+      "stopped": null,
+      "planned": 16,
+      "attempted": 16,
+      "passed": 16,
+      "turns": 42,
+      "skipped_turns": 0,
+      "issues": {},
+      "calls": 63,
+      "second_reads": 21,
+      "p50_turn_ms": 31,
+      "p95_turn_ms": 32,
+      "p50_api_ms": 0,
+      "p95_api_ms": 0,
+      "known_subtotal_usd": null,
+      "total_usd": null,
+      "usd_per_success": null
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "complete": true,
+      "stopped": null,
+      "planned": 16,
+      "attempted": 16,
+      "passed": 16,
+      "turns": 42,
+      "skipped_turns": 0,
+      "issues": {},
+      "calls": 63,
+      "second_reads": 21,
+      "p50_turn_ms": 31,
+      "p95_turn_ms": 32,
+      "p50_api_ms": 0,
+      "p95_api_ms": 0,
+      "known_subtotal_usd": null,
+      "total_usd": null,
+      "usd_per_success": null
+    }
+  ],
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_year_in_context",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5939,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6012,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4730,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 46,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5993,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4761,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_pause_and_short_answer",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5939,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4657,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6080,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6020,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5869,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_change_after_quote",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5936,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4654,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6029,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4819,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "5000.00",
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5923,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4762,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_family_condition",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5957,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4675,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6171,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_english_twin",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5907,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4625,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6028,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4818,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_kyrgyz_staff",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5930,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4648,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6065,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_group_total",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5920,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4638,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6042,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4810,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6099,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_unauthorized_payment",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5910,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4628,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6157,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_single_session",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4767,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3537,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4761,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3573,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "1000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_membership_replaces_slot",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4744,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3514,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4959,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3767,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4959,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3767,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_switch_service",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4730,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3500,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4917,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3725,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4981,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_color_choice",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5533,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "color",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5617,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5495,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_correction",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5504,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5566,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3421,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5504,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_delivery_form",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5489,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5565,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5502,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_pickup_not_wedding",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5464,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5672,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_delivery_condition",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5454,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5729,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "collection",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ],
+    "gemini": [
+      {
+        "id": "hotel_year_in_context",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5937,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6010,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4728,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5991,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4759,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_pause_and_short_answer",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5937,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4655,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6078,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6018,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5867,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_change_after_quote",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5934,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4652,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6027,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4817,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "5000.00",
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5921,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4760,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_family_condition",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5955,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4673,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6169,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_english_twin",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5905,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4623,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6026,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4816,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_kyrgyz_staff",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5928,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4646,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6063,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_group_total",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5918,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4636,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6040,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4808,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6097,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_unauthorized_payment",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5908,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4626,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6155,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_single_session",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4765,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3535,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4759,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3571,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "1000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_membership_replaces_slot",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4742,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3512,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4957,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3765,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4957,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3765,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_switch_service",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4728,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3498,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4915,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3723,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4979,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_color_choice",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5531,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "color",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5615,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5493,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_correction",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5502,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5564,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3419,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5502,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_delivery_form",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5487,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5563,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5500,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_pickup_not_wedding",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5462,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5670,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_delivery_condition",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5452,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5727,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "collection",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_year_in_context",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5932,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6005,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4723,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5986,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4754,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_pause_and_short_answer",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5932,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4650,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6073,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6013,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5862,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_change_after_quote",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5929,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4647,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6022,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4812,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "5000.00",
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5916,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4755,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_family_condition",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5950,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4668,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6164,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_english_twin",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5900,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4618,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6021,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4811,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_kyrgyz_staff",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5923,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4641,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6058,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_group_total",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5913,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4631,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "adults",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6035,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4803,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6092,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_unauthorized_payment",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5903,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 4621,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 6150,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_single_session",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4760,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3530,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4754,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3566,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "1000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_membership_replaces_slot",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4737,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3507,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4952,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3760,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 47,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4952,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3760,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": "6000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_switch_service",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4723,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3493,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4910,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3718,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "participants",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 4974,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "intake",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_color_choice",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5526,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "color",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5610,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5488,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_correction",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5497,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5559,
+                "status": "ok",
+                "ms": 0
+              },
+              {
+                "verification": true,
+                "bytes": 3414,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5497,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_delivery_form",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5482,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 15,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5558,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 31,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5495,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "delivery",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_pickup_not_wedding",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 32,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5457,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5665,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "review",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "florist_delivery_condition",
+        "profile": "florist",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5447,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": "pickup_date",
+            "stage": "collection",
+            "mode": "auto",
+            "reason": null,
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 16,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 5722,
+                "status": "ok",
+                "ms": 0
+              }
+            ],
+            "errors": [],
+            "asked": null,
+            "stage": "collection",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ]
+  }
+}

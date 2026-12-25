@@ -1,0 +1,81 @@
+"""Post-hoc stability check only. Preserve every earlier failure and the same total cap."""
+from decimal import Decimal
+import json
+import sys
+from unittest.mock import patch
+
+import recheck44 as repeat
+from recheck44 import base, pilot, first, OUT, FOLDER, require
+from journey44 import intake, scenarios
+
+PLAN, OFFLINE, TRIAL = [OUT/(s+"44.json") for s in ("diagPlan","diagOffline","diagnostic")]
+
+
+def cases():
+    item=next(c for c in scenarios() if c["id"]=="sport_44_class")
+    a,b=item["turns"]
+    alternate=intake("Разовое занятие, код slot-1. Сколько будет за двоих?",b["facts"],[],
+                     ("kind","Разовое занятие"),("session_id","slot-1"),delay=b["delay"])
+    return [item,dict(item,id="sport_44_wording",turns=[a,alternate])]
+
+
+def plan():
+    previous=json.loads(repeat.TRIAL.read_bytes())
+    locked=json.loads(repeat.PLAN.read_bytes())
+    with patch.object(base,"items",scenarios), patch.object(first,"scenarios",scenarios):
+        scores=repeat.check(previous,locked,True)
+        previous_plan=repeat.plan()
+        require(dict(previous_plan,code=locked["code"])==locked,"prior series")
+    meta=first.plan()
+    for path in ("recheck44.py","visible44.py","diagnose44.py"):
+        meta["scripts"][path]=pilot.file_hash(FOLDER/path)
+    meta.update(prior=pilot.digest(previous),max_calls=24,protocol="Exploratory repeat of the full class journey and one paraphrase.",
+                remaining={n:str(Decimal(meta["budget_usd"][n])-Decimal(scores[n]["combined_usd"])) for n in scores})
+    return meta
+
+
+def exercise(case,admin,meter,row):
+    log=[]
+    class Observer:
+        def get(self,url):
+            response=admin.get(url)
+            state=response.json()
+            payload=state["changes"][-1]["payload"]
+            info=payload["interpretation"]
+            checks=(info.get("usage") or {}).get("checks",[])
+            log.append(dict(reason=info["reason"],intent=info["intent"],attempts=info["attempts"],
+                            handoff=payload.get("handoff_reason"),codes=[c["code"] for c in checks],
+                            queued=any(m["author"]=="system" and m["body"]=="Запрос в очереди. Ожидаем сотрудника."
+                                       for m in state["messages"])))
+            return response
+    error=first.exercise(case,Observer(),meter,row)
+    row["diagnostics"]=log
+    return error
+
+
+def check(record,meta,live):
+    with patch.object(first,"scenarios",cases), patch.object(first,"grade",repeat.grade):
+        scores=first.check(record,meta,live)
+    for n,rows in record["rows"].items():
+        for r in rows:
+            turns=[s for s in r["steps"] if s["step"]=="intake"]
+            for step,d in zip(turns,r["diagnostics"],strict=True):
+                require(bool(d["handoff"])==(step["mode"]=="waiting")==d["queued"],"queue state")
+        scores[n]["combined_usd"]=str(Decimal(meta["budget_usd"][n])-Decimal(meta["remaining"][n])
+                                       +Decimal(scores[n]["usd"]))
+    return scores
+
+
+def run(mode):
+    original=pilot.Meter
+    def meter(provider,*args,**kwargs):
+        return original(provider,*args,output_cap=first.CAPS[provider],**kwargs)
+    with patch.object(pilot,"Meter",meter), patch.object(first,"grade",repeat.grade), patch.multiple(
+            base,items=cases,plan=plan,check=check,exercise=exercise,
+            PLAN=PLAN,OFFLINE=OFFLINE,TRIAL=TRIAL):
+        base.run(mode)
+
+
+if __name__=="__main__":
+    require(sys.argv[1:] in ([],["--live"],["--freeze"],["--report"]),"arguments")
+    run(sys.argv[1] if sys.argv[1:] else "")

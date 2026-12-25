@@ -7,6 +7,7 @@ import json
 import re
 from copy import deepcopy
 from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
 
 from django.conf import settings
@@ -70,6 +71,12 @@ def validate(code, config):
         validate_phrases(p, config["phrases"], language(p))
     if service_id(config) == "exely":
         campaigns.validate(config["policy"])
+        calendar=config.get("assistant",{}).get("calendar")
+        if calendar:
+            validator.require((calendar["start"],calendar["end"])==("check_in","check_out"),"calendar.order")
+        labels=(calendar or {}).get("events",{})
+        public={r["id"] for r in config["policy"]["campaigns"] if r["entitlement"] is None}
+        validator.require(labels.keys()<=public,"calendar.campaign")
         grants = [r["entitlement"] for r in config["policy"]["campaigns"]
                   if r["entitlement"] is not None]
         validator.require(len(grants) == len(set(grants)), "duplicate_campaign_grant")
@@ -85,10 +92,35 @@ def grant_scopes(active):
             for rule in policy["campaigns"] if rule["enabled"] and rule["entitlement"]}
 
 
-def confirmed(active, customer):
+def grant_record(chat, key, scope):
+    record={"key":key,"scope":scope}
+    # A returning sender shares a CRM card, not proof of entitlement.
+    # Legacy unbound records remain valid only in isolated web chats.
+    if chat is not None and getattr(chat,"channel_thread",None) is not None:
+        record["conversation"]=str(chat.pk)
+    return record
+
+
+def confirmed(active, customer, chat=None):
     scopes = grant_scopes(active)
     return [key for key, scope in scopes.items()
-            if {"key": key, "scope": scope} in customer.entitlements]
+            if grant_record(chat,key,scope) in customer.entitlements]
+
+
+def request_receipt(profile,source):
+    # Only after the request and its CRM receipt have been written. Payment and
+    # fulfillment belong to a separate, verified business operation.
+    prefix="Демо. " if source=="fixture" else ""
+    if profile["adapter"]=="exely":
+        return (prefix+"Спасибо! Передал заявку в отдел продаж на рассмотрение. Подтверждения бронирования пока нет. "
+                "Менеджер свяжется с вами, чтобы согласовать детали и предоплату.")
+    return (prefix+"Спасибо! Заявка передана на рассмотрение. Подтверждения записи пока нет. "
+            "Менеджер свяжется с вами, чтобы уточнить детали.")
+
+
+def unsupported_rooms(adapter, facts):
+    return (settings.AXON_FIXTURES and adapter == "exely" and "rooms" in facts
+            and not supply.supports_room_count(facts["rooms"]))
 
 
 def options(config, facts, grants, today):
@@ -99,14 +131,53 @@ def options(config, facts, grants, today):
     if service_id(config) == "exely":
         days = (date.fromisoformat(facts["check_in"]) - date.fromisoformat(today)).days
         validator.require(0 <= days <= 365, "unsupported_dates")
-    rates = supply.lookup(profile, config["catalog"], facts)
+    unavailable = set()
+    rates = supply.lookup(profile, config["catalog"], facts, unavailable=unavailable)
     if service_id(config) == "exely":
+        if unsupported_rooms("exely", facts):
+            return {}, "unsupported_room_count"
+        # Stock is meaningful only for an eligible rate matching this party and stay.
         decision = campaigns.decide(config["policy"], check_in=facts["check_in"],
                                     check_out=facts["check_out"], as_of=today,
-                                    rate_ids=list(rates), entitlements=frozenset(grants))
-        rates = {k: rates[k] for k in decision.rates}
+                                    rate_ids=[*rates, *sorted(unavailable)], entitlements=frozenset(grants))
+        rates = {k: rates[k] for k in decision.rates if k in rates}
+        if not rates and decision.rates:
+            return {}, "stay_unavailable"
         return rates, decision.reason
     return rates, "ok" if rates else "no_match"
+
+
+def session_preview(config, facts, today):
+    """Read-only comparison. Never infer a customer's choice from catalog order."""
+    if (service_id(config) != "sport" or "session_id" in facts
+            or not {"service", "kind", "participants"} <= facts.keys()):
+        return []
+    profile = config["profile"]
+    if "search" not in validator.allowed(profile, "intake", facts):
+        return []
+    field = next(f for f in profile["fields"] if f["id"] == "session_id")
+    sessions = sorted({row["session_id"] for row in config["catalog"].values()
+                       if row["session_id"] and row["service"] == facts["service"]
+                       and row["kind"] == facts["kind"] and validator.valid_value(field, row["session_id"])})
+    result = []
+    for session in sessions:
+        query = dict(facts, session_id=session)
+        quote_stage(profile, query)
+        rates, reason = options(config, query, (), today)
+        if reason == "source_unavailable":
+            return []
+        # A session with multiple prices needs an explicit tariff choice.
+        if len(rates) != 1:
+            continue
+        key, = rates
+        item = rates[key]
+        calculation = basis(config, key, query)
+        if Decimal(calculation["amount"]) * calculation["quantity"] != Decimal(item["total"]):
+            raise ValueError("calculation_mismatch")
+        result.append((session, key, item))
+        if len(result) == 3:
+            break
+    return result
 
 
 def missing(state):

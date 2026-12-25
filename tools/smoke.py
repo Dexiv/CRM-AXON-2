@@ -100,7 +100,11 @@ def run(port=8000, *, test_pipeline=False):
     submitted = send("submit", revision=changed["revision"])
     require(submitted["stage"] == "submitted" and submitted["submission"], "Submission failed")
     print("General intake HTTP OK: correction, review, submission")
-    chat = guest.send("chat", base + "/chats", {"profile": "hotel"})
+    opening = {"profile": "hotel", "opening_key": secrets.token_hex(32)}
+    chat = guest.send("chat", base + "/chats", opening)
+    replay = guest.send("opening replay", base + "/chats", opening)
+    require(replay == {**chat, "duplicate": True}, "Opening replay did not restore the same session")
+    print("Web opening HTTP OK: one chat, case and guest token after retry")
     chat_id = str(UUID(chat["id"]))
     path = base + "/chats/" + chat_id
     token = chat["token"]

@@ -5,6 +5,7 @@ from django.db.models import Exists, OuterRef, Q
 from django.utils import timezone
 
 from ..models import ChannelInput, ChannelThread
+from ..core.limits import MESSAGE_CHARS
 from .context import refers_to_closed_thread
 
 MAX_PARTS = 5
@@ -51,7 +52,7 @@ def collect(item, chat, channel):
     for row in rows:
         length += 1 + len(row.body)
         if (not _plain(row) or row.thread_id or row.case_id or row.arrival <= previous.arrival
-                or length > 2000
+                or length > MESSAGE_CHARS
                 or not timedelta(0) <= row.created_at - previous.created_at <= gap
                 or not timedelta(0) <= row.occurred_at - previous.occurred_at <= gap + timedelta(seconds=1)
                 or row.created_at - item.created_at > MAX_AGE or row.occurred_at - item.occurred_at > MAX_AGE):

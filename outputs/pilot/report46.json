@@ -1,0 +1,218 @@
+{
+  "code": "d5b55ae11528514d5a8ea409b10af9cb285b28427d4ead09d7611e5037450f6c",
+  "initial_code": "b5d3be9bf2fe6d4b3369db4214a406aa300b5499bea410c22e7a01493944df12",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "7e9cfdb45f34b6c8423f50fe66f10e6ec5d730c6a46f5f2bc5ef2fa4f046f707",
+    "sport": "a1b7cf6529557d197bf156419e099e09e6777e2ae9a3d3c65c9b992f6fd2dded"
+  },
+  "calendar": "7c723fd7d8c8b406062193fc94c44eb0a51233e735e1d067a2fa5c71cf23604c",
+  "logs": {
+    "plan46.json": "33bde9be1c411a0e3840f8c3d175de2f460c25135261e8f3a0684ec03760f716",
+    "offline46.json": "333913c4283cb3bfca2db2dfefbb40c1f25695ee95be44220feeff4595cd9140",
+    "trial46.json": "13a7221a5b86f9ee9cde09ecfde52ec87cf53b672114a4df69bc28cd03177131",
+    "repeatPlan46.json": "b621d18769f6b7cd3aec2e340436557b4ed9d18ed2eb704b0105fd62b09d50a4",
+    "repeatOffline46.json": "b3f0439bbf22c33809fbed323974e04239d8c3bc807036e81afbf2d306ce0ecd",
+    "repeat46.json": "4eacd4b2236d09cba14f132a5f2135c4cd845893da548bf8dad03534b6d7a46b"
+  },
+  "first": {
+    "openai": {
+      "passed": 3,
+      "calls": 24,
+      "usd": "0.007722945",
+      "attempted": 6,
+      "failures": [
+        {
+          "id": "hotel_46_journey",
+          "at": 3,
+          "error": "mode",
+          "mode": "waiting",
+          "reason": "verification_failed",
+          "codes": [
+            "value_mismatch"
+          ]
+        },
+        {
+          "id": "hotel_46_break",
+          "at": 1,
+          "error": "mode",
+          "mode": "waiting",
+          "reason": "model_clarification",
+          "codes": [
+            "omission_check",
+            "omission_empty"
+          ]
+        },
+        {
+          "id": "hotel_46_package",
+          "at": 2,
+          "error": "mode",
+          "mode": "waiting",
+          "reason": "verification_failed",
+          "codes": [
+            "invalid_value"
+          ]
+        }
+      ],
+      "turns": 15,
+      "handovers": 3,
+      "lengths": [
+        3,
+        1,
+        1,
+        1,
+        7,
+        2
+      ],
+      "timed": 12,
+      "median_ms": 4000.0,
+      "p95_ms": 6172,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "timeouts": 0
+    },
+    "anthropic": {
+      "passed": 3,
+      "calls": 24,
+      "usd": "0.0150650",
+      "attempted": 6,
+      "failures": [
+        {
+          "id": "hotel_46_journey",
+          "at": 3,
+          "error": "mode",
+          "mode": "waiting",
+          "reason": "verification_failed",
+          "codes": [
+            "not_confirmed"
+          ]
+        },
+        {
+          "id": "hotel_46_break",
+          "at": 1,
+          "error": "mode",
+          "mode": "waiting",
+          "reason": "model_clarification",
+          "codes": [
+            "omission_check",
+            "omission_empty"
+          ]
+        },
+        {
+          "id": "hotel_46_package",
+          "at": 2,
+          "error": "facts",
+          "mode": "auto",
+          "reason": "model_clarification",
+          "codes": [
+            "omission_check",
+            "omission_empty"
+          ]
+        }
+      ],
+      "turns": 15,
+      "handovers": 2,
+      "lengths": [
+        3,
+        1,
+        1,
+        1,
+        7,
+        2
+      ],
+      "timed": 12,
+      "median_ms": 6508.0,
+      "p95_ms": 9250,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "timeouts": 0
+    }
+  },
+  "repeat": {
+    "openai": {
+      "passed": 1,
+      "calls": 14,
+      "usd": "0.004468115",
+      "attempted": 3,
+      "failures": [
+        {
+          "id": "hotel_46_journey",
+          "at": 2,
+          "error": "mode",
+          "mode": "waiting",
+          "reason": "verification_failed",
+          "codes": [
+            "invalid_date"
+          ]
+        },
+        {
+          "id": "hotel_46_break",
+          "at": 2,
+          "error": "missing fragment",
+          "mode": "auto",
+          "reason": "disputed_field",
+          "codes": [
+            "not_confirmed"
+          ]
+        }
+      ],
+      "turns": 7,
+      "handovers": 1,
+      "lengths": [
+        2,
+        2,
+        3
+      ],
+      "timed": 7,
+      "median_ms": 3625,
+      "p95_ms": 4531,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "timeouts": 0
+    },
+    "anthropic": {
+      "passed": 2,
+      "calls": 24,
+      "usd": "0.0164132",
+      "attempted": 3,
+      "failures": [
+        {
+          "id": "hotel_46_journey",
+          "at": 7,
+          "error": "terms",
+          "mode": "auto",
+          "reason": "disagreement",
+          "codes": []
+        }
+      ],
+      "turns": 13,
+      "handovers": 0,
+      "lengths": [
+        7,
+        3,
+        3
+      ],
+      "timed": 12,
+      "median_ms": 5437.0,
+      "p95_ms": 10000,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "timeouts": 0
+    }
+  },
+  "calls": 86,
+  "by_provider": {
+    "openai": "0.012191060",
+    "anthropic": "0.0314782"
+  },
+  "usd": "0.043669260"
+}

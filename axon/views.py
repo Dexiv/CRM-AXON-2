@@ -14,16 +14,18 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from architecture.profiles.validator import keys, require, unique_object, MAX_BYTES
-from . import case_scope, diagnostics, studio, workflow
+from . import case_scope, diagnostics, opening, studio, workflow
 from .registry import turn_class
-from .models import (Organization, Membership, Profile, ProfileVersion, Customer, Conversation,
+from .models import (Organization, Membership, Profile, ProfileVersion, Conversation,
                      Case, Message, ChannelThread, ChannelInput)
-
-SALT = "axon.guest.v1"
 
 
 class ProfileError(Exception):
     """A validation failure intended for the authenticated profile editor."""
+
+
+class RateLimited(Exception):
+    """Conversation quota exhausted before reserving a model turn."""
 
 
 def read_json(request):
@@ -61,6 +63,8 @@ def endpoint(*methods):
                         raise studio.Conflict("stale_interpretation")
                     pending_id = data["event_id"]
                     kwargs["resolved"] = diagnostics.resolve(payload, org)
+            except RateLimited:
+                return JsonResponse({"error":"rate_limited"},status=429,headers={"Retry-After":"60"})
             except ProfileError as error:
                 return JsonResponse({"error": "invalid_profile", "detail": str(error)}, status=400)
             except case_scope.SelectionRequired as error:
@@ -176,26 +180,88 @@ def edit(request, data, tenant, actor, code):
 
 @endpoint("POST")
 def chats(request, data, tenant):
-    keys(data, ("profile",), "chats")
-    require(type(data["profile"]) is str, "profile")
-    p = Profile.objects.get(tenant=tenant, code=data["profile"], active__isnull=False)
-    customer = Customer.objects.create(tenant=tenant, name="Веб-гость")
-    chat = Conversation.objects.create(tenant=tenant, customer=customer, version=p.active)
-    handler = turn_class(p.active.config)
-    case = Case.objects.create(tenant=tenant, conversation=chat, stage=handler.initial(p.active.config))
-    token = signing.dumps([str(tenant.id), str(chat.id)], salt=SALT)
-    return {**workflow.status(chat, case), "token": token,
-            "fields": p.active.config["profile"]["fields"]}
+    return opening.start(tenant, data, request.COOKIES.get(settings.CSRF_COOKIE_NAME))
+
+
+@endpoint("POST")
+def draft_access(request, data, tenant, chat_id):
+    return opening.draft_access(tenant, chat_id, data, request.headers.get("X-Chat-Token"),
+                                request.COOKIES.get(settings.CSRF_COOKIE_NAME))
+
+
+def open_sales(tenant):
+    """Routing hints only. Replay consent under lock before assigning a chat."""
+    from django.db.models import Exists, OuterRef, Subquery
+    from .models import Aftercare, DealTransition, Operation, Submission
+    from .deals import later_submission
+    operations = Operation.objects.filter(tenant=tenant, case_id=OuterRef("pk"))
+    submitted = Submission.objects.filter(tenant=tenant, case_id=OuterRef("pk"))
+    changes = Aftercare.objects.filter(tenant=tenant).order_by("-revision")
+    # Taking a sale switches the entire conversation to human mode. Do not
+    # interrupt consent on another case's draft. A newer revision ends that hold.
+    newer = changes.filter(case_id=OuterRef("case_id"), revision__gt=OuterRef("revision"))
+    drafts = changes.filter(case__conversation_id=OuterRef("conversation_id"),
+                            state="draft").exclude(Exists(newer))
+    decisions = DealTransition.objects.filter(tenant=tenant, case_id=OuterRef("pk")).order_by("-revision")
+    # A new submission following a lost deal still needs review.
+    terminal = decisions.annotate(done=Q(target_kind="completed") |
+                                  (Q(target_kind="lost") & ~Exists(later_submission())))
+    return Case.objects.filter(
+        tenant=tenant, assignee=None, conversation__tenant=tenant, conversation__owner=None, conversation__mode="auto",
+        conversation__channel_thread__closed_at__isnull=True,
+    ).alias(
+        outgoing=Subquery(changes.filter(case_id=OuterRef("pk")).values("state")[:1]),
+        incoming=Subquery(changes.filter(replacement_id=OuterRef("pk")).values("state")[:1]),
+        finished=Subquery(terminal.values("done")[:1]),
+    ).filter(
+        ~Exists(drafts),
+        Q(outgoing__isnull=True) | Q(outgoing__in=("rejected", "withdrawn")),
+        Q(incoming__isnull=True) | Q(incoming="approved"),
+        Q(finished__isnull=True) | Q(finished=False),
+        ~Exists(operations.filter(state__in=("pending", "unknown"))),
+        ~Exists(operations.filter(kind__in=("reserve", "manual_confirm"), state="succeeded")),
+    ).filter(
+        (Q(stage="requested") & Exists(operations.filter(kind="request", state="succeeded")))
+        | (Q(stage="submitted") & Exists(submitted))
+    )
 
 
 def accessible(tenant, actor, *, queue=False):
     cases = Case.objects.filter(tenant=tenant)
     if actor.role != "admin":
         allowed = Q(assignee=actor)
-        if queue:
+        if queue == "sales":
+            allowed |= Q(pk__in=open_sales(tenant).values("pk"))
+        elif queue:
             allowed |= Q(assignee=None, conversation__mode="waiting")
         cases = cases.filter(allowed)
     return cases
+
+
+_REVIEW_LABELS = {
+    "prepare": {"ru": "Пересчитать и открыть форму", "en": "Recalculate and open form",
+                "ky": "Кайра эсептеп, форманы ачуу"},
+    "review": {"ru": "Проверить данные заявки", "en": "Review request details",
+               "ky": "Өтүнмөнүн маалыматтарын текшерүү"},
+}
+
+
+def _review_action(turn, result, thread):
+    """Label an existing guest action without issuing a quote or authorizing submission."""
+    if (not turn.priced or turn.actor or thread or isinstance(result, workflow.Pending)
+            or result.get("mode") != "auto" or result.get("interpreting") or result.get("closed_at")):
+        return
+    # An alternative takes precedence over the base offer. A failed comparison
+    # must not suggest opening the original form when the guest reconnects.
+    if result.get("choice_id"):
+        step = "prepare"
+    elif (result.get("offer") and not result.get("review_required")
+          and not any(turn.case.focus.get(k) for k in
+                      ("comparisons", "outside_chat", "unpriced_alternative", "unread_offer"))):
+        step = "review"
+    else:
+        return
+    result["review_action"] = {"step": step, "label": _REVIEW_LABELS[step][turn.reply_language]}
 
 
 @endpoint("GET", "POST")
@@ -203,9 +269,9 @@ def chat(request, data, tenant, chat_id, resolved=None):
     if data.get("action") in ("new_case", "recover_owner", "close"):
         require("case_id" not in request.GET and "case_id" not in data, "conversation_command")
     token = request.headers.get("X-Chat-Token")
+    resumed = False
     if token is not None:
-        if signing.loads(token, salt=SALT, max_age=86400) != [str(tenant.id), str(chat_id)]:
-            raise PermissionDenied
+        resumed = opening.guest_session(token, tenant, chat_id)
         actor = None
     else:
         actor = member(request, tenant)
@@ -216,13 +282,19 @@ def chat(request, data, tenant, chat_id, resolved=None):
                 raise PermissionDenied
             from .ownership import recover_owner
             return recover_owner(tenant, chat_id, actor, data)
-        queue = data.get("action") == "take"
+        queue = "sales" if data.get("action") == "take_request" else data.get("action") == "take"
         if not accessible(tenant, actor, queue=queue).filter(conversation_id=chat_id).exists():
             raise ObjectDoesNotExist
         if data.get("action") == "close":
             from .channels.lifecycle import close_thread
             return close_thread(tenant, chat_id, actor, data)
     obj = Conversation.objects.select_for_update().get(tenant=tenant, pk=chat_id)
+    if resumed:
+        opening.require_browser(obj, request.COOKIES.get(settings.CSRF_COOKIE_NAME))
+        if data.get("action") == "new_case" or not opening.single_lineage(obj):
+            raise PermissionDenied
+    if not actor and obj.guest_reset_digest:
+        return opening.reset_response(obj, data, duplicate=True)
     if actor:
         actor = member(request, tenant)
         if not accessible(tenant, actor, queue=queue).filter(conversation=obj).exists():
@@ -240,14 +312,41 @@ def chat(request, data, tenant, chat_id, resolved=None):
     else:
         require(len(request.GET.getlist("case_id")) <= 1, "case_scope")
         selector = request.GET.get("case_id")
+    from . import followup
+    if data.get("action") == "confirm_intent":
+        return followup.confirm(obj, actor, data, thread)
+    if (data.get("action") == "message" and actor is None and not thread and "reply_to_seq" not in data
+            and turn_class(obj.version.config).priced):
+        result = followup.read(obj, data, rows, selector, resolved)
+        if obj.guest_reset_digest:
+            return opening.reset_response(obj, data)
+        if result is not None:
+            return result
     case = case_scope.select(obj, rows, selector, data, actor)
+
+    def shared_history(selected=None):
+        # A reading can be unassigned or compare several cases even when
+        # the answer is attached to just one. Require access to the whole chat.
+        if actor and actor.role != "admin" and obj.cases.filter(tenant=tenant).exclude(pk__in=rows).exists():
+            return {}
+        return followup.detail(obj, selected)
+
     if case is None:
         require(request.method == "GET", "command")
         return {"id": obj.pk, "mode": obj.mode, "version": obj.version.number, "selection_required": True,
-                "cases": case_scope.index(rows.order_by("number"))}
+                "cases": case_scope.index(rows.order_by("number")), **shared_history()}
     turn = turn_class(obj.version.config)(obj, actor, data, case=case)
     if request.method == "POST":
+        from . import aftercare
+        if data.get("action") in aftercare.GUEST:
+            return aftercare.guest(obj, case, actor, data, thread)
         result = turn.run(resolved)
+        if not actor and obj.guest_reset_digest:
+            return opening.reset_response(obj, data)
+        _review_action(turn, result, thread)
+        if (turn.priced and data.get("action") == "accept" and not result.get("duplicate")
+                and case.number > 1):
+            aftercare.submitted(obj, case, data["event_id"])
         if thread and actor and data.get("action") == "reply" and not result.get("duplicate"):
             from .channels.transport import fits
             from .channels.worker import enqueue
@@ -266,8 +365,10 @@ def chat(request, data, tenant, chat_id, resolved=None):
     require(0 <= after < 2**63, "cursor")
     result = {**workflow.status(obj, case), "fields": case.fields,
               **turn.detail(),
+              **(shared_history(case) if not thread and turn.priced else {}),
               "messages": list(history.filter(seq__gt=after).values(
                   "seq", "author", "body", "created_at")[:100])}
+    _review_action(turn, result, thread)
     if actor:
         if actor.role == "admin":
             from .ownership import owner_status
@@ -289,6 +390,12 @@ def chat(request, data, tenant, chat_id, resolved=None):
                 tenant=tenant, thread=thread, case=case).order_by("-created_at", "-arrival", "-id").values(
                     "id", "kind", "refs", "occurred_at", "state", "group_head_id", "arrival")[:50])
             annotate_refs(thread.channel, result["channel_inputs"])
+            if actor.role=="admin":
+                # Continuity of a channel account is not proof of a person's identity.
+                result["channel"]["returning_contact"]=ChannelThread.objects.filter(
+                    tenant=tenant, channel_id=thread.channel_id, sender=thread.sender,
+                    conversation__customer_id=obj.customer_id, closed_at__lte=obj.created_at
+                ).exclude(pk=thread.pk).exists()
         from .customers import case_contacts
         contacts, source = case_contacts(tenant, actor, obj.customer, case)
         result.update(customer=obj.customer_id, contacts=contacts, contact_source=source,
@@ -313,6 +420,15 @@ def cases(request, data, tenant):
     if "X-Chat-Token" in request.headers:
         raise PermissionDenied
     actor = member(request, tenant)
+    if "queue" in request.GET:
+        require(request.GET.getlist("queue") == ["sales"] and set(request.GET) <= {"queue", "offset"}
+                and len(request.GET.getlist("offset")) <= 1, "sales_queue")
+        offset = int(request.GET.get("offset", 0))
+        require(0 <= offset < 10**7, "offset")
+        # Do not expose customer identity, fields, or even allow searching them.
+        rows = open_sales(tenant).order_by("updated_at", "id")[offset:offset+100]
+        from django.db.models import F
+        return {"cases": list(rows.values("id", "stage", "updated_at", chat_id=F("conversation_id")))}
     rows = with_deal_stage(accessible(tenant, actor, queue=True)).select_related(
         "conversation__customer", "conversation__channel_thread", "conversation__version__profile"
     ).defer("conversation__version__config", "conversation__version__profile__draft")

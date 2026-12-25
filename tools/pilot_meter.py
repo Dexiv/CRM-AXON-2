@@ -4,9 +4,10 @@ from decimal import Decimal
 import json
 from math import ceil
 from time import monotonic
+from threading import Lock
 
 from axon.core import deadline, openai_provider as api
-from tools.other_models import ProviderError, _count, call
+from tools.other_models import ProviderError, _count, call, wire_body
 
 # Standard USD per million text tokens: uncached input, output, cached read, default write.
 # Model aliases are independent from credential slots. OpenAI has two candidates.
@@ -58,7 +59,7 @@ def remote(provider, model, key, payload):
     if VENDORS[provider] != "openai":
         answer, usage = call(provider, model, key, payload)
         return envelope(answer, usage), usage
-    result = api_post(api._json(payload).encode("utf-8"), key)
+    result = api._post_http(api._json(payload).encode("utf-8"), key)
     data = result.get("usage")
     data = data if type(data) is dict else {}
     details = data.get("input_tokens_details")
@@ -77,7 +78,10 @@ def remote(provider, model, key, payload):
         reason = info.get("reason") if type(info) is dict else None
         raise ProviderError(usage, reason, incomplete=True)
     try:
-        api._answer(result, ("intent", "changes", "ask"))
+        fields = ("intent", "changes", "ask")
+        if "voice" in payload.get("text", {}).get("format", {}).get("schema", {}).get("required", ()):
+            fields += ("voice",)
+        api._answer(result, fields)
         return result, usage
     except Exception:
         pass
@@ -91,13 +95,23 @@ def remote(provider, model, key, payload):
     raise ProviderError(usage)
 
 
-# Capture the real function before the standalone runner injects the measured boundary.
-api_post = api._post
+# One live request per shared, process-local pilot ledger. Never wait behind
+# another paid request or spend the same unreserved balance twice.
+_guard = Lock()
+_in_flight = set()
 
 
 class Meter:
     """One provider, one run. No keys, prompt content or responses in records."""
-    def __init__(self, provider, key, *, live, max_calls, budget, ledger=None):
+    def __init__(self, provider, key, *, live, max_calls, budget, ledger=None, output_cap=1024,
+                 paired_limits=False):
+        if type(paired_limits) is not bool or (paired_limits and
+                (provider not in ("openai", "anthropic") or output_cap != 2048)):
+            raise ValueError("invalid paired experiment")
+        if type(output_cap) is not int or not (output_cap == 1024 or
+                                               (provider == "anthropic" and output_cap == 2048) or paired_limits):
+            raise ValueError("invalid pilot output cap")
+        self.output_cap = output_cap
         self.provider = provider
         self.model = RATES[provider][0]
         self.key = key
@@ -106,6 +120,8 @@ class Meter:
         self.budget = budget
         self.calls = []
         self.stop = None
+        self.rejected_bytes = None
+        self.rejected_wire_bytes = None
         self.spent = Decimal(0)
         self.ledger = {} if ledger is None else ledger
         self.vendor = VENDORS[provider]
@@ -121,6 +137,20 @@ class Meter:
         self.timed_out = False
 
     def request(self, body, _placeholder):
+        if not self.live:
+            return self._request(body)
+        ledger_id = id(self.ledger)
+        with _guard:
+            if ledger_id in _in_flight:
+                raise deadline.CapacityError("pilot_ledger_busy")
+            _in_flight.add(ledger_id)
+        try:
+            return self._request(body)
+        finally:
+            with _guard:
+                _in_flight.remove(ledger_id)
+
+    def _request(self, body):
         try:
             deadline.remaining()
         except deadline.TurnExpired:
@@ -134,18 +164,33 @@ class Meter:
         if payload["model"] != self.model or payload["max_output_tokens"] != 1024:
             self.stop = "configuration_changed"
             raise deadline.NotSent("pilot_stopped")
+        # Only a pre-registered experiment can raise the vendor ceiling. Never
+        # change it in response to a truncation, or accept a prompt override.
+        if self.output_cap != 1024:
+            payload["max_output_tokens"] = self.output_cap
         # Conservative reservation. Only the provider can guarantee an account spending cap.
-        reserved_input = len(body) + 8192
-        reserve = price(self.provider, dict(input_tokens=reserved_input, output_tokens=1024,
+        try:
+            wire_bytes = len(api._json(payload).encode("utf-8") if self.vendor == "openai"
+                             else wire_body(self.provider, self.model, payload))
+        except (KeyError, ValueError, TypeError):
+            self.stop = "request_rejected"
+            self.rejected_bytes = len(body)
+            raise deadline.NotSent("pilot_stopped") from None
+        reserved_input = max(len(body), wire_bytes) + 8192
+        reserve = price(self.provider, dict(input_tokens=reserved_input, output_tokens=self.output_cap,
                                              cache_read_tokens=0,
                                              cache_write_tokens=reserved_input if RATES[self.provider][4] else 0))
         balance = self.ledger.get(self.vendor, Decimal(0))
-        if self.live and (balance is None or balance + reserve > self.budget):
-            self.stop = "budget_reserve"
+        if self.live and (balance is None or reserve is None or balance + reserve > self.budget):
+            self.stop = "unpriced_request" if reserve is None else "budget_reserve"
+            self.rejected_bytes = len(body)
+            self.rejected_wire_bytes = wire_bytes
             raise deadline.NotSent("pilot_stopped")
         data = json.loads(payload["input"])
         verification = "missing" not in data
-        row = {"verification": verification, "bytes": len(body), "status": "ok"}
+        row = {"verification": verification, "bytes": len(body), "wire_bytes": wire_bytes, "status": "ok"}
+        if self.output_cap != 1024:
+            row["output_cap"] = self.output_cap
         self.calls.append(row)
         started = monotonic()
         usage = {}
@@ -166,9 +211,9 @@ class Meter:
                     answer = {**answer, "ask": topic, "changes": [
                         c for c in answer["changes"] if c["field"] in ids]}
                 result = envelope(answer, {})
-        except deadline.CapacityError:
+        except (deadline.CapacityError, deadline.ConnectFailed) as exc:
             self.calls.pop()
-            self.stop = "local_capacity"
+            self.stop = "connect_failed" if isinstance(exc, deadline.ConnectFailed) else "local_capacity"
             raise
         except Exception as exc:
             if isinstance(exc, ProviderError):
@@ -204,7 +249,7 @@ class Meter:
             raise ValueError("pilot_provider_error") from None
         finally:
             row["ms"] = round(1000 * (monotonic() - started))
-            if self.live and self.stop != "local_capacity":
+            if self.live and self.stop not in ("local_capacity", "connect_failed"):
                 counts = {name: usage.get(name) if type(usage.get(name)) is int else None for name in COUNTS}
                 resolved = usage.get("resolved_model")
                 # The catalogue pins exact model IDs. A new snapshot or alias

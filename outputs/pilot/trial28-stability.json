@@ -1,0 +1,4181 @@
+{
+  "arm": "stability",
+  "code": "073aa173fd7a3da70abf119958512b2bc500bf175b88fc007013c6653811d548",
+  "cases": "2accc968acaa337eb868dfc5e5afb2f40e26284977e7b1f2ae4881676a05be88",
+  "clock": "2026-12-13T10:00:00+00:00",
+  "scripts": {
+    "hotel28.json": "1da1d69598ed31d3463baf7fbcf3c161b43ea11e72e8be91a9ebd6fbb3fbf10d",
+    "portable28.json": "5b8956ad93e0a67e17309f294302df5d3534688f587cf5e799dd4480029e215f",
+    "controls28.json": "8791cbce39f30058189dacfd8decc7ebfa425829b2ace364ffcc5cf1a09aee9d",
+    "pilot23.py": "e7a0d582a65c0e836203a6b8fac362605eb65bd5f4f82673f0e1de9e1ae09f42",
+    "pilot26.py": "545bce15fa7448bbd42952b2bcf48d3433acb614d6f079f504414ba84a138a17",
+    "pilot28.py": "7b0e103fa742711248f8b71c2740ad589d3d40b05caa5600282f038e3d5212c1",
+    "metrics28.py": "17339dcf01df7ade0b3095cccb0834253a14cdb52248ff047a9157bdace1de76",
+    "report28.py": "c690f95d073b0e32ddb750363f9b1f161cc999ca4d4d5db46cbf3c8d0d3ba937"
+  },
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91",
+    "sport": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+  },
+  "guides": "9d26fb25dccc25b09b24163e4e978c02d602989ccc5d5571ce6175cc2871b655",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "rates": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ]
+  },
+  "budget": {
+    "openai": "0.023",
+    "anthropic": "0.037"
+  },
+  "allowance": 1,
+  "max_calls": 72,
+  "source": "facf6a45423d9e3813d5cc4f360b35a047d515fea30e730cdfdba4c63df25fa7",
+  "prior": "8842dd1627f3177398bb983c15e397575424baf8e8e0293a20af638e2c32673b",
+  "ids": [
+    "hotel_28_a",
+    "hotel_28_b",
+    "sport_28_b",
+    "hotel_28_e",
+    "sport_28_c",
+    "apparel_28_b"
+  ],
+  "mode": "live",
+  "state": "complete",
+  "rows": {
+    "openai": [
+      {
+        "id": "hotel_28_a",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 11531,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13017,
+                "wire_bytes": 13017,
+                "status": "ok",
+                "ms": 8641,
+                "input_tokens": 2358,
+                "output_tokens": 212,
+                "cache_read_tokens": 2355,
+                "cache_write_tokens": 0,
+                "usd": "0.00012985",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      14,
+                      10
+                    ],
+                    [
+                      "adults",
+                      28,
+                      14
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 9463,
+                "wire_bytes": 9463,
+                "status": "ok",
+                "ms": 2797,
+                "input_tokens": 1668,
+                "output_tokens": 155,
+                "cache_read_tokens": 1125,
+                "cache_write_tokens": 540,
+                "usd": "0.00015655",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      14,
+                      10
+                    ],
+                    [
+                      "adults",
+                      28,
+                      14
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 4219,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14600,
+                "wire_bytes": 14600,
+                "status": "ok",
+                "ms": 2063,
+                "input_tokens": 2666,
+                "output_tokens": 55,
+                "cache_read_tokens": 2663,
+                "cache_write_tokens": 0,
+                "usd": "0.00005443",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10433,
+                "wire_bytes": 10433,
+                "status": "ok",
+                "ms": 2062,
+                "input_tokens": 1867,
+                "output_tokens": 67,
+                "cache_read_tokens": 1864,
+                "cache_write_tokens": 0,
+                "usd": "0.00005244",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "category"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "category",
+              "version": "42e810f6-8239-4af9-9de2-5c18f59e4562",
+              "language": "ru",
+              "body_digest": "150c7c785eb7210a3f8ac9bddbb2588207c08e0f4429282e52f2292880c00d8d",
+              "profile_digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 6485,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14554,
+                "wire_bytes": 14554,
+                "status": "ok",
+                "ms": 3188,
+                "input_tokens": 2657,
+                "output_tokens": 160,
+                "cache_read_tokens": 2654,
+                "cache_write_tokens": 0,
+                "usd": "0.00010684",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "other",
+                  "spans": [
+                    [
+                      "category",
+                      10,
+                      4
+                    ]
+                  ],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 11025,
+                "wire_bytes": 11025,
+                "status": "ok",
+                "ms": 3219,
+                "input_tokens": 1975,
+                "output_tokens": 178,
+                "cache_read_tokens": 1972,
+                "cache_write_tokens": 0,
+                "usd": "0.00010902",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "other",
+                  "spans": [
+                    [
+                      "category",
+                      10,
+                      4
+                    ]
+                  ],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "alternative",
+              "default": "check_in"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": true,
+            "requested": "",
+            "asked": "children_ages",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 12859,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14998,
+                "wire_bytes": 14998,
+                "status": "ok",
+                "ms": 4204,
+                "input_tokens": 2750,
+                "output_tokens": 415,
+                "cache_read_tokens": 2747,
+                "cache_write_tokens": 0,
+                "usd": "0.00023527",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "children_ages",
+                      0,
+                      15
+                    ],
+                    [
+                      "check_in",
+                      22,
+                      11
+                    ],
+                    [
+                      "check_out",
+                      41,
+                      12
+                    ]
+                  ],
+                  "focused": [
+                    "children_ages"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 11482,
+                "wire_bytes": 11482,
+                "status": "ok",
+                "ms": 8609,
+                "input_tokens": 2070,
+                "output_tokens": 199,
+                "cache_read_tokens": 2067,
+                "cache_write_tokens": 0,
+                "usd": "0.00012047",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "children_ages",
+                      0,
+                      15
+                    ],
+                    [
+                      "check_in",
+                      22,
+                      11
+                    ],
+                    [
+                      "check_out",
+                      41,
+                      12
+                    ]
+                  ],
+                  "focused": [
+                    "children_ages"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 3,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_28_b",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 16188,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12990,
+                "wire_bytes": 12990,
+                "status": "ok",
+                "ms": 8438,
+                "input_tokens": 2355,
+                "output_tokens": 119,
+                "cache_read_tokens": 2352,
+                "cache_write_tokens": 0,
+                "usd": "0.00008332",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      7,
+                      12
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": false,
+                "bytes": 13536,
+                "wire_bytes": 13536,
+                "status": "ok",
+                "ms": 5000,
+                "input_tokens": 2460,
+                "output_tokens": 200,
+                "cache_read_tokens": 2457,
+                "cache_write_tokens": 0,
+                "usd": "0.00012487",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      7,
+                      20
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 9956,
+                "wire_bytes": 9956,
+                "status": "ok",
+                "ms": 2703,
+                "input_tokens": 1765,
+                "output_tokens": 127,
+                "cache_read_tokens": 1762,
+                "cache_write_tokens": 0,
+                "usd": "0.00008142",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      7,
+                      20
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "incomplete_quantity_clause",
+                "phase": "primary",
+                "fields": []
+              },
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 3968,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14654,
+                "wire_bytes": 14654,
+                "status": "ok",
+                "ms": 2187,
+                "input_tokens": 2674,
+                "output_tokens": 84,
+                "cache_read_tokens": 2671,
+                "cache_write_tokens": 0,
+                "usd": "0.00006901",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10477,
+                "wire_bytes": 10477,
+                "status": "ok",
+                "ms": 1719,
+                "input_tokens": 1873,
+                "output_tokens": 102,
+                "cache_read_tokens": 1870,
+                "cache_write_tokens": 0,
+                "usd": "0.00007",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "children_ages"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "children_ages",
+              "version": "42e810f6-8239-4af9-9de2-5c18f59e4562",
+              "language": "ky",
+              "body_digest": "6a7e6394fa76d83c32d45a829dda78f1713691adb8c7c987e4960984b3021b49",
+              "profile_digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 5219,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14559,
+                "wire_bytes": 14559,
+                "status": "ok",
+                "ms": 2515,
+                "input_tokens": 2655,
+                "output_tokens": 141,
+                "cache_read_tokens": 2652,
+                "cache_write_tokens": 0,
+                "usd": "0.00009732",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "other",
+                  "spans": [
+                    [
+                      "children_ages",
+                      0,
+                      20
+                    ]
+                  ],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 11025,
+                "wire_bytes": 11025,
+                "status": "ok",
+                "ms": 2641,
+                "input_tokens": 1971,
+                "output_tokens": 166,
+                "cache_read_tokens": 1968,
+                "cache_write_tokens": 0,
+                "usd": "0.00010298",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "other",
+                  "spans": [
+                    [
+                      "children_ages",
+                      0,
+                      20
+                    ]
+                  ],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "alternative",
+              "default": "check_in"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "rooms",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 5469,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14583,
+                "wire_bytes": 14583,
+                "status": "ok",
+                "ms": 2109,
+                "input_tokens": 2661,
+                "output_tokens": 174,
+                "cache_read_tokens": 2658,
+                "cache_write_tokens": 0,
+                "usd": "0.00011388",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      0,
+                      30
+                    ]
+                  ],
+                  "focused": [
+                    "rooms"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 11067,
+                "wire_bytes": 11067,
+                "status": "ok",
+                "ms": 3281,
+                "input_tokens": 1981,
+                "output_tokens": 287,
+                "cache_read_tokens": 1978,
+                "cache_write_tokens": 0,
+                "usd": "0.00016358",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      12,
+                      17
+                    ]
+                  ],
+                  "focused": [
+                    "rooms"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "check_in"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_28_b",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 5859,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10080,
+                "wire_bytes": 10080,
+                "status": "ok",
+                "ms": 3203,
+                "input_tokens": 1854,
+                "output_tokens": 175,
+                "cache_read_tokens": 1851,
+                "cache_write_tokens": 0,
+                "usd": "0.00010631",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      36,
+                      8
+                    ],
+                    [
+                      "participants",
+                      51,
+                      17
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 6672,
+                "wire_bytes": 6672,
+                "status": "ok",
+                "ms": 2625,
+                "input_tokens": 1200,
+                "output_tokens": 274,
+                "cache_read_tokens": 1197,
+                "cache_write_tokens": 0,
+                "usd": "0.00014927",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      36,
+                      8
+                    ],
+                    [
+                      "participants",
+                      51,
+                      17
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "kind",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 13296,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12027,
+                "wire_bytes": 12027,
+                "status": "ok",
+                "ms": 11625,
+                "input_tokens": 2229,
+                "output_tokens": 84,
+                "cache_read_tokens": 2226,
+                "cache_write_tokens": 0,
+                "usd": "0.00006456",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 7551,
+                "wire_bytes": 7551,
+                "status": "ok",
+                "ms": 1656,
+                "input_tokens": 1372,
+                "output_tokens": 121,
+                "cache_read_tokens": 1369,
+                "cache_write_tokens": 0,
+                "usd": "0.00007449",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "kind"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "kind",
+              "version": "fc9c9583-7b5a-4eb5-8619-5b5cc49774ed",
+              "language": "en",
+              "body_digest": "37dc6508bf9bb8a26679e70a16fa0764993c45d58082dc03220cfcf500863cf2",
+              "profile_digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 9593,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11962,
+                "wire_bytes": 11962,
+                "status": "ok",
+                "ms": 7531,
+                "input_tokens": 2212,
+                "output_tokens": 111,
+                "cache_read_tokens": 2209,
+                "cache_write_tokens": 0,
+                "usd": "0.00007789",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      7,
+                      12
+                    ]
+                  ],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8598,
+                "wire_bytes": 8598,
+                "status": "ok",
+                "ms": 2047,
+                "input_tokens": 1564,
+                "output_tokens": 148,
+                "cache_read_tokens": 1561,
+                "cache_write_tokens": 0,
+                "usd": "0.00008991",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      7,
+                      12
+                    ]
+                  ],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 6812,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12070,
+                "wire_bytes": 12070,
+                "status": "ok",
+                "ms": 2531,
+                "input_tokens": 2234,
+                "output_tokens": 218,
+                "cache_read_tokens": 2231,
+                "cache_write_tokens": 0,
+                "usd": "0.00013161",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      33,
+                      24
+                    ],
+                    [
+                      "kind",
+                      74,
+                      9
+                    ]
+                  ],
+                  "focused": [
+                    "session_id"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8687,
+                "wire_bytes": 8687,
+                "status": "ok",
+                "ms": 4250,
+                "input_tokens": 1582,
+                "output_tokens": 470,
+                "cache_read_tokens": 1579,
+                "cache_write_tokens": 0,
+                "usd": "0.00025109",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      45,
+                      4
+                    ],
+                    [
+                      "kind",
+                      74,
+                      9
+                    ]
+                  ],
+                  "focused": [
+                    "session_id"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_28_e",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 10281,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13042,
+                "wire_bytes": 13042,
+                "status": "ok",
+                "ms": 7547,
+                "input_tokens": 2369,
+                "output_tokens": 283,
+                "cache_read_tokens": 2366,
+                "cache_write_tokens": 0,
+                "usd": "0.00016546",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      4,
+                      10
+                    ],
+                    [
+                      "adults",
+                      18,
+                      14
+                    ],
+                    [
+                      "children_ages",
+                      34,
+                      9
+                    ],
+                    [
+                      "check_in",
+                      45,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 9488,
+                "wire_bytes": 9488,
+                "status": "ok",
+                "ms": 2687,
+                "input_tokens": 1679,
+                "output_tokens": 240,
+                "cache_read_tokens": 1676,
+                "cache_write_tokens": 0,
+                "usd": "0.00013706",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      4,
+                      10
+                    ],
+                    [
+                      "adults",
+                      18,
+                      14
+                    ],
+                    [
+                      "children_ages",
+                      34,
+                      9
+                    ],
+                    [
+                      "check_in",
+                      51,
+                      10
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 4781,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14669,
+                "wire_bytes": 14669,
+                "status": "ok",
+                "ms": 2813,
+                "input_tokens": 2677,
+                "output_tokens": 101,
+                "cache_read_tokens": 2674,
+                "cache_write_tokens": 0,
+                "usd": "0.00007754",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10533,
+                "wire_bytes": 10533,
+                "status": "ok",
+                "ms": 1906,
+                "input_tokens": 1885,
+                "output_tokens": 114,
+                "cache_read_tokens": 1882,
+                "cache_write_tokens": 0,
+                "usd": "0.00007612",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "category"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "category",
+              "version": "42e810f6-8239-4af9-9de2-5c18f59e4562",
+              "language": "ru",
+              "body_digest": "150c7c785eb7210a3f8ac9bddbb2588207c08e0f4429282e52f2292880c00d8d",
+              "profile_digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 9875,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14098,
+                "wire_bytes": 14098,
+                "status": "ok",
+                "ms": 2703,
+                "input_tokens": 2570,
+                "output_tokens": 74,
+                "cache_read_tokens": 2567,
+                "cache_write_tokens": 0,
+                "usd": "0.00006297",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "category",
+                      0,
+                      4
+                    ]
+                  ],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10611,
+                "wire_bytes": 10611,
+                "status": "ok",
+                "ms": 7125,
+                "input_tokens": 1898,
+                "output_tokens": 101,
+                "cache_read_tokens": 1895,
+                "cache_write_tokens": 0,
+                "usd": "0.00006975",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "other",
+                  "spans": [
+                    [
+                      "category",
+                      0,
+                      4
+                    ]
+                  ],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "check_out"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 2078,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14458,
+                "wire_bytes": 14458,
+                "status": "ok",
+                "ms": 2031,
+                "input_tokens": 2643,
+                "output_tokens": 98,
+                "cache_read_tokens": 2640,
+                "cache_write_tokens": 0,
+                "usd": "0.0000757",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "check_out",
+                      0,
+                      10
+                    ]
+                  ],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "20000.00",
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 3375,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12389,
+                "wire_bytes": 12389,
+                "status": "ok",
+                "ms": 3328,
+                "input_tokens": 2254,
+                "output_tokens": 338,
+                "cache_read_tokens": 2251,
+                "cache_write_tokens": 0,
+                "usd": "0.00019181",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "handoff",
+                  "spans": [],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [
+              "fields",
+              "unexpected_handoff",
+              "missing_quote",
+              "visible_reply",
+              "offer_terms"
+            ],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "missed_correction": 1,
+              "expected_auto_turns": 1,
+              "unexpected_handoff": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": [
+              "check_out"
+            ]
+          }
+        ],
+        "finished": true,
+        "passed": false
+      },
+      {
+        "id": "sport_28_c",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 9422,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10095,
+                "wire_bytes": 10095,
+                "status": "ok",
+                "ms": 4984,
+                "input_tokens": 1853,
+                "output_tokens": 418,
+                "cache_read_tokens": 1850,
+                "cache_write_tokens": 0,
+                "usd": "0.0002278",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      13,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 6687,
+                "wire_bytes": 6687,
+                "status": "ok",
+                "ms": 4407,
+                "input_tokens": 1199,
+                "output_tokens": 298,
+                "cache_read_tokens": 1196,
+                "cache_write_tokens": 0,
+                "usd": "0.00016126",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      13,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "service",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 4781,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12061,
+                "wire_bytes": 12061,
+                "status": "ok",
+                "ms": 2594,
+                "input_tokens": 2229,
+                "output_tokens": 171,
+                "cache_read_tokens": 2226,
+                "cache_write_tokens": 0,
+                "usd": "0.00010806",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [
+                    [
+                      "participants",
+                      0,
+                      11
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 7550,
+                "wire_bytes": 7550,
+                "status": "ok",
+                "ms": 2125,
+                "input_tokens": 1367,
+                "output_tokens": 152,
+                "cache_read_tokens": 1364,
+                "cache_write_tokens": 0,
+                "usd": "0.00008994",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [
+                    [
+                      "participants",
+                      0,
+                      11
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "service"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "service",
+              "version": "fc9c9583-7b5a-4eb5-8619-5b5cc49774ed",
+              "language": "ru",
+              "body_digest": "54246fe0448104c12a23fd71c1de53f57ae8b046b247c3b63d712bcc01e5ea5e",
+              "profile_digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 9109,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12045,
+                "wire_bytes": 12045,
+                "status": "ok",
+                "ms": 6250,
+                "input_tokens": 2229,
+                "output_tokens": 418,
+                "cache_read_tokens": 2226,
+                "cache_write_tokens": 0,
+                "usd": "0.00023156",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "participants",
+                      24,
+                      18
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8650,
+                "wire_bytes": 8650,
+                "status": "ok",
+                "ms": 2843,
+                "input_tokens": 1575,
+                "output_tokens": 230,
+                "cache_read_tokens": 1572,
+                "cache_write_tokens": 0,
+                "usd": "0.00013102",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "other",
+                  "spans": [
+                    [
+                      "participants",
+                      24,
+                      18
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "service"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "service",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 3438,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11533,
+                "wire_bytes": 11533,
+                "status": "ok",
+                "ms": 1563,
+                "input_tokens": 2126,
+                "output_tokens": 83,
+                "cache_read_tokens": 2123,
+                "cache_write_tokens": 0,
+                "usd": "0.00006303",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      0,
+                      8
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8138,
+                "wire_bytes": 8138,
+                "status": "ok",
+                "ms": 1844,
+                "input_tokens": 1472,
+                "output_tokens": 102,
+                "cache_read_tokens": 1469,
+                "cache_write_tokens": 0,
+                "usd": "0.00006599",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      0,
+                      8
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_28_b",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 13547,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9020,
+                "wire_bytes": 9020,
+                "status": "ok",
+                "ms": 5391,
+                "input_tokens": 1637,
+                "output_tokens": 621,
+                "cache_read_tokens": 1634,
+                "cache_write_tokens": 0,
+                "usd": "0.00032714",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "item",
+                      20,
+                      8
+                    ],
+                    [
+                      "color",
+                      14,
+                      5
+                    ],
+                    [
+                      "quantity",
+                      4,
+                      25
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": false,
+                "bytes": 9027,
+                "wire_bytes": 9027,
+                "status": "ok",
+                "ms": 4765,
+                "input_tokens": 1638,
+                "output_tokens": 559,
+                "cache_read_tokens": 1238,
+                "cache_write_tokens": 397,
+                "usd": "0.000341805",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "item",
+                      20,
+                      8
+                    ],
+                    [
+                      "color",
+                      14,
+                      5
+                    ],
+                    [
+                      "quantity",
+                      4,
+                      25
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": false,
+                "bytes": 9027,
+                "wire_bytes": 9027,
+                "status": "ok",
+                "ms": 3360,
+                "input_tokens": 1638,
+                "output_tokens": 337,
+                "cache_read_tokens": 1635,
+                "cache_write_tokens": 0,
+                "usd": "0.00018515",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "item",
+                      20,
+                      8
+                    ],
+                    [
+                      "color",
+                      14,
+                      5
+                    ],
+                    [
+                      "quantity",
+                      10,
+                      3
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "overlap",
+                "phase": "primary",
+                "fields": []
+              },
+              {
+                "code": "overlap",
+                "phase": "primary",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "size",
+            "stage": "selection",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 1687,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10465,
+                "wire_bytes": 10465,
+                "status": "ok",
+                "ms": 1672,
+                "input_tokens": 1911,
+                "output_tokens": 68,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 1908,
+                "usd": "0.0002728",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "size",
+                      0,
+                      2
+                    ]
+                  ],
+                  "focused": [
+                    "size"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "fulfillment"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "fulfillment",
+            "stage": "pickup_or_delivery",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 1828,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11062,
+                "wire_bytes": 11062,
+                "status": "ok",
+                "ms": 1782,
+                "input_tokens": 2024,
+                "output_tokens": 83,
+                "cache_read_tokens": 1601,
+                "cache_write_tokens": 420,
+                "usd": "0.00011031",
+                "resolved_model": "gpt-6-luna",
+                "proposal": {
+                  "intent": "handoff",
+                  "spans": [],
+                  "focused": [
+                    "fulfillment"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "expected_handoffs": 1,
+              "matched_handoffs": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "pickup_or_delivery",
+            "mode": "waiting",
+            "reason": "model_handoff",
+            "interpretation": "model_handoff",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      }
+    ],
+    "anthropic": [
+      {
+        "id": "hotel_28_a",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 5968,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13023,
+                "wire_bytes": 12991,
+                "status": "ok",
+                "ms": 3266,
+                "input_tokens": 4041,
+                "output_tokens": 440,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0006241",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      14,
+                      10
+                    ],
+                    [
+                      "adults",
+                      28,
+                      14
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 9469,
+                "wire_bytes": 9437,
+                "status": "ok",
+                "ms": 2656,
+                "input_tokens": 2879,
+                "output_tokens": 376,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004759",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      14,
+                      10
+                    ],
+                    [
+                      "adults",
+                      28,
+                      14
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 3297,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14606,
+                "wire_bytes": 14574,
+                "status": "ok",
+                "ms": 1547,
+                "input_tokens": 4558,
+                "output_tokens": 95,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005033",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10439,
+                "wire_bytes": 10407,
+                "status": "ok",
+                "ms": 1734,
+                "input_tokens": 3260,
+                "output_tokens": 139,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003955",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "category"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "category",
+              "version": "42e810f6-8239-4af9-9de2-5c18f59e4562",
+              "language": "ru",
+              "body_digest": "150c7c785eb7210a3f8ac9bddbb2588207c08e0f4429282e52f2292880c00d8d",
+              "profile_digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 3766,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14560,
+                "wire_bytes": 14528,
+                "status": "ok",
+                "ms": 2031,
+                "input_tokens": 4546,
+                "output_tokens": 210,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005596",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "category",
+                      4,
+                      10
+                    ]
+                  ],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 11031,
+                "wire_bytes": 10999,
+                "status": "ok",
+                "ms": 1688,
+                "input_tokens": 3402,
+                "output_tokens": 171,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004257",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "category",
+                      10,
+                      4
+                    ]
+                  ],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "alternative",
+              "default": "check_in"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "children_ages",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 5563,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 15004,
+                "wire_bytes": 14972,
+                "status": "ok",
+                "ms": 2969,
+                "input_tokens": 4683,
+                "output_tokens": 477,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007068",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "children_ages",
+                      0,
+                      14
+                    ],
+                    [
+                      "check_in",
+                      16,
+                      17
+                    ],
+                    [
+                      "check_out",
+                      35,
+                      18
+                    ]
+                  ],
+                  "focused": [
+                    "children_ages"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 11488,
+                "wire_bytes": 11456,
+                "status": "ok",
+                "ms": 2547,
+                "input_tokens": 3541,
+                "output_tokens": 458,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005831",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "check_in",
+                      16,
+                      17
+                    ],
+                    [
+                      "check_out",
+                      35,
+                      18
+                    ],
+                    [
+                      "children_ages",
+                      0,
+                      14
+                    ]
+                  ],
+                  "focused": [
+                    "children_ages"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 3,
+              "required_additions": 3,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "10000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_28_b",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 4782,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12996,
+                "wire_bytes": 12964,
+                "status": "ok",
+                "ms": 2141,
+                "input_tokens": 4040,
+                "output_tokens": 331,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005695",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      7,
+                      20
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 9442,
+                "wire_bytes": 9410,
+                "status": "ok",
+                "ms": 2609,
+                "input_tokens": 2878,
+                "output_tokens": 401,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004883",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      7,
+                      20
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 4359,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14660,
+                "wire_bytes": 14628,
+                "status": "ok",
+                "ms": 1984,
+                "input_tokens": 4582,
+                "output_tokens": 208,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005622",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10483,
+                "wire_bytes": 10451,
+                "status": "ok",
+                "ms": 2328,
+                "input_tokens": 3280,
+                "output_tokens": 248,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000452",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "children_ages"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "children_ages",
+              "version": "42e810f6-8239-4af9-9de2-5c18f59e4562",
+              "language": "ky",
+              "body_digest": "6a7e6394fa76d83c32d45a829dda78f1713691adb8c7c987e4960984b3021b49",
+              "profile_digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 8406,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14565,
+                "wire_bytes": 14533,
+                "status": "ok",
+                "ms": 4172,
+                "input_tokens": 4552,
+                "output_tokens": 688,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007992",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "clarify",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              },
+              {
+                "verification": false,
+                "bytes": 14912,
+                "wire_bytes": 14880,
+                "status": "ok",
+                "ms": 4203,
+                "input_tokens": 4657,
+                "output_tokens": 561,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007462",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "clarify",
+                  "spans": [],
+                  "focused": [
+                    "check_in"
+                  ]
+                }
+              }
+            ],
+            "errors": [
+              "fields",
+              "extra_question",
+              "visible_reply"
+            ],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "required_additions": 1,
+              "new_field_error": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "extra_question": 1,
+              "asked_known": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "misplaced_guide",
+                "phase": "primary",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "children_ages",
+            "asked": "children_ages",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_clarification",
+            "quote_kgs": null,
+            "mismatch": [
+              "children_ages"
+            ]
+          },
+          {
+            "step": 4,
+            "ms": 7594,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 15485,
+                "wire_bytes": 15453,
+                "status": "ok",
+                "ms": 4313,
+                "input_tokens": 4847,
+                "output_tokens": 606,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0007877",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      12,
+                      17
+                    ]
+                  ],
+                  "focused": [
+                    "children_ages"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 11951,
+                "wire_bytes": 11919,
+                "status": "ok",
+                "ms": 3234,
+                "input_tokens": 3694,
+                "output_tokens": 418,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005784",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "adults",
+                      12,
+                      17
+                    ]
+                  ],
+                  "focused": [
+                    "children_ages"
+                  ]
+                }
+              }
+            ],
+            "errors": [
+              "fields"
+            ],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "persisting_field_errors": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_in",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": [
+              "children_ages"
+            ]
+          }
+        ],
+        "finished": true,
+        "passed": false
+      },
+      {
+        "id": "sport_28_b",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 5703,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10086,
+                "wire_bytes": 10054,
+                "status": "ok",
+                "ms": 2875,
+                "input_tokens": 3271,
+                "output_tokens": 311,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004826",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      36,
+                      8
+                    ],
+                    [
+                      "participants",
+                      51,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 6678,
+                "wire_bytes": 6646,
+                "status": "ok",
+                "ms": 2765,
+                "input_tokens": 2167,
+                "output_tokens": 353,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003932",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      36,
+                      8
+                    ],
+                    [
+                      "participants",
+                      51,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "kind",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 4390,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12033,
+                "wire_bytes": 12001,
+                "status": "ok",
+                "ms": 1985,
+                "input_tokens": 3889,
+                "output_tokens": 139,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004584",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 7557,
+                "wire_bytes": 7525,
+                "status": "ok",
+                "ms": 2359,
+                "input_tokens": 2505,
+                "output_tokens": 220,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003605",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "kind"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "kind",
+              "version": "fc9c9583-7b5a-4eb5-8619-5b5cc49774ed",
+              "language": "en",
+              "body_digest": "37dc6508bf9bb8a26679e70a16fa0764993c45d58082dc03220cfcf500863cf2",
+              "profile_digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 3906,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11968,
+                "wire_bytes": 11936,
+                "status": "ok",
+                "ms": 1656,
+                "input_tokens": 3870,
+                "output_tokens": 205,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004895",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      0,
+                      20
+                    ]
+                  ],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8604,
+                "wire_bytes": 8572,
+                "status": "ok",
+                "ms": 2188,
+                "input_tokens": 2777,
+                "output_tokens": 251,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004032",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      7,
+                      12
+                    ]
+                  ],
+                  "focused": [
+                    "kind"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 7406,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12076,
+                "wire_bytes": 12044,
+                "status": "ok",
+                "ms": 3516,
+                "input_tokens": 3910,
+                "output_tokens": 615,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0006985",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      33,
+                      24
+                    ],
+                    [
+                      "kind",
+                      59,
+                      25
+                    ]
+                  ],
+                  "focused": [
+                    "session_id"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8693,
+                "wire_bytes": 8661,
+                "status": "ok",
+                "ms": 3844,
+                "input_tokens": 2809,
+                "output_tokens": 641,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0006014",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      33,
+                      24
+                    ],
+                    [
+                      "kind",
+                      65,
+                      18
+                    ]
+                  ],
+                  "focused": [
+                    "session_id"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "corrections": 1,
+              "retainable_fields": 2,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "hotel_28_e",
+        "profile": "hotel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 6406,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 13048,
+                "wire_bytes": 13016,
+                "status": "ok",
+                "ms": 3765,
+                "input_tokens": 4055,
+                "output_tokens": 607,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000709",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      4,
+                      10
+                    ],
+                    [
+                      "adults",
+                      15,
+                      17
+                    ],
+                    [
+                      "children_ages",
+                      34,
+                      9
+                    ],
+                    [
+                      "check_in",
+                      45,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 9494,
+                "wire_bytes": 9462,
+                "status": "ok",
+                "ms": 2610,
+                "input_tokens": 2893,
+                "output_tokens": 553,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005658",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "rooms",
+                      4,
+                      10
+                    ],
+                    [
+                      "adults",
+                      15,
+                      17
+                    ],
+                    [
+                      "children_ages",
+                      34,
+                      9
+                    ],
+                    [
+                      "check_in",
+                      45,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 4,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 4797,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14675,
+                "wire_bytes": 14643,
+                "status": "ok",
+                "ms": 2578,
+                "input_tokens": 4575,
+                "output_tokens": 283,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.000599",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10539,
+                "wire_bytes": 10507,
+                "status": "ok",
+                "ms": 2172,
+                "input_tokens": 3286,
+                "output_tokens": 197,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004271",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "category"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "category",
+              "version": "42e810f6-8239-4af9-9de2-5c18f59e4562",
+              "language": "ru",
+              "body_digest": "150c7c785eb7210a3f8ac9bddbb2588207c08e0f4429282e52f2292880c00d8d",
+              "profile_digest": "e4c237feb03c1b0524ed1dc820a3fdea7ac1fb4618ca237da7a877f22a74bc91"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 4016,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14104,
+                "wire_bytes": 14072,
+                "status": "ok",
+                "ms": 2187,
+                "input_tokens": 4404,
+                "output_tokens": 227,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005539",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "category",
+                      0,
+                      4
+                    ]
+                  ],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10617,
+                "wire_bytes": 10585,
+                "status": "ok",
+                "ms": 1797,
+                "input_tokens": 3276,
+                "output_tokens": 163,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004091",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "category",
+                      0,
+                      4
+                    ]
+                  ],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 4,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "check_out"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "check_out",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 1813,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 14464,
+                "wire_bytes": 14432,
+                "status": "ok",
+                "ms": 1766,
+                "input_tokens": 4508,
+                "output_tokens": 203,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005523",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "check_out",
+                      0,
+                      10
+                    ]
+                  ],
+                  "focused": [
+                    "check_out"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "20000.00",
+            "mismatch": []
+          },
+          {
+            "step": 5,
+            "ms": 4641,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12395,
+                "wire_bytes": 12363,
+                "status": "ok",
+                "ms": 2625,
+                "input_tokens": 3844,
+                "output_tokens": 368,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005684",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "check_out",
+                      19,
+                      10
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 10841,
+                "wire_bytes": 10809,
+                "status": "ok",
+                "ms": 1969,
+                "input_tokens": 3343,
+                "output_tokens": 237,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004528",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "check_out",
+                      19,
+                      10
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 5,
+              "corrections": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "offered",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": "15000.00",
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "sport_28_c",
+        "profile": "sport",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 7609,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 10101,
+                "wire_bytes": 10069,
+                "status": "ok",
+                "ms": 4391,
+                "input_tokens": 3266,
+                "output_tokens": 722,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0006876",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      13,
+                      32
+                    ]
+                  ],
+                  "focused": []
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 6693,
+                "wire_bytes": 6661,
+                "status": "ok",
+                "ms": 3203,
+                "input_tokens": 2162,
+                "output_tokens": 353,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003927",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "kind",
+                      13,
+                      16
+                    ]
+                  ],
+                  "focused": []
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "service",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 2,
+            "ms": 6719,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12067,
+                "wire_bytes": 12035,
+                "status": "ok",
+                "ms": 3265,
+                "input_tokens": 3896,
+                "output_tokens": 411,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005951",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [
+                    [
+                      "participants",
+                      0,
+                      10
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 7556,
+                "wire_bytes": 7524,
+                "status": "ok",
+                "ms": 3407,
+                "input_tokens": 2506,
+                "output_tokens": 450,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004756",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "consult",
+                  "spans": [
+                    [
+                      "participants",
+                      0,
+                      11
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "required_additions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "guide_verified",
+                "phase": "verification",
+                "fields": [
+                  "service"
+                ]
+              }
+            ],
+            "deferred_question": null,
+            "guide": {
+              "field": "service",
+              "version": "fc9c9583-7b5a-4eb5-8619-5b5cc49774ed",
+              "language": "ru",
+              "body_digest": "54246fe0448104c12a23fd71c1de53f57ae8b046b247c3b63d712bcc01e5ea5e",
+              "profile_digest": "3191f465ef016d6e487d77d4567b9492b392559d6fa45e0b67d845ce848be071"
+            },
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "consultation",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 3,
+            "ms": 6329,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 12051,
+                "wire_bytes": 12019,
+                "status": "ok",
+                "ms": 2906,
+                "input_tokens": 3896,
+                "output_tokens": 369,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005741",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "participants",
+                      24,
+                      17
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8656,
+                "wire_bytes": 8624,
+                "status": "ok",
+                "ms": 3375,
+                "input_tokens": 2793,
+                "output_tokens": 472,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0005153",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "participants",
+                      24,
+                      17
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 1,
+              "corrections": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "no_safe_alternative",
+              "default": "service"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "service",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          },
+          {
+            "step": 4,
+            "ms": 4844,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 11539,
+                "wire_bytes": 11507,
+                "status": "ok",
+                "ms": 2375,
+                "input_tokens": 3733,
+                "output_tokens": 186,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0004663",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      0,
+                      8
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              },
+              {
+                "verification": true,
+                "bytes": 8144,
+                "wire_bytes": 8112,
+                "status": "ok",
+                "ms": 2437,
+                "input_tokens": 2630,
+                "output_tokens": 235,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0003805",
+                "resolved_model": "claude-haiku-5-5",
+                "proposal": {
+                  "intent": "update",
+                  "spans": [
+                    [
+                      "service",
+                      0,
+                      8
+                    ]
+                  ],
+                  "focused": [
+                    "service"
+                  ]
+                }
+              }
+            ],
+            "errors": [],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "retainable_fields": 2,
+              "required_additions": 1,
+              "expected_question_turns": 1,
+              "questions": 1,
+              "expected_auto_turns": 1
+            },
+            "checks": [
+              {
+                "code": "verified",
+                "phase": "verification",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": {
+              "reason": "fresh",
+              "default": "session_id"
+            },
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": "session_id",
+            "stage": "intake",
+            "mode": "auto",
+            "reason": null,
+            "interpretation": "model_fields",
+            "quote_kgs": null,
+            "mismatch": []
+          }
+        ],
+        "finished": true,
+        "passed": true
+      },
+      {
+        "id": "apparel_28_b",
+        "profile": "apparel",
+        "repeat": 1,
+        "turns": [
+          {
+            "step": 1,
+            "ms": 5578,
+            "calls": [
+              {
+                "verification": false,
+                "bytes": 9026,
+                "wire_bytes": 8994,
+                "status": "output_limit",
+                "stop_reason": "max_tokens",
+                "failure_code": "output_limit",
+                "ms": 5516,
+                "input_tokens": 2916,
+                "output_tokens": 1024,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "usd": "0.0008036",
+                "resolved_model": "claude-haiku-5-5"
+              }
+            ],
+            "errors": [
+              "fields",
+              "missing_question",
+              "unexpected_handoff",
+              "model_error",
+              "visible_reply",
+              "output_limit"
+            ],
+            "diagnostics": {
+              "diagnosed_turns": 1,
+              "required_additions": 3,
+              "new_field_error": 3,
+              "expected_question_turns": 1,
+              "missing_question": 1,
+              "expected_auto_turns": 1,
+              "unexpected_handoff": 1
+            },
+            "checks": [
+              {
+                "code": "output_limit",
+                "phase": "primary",
+                "fields": []
+              }
+            ],
+            "deferred_question": null,
+            "question_selection": null,
+            "kept_after_supplement": false,
+            "remaining_on_hold": null,
+            "verified_supplement": false,
+            "requested": "",
+            "asked": null,
+            "stage": "selection",
+            "mode": "waiting",
+            "reason": "provider_error",
+            "interpretation": "provider_error",
+            "quote_kgs": null,
+            "mismatch": [
+              "color",
+              "item",
+              "quantity"
+            ]
+          }
+        ],
+        "finished": true,
+        "passed": false
+      }
+    ]
+  },
+  "postgres": "18.0",
+  "stopped": {
+    "openai": null,
+    "anthropic": null
+  },
+  "time": "2026-12-17T10:09:57.219104+00:00"
+}

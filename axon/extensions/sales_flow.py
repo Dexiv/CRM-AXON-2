@@ -1,5 +1,6 @@
 """Optional request flow for businesses that issue verified quotes."""
-from datetime import timedelta
+from datetime import date, timedelta
+from dataclasses import replace
 from decimal import Decimal
 
 from django.core.exceptions import PermissionDenied
@@ -9,12 +10,22 @@ from django.utils import timezone
 from architecture import gate
 from architecture.memory import reducer
 from architecture.profiles.validator import guest_count_conflict, require, valid_value
-from .. import studio
+from .. import aftercare_state, studio
 from ..core.common import Conflict
-from ..models import Audit, CaseEvent, Offer, Operation
-from ..workflow import Turn, canonical_id
-from . import sales
+from ..core.reply_style import amount
+from ..models import Audit, CaseEvent, Customer, Offer, Operation
+from ..workflow import Turn, canonical_id, closed_at
+from . import sales, hotel_voice, question_voice
+from . import session_comparison, session_voice
+from .session_voice import preview as _session_preview_text
 from .sales import basis
+
+
+def date_question(prompt, *, pending):
+    """Split the legacy starter prompt at display time, leaving pinned versions intact."""
+    if prompt == "Если день и месяц уже указали, достаточно года. Когда планируете заехать?":
+        return "Какой год вы имеете в виду?" if pending else "Когда планируете заехать?"
+    return prompt
 
 
 def values(state):
@@ -50,9 +61,21 @@ def verified(offer, active, rates, facts):
             and offer.currency == active.config["profile"]["currency"])
 
 
+def check_current(locked, offer):
+    # Only new attempts need a live, freshly priced offer. Lookup always uses
+    # the original ticket even when the quote has since expired.
+    active = studio.current(locked.tenant, locked.chat.version)
+    customer = Customer.objects.select_for_update().get(tenant=locked.tenant, pk=locked.chat.customer_id)
+    now = timezone.now()
+    rates, _ = sales.options(studio.live_config(locked.chat.version, active), locked.case.fields,
+                             sales.confirmed(active, customer, locked.chat), timezone.localdate(now).isoformat())
+    if (now >= offer.expires_at or not verified(offer, active, rates, locked.case.fields)):
+        raise Conflict("recheck_required")
+
+
 def current_offer(chat, case, state):
     """Reconnect after a lost response without issuing a second offer."""
-    if case.stage != "offered" or not state.offer_id:
+    if case.stage != "offered" or not state.offer_id or closed_at(chat) or aftercare_state.frozen_draft(case):
         return None
     active = studio.current(chat.tenant, chat.version)
     now = timezone.now()
@@ -61,31 +84,25 @@ def current_offer(chat, case, state):
     offer = Offer.objects.get(tenant=chat.tenant, case=case, pk=state.offer_id)
     try:
         rates, _ = sales.options(studio.live_config(chat.version, active), values(state),
-                                  sales.confirmed(active, chat.customer), timezone.localdate(now).isoformat())
+                                  sales.confirmed(active, chat.customer, chat), timezone.localdate(now).isoformat())
     except (ValueError, Conflict):
         return None
     return visible(offer) if verified(offer, active, rates, values(state)) else None
 
 
-def quote_text(offer):
-    item = offer.evidence["item"]
-    calc = offer.evidence["calculation"]
-    if calc["unit"] == "participant":
-        scope = f"Участников — {calc['quantity']}."
-        if calc["session"]:
-            scope += f" Код занятия — {calc['session']}."
-    elif calc["unit"] in ("night", "package"):
-        scope = (f"Заезд {calc['check_in']}, выезд {calc['check_out']}. "
-                 f"Ночей — {calc['nights']}, номеров — {calc['rooms']}, взрослых — {calc['adults']}.")
-        if calc["children_ages"] == "none":
-            scope += " Без детей."
-    else:
-        raise ValueError("unknown_quote_unit")
-    return (f"Тестовый расчёт. {item['label']}. {scope} Итого {item['total']} {offer.currency}. "
-            f"{item['terms'].rstrip('.')}. Можно отправить заявку на проверку.")
+def _stay_scope(calc):
+    return hotel_voice.stay_scope(calc, "ru")
 
 
-def delivery_allowed(chat, msg):
+def quote_text(offer, *, replacement=False, displayed_choice=False, estimate_only=False, language="ru", active=None):
+    lang = language if language in ("en", "ky") else "ru"
+    if offer.evidence["calculation"]["unit"] == "participant":
+        return session_voice.quote(offer, lang, active=active, displayed_choice=displayed_choice,
+                                   estimate_only=estimate_only, replacement=replacement)
+    return hotel_voice.quote_text(offer, lang, active=active, replacement=replacement, estimate_only=estimate_only)
+
+
+def delivery_allowed(chat, msg, trace=None):
     """Called with the chat locked. Never authorize a price from its text alone."""
     if (msg.tenant_id != chat.tenant_id or msg.conversation_id != chat.pk
             or msg.author != "assistant" or chat.mode != "auto" or chat.pending_input):
@@ -100,7 +117,19 @@ def delivery_allowed(chat, msg):
     event = CaseEvent.objects.filter(tenant_id=chat.tenant_id, case=case, kind="offer",
                                      event_id=command + "/offer").first()
     if not event:
-        # Clarifications are not quotes and must work without a pricing source.
+        # Calendar prompts are not quotes, but may still cite a dated campaign.
+        calendar = chat.version.config.get("assistant", {}).get("calendar", {})
+        if calendar.get("events"):
+            from .periods import event_delivery_allowed
+            if trace is None:
+                trace = Audit.objects.filter(tenant_id=chat.tenant_id, topic="case.command",
+                                             payload__case=str(case.pk), payload__event=command
+                                             ).values_list("payload", flat=True).first()
+            if not trace or trace.get("case") != str(case.pk) or trace.get("event") != command:
+                return False
+            token = trace.get("calendar", {}).get("expressions", {}).get(calendar["start"], "")
+            if token.startswith("@event."):
+                return event_delivery_allowed(chat, token[7:], msg.body)
         return True
     try:
         state = load(chat, case)
@@ -111,19 +140,50 @@ def delivery_allowed(chat, msg):
             return False
         offer = Offer.objects.get(tenant_id=chat.tenant_id, case=case, pk=state.offer_id)
         return (offer.evidence.get("source") not in (None, "", "fixture")
-                and msg.body == quote_text(offer))
+                and msg.body == quote_text(offer, displayed_choice=bool((trace or {}).get("displayed_choice")),
+                                          language=(trace or {}).get("reply_language", "ru"),
+                                          active=studio.current(chat.tenant, chat.version),
+                                          estimate_only=bool((trace or {}).get("estimate_only"))))
     except (ValueError, Conflict, Offer.DoesNotExist):
         return False
 
 
 class SalesTurn(Turn):
     priced = True
+    replacement_quote = False
+
+    def message(self, author, body):
+        # A choice belongs to the last question only. Both phases of a client
+        # turn must see it. A new question installs its own keys after delivery.
+        if author != "client":
+            from .comparisons import KEY
+            self.case.focus.pop("draft_help", None)
+            self.case.focus.pop("review_option", None)
+            if "delivery_failure" in self.trace:
+                session_comparison.interrupt(self)
+            else:
+                self.case.focus.get(KEY, {}).pop("choice", None)
+                self.case.focus.get(KEY, {}).pop("priced", None)
+                shown = self.case.focus.get("displayed_option")
+                if shown and shown["event"] != self.event_id:
+                    self.case.focus.pop("displayed_option")
+        if author == "assistant" and "preview" in self.trace and session_comparison.KEY in self.case.focus:
+            session_comparison.offer_review(self)
+            if "choice_id" in self.extra and (lang := self.trace.get("repeated_preview")):
+                body += session_comparison.review_hint(lang)
+        super().message(author, body)
+
+    def date_boundaries(self):
+        if self.profile["adapter"] == "exely":
+            return {"check_in": "start", "check_out": "end"}
+        return {}
 
     @staticmethod
     def initial(config):
         return "intake"
 
-    guest = {"quote": ({"fields", "rate_id"}, set()), "accept": ({"fields"}, {"offer_id"})}
+    guest = {"quote": ({"fields", "rate_id", "choice_id"}, set()),
+             "accept": ({"fields", "reuse_contact"}, {"offer_id"})}
     staff = {"grant": (set(), {"entitlement", "enabled", "reason"})}
 
     def restore(self):
@@ -212,6 +272,22 @@ class SalesTurn(Turn):
             needs.insert(0, required)
         return needs
 
+    def private_inputs(self):
+        return {s["id"] for s in self.profile["fields"] if s["id"] == "contact"
+                or s["id"].startswith("custom_")}
+
+    def validate_replacement(self, patch):
+        """Exercise the adapter on a new request in memory, without a quote or consent."""
+        hidden = self.hidden | self.private_inputs()
+        known = {k:v for k,v in self.facts().items() if k not in hidden}
+        scope = self.state.scope
+        state = reducer.start(scope, self.profile)
+        state = reducer.apply(state, reducer.Event(scope, "seed/fields", 1, "fields", known))
+        checked, hint = sales.validated_patch(state, patch, timezone.localdate())
+        require(not hint and checked == patch, "ambiguous_replacement")
+        updated = reducer.apply(state, reducer.Event(scope, "change/fields", 2, "fields", patch))
+        require(all(values(updated).get(k) == v for k,v in patch.items()), "invalid_replacement")
+
     def context(self):
         if self.case.stage == "requested":
             return None
@@ -225,7 +301,45 @@ class SalesTurn(Turn):
         return {"fields": self.profile["fields"], "facts": facts,
                 "missing": self.needed(), "lexicon": lexicon,
                 "today": timezone.localdate(self.now),
-                "private": {k for k in self.state.specs if k == "contact" or k.startswith("custom_")}}
+                "private": self.private_inputs()}
+
+    def has_local_estimate(self):
+        return super().has_local_estimate() or (
+            self.case.stage == "intake" and session_comparison.KEY in self.case.focus
+        )
+
+    def model_packet(self, context, text):
+        packet = super().model_packet(context, text)
+        from . import periods
+        periods.attach(self,packet)
+        if reducer.live_offer(self.state, int(self.now.timestamp())):
+            # No offer ID, price or acceptance capability crosses this boundary.
+            packet["draft_quote"] = True
+            periods.attach_duration(self, packet)
+        elif self.case.stage == "intake" and not self.state.offer_id:
+            # Capability to collect inputs is independent of source availability.
+            # The quote path still checks the channel and requires a verified rate.
+            packet["quote_intake"] = True
+            if (session_comparison.KEY in self.case.focus and not packet["asked"]
+                    and "participants" in packet["facts"] and (view := session_comparison.view(self))):
+                packet["comparison"] = view
+                if view["awaiting_quantity"]:
+                    # This is the one explicit question actually shown to the
+                    # customer. Bind a bare reply to a read-only comparison.
+                    packet["asked"] = view["fields"]
+            shown = self.recent("displayed_option")
+            if (shown and not self.external_channel and not self.origin and not self.reply_event
+                    and packet["asked"] == packet["missing"] == [shown["key"]]
+                    and self.delivered_question(self.recent("question")) == shown["event"]):
+                packet["single_option"] = shown["key"]
+        if self.state.offer_id and self.case.stage == "offered":
+            from . import comparisons
+            comparisons.attach(self, packet)
+            if packet.get("draft_quote") and self.case.focus.get("draft_help"):
+                from .draft_help import pending
+                if pending(self) and current_offer(self.chat, self.case, self.state):
+                    packet["help_offered"] = True
+        return packet
 
     def apply_consultation(self, key, patch):
         # All projections happen before writing. A topic is not a product
@@ -258,7 +372,73 @@ class SalesTurn(Turn):
         self.extra["missing"] = needs
         self.message("assistant", " ".join(part for part in (hint, self.question(needs)) if part))
 
+    def answer_read_only(self, proposal):
+        # Resolve an answer to a hypothetical before applying CRM edit policy.
+        return session_comparison.answer_pending(self, proposal)
+
     def on_proposal(self, proposal):
+        if proposal and proposal.reason in ("choose_displayed", "disputed_display") and not self.simulator:
+            self.choose_displayed(proposal.reason == "choose_displayed")
+            return
+        if proposal and proposal.comparison and not self.simulator:
+            from . import comparisons
+            comparison = proposal.comparison
+            if proposal.reply_language:
+                comparison = replace(comparison, language=self.reply_language)
+            if self.case.stage == "intake" and not self.state.offer_id:
+                session_comparison.respond(self, comparison)
+            else:
+                comparisons.respond(self, comparison)
+            return
+        if proposal and proposal.preview_end and not self.simulator:
+            self.preview_duration(proposal.preview_end)
+            return
+        if proposal and proposal.price_reply and not self.simulator:
+            from ..core.price_dialogue import REPLIES
+            topic, language = proposal.price_reply
+            if proposal.reply_language:
+                language = self.reply_language
+            if topic == "unclear" and session_comparison.view(self):
+                session_comparison.ask_quantity(self, language)
+                return
+            if ((topic == "submit" and self.unread_offer()) or
+                    (not proposal.discussing_lapsed_quote and not current_offer(self.chat, self.case, self.state))):
+                topic = "expired"
+            if topic == "help":
+                from .draft_help import pending
+                if question := pending(self):
+                    self.trace["help_question_event"] = question
+                    self.handoff("model_handoff")
+                    return
+                topic = "unconfirmed"
+            # No quote refresh, no consent and no user-provided text in the response.
+            self.trace["price_dialogue"] = {"topic":topic, "language":language}
+            self.message("assistant", REPLIES[topic][language])
+            if topic == "inclusion":
+                self.case.focus["draft_help"] = dict(self.focus_item(str(self.state.offer_id)),
+                                                     epoch=self.chat.epoch)
+            return
+        if (proposal and not self.simulator and self.state.offer_id
+                and (proposal.review_period or proposal.intent == "update")):
+            from . import comparisons
+            if comparisons.review_required(self.case, self.state):
+                # A date clarification must not revive the previous group either.
+                preferred = self.case.focus.get(comparisons.KEY, {}).get("preferred")
+                self.message("assistant", "Сначала выберите вариант для пересчёта, чтобы сохранить нужные условия.")
+                if preferred:
+                    comparisons._offer_review(self, preferred)
+                return
+        if proposal and proposal.review_period and not self.simulator:
+            if (not reducer.live_offer(self.state, int(self.now.timestamp())) or self.reply_event
+                    or self.origin or proposal.patch or proposal.intent != "clarify"
+                    or not set(proposal.review_period) <= self.facts().keys()):
+                self.handoff("unresolved_offer_change")
+                return
+            self.active = studio.current(self.tenant, self.chat.version)
+            self.case.focus["recheck"] = list(proposal.review_period)
+            self.trace["period_recheck"] = list(proposal.review_period)
+            self.quote()
+            return
         if self.simulator and proposal and proposal.dates:
             from ..lab.sales_dialogue import defer_dates
             defer_dates(self, proposal.dates, proposal.patch)
@@ -269,6 +449,16 @@ class SalesTurn(Turn):
             if self.simulator:
                 from ..lab.sales_dialogue import clarify
                 return clarify(self, proposal)
+            calendar=self.chat.version.config.get("assistant",{}).get("calendar")
+            if (calendar and proposal.reason=="model_clarification" and not self.facts()
+                    and not self.next_question and not self.case.focus.get("clarified")
+                    and not self.case.focus.get("arrival_option") and not self.origin
+                    and calendar["start"] in self.needed() and not self.reply_event):
+                self.case.focus["clarified"]=True
+                self.extra["missing"]=self.needed()
+                self.remember_question([calendar["start"]])
+                self.message("assistant","Подскажите, пожалуйста, с какого по какое число вам удобно?")
+                return
             return self.clarify_once()
         if not proposal or proposal.intent != "update":
             reason = proposal.reason if proposal and proposal.intent == "handoff" else "free_text"
@@ -306,21 +496,43 @@ class SalesTurn(Turn):
                 return self.clarify_once(hint)
         if not self.simulator and self.review_resets(values(candidate), self.context()["private"]):
             return
+        from .periods import current_window, interrupted_question
+        recap = None if self.simulator or hint else interrupted_question(self, proposal.patch, values(candidate))
         self.record_fields(patch, explicit=None if self.simulator else proposal.patch)
+        if self.period_rechecks:
+            stored = [k for k in self.period_rechecks if k in self.state.fields]
+            if stored:
+                self.trace["period_recheck"] = stored
+                self.case.focus["recheck"] = list(dict.fromkeys(
+                    [*self.case.focus.get("recheck", ()), *stored]))
         if (self.simulator and dates and not set(dates["keys"]).intersection(patch)
                 and dates["revision"] + 1 == self.state.seq
                 and 0 <= int(self.now.timestamp()) - dates["at"] < 900
                 and all(self.origin.get(k) == v for k, v in dates["source"].items())):
             self.case.focus["dates"] = {**dates, "revision": self.state.seq, "prompt": self.event_id}
             self.extra["missing"] = self.needed()
-            self.message("assistant", " ".join(x for x in (hint, "Уточните год для этих дат.") if x))
+            year = question_voice.notice(self, "year", "Уточните год для этих дат.")
+            self.message("assistant", " ".join(x for x in (hint, year) if x))
             return
         # First-phase input is already committed. If current terms no longer fit
         # the pinned contract, preserve accepted fields and finalize the handoff.
         before = self.state
+        window = None
+        if (not self.simulator and not hint and not proposal.dismissed
+                and self.case.focus.get("date_window") and proposal.patch
+                and all(value is not None and self.state.specs[key]["type"] != "date"
+                        for key, value in proposal.patch.items())
+                and not any(self.state.specs[key]["type"] == "date" for key in self.facts())):
+            window = current_window(self)
         try:
             with transaction.atomic():
-                self.quote(hint=hint)
+                if proposal.estimate_only or self.price_inquiry:
+                    self.trace["estimate_only"] = True
+                self.quote(hint=hint, recap=recap)
+                if (window and self.case.stage == "intake" and not self.state.offer_id
+                        and self.extra.get("missing") and not self.case.focus.get("recheck")
+                        and not self.case.focus.get("required_choice")):
+                    self.case.focus["date_window"] = window
         except (ValueError, Conflict):
             self.state = before
             self.case.stage = "intake"
@@ -336,12 +548,27 @@ class SalesTurn(Turn):
                             kind, payload)
         return reducer.apply(self.state, row, now=int(self.now.timestamp()))
 
+    def unread_offer(self):
+        return bool(self.state.offer_id and self.case.focus.get("unread_offer") == str(self.state.offer_id))
+
     def detail(self):
-        result = {"offer": None if self.chat.pending_input else current_offer(self.chat, self.case, self.state),
+        from .comparisons import resume_choice, review_required
+        blocked = self.unread_offer() or review_required(self.case, self.state)
+        result = {"offer": None if self.chat.pending_input or blocked else current_offer(self.chat, self.case, self.state),
                   "recheck": self.case.focus.get("recheck", [])}
+        if blocked:
+            result["review_required"] = True
+        if choice := resume_choice(self):
+            result["choice_id"] = choice
+        if self.case.stage == "requested":
+            accepted = Operation.objects.filter(tenant=self.tenant, case=self.case, kind="request",
+                                                state="succeeded").values_list("offer_id", flat=True).first()
+            result["aftercare"] = aftercare_state.snapshot(aftercare_state.last(self.case), accepted)
+        if self.case.number > 1 and (link := aftercare_state.origin(self.case)):
+            result["change_of"] = aftercare_state.snapshot(link)
         if self.actor:
             result.update(
-                entitlements=sales.confirmed(studio.current(self.tenant, self.chat.version), self.chat.customer),
+                entitlements=sales.confirmed(studio.current(self.tenant, self.chat.version), self.chat.customer, self.chat),
                 offer_history=list(Offer.objects.filter(tenant=self.tenant, case=self.case)
                                    .order_by("-created_at").values(
                                        "id", "evidence", "expires_at", "currency", "total")[:20]),
@@ -355,9 +582,37 @@ class SalesTurn(Turn):
         if self.action in ("quote", "accept"):
             if self.chat.mode != "auto" or self.case.stage == "requested":
                 raise Conflict("automation_stopped")
+            if self.action == "accept" and self.unread_offer():
+                raise Conflict("recheck_required")
+            from . import comparisons
+            if "choice_id" in self.data:
+                require("case_id" in self.data and not {"fields", "rate_id"}.intersection(self.data),
+                        "choice_scope")
+                comparisons.prepare(self)
+                return
+            if self.action == "quote" and session_comparison.needs_quantity(self):
+                patch = self.data.get("fields")
+                if not isinstance(patch, dict) or "participants" not in patch:
+                    raise Conflict("option_review_required")
+            # Check before writing contact data or advancing the event sequence.
+            if comparisons.review_required(self.case, self.state):
+                patch = self.data.get("fields", {})
+                # The base offer no longer represents the customer's choice.
+                # A partial edit must not silently inherit its previous terms.
+                facts = self.facts()
+                public = self.state.specs.keys() - self.hidden - self.private_inputs()
+                if (self.action == "accept" or not isinstance(patch, dict)
+                        or not (facts.keys() & public) <= patch.keys()
+                        or not any(facts.get(k) != patch[k] for k in public & patch.keys())):
+                    raise Conflict("option_review_required")
             dates = self.recent("dates") if self.simulator else None
-            if "fields" in self.data:
-                fields = self.data["fields"]
+            fields = self.data.get("fields", {})
+            if "reuse_contact" in self.data:
+                from ..aftercare import original_contact
+                require(self.data["reuse_contact"] is True and type(fields) is dict
+                        and "contact" not in fields, "reuse_contact")
+                fields = dict(fields, contact=original_contact(self.case))
+            if "fields" in self.data or "reuse_contact" in self.data:
                 self.record_fields(self.reconcile_total(fields) if self.action == "quote" else fields,
                                    explicit=fields)
             if self.action == "quote":
@@ -386,27 +641,109 @@ class SalesTurn(Turn):
         scopes = sales.grant_scopes(self.active)
         if enabled:
             require(key in scopes, "grant")
-            grants.append({"key": key, "scope": scopes[key]})
+            grants.append(sales.grant_record(self.chat,key,scopes[key]))
         else:
             require(any(isinstance(g, dict) and g.get("key") == key for g in previous), "grant")
         self.customer.entitlements = grants
         self.customer.save(update_fields=["entitlements"])
         Audit.objects.create(tenant=self.tenant, actor=self.actor, topic="customer.grant", payload={
-            "customer": str(self.customer.pk), "entitlement": key, "enabled": enabled, "reason": reason,
+            "customer": str(self.customer.pk), "conversation":str(self.chat.pk),
+            "entitlement": key, "enabled": enabled, "reason": reason,
             "version": str(self.active.pk), "scope": scopes.get(key)})
+
+    def preview_duration(self, end):
+        """Reprice the same rate on a copy. No offer event, TTL renewal or selection."""
+        current = current_offer(self.chat, self.case, self.state)
+        if self.external_channel or not current:
+            self.message("assistant", question_voice.notice(self, "recheck", "Для сравнения сначала нужно обновить расчёт."))
+            return
+        self.now = timezone.now()
+        self.active = studio.current(self.tenant, self.chat.version)
+        config = studio.live_config(self.chat.version, self.active)
+        calendar = config["assistant"]["calendar"]
+        facts = self.facts() | {calendar["end"]: end}
+        sales.quote_stage(config["profile"], facts)
+        rates, _ = sales.options(config, facts, sales.confirmed(self.active, self.customer, self.chat),
+                                 timezone.localdate(self.now).isoformat())
+        key = current["rate_id"]
+        if key not in rates:
+            self.message("assistant", "На этот срок не удалось подтвердить тот же тариф. "
+                         "В исходном расчёте оставил прежние даты.")
+            return
+        item = rates[key]
+        calculation = basis(config, key, facts)
+        if Decimal(calculation["amount"]) * calculation["quantity"] != Decimal(item["total"]):
+            raise Conflict("calculation_mismatch")
+        self.trace["preview"] = {"version": str(self.active.pk), "source": "fixture",
+                                 "rates": [key], "at": self.now.isoformat(), "end": end, "total": item["total"]}
+        cost = amount(item["total"], current["currency"])
+        terms = ""
+        if current["terms"] != item["terms"]:
+            evidence = dict(item=item, calculation=calculation, rate_id=key,
+                            version=str(self.active.pk), digest=self.active.digest)
+            _, terms = hotel_voice.published(evidence, self.active, self.reply_language)
+        self.message("assistant", hotel_voice.preview_text(calculation, cost, terms, self.reply_language))
 
     def rates(self):
         return sales.options(studio.live_config(self.chat.version, self.active),
-                              values(self.state), sales.confirmed(self.active, self.customer),
+                              values(self.state), sales.confirmed(self.active, self.customer, self.chat),
                               timezone.localdate(self.now).isoformat())
 
-    def select_rate(self, requested):
+    def choose_displayed(self, agreed):
+        """Resolve after the network round trip without stranding a pending input."""
+        from copy import deepcopy
+        before, focus = self.state, deepcopy(self.case.focus)
+        try:
+            with transaction.atomic():
+                self._resolve_display(agreed)
+        except (Conflict, ValueError):
+            self.state, self.case.focus, self.case.stage = before, focus, "intake"
+            self.extra.clear()
+            self.trace.pop("displayed_choice", None)
+            self.handoff("pricing_unavailable")
+
+    def _resolve_display(self, agreed):
+        """A reply names the displayed option, never an arbitrary catalog row."""
+        from ..core.questions import review_fields
+        self.now = timezone.now()
+        self.active = studio.current(self.tenant, self.chat.version)
+        shown = self.recent("displayed_option")
+        question = self.recent("question")
+        if (not shown or not question or self.delivered_question(question) != shown["event"]
+                or self.state.adapter != "sport" or self.case.stage != "intake" or self.state.offer_id
+                or self.needed() != ["session_id"] or self.external_channel or self.origin or self.reply_event
+                or "session_id" in self.hidden or shown["key"] != "session_id"):
+            self.handoff("verification_failed")
+            return
+        config = studio.live_config(self.chat.version, self.active)
+        rows = sales.session_preview(config, self.facts(), timezone.localdate(self.now).isoformat())
+        if (not agreed or shown["version"] != str(self.active.pk) or len(rows) != 1
+                or rows[0][:2] != (shown["value"], shown["rate"])
+                or not 0 <= int(self.now.timestamp()) - shown["at"] < 300):
+            if not agreed and shown.get("retried"):
+                self.handoff("unresolved_request")
+                return
+            self.extra["missing"] = self.needed()
+            self.message("assistant", self.question(self.needed(), preview=True))
+            if not agreed and "displayed_option" in self.case.focus:
+                self.case.focus["displayed_option"]["retried"] = True
+            return
+        patch = {"session_id": shown["value"]}
+        if review_fields(self.chat.version.config.get("assistant", {}), self.facts(), patch):
+            self.handoff("profile_review")
+            return
+        self.trace["displayed_choice"] = shown["event"]
+        self.record_fields(patch)
+        self.select_rate(shown["rate"], explicit=False)
+        self.quote()
+
+    def select_rate(self, requested, *, explicit=True):
         """Remember only a catalogue key, never an amount or untrusted input."""
         require(type(requested) is str and len(requested) <= 96 and requested.strip(), "rate")
         if requested in self.active.config["catalog"]:
             self.case.focus["pending_rate"] = {
                 "id": requested, "version": str(self.active.pk), "at": int(self.now.timestamp()),
-                "explicit": True}
+                "explicit": explicit}
         else:
             self.case.focus["pending_rate"] = {"reselect": True}
 
@@ -421,7 +758,7 @@ class SalesTurn(Turn):
                 self.trace["collection_stage"] = step["id"]
                 break
 
-    def question(self, needs):
+    def question(self, needs, *, preview=False):
         if not needs:
             return ""
         if "guest_count" in needs and "guest_count" in self.state.fields:
@@ -441,16 +778,49 @@ class SalesTurn(Turn):
         keys = self.select_questions(candidates, 2)
         self.remember_question(keys)
         labels = [self.state.specs[k]["title"] for k in keys]
-        return self.question_text(keys, "Уточните, пожалуйста, " + " и ".join(f"«{t}»" for t in labels) + ".")
+        prompt = self.question_text(keys, "Уточните, пожалуйста, " + " и ".join(f"«{t}»" for t in labels) + ".")
+        if (preview and needs == ["session_id"] and keys == ["session_id"] and self.state.adapter == "sport"
+                and not self.external_channel and not self.simulator and not self.case.focus.get("pending_rate")
+                and not self.case.focus.get("recheck") and not self.numeric_hint
+                and "session_id" not in self.hidden | self.set_aside
+                and not self.chat.version.config.get("assistant", {}).get("questions", {}).get("session_id")):
+            config = studio.live_config(self.chat.version, self.active)
+            rows = sales.session_preview(config, self.facts(), timezone.localdate(self.now).isoformat())
+            if rows:
+                self.trace["preview"] = {"version": str(self.active.pk), "source": "fixture",
+                                         "rates": [key for _, key, _ in rows], "at": self.now.isoformat()}
+                implicit = len(rows) == 1 and not self.origin and not self.reply_event
+                if self.price_inquiry:
+                    # No selection was solicited. A later bare yes must not bind to this price.
+                    if implicit:
+                        session_comparison.remember(self, rows[0])
+                    self.case.focus.pop("question", None)
+                    self.case.focus.pop("displayed_option", None)
+                    self.trace.pop("asked", None)
+                    self.trace.pop("collection_stage", None)
+                elif implicit:
+                    slot, rate, _ = rows[0]
+                    self.case.focus["displayed_option"] = dict(self.focus_item("session_id"),
+                            value=slot, rate=rate, version=str(self.active.pk))
+                return _session_preview_text(rows, self.profile["currency"], implicit=implicit,
+                                             language=self.reply_language, catalog=config["catalog"],
+                                             price_only=self.price_inquiry,
+                                             solo=self.facts()["participants"] == 1)
+        if len(keys) == 1 and self.state.specs[keys[0]]["type"] == "date":
+            return date_question(prompt, pending=keys[0] in self.pending_dates)
+        return prompt
 
-    def quote(self, *, hint=None):
+    def quote(self, *, hint=None, recap=None):
         selection = self.case.focus.get("pending_rate")
         if selection is None and self.state.offer_id and "fields" not in self.data:
             selection = self.issued_selection(self.state.offer_id)
         required = self.case.focus.get("required_choice")
         recheck = self.case.focus.get("recheck")
         expected_total = self.case.focus.get("party_total")
+        unread = self.unread_offer()
         self.case.focus = {"required_choice": required} if required and required not in self.state.fields else {}
+        if unread:
+            self.case.focus["unread_offer"] = str(self.state.offer_id)
         if selection is not None:
             # Expiry and republication require a fresh choice, never a fallback
             # to the cheapest alternative. Clarifications do not extend the TTL.
@@ -476,9 +846,27 @@ class SalesTurn(Turn):
             self.event("invalidate", {"offer_id": self.state.offer_id})
         self.case.stage = "intake"
         needs = self.needed()
+        if (not self.external_channel and "rooms" not in needs
+                and sales.unsupported_rooms(self.state.adapter, self.facts())):
+            self.extra["reason"] = "unsupported_room_count"
+            notice = hotel_voice.room_limit(self.reply_language, partial=bool(needs))
+            if not needs:
+                self.message("assistant", notice)
+                return
+            hint = " ".join(part for part in (notice, hint) if part)
         if needs or hint:
             self.extra["missing"] = needs
-            question = self.question(needs)
+            question = self.question(needs, preview=not hint)
+            if (recap and self.trace.get("asked")==recap[0] and recap[0] in needs
+                    and not self.numeric_hint and not self.pending_dates and not self.dispute
+                    and not self.case.focus.get("secure_prompt") and not self.trace.get("period_recheck")):
+                key,first,last=recap
+                variants=self.chat.version.config["assistant"].get("followup_questions",{})
+                question = question_voice.recap_text(self, first, last, variants.get(key, question))
+                self.trace["period_recap"]=True
+            if (needs and self.trace.get("period_recheck") and not self.proposed_fields
+                    and self.trace.get("asked") in self.trace["period_recheck"]):
+                question = question_voice.notice(self, "year", "Уточните, пожалуйста, год для новых дат.")
             self.message("assistant", " ".join(part for part in (hint, question) if part))
             return
         # This extension currently has only a simulator. Even a negative result
@@ -495,9 +883,19 @@ class SalesTurn(Turn):
                 self.handoff(reason)
                 return
             self.extra["reason"] = reason if reason in ("package_dates", "sales_closed") else "no_match"
+            if reason == "stay_unavailable" and selection is None:
+                self.message("assistant", hotel_voice.stay_unavailable(self.facts(), self.reply_language))
+                return
             if selection is not None and self.extra["reason"] == "no_match":
                 self.message("assistant", "Не удалось проверить выбранный тариф. "
                              "Выберите тариф заново или обратитесь к сотруднику.")
+                return
+            if self.extra["reason"] == "no_match" and self.state.adapter == "exely":
+                facts = self.facts()
+                start, end = (date.fromisoformat(facts[k]) for k in ("check_in", "check_out"))
+                category = " " + facts["category"] if facts.get("category") else ""
+                self.message("assistant", f"С {start:%d.%m.%Y} по {end:%d.%m.%Y} не удалось подтвердить "
+                             f"стоимость{category} для вашей группы. Если даты гибкие, напишите другой период, я проверю.")
                 return
             self.message("assistant", {
                 "package_dates": "На эти даты действуют пакетные условия. Уточните даты заезда и выезда.",
@@ -527,9 +925,14 @@ class SalesTurn(Turn):
                              "expires_at": int(offer.expires_at.timestamp())})
         self.case.stage = stage
         self.case.focus.pop("pending_rate", None)
+        self.case.focus.pop("unread_offer", None)
         self.extra.update(offer=visible(offer), choices=sorted(rates),
                           missing=reducer.missing(self.state, "request"))
-        self.message("assistant", quote_text(offer))
+        self.trace["reply_language"] = self.reply_language
+        self.message("assistant", quote_text(offer, replacement=self.replacement_quote,
+                                             language=self.reply_language, active=self.active,
+                                             estimate_only=bool(self.trace.get("estimate_only")),
+                                             displayed_choice=bool(self.trace.get("displayed_choice"))))
 
     def accept(self):
         oid = canonical_id(self.data["offer_id"])
@@ -547,8 +950,14 @@ class SalesTurn(Turn):
         op = Operation.objects.create(tenant=self.tenant, case=self.case, offer=offer, kind="request",
                                       state="succeeded", action_key=self.key, receipt=str(self.case.pk))
         self.case.stage = intent.next_stage
-        self.customer.contacts = {"contact": self.state.fields["contact"].value}
-        self.customer.save(update_fields=["contacts"])
+        link = aftercare_state.origin(self.case) if self.case.number > 1 else None
+        if not link:
+            self.customer.contacts = {"contact": self.state.fields["contact"].value}
+            self.customer.save(update_fields=["contacts"])
         self.extra["operation"] = str(op.pk)
+        if link:
+            self.message("client", "Согласен отправить запрос на изменение")
+            self.message("assistant", "Изменения отправлены на рассмотрение. Пока действует исходная заявка.")
+            return
         self.message("client", "Согласен отправить заявку")
-        self.message("assistant", "Заявка передана на рассмотрение. Подтверждения бронирования пока нет.")
+        self.message("assistant",sales.request_receipt(self.profile,offer.evidence["source"]))

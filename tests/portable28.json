@@ -1,0 +1,147 @@
+[
+  {
+    "id":"sport_28_a","profile":"sport","language":"ky","style":"casual",
+    "turns": [
+      {
+        "text": "Салам! Биз төрт киши болобуз.",
+        "facts":{"participants":4},"ask":["service","kind"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"participants","value":"4","evidence":"Биз төрт киши болобуз"}]}
+      },
+      {
+        "text": "Бир жолку сабак менен абонементтин кандай айырмасы бар?",
+        "facts":{"participants":4},"ask":[],"stage":"intake","mode":"auto","reaction":null,"consult":"kind",
+        "script": {"intent":"consult","ask":"kind@ky","changes":[]}
+      },
+      {
+        "text": "А йога менен сууда сүзүүнүн кайсынысын тандасак болот?",
+        "facts":{"participants":4},"ask":[],"stage":"intake","mode":"auto","reaction":null,"consult":"service",
+        "script": {"intent":"consult","ask":"service@ky","changes":[]}
+      },
+      {
+        "text": "Йогага барабыз.",
+        "facts":{"participants":4,"service":"yoga"},"ask":["kind"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"service","value":"yoga","evidence":"Йогага"}]}
+      },
+      {
+        "text": "Бир жолку сабакка эле.",
+        "facts":{"participants":4,"service":"yoga","kind":"class"},"ask":["session_id"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"kind","value":"class","evidence":"Бир жолку сабакка"}]}
+      }
+    ]
+  },
+  {
+    "id":"apparel_28_a","profile":"apparel","language":"ru","style":"casual",
+    "turns": [
+      {
+        "text": "Привет, хочу синие худи для команды.",
+        "facts":{"item":"Худи","color":"Синий"},"ask":["size","quantity"],"stage":"selection","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"item","value":"Худи","evidence":"худи"},{"field":"color","value":"Синий","evidence":"синие"}]}
+      },
+      {
+        "text": "Все размера L, 4 штуки.",
+        "facts":{"item":"Худи","color":"Синий","size":"L","quantity":4},"ask":["fulfillment"],"stage":"pickup_or_delivery","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"size","value":"L","evidence":"L"},{"field":"quantity","value":"4","evidence":"4 штуки"}]}
+      },
+      {
+        "text": "Стоп, с цветом я затупил. Давайте чёрные, заберу сам.",
+        "facts":{"item":"Худи","color":"Чёрный","size":"L","quantity":4,"fulfillment":"Самовывоз"},"ask":[],"stage":"review","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"color","value":"Чёрный","evidence":"чёрные"},{"field":"fulfillment","value":"Самовывоз","evidence":"заберу сам"}]}
+      }
+    ]
+  },
+  {
+    "id":"sport_28_b","profile":"sport","language":"en","style":"casual",
+    "turns": [
+      {
+        "text": "Hey, my flatmate and I want to give swimming a go. Two people total.",
+        "facts":{"service":"swimming","participants":2},"ask":["kind"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"service","value":"swimming","evidence":"swimming"},{"field":"participants","value":"2","evidence":"Two people total"}]}
+      },
+      {
+        "text": "No need to put me through to anyone. How do I pick between a pass and a single visit?",
+        "facts":{"service":"swimming","participants":2},"ask":[],"stage":"intake","mode":"auto","reaction":null,"consult":"kind",
+        "script": {"intent":"consult","ask":"kind@en","changes":[]}
+      },
+      {
+        "text": "Just a single visit.",
+        "facts":{"service":"swimming","participants":2,"kind":"class"},"ask":["session_id"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"kind","value":"class","evidence":"single visit"}]}
+      },
+      {
+        "text": "Scratch that bit about swimming, we're doing yoga instead. Still just the one visit.",
+        "facts":{"service":"yoga","participants":2,"kind":"class"},"ask":["session_id"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"service","value":"yoga","evidence":"yoga"}]}
+      }
+    ]
+  },
+  {
+    "id":"florist_28_a","profile":"florist","language":"ru","style":"casual",
+    "turns": [
+      {
+        "text": "Нужно три букета в благодарность учителям.",
+        "facts":{"occasion":"Благодарность","bouquets":3},"ask":["palette"],"stage":"design","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"occasion","value":"Благодарность","evidence":"в благодарность"},{"field":"bouquets","value":"3","evidence":"три букета"}]}
+      },
+      {
+        "text": "Пастельные. И упс, ещё классная, всего четыре букета.",
+        "facts":{"occasion":"Благодарность","bouquets":4,"palette":"Пастельная"},"ask":["pickup_date","add_card"],"stage":"collection","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"palette","value":"Пастельная","evidence":"Пастельные"},{"field":"bouquets","value":"4","evidence":"всего четыре букета"}]}
+      },
+      {
+        "text": "Открытки не надо, дети сами их нарисуют.",
+        "facts":{"occasion":"Благодарность","bouquets":4,"palette":"Пастельная","add_card":false},"ask":["pickup_date"],"stage":"collection","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"add_card","value":"false","evidence":"Открытки не надо"}]}
+      },
+      {
+        "text": "Заберу 24 мая 2027 года.",
+        "facts":{"occasion":"Благодарность","bouquets":4,"palette":"Пастельная","add_card":false,"pickup_date":"2027-05-24"},"ask":[],"stage":"review","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"pickup_date","value":"2027-05-24","evidence":"24 мая 2027 года"}]}
+      }
+    ]
+  },
+  {
+    "id":"sport_28_c","profile":"sport","language":"mixed","style":"casual",
+    "turns": [
+      {
+        "text": "Салам! Можно разок на занятие, без абонемента?",
+        "facts":{"kind":"class"},"ask":["service","participants"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"kind","value":"class","evidence":"разок на занятие"}]}
+      },
+      {
+        "text": "Five of us. А как у вас проходят йога и плавание?",
+        "facts":{"kind":"class","participants":5},"ask":[],"stage":"intake","mode":"auto","reaction":null,"consult":"service",
+        "script": {"intent":"consult","ask":"service@ru","changes":[{"field":"participants","value":"5","evidence":"Five of us"}]}
+      },
+      {
+        "text": "Ой, бирөө келбей калды. Төрт киши болобуз.",
+        "facts":{"kind":"class","participants":4},"ask":["service"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"participants","value":"4","evidence":"Төрт киши болобуз"}]}
+      },
+      {
+        "text": "Swimming pls",
+        "facts":{"kind":"class","participants":4,"service":"swimming"},"ask":["session_id"],"stage":"intake","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"service","value":"swimming","evidence":"Swimming"}]}
+      }
+    ]
+  },
+  {
+    "id":"apparel_28_b","profile":"apparel","language":"mixed","style":"casual",
+    "turns": [
+      {
+        "text": "Hi! Нужны две белые футболки.",
+        "facts":{"item":"Футболка","quantity":2,"color":"Белый"},"ask":["size"],"stage":"selection","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"item","value":"Футболка","evidence":"футболки"},{"field":"quantity","value":"2","evidence":"две"},{"field":"color","value":"Белый","evidence":"белые"}]}
+      },
+      {
+        "text": "XS",
+        "facts":{"item":"Футболка","quantity":2,"color":"Белый","size":"XS"},"ask":["fulfillment"],"stage":"pickup_or_delivery","mode":"auto","reaction":null,
+        "script": {"intent":"update","ask":"","changes":[{"field":"size","value":"XS","evidence":"XS"}]}
+      },
+      {
+        "text": "А по доставке хочу с менеджером обсудить, подключите его плиз.",
+        "facts":{"item":"Футболка","quantity":2,"color":"Белый","size":"XS"},"ask":[],"stage":"pickup_or_delivery","mode":"waiting","reaction":null,
+        "script": {"intent":"handoff","ask":"","changes":[]}
+      }
+    ]
+  }
+]

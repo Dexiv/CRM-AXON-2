@@ -113,7 +113,7 @@ class TransportContract(TestCase):
                      packet(facts={"kind": secret}), packet(field_guidance={"color": secret}),
                      packet(clarification={"text": secret, "asked": "kind"}),
                      packet(clarification={"text": "Форма", "asked": secret}),
-                     packet(facts={"hidden": "private"}), packet(history=[]), packet(text="x" * 2001),
+                     packet(facts={"hidden": "private"}), packet(history=[]), packet(text="x" * 8001),
                      packet(instructions="x" * api._MAX_REQUEST)):
             self.reject(data)
         data = packet()

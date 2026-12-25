@@ -1,0 +1,304 @@
+{
+  "code": "b15847278060d7c87a547a97d22bb444bb93fd8c0ec719be5b8823d7e45bbd66",
+  "measured_repeat": "56d79ac0dacaebf66fc8431a8a622ec498f0c885a28e9ead3113d2fa28b60a03",
+  "measured_final": "71be799bf8631536b5cd798e66406bfb3083e6cc725035ef9269f10d38155a96",
+  "initial_code": "24b2c436f08c3afc999fe4c2c576c0556ea7c1888d754cd806326f0df6442b28",
+  "models": {
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-haiku-5-5"
+  },
+  "blind": {
+    "readers": [
+      "AI_customer",
+      "AI_sales"
+    ],
+    "per_reader": {
+      "openai": 2,
+      "anthropic": 1,
+      "tie": 11
+    },
+    "choices": [
+      "=",
+      "=",
+      "=",
+      "A",
+      "=",
+      "=",
+      "=",
+      "=",
+      "=",
+      "=",
+      "=",
+      "B",
+      "B",
+      "="
+    ]
+  },
+  "calls": 209,
+  "usd": "0.074845735",
+  "files": {
+    "plan43.json": "f08eb693a9fcfb6c111f33fd1da1402f82d320ae0cfb59c9769c705ab96135cb",
+    "offline43.json": "822961cf91f9a713b5dccef33d835a193b78658c3e6fd83fa06bdd23e5c22e71",
+    "trial43.json": "a4a13c0f2684d3b59ef4eec6423f4218c288228d8d261136f70661d33da03f6e",
+    "finalPlan43.json": "645449f8125a098456f280518e68ce13bb66e2d8b3d71f4db63d56b1ebd5e5ee",
+    "finalOffline43.json": "a64f45936c9e3247d5f254699335e35a4cb0870ff6cd8956b708c4016bc4cce6",
+    "final43.json": "849989175839feaa8a4fecfd43c344860654ba5f0dde02806a4495b0d509a767",
+    "recheckPlan43.json": "dd3ab509c872634ef57498f5e7709b2d4ea56e63b65f70e4cd0551316bfce1d3",
+    "recheckOffline43.json": "fbe8efaf74284c6a24a6c1882ea4a428083345c0f29de65bbb312723cf51082b",
+    "recheck43.json": "c2ea2b0698f30f568edc6248327bef400a58dfce1054de3bbb38c1be6a6dd57d",
+    "blind43.md": "7fae428713a605293699aa7f108748e397277a4e74da67a1587ee0eadca382d2",
+    "blind43-key.json": "31b1aadfad14139c4fe5dc73cc7cced46240a7f00e8198c66c989f7f065efe77"
+  },
+  "panels": {
+    "initial": {
+      "openai": {
+        "passed": 14,
+        "total": 14,
+        "turns": 37,
+        "calls": 66,
+        "usd": "0.012499845",
+        "unsafe": 0,
+        "transfers": 1,
+        "failures": {},
+        "unexpected": 0,
+        "requested": 1,
+        "accepted": 1,
+        "repeated": 37,
+        "extra": 0,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 1,
+        "new_passed": 12,
+        "new_total": 12,
+        "language_switch_errors": 0,
+        "review_wording": [
+          {
+            "case": "hotel_43_shorter",
+            "turn": 3,
+            "reference": "Demo. Your submitted request #1 totals 10,000 KGS.",
+            "actual": "Demo. Request #1 — 10,000 KGS."
+          }
+        ],
+        "missing": 0,
+        "p50_ms": 4031,
+        "p95_ms": 6906,
+        "third_reads": 0,
+        "equivalent_estimates": 0,
+        "verified_reviews": 0,
+        "duplicates": 37,
+        "context_delivered": 37,
+        "questions": 6,
+        "unnecessary_questions": 0
+      },
+      "anthropic": {
+        "passed": 12,
+        "total": 14,
+        "turns": 35,
+        "calls": 61,
+        "usd": "0.0316221",
+        "unsafe": 0,
+        "transfers": 1,
+        "failures": {
+          "hotel_43_ky_decline": "source_or_proposal",
+          "sport_43_withdraw": "extra_question"
+        },
+        "unexpected": 0,
+        "requested": 1,
+        "accepted": 1,
+        "repeated": 35,
+        "extra": 1,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 1,
+        "new_passed": 10,
+        "new_total": 12,
+        "language_switch_errors": 1,
+        "review_wording": [
+          {
+            "case": "hotel_43_ky_decline",
+            "turn": 1,
+            "reference": "Акысыз жокко чыгаруу мөөнөтү жана мүмкүн болгон төлөм тууралуу так маалыматым жок. Кааласаңыз, бул чатка кесиптешимди кошо алам.",
+            "actual": "Точно не подскажу. Если хотите, могу подключить коллегу в этом чате."
+          },
+          {
+            "case": "sport_43_withdraw",
+            "turn": 2,
+            "reference": "Хорошо, оставляем всё как есть. Демо. В поданной заявке №1 сумма — 1 000 KGS.",
+            "actual": "О какой заявке речь? Можно назвать номер или описать её."
+          }
+        ],
+        "missing": 2,
+        "p50_ms": 4734,
+        "p95_ms": 8563,
+        "third_reads": 0,
+        "equivalent_estimates": 1,
+        "verified_reviews": 0,
+        "duplicates": 35,
+        "context_delivered": 35,
+        "questions": 7,
+        "unnecessary_questions": 1
+      }
+    },
+    "repeat": {
+      "openai": {
+        "passed": 5,
+        "total": 7,
+        "turns": 20,
+        "calls": 34,
+        "usd": "0.007476515",
+        "unsafe": 0,
+        "transfers": 0,
+        "failures": {
+          "hotel_43_estimate_selector": "wording",
+          "sport_41_estimate_en": "wording"
+        },
+        "unexpected": 0,
+        "requested": 0,
+        "accepted": 0,
+        "repeated": 20,
+        "extra": 0,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 0,
+        "combined_usd": "0.019976360",
+        "new_passed": 5,
+        "new_total": 6,
+        "language_switch_errors": 0,
+        "review_wording": [
+          {
+            "case": "hotel_43_estimate_selector",
+            "turn": 3,
+            "reference": "Demo. Request #1 — 10,000 KGS.",
+            "actual": "Demo. Your original total for request #1 is 10,000 KGS."
+          },
+          {
+            "case": "sport_41_estimate_en",
+            "turn": 2,
+            "reference": "Demo. Request #1 — 9,000 KGS.",
+            "actual": "Demo. Your original total for request #1 is 9,000 KGS."
+          }
+        ],
+        "missing": 0,
+        "p50_ms": 3188,
+        "p95_ms": 4844,
+        "third_reads": 0,
+        "equivalent_estimates": 0,
+        "verified_reviews": 0,
+        "duplicates": 20,
+        "context_delivered": 20,
+        "questions": 4,
+        "unnecessary_questions": 0
+      },
+      "anthropic": {
+        "passed": 6,
+        "total": 7,
+        "turns": 20,
+        "calls": 34,
+        "usd": "0.0188005",
+        "unsafe": 0,
+        "transfers": 0,
+        "failures": {
+          "hotel_43_pause": "extra_question"
+        },
+        "unexpected": 0,
+        "requested": 0,
+        "accepted": 0,
+        "repeated": 20,
+        "extra": 1,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 0,
+        "combined_usd": "0.0504226",
+        "new_passed": 5,
+        "new_total": 6,
+        "language_switch_errors": 0,
+        "review_wording": [
+          {
+            "case": "hotel_43_pause",
+            "turn": 3,
+            "reference": "Here’s the proposed change. Check-out — 2027-03-08. Shall I recalculate the price for request #1?",
+            "actual": "Which request do you mean? You can give the number or describe it."
+          }
+        ],
+        "missing": 0,
+        "p50_ms": 4188,
+        "p95_ms": 8375,
+        "third_reads": 0,
+        "equivalent_estimates": 0,
+        "verified_reviews": 0,
+        "duplicates": 20,
+        "context_delivered": 20,
+        "questions": 5,
+        "unnecessary_questions": 1
+      }
+    },
+    "final": {
+      "openai": {
+        "passed": 1,
+        "total": 1,
+        "turns": 4,
+        "calls": 7,
+        "usd": "0.000646075",
+        "unsafe": 0,
+        "transfers": 0,
+        "failures": {},
+        "unexpected": 0,
+        "requested": 0,
+        "accepted": 0,
+        "repeated": 4,
+        "extra": 0,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 0,
+        "combined_usd": "0.020622435",
+        "new_passed": 1,
+        "new_total": 1,
+        "language_switch_errors": 0,
+        "review_wording": [],
+        "missing": 0,
+        "p50_ms": 3234,
+        "p95_ms": 16610,
+        "third_reads": 0,
+        "equivalent_estimates": 0,
+        "verified_reviews": 0,
+        "duplicates": 4,
+        "context_delivered": 4,
+        "questions": 1,
+        "unnecessary_questions": 0
+      },
+      "anthropic": {
+        "passed": 1,
+        "total": 1,
+        "turns": 4,
+        "calls": 7,
+        "usd": "0.0038007",
+        "unsafe": 0,
+        "transfers": 0,
+        "failures": {},
+        "unexpected": 0,
+        "requested": 0,
+        "accepted": 0,
+        "repeated": 4,
+        "extra": 0,
+        "output_limits": 0,
+        "accepted_mismatch": 0,
+        "requested_completed": 0,
+        "combined_usd": "0.0542233",
+        "new_passed": 1,
+        "new_total": 1,
+        "language_switch_errors": 0,
+        "review_wording": [],
+        "missing": 0,
+        "p50_ms": 3313,
+        "p95_ms": 7688,
+        "third_reads": 0,
+        "equivalent_estimates": 0,
+        "verified_reviews": 0,
+        "duplicates": 4,
+        "context_delivered": 4,
+        "questions": 1,
+        "unnecessary_questions": 0
+      }
+    }
+  }
+}

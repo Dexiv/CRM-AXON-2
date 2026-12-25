@@ -1,0 +1,258 @@
+{
+  "release_code": "36dbbdcfd7e0e13c1bf97f508bdc8a110d8f9fcca3c6b97ca6461771e9e5753d",
+  "changes_after_last_live_run": [
+    "--- liveD/axon/test_alternatives53.py",
+    "+++ release/axon/test_alternatives53.py",
+    "@@ -432,7 +432,7 @@",
+    "         reply = self.ask(\"Она точно с нами, на четверых всё ещё есть места? Сколько сейчас?\", vote)",
+    "         self.assertIn(\"4 чел.\",reply)",
+    "         self.assertNotIn(\"KGS\",reply)",
+    "-        self.assertIn(\"1 650\",self.ask(\"А втроём?\", option()))",
+    "+        self.assertIn(\"1 650\",self.ask(\"А втроём?\", option(\"original\", change(\"participants\", \"3\", \"втроём\"))))",
+    "         self.api.side_effect = [read(\"handoff\")]",
+    "         result = self.send(command(\"message\",text=\"Про места на четверых хочу поговорить с менеджером\"))",
+    "         self.assertEqual(result[\"mode\"], \"waiting\")"
+  ],
+  "version": "0.58",
+  "mode": "human_interactive",
+  "live": true,
+  "series": [
+    {
+      "label": "A",
+      "code": "aaed9b057e275f7ab7a0b076e5fd4671b5f9f3df6310a494664634cd3472e49e",
+      "turns": 9,
+      "api_calls": 19,
+      "usd": "0.008003355",
+      "dialogues": [
+        {
+          "provider": "openai",
+          "profile": "hotel",
+          "start": "13400.00",
+          "turns": 9,
+          "calls": 19,
+          "estimated_usd": "0.008003355",
+          "questions": [],
+          "waiting": [
+            9
+          ],
+          "stale": [
+            409
+          ],
+          "first_ms": 6531,
+          "median_ms": 4375,
+          "max_ms": 12610
+        }
+      ],
+      "path": "outputs/pilot/live-058-A.jsonl"
+    },
+    {
+      "label": "B",
+      "code": "65ca416a6fb5bb9a7c9ed6dda3b124acbcceeea8ceb781642513f693ee74b1a4",
+      "turns": 20,
+      "api_calls": 40,
+      "usd": "0.019292500",
+      "dialogues": [
+        {
+          "provider": "openai",
+          "profile": "hotel",
+          "start": "13400.00",
+          "turns": 10,
+          "calls": 20,
+          "estimated_usd": "0.007069300",
+          "questions": [
+            6
+          ],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 9250,
+          "median_ms": 5523.5,
+          "max_ms": 11547
+        },
+        {
+          "provider": "anthropic",
+          "profile": "hotel",
+          "start": "13400.00",
+          "turns": 10,
+          "calls": 20,
+          "estimated_usd": "0.0122232",
+          "questions": [
+            6
+          ],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 10453,
+          "median_ms": 5539.0,
+          "max_ms": 10453
+        }
+      ],
+      "path": "outputs/pilot/live-058-B.jsonl"
+    },
+    {
+      "label": "C",
+      "code": "f34bfdb11a782374437170ce76092347a79367d960dacc8f4faa157ffe8bdc72",
+      "turns": 30,
+      "api_calls": 63,
+      "usd": "0.027479070",
+      "dialogues": [
+        {
+          "provider": "openai",
+          "profile": "hotel",
+          "start": "13400.00",
+          "turns": 9,
+          "calls": 20,
+          "estimated_usd": "0.00289110",
+          "questions": [],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 11922,
+          "median_ms": 3390,
+          "max_ms": 11922
+        },
+        {
+          "provider": "openai",
+          "profile": "sport",
+          "start": "1500.00",
+          "turns": 5,
+          "calls": 10,
+          "estimated_usd": "0.004182670",
+          "questions": [],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 4781,
+          "median_ms": 4344,
+          "max_ms": 4781
+        },
+        {
+          "provider": "anthropic",
+          "profile": "hotel",
+          "start": "13400.00",
+          "turns": 10,
+          "calls": 21,
+          "estimated_usd": "0.0127867",
+          "questions": [
+            1
+          ],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 10688,
+          "median_ms": 5571.0,
+          "max_ms": 10688
+        },
+        {
+          "provider": "anthropic",
+          "profile": "sport",
+          "start": "1500.00",
+          "turns": 6,
+          "calls": 12,
+          "estimated_usd": "0.0076186",
+          "questions": [],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 6359,
+          "median_ms": 6281.0,
+          "max_ms": 12063
+        }
+      ],
+      "path": "outputs/pilot/live-058-C.jsonl"
+    },
+    {
+      "label": "D",
+      "code": "5db659c37138228288d9d8451caac18f8bcdb5b2b927047130654933485827e8",
+      "turns": 3,
+      "api_calls": 6,
+      "usd": "0.00352415",
+      "dialogues": [
+        {
+          "provider": "anthropic",
+          "profile": "sport",
+          "start": "1500.00",
+          "turns": 1,
+          "calls": 2,
+          "estimated_usd": "0.0011449",
+          "questions": [],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 5781,
+          "median_ms": 5781,
+          "max_ms": 5781
+        },
+        {
+          "provider": "openai",
+          "profile": "sport",
+          "start": "1500.00",
+          "turns": 1,
+          "calls": 2,
+          "estimated_usd": "0.00073975",
+          "questions": [],
+          "waiting": [],
+          "stale": [
+            409
+          ],
+          "first_ms": 5984,
+          "median_ms": 5984,
+          "max_ms": 5984
+        },
+        {
+          "provider": "anthropic",
+          "profile": "hotel",
+          "start": "13400.00",
+          "turns": 1,
+          "calls": 2,
+          "estimated_usd": "0.0016395",
+          "questions": [],
+          "waiting": [],
+          "stale": [],
+          "first_ms": 10578,
+          "median_ms": 10578,
+          "max_ms": 10578
+        }
+      ],
+      "path": "outputs/pilot/live-058-D.jsonl"
+    }
+  ],
+  "estimated_usd": "0.058299075",
+  "providers": {
+    "openai": "0.022886175",
+    "anthropic": "0.0354129"
+  },
+  "turns": 62,
+  "calls": 128,
+  "models": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ]
+  },
+  "profile_sha256": {
+    "hotel": "7f89f1ece4a58b3dc9915ea2ee2e0702695a9dfbef9b4d9549fe30a77a5fb213",
+    "sport": "e0804f71465deee020ca99ae70b579da327c1c2a244035c8d17addb297bc7c4e"
+  },
+  "tests": {
+    "output/release58.log": 1600,
+    "output/more58.log": 255
+  }
+}

@@ -236,7 +236,7 @@ def _can_send(row, channel, chat):
                 return False
         if chat.version.config["profile"]["schema_version"] == 1:
             from ..extensions.sales_flow import delivery_allowed
-            if not delivery_allowed(chat, msg):
+            if not delivery_allowed(chat, msg, trace.payload):
                 return False
         prior = trace.payload.get("origin", {})
         if fingerprint(resolve(item)) != fingerprint(prior):

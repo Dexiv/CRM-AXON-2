@@ -59,6 +59,9 @@ def close_thread(tenant, chat_id, actor, data):
         raise Conflict("delivery_unresolved")
     if Operation.objects.filter(tenant=tenant, case__in=cases, state__in=["pending", "unknown"]).exists():
         raise Conflict("operation_unresolved")
+    from ..aftercare_state import restrictions
+    if any(restrictions(item)[0] for item in cases):
+        raise Conflict("operation_unresolved")
     # Even in human mode a new message invalidates the last viewed history.
     require("expected_seq" in data, "expected_seq")
     latest = history.order_by("-seq").values_list("seq", flat=True).first() or 0

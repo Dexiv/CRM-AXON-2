@@ -23,8 +23,9 @@ PERMISSIONS = """
     GRANT UPDATE(last_login) ON auth_user TO axon_runtime;
     GRANT SELECT, INSERT, UPDATE, DELETE ON django_session TO axon_runtime;
     GRANT SELECT, INSERT ON axon_message, axon_profileversion, axon_knowledgeedition, axon_audit, axon_caseevent, axon_offer,
-        axon_submission, axon_dealtransition
+        axon_submission, axon_dealtransition, axon_aftercare, axon_requestreading
         TO axon_runtime;
+      GRANT USAGE ON SEQUENCE axon_requestreading_id_seq TO axon_runtime;
     GRANT SELECT, INSERT, UPDATE ON axon_profile, axon_customer, axon_conversation,
         axon_case, axon_outbox, axon_operation, axon_channel, axon_channelthread,
         axon_channelinput, axon_channelsource, axon_channeldelivery TO axon_runtime;

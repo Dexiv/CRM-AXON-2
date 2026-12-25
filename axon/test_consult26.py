@@ -122,6 +122,47 @@ class Consultation(Lab, TestCase):
         self.transport.assert_not_called()
         self.assertEqual(self.case().fields, before.fields)
 
+    def test_resume_after_six_guides_and_a_short_reply(self):
+        self.publish()
+        before = self.ask_adults()
+        question = self.last_assistant()
+        for text in ("Какие категории есть?", "А что кроме Twin?", "Повторите список.",
+                     "Double же есть?", "Семейные варианты тоже есть?", "А как они называются?"):
+            self.now.return_value += timedelta(seconds=145)
+            self.consult(text, "category", CATEGORY)
+            self.assertEqual(self.case().focus["question"], before.focus["question"])
+        self.transport.return_value = proposal(("adults", "2", "2"))
+        self.transport.reset_mock()
+        event = command("message", text="2")
+        result = self.send(event)
+        self.assertEqual(result["mode"], "auto")
+        self.assertEqual(self.packet()["asked"], ["adults"])
+        self.assertEqual(self.packet()["facts"], before.fields)
+        self.assertEqual(self.case().fields, {**before.fields, "adults": 2})
+        self.assertTrue(self.send(event)["duplicate"])
+        self.assertEqual(self.transport.call_count, 1)  # A bare scalar answers the focused field.
+        self.assertEqual(Message.objects.filter(conversation=question.conversation,
+                         author="assistant", body=question.body).count(), 1)
+        self.assertFalse(Offer.objects.exists())
+
+    def test_sport_alternating_topics_do_not_replace_the_original_selection(self):
+        self.publish("sport")
+        self.transport.return_value = proposal(("participants", "3", "3 участника"))
+        self.send(command("message", text="3 участника"))
+        before = self.case()
+        self.assertEqual(before.fields, {"participants": 3})
+        for _ in range(3):
+            self.now.return_value += timedelta(seconds=100)
+            self.consult("Какие есть занятия?", "service", SERVICE)
+            self.consult("Как можно посещать?", "kind", KIND)
+            self.assertEqual(self.case().focus["question"], before.focus["question"])
+        self.transport.return_value = proposal(("service", "yoga", "йога"))
+        result = self.send(command("message", text="йога"))
+        self.assertEqual(result["mode"], "auto")
+        self.assertEqual(self.packet()["facts"], before.fields)
+        self.assertEqual(self.case().fields, {**before.fields, "service": "yoga"})
+        self.assertFalse(Offer.objects.exists())
+
     def test_first_explicit_selection_remembers_unanswered_question(self):
         self.publish()
         self.transport.return_value = proposal(("rooms","2","Два номера"))

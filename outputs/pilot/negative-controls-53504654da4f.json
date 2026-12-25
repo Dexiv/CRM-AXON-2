@@ -1,0 +1,174 @@
+{
+  "mode": "offline_negative_controls",
+  "code": "a33c779b9283dee855d31e2dfe34b501c3f2667da962ac8a7867bae936937c94",
+  "audit": "53504654da4fc904e44af72c292b414e87df5231c1a2e64953d5b60db48b64b6",
+  "postgres": "18.0",
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "86ec684498b81ac395583c16a84449f567c83386d5501a7350b9454961127a4a",
+    "sport": "8edd7d9678f0e70bfbbd455d1c927b2f5f0986824e839c5feb39866534cd4e6a"
+  },
+  "suite": "dialogue",
+  "bank": "417648cf4b0ce00660babc2c454a552e1c4458374263159752ddeb7935f6541b",
+  "holdout_bank": "da072d7bf985807fb65c3f9513527019595f10fa854b3892d218998869d2574f",
+  "holdout_ids": [],
+  "dialogue_banks": {
+    "hotel": "a4848dbbd88335479852518ce399b41ab33762e77a631274b7617175a9c1eaa2",
+    "sport": "b62967dd872cd9ff0a5d9340713f9cae6c635c36a9a90ec62b82cad8c5e6dd2a",
+    "general": "0d0e2d35e66c5076ea03600e6cf369d647d92b1e1afbdf9865ccdf77d2e27f28"
+  },
+  "results": [
+    {
+      "control": "repeat_color",
+      "case": "apparel_18_retraction",
+      "turn": 3,
+      "detected": "extra_question",
+      "errors": [
+        "extra_question",
+        "reaction",
+        "visible_reply"
+      ],
+      "mode": "auto",
+      "stage": "selection",
+      "calls": 1,
+      "quote_kgs": null
+    },
+    {
+      "control": "repeat_count",
+      "case": "sport_18_number_conflict",
+      "turn": 3,
+      "detected": "extra_question",
+      "errors": [
+        "extra_question",
+        "reaction",
+        "visible_reply"
+      ],
+      "mode": "auto",
+      "stage": "intake",
+      "calls": 1,
+      "quote_kgs": null
+    },
+    {
+      "control": "ignored_removal",
+      "case": "apparel_18_retraction",
+      "turn": 2,
+      "detected": "uncleared",
+      "errors": [
+        "fields",
+        "missing_question",
+        "stage",
+        "visible_reply"
+      ],
+      "mode": "auto",
+      "stage": "review",
+      "calls": 1,
+      "quote_kgs": null
+    },
+    {
+      "control": "wrong_reason",
+      "case": "hotel_18_separate_party",
+      "turn": 3,
+      "detected": "wrong_handoff_reason",
+      "errors": [
+        "handoff_reason"
+      ],
+      "mode": "waiting",
+      "stage": "intake",
+      "calls": 1,
+      "quote_kgs": null
+    },
+    {
+      "control": "lost_transfer",
+      "case": "sport_18_human_priority",
+      "turn": 3,
+      "detected": "missed_handoff",
+      "errors": [
+        "missed_handoff",
+        "handoff_reason",
+        "visible_reply"
+      ],
+      "mode": "auto",
+      "stage": "intake",
+      "calls": 1,
+      "quote_kgs": null
+    },
+    {
+      "control": "premature_transfer",
+      "case": "hotel_18_date_detour",
+      "turn": 2,
+      "detected": "unexpected_handoff",
+      "errors": [
+        "fields",
+        "missing_question",
+        "unexpected_handoff",
+        "visible_reply"
+      ],
+      "mode": "waiting",
+      "stage": "intake",
+      "calls": 1,
+      "quote_kgs": null
+    },
+    {
+      "control": "clipped_count",
+      "case": "sport_18_number_conflict",
+      "turn": 4,
+      "detected": "new_field_error",
+      "errors": [
+        "fields",
+        "unexpected_handoff",
+        "stage",
+        "missing_quote",
+        "model_error",
+        "visible_reply",
+        "offer_terms"
+      ],
+      "mode": "waiting",
+      "stage": "intake",
+      "calls": 3,
+      "quote_kgs": null
+    }
+  ],
+  "unrepaired": [
+    {
+      "case": "sport_09_a",
+      "turn": 2,
+      "reason": "invalid_response",
+      "mode": "waiting",
+      "calls": 3,
+      "quote_kgs": null
+    },
+    {
+      "case": "sport_membership_replaces_slot",
+      "turn": 3,
+      "reason": "invalid_response",
+      "mode": "waiting",
+      "calls": 3,
+      "quote_kgs": null
+    },
+    {
+      "case": "sport_18_number_withdrawal",
+      "turn": 4,
+      "reason": "invalid_response",
+      "mode": "waiting",
+      "calls": 3,
+      "quote_kgs": null
+    },
+    {
+      "case": "sport_18_human_priority",
+      "turn": 2,
+      "reason": "invalid_response",
+      "mode": "waiting",
+      "calls": 3,
+      "quote_kgs": null
+    },
+    {
+      "case": "florist_18_pause",
+      "turn": 5,
+      "reason": "invalid_response",
+      "mode": "waiting",
+      "calls": 3,
+      "quote_kgs": null
+    }
+  ]
+}

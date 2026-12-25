@@ -3,7 +3,7 @@
 Input is the decoded, screened AXON model_transport._request body. Keep the
 system instruction, untrusted input, JSON schema and output limit identical.
 Use default sampling and disable optional thinking for Qwen. No tools, explicit caching,
-streaming, redirects or retries. Socket timeouts share the CRM turn deadline.
+streaming, redirects or POST retries. Connection setup shares the CRM turn budget.
 """
 from http.client import HTTPSConnection
 import json
@@ -11,7 +11,7 @@ import os
 import re
 
 from axon.core import deadline
-from axon.core.openai_provider import _MAX_REQUEST, _exchange, _json, _require
+from axon.core.openai_provider import check_wire_size, _exchange, _json, _require
 
 
 class ProviderError(ValueError):
@@ -42,15 +42,28 @@ def qwen_host():
 
 def _request(provider, model, key, payload):
     _require(_model(provider, model) and type(key) is str and re.fullmatch(r"[!-~]{1,512}", key))
-    fmt = payload["text"]["format"]
-    system, user, limit = payload["instructions"], payload["input"], payload["max_output_tokens"]
-    _require(fmt["type"] == "json_schema" and fmt["strict"] is True and type(fmt["schema"]) is dict
-             and type(limit) is int and 0 < limit <= 1024
-             and type(system) is str and system and type(user) is str and user)
     headers = {"Content-Type": "application/json"}
     if provider == "qwen":
         host, path = qwen_host(), "/compatible-mode/v1/chat/completions"
         headers["Authorization"] = "Bearer " + key
+    elif provider == "gemini":
+        host, path = "generativelanguage.googleapis.com", f"/v1beta/models/{model}:generateContent"
+        headers["x-goog-api-key"] = key
+    else:
+        host, path = "api.anthropic.com", "/v1/messages"
+        headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
+    return host, path, headers, wire_body(provider, model, payload)
+
+
+def wire_body(provider, model, payload):
+    """Build the exact JSON used by both budget preflight and HTTP submission."""
+    _require(_model(provider, model))
+    fmt = payload["text"]["format"]
+    system, user, limit = payload["instructions"], payload["input"], payload["max_output_tokens"]
+    _require(fmt["type"] == "json_schema" and fmt["strict"] is True and type(fmt["schema"]) is dict
+             and type(limit) is int and (0 < limit <= 1024 or (provider == "anthropic" and limit == 2048))
+             and type(system) is str and system and type(user) is str and user)
+    if provider == "qwen":
         data = {
             "model": model, "max_tokens": limit, "enable_thinking": False, "stream": False,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -58,8 +71,6 @@ def _request(provider, model, key, payload):
                 "name": fmt["name"], "strict": True, "schema": fmt["schema"]}},
         }
     elif provider == "gemini":
-        host, path = "generativelanguage.googleapis.com", f"/v1beta/models/{model}:generateContent"
-        headers["x-goog-api-key"] = key
         data = {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
@@ -67,16 +78,14 @@ def _request(provider, model, key, payload):
                                  "responseJsonSchema": fmt["schema"]},
         }
     else:
-        host, path = "api.anthropic.com", "/v1/messages"
-        headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
         data = {
             "model": model, "system": system, "max_tokens": limit,
             "messages": [{"role": "user", "content": user}],
             "output_config": {"format": {"type": "json_schema", "schema": fmt["schema"]}},
         }
     body = _json(data).encode("utf-8")
-    _require(len(body) <= _MAX_REQUEST)
-    return host, path, headers, body
+    check_wire_size(body, user)
+    return body
 
 
 def _count(data, name, default=None):
@@ -125,7 +134,7 @@ def _unique(pairs):
     return data
 
 
-def _answer(provider, reply):
+def _answer(provider, reply, *, voice=False):
     if provider == "qwen":
         candidate, = reply["choices"]
         content = candidate["message"]
@@ -152,7 +161,10 @@ def _answer(provider, reply):
         block, = [part for part in parts if part["type"] == "text"]
     _require(type(block["text"]) is str)
     data = json.loads(block["text"], object_pairs_hook=_unique)
-    _require(type(data) is dict and data.keys() == {"intent", "changes", "ask"})
+    expected = {"intent", "changes", "ask"}
+    if voice:
+        expected.add("voice")
+    _require(type(data) is dict and data.keys() == expected)
     return data
 
 
@@ -172,8 +184,9 @@ def call(provider, model, key, payload):
         if (provider == "anthropic" and reply.get("error") is None and reply.get("type") == "message"
                 and reply.get("role") == "assistant"):
             stop_reason = reply.get("stop_reason")
-        return _answer(provider, reply), usage
-    except deadline.CapacityError:
+        schema = payload["text"]["format"]["schema"]
+        return _answer(provider, reply, voice="voice" in schema.get("required", ())), usage
+    except (deadline.CapacityError, deadline.ConnectFailed):
         raise
     except TimeoutError as exc:
         timed_out = True

@@ -3,12 +3,14 @@ import argparse
 from collections import Counter
 from contextlib import redirect_stdout
 from datetime import datetime
+from decimal import Decimal
 from hashlib import sha256
 from io import StringIO
 import json
 import os
 from pathlib import Path
 import platform
+import re
 import secrets
 import subprocess
 import sys
@@ -23,8 +25,35 @@ from tools.versions import checksum
 
 DATA = ROOT / "tests/context_eval.json"
 BASELINE = ROOT / "tests/context_eval_baseline.json"
+# Pin the archived results independently of the profiles used for a new run.
+BASELINE_SHA256 = "683606f1948a4b163c23e31b3bc4551de508ba4d54e62b5eccb891bf1d4d2fcd"
+# AXON 0.76 simulator templates, including the policy and synthetic catalog.
+# Review changes here explicitly, never learn an expected digest from test_chat.
+CURRENT_PROFILES = {
+    "hotel": "2ff974f9e49155ea2539f3bc10109fdac09a58c474bef8365d8871c4fae42c92",
+    "sport": "a7936ac43367842f5bdb8c0e3dedfd0837c9418d2dd57baef92f977f8fe8795f",
+    "general": "3a40cc78a2174c8c06138f8174d65df48a55813a41aa7d5b22d50a16a504deab",
+}
 COLUMNS = ("fields", "mode", "stage", "reason", "awaiting_year", "reply", "calculation",
            "knowledge", "missing", "date_hint")
+
+# The rehearsal can show a unit price before the labelled total. Match whole
+# monetary values in both the original and the localized fixture formats.
+_CURRENCY = r"(?:KGS|сом(?:а|ов)?)\b"
+_PRICE = re.compile(r"\d *" + _CURRENCY, re.I)
+_AMOUNT = re.compile(r"(?<![\w.,+\-−])(?<!\d )(\d{1,3}(?: \d{3})+|\d+)([.,]\d{1,2})? *" + _CURRENCY, re.I)
+_TOTAL = re.compile(r"\b(?:итого|total(?: for the stay)?|жалпы баасы)\b *[:—–]? *", re.I)
+
+
+def _matches_total(reply, total):
+    parts = _TOTAL.split(reply)
+    if len(parts) > 2 or len(_PRICE.findall(parts[-1])) != 1:
+        return False
+    match = _AMOUNT.match(parts[-1]) if len(parts) == 2 else _AMOUNT.search(reply)
+    if not match:
+        return False
+    number = match[1].replace(" ", "") + (match[2] or "").replace(",", ".")
+    return Decimal(number) == Decimal(total)
 
 
 def file_hash(path):
@@ -39,13 +68,28 @@ def code_hash():
 
 
 def read_suite():
-    suite = json.loads(DATA.read_text(encoding="utf-8"))
-    old = json.loads(BASELINE.read_text(encoding="utf-8"))
-    if (old["code"] != old["end"] or old["data_sha256"] != file_hash(DATA)
+    data = DATA.read_bytes().replace(b"\r\n", b"\n")
+    archive = BASELINE.read_bytes().replace(b"\r\n", b"\n")
+    if sha256(archive).hexdigest() != BASELINE_SHA256:
+        raise ValueError("Archived 0.5 baseline changed")
+    suite, old = json.loads(data), json.loads(archive)
+    if (old["code"] != old["end"] or old["data_sha256"] != sha256(data).hexdigest()
             or suite["cases"].keys() != old["results"].keys()
             or suite["clock"] != old["clock"] or suite["faq"] != old["faq"]):
         raise ValueError("Baseline, inputs or grading contract changed")
     return suite, old
+
+
+def check_profiles(client, base, suite):
+    """Check seeded drafts against independently pinned inputs before the first turn."""
+    from axon.core.common import digest
+
+    if {case["profile"] for case in suite["cases"].values()} != CURRENT_PROFILES.keys():
+        raise ValueError("Unexpected context profile set")
+    for name, expected in CURRENT_PROFILES.items():
+        draft = client.get(f"{base}/profiles/{name}").json()
+        if draft["revision"] != 2 or digest(draft["config"]) != expected:
+            raise ValueError(f"Unexpected simulator profile: {name}")
 
 
 def grade_step(actual, expected, faq):
@@ -68,7 +112,7 @@ def grade_step(actual, expected, faq):
             errors.append("stage")
         if not actual["reply"]:
             errors.append("missing_reply")
-    if "year" in expected and not actual["awaiting_year"]:
+    if actual["awaiting_year"] is not expected.get("year", False):
         errors.append("year_context")
     if expected.get("invalid_day") and (actual["awaiting_year"] or "дат" not in (actual["reply"] or "").lower()):
         errors.append("invalid_day")
@@ -79,12 +123,13 @@ def grade_step(actual, expected, faq):
             errors.append("faq")
     elif actual["knowledge"] is not None:
         errors.append("unexpected_faq")
+    reply = " ".join((actual["reply"] or "").split())
     if "quote" in expected:
         rate, total = expected["quote"]
         quoted = {"rate_id": rate, "total": total, "currency": "KGS", "simulation": True}
-        if actual["calculation"] != quoted or f"{total} KGS" not in (actual["reply"] or ""):
+        if actual["calculation"] != quoted or not _matches_total(reply, total):
             errors.append("quote")
-    elif actual["calculation"] is not None or "KGS" in (actual["reply"] or ""):
+    elif actual["calculation"] is not None or _PRICE.search(reply):
         errors.append("unexpected_quote")
     return errors
 
@@ -214,16 +259,20 @@ def experiment(bin_dir):
                 for name in ("hotel", "sport"):
                     post(client, f"{base}/profiles/{name}/knowledge",
                          {"action": "publish", "revision": 0, "entries": [suite["faq"]]})
+            check_profiles(client, base, suite)
             before = snapshot(owner)
-            report = run(client, base, old["profiles"])
+            report = run(client, base, CURRENT_PROFILES)
             after = snapshot(owner)
             with connect(owner) as db:
                 pg = db.execute("SHOW server_version").fetchone()[0]
-            if code_hash() != code:
+            if (code_hash() != code or file_hash(DATA) != old["data_sha256"]
+                    or file_hash(BASELINE) != BASELINE_SHA256):
                 raise RuntimeError("Source files changed during the experiment. Repeat on a stable revision.")
             report.update(tables=len(before), unchanged=before == after, meta={
-                "code": code, "baseline_code": old["code"], "cases_sha256": file_hash(DATA),
-                "baseline_sha256": file_hash(BASELINE), "clock": suite["clock"], "profiles": old["profiles"],
+                "code": code, "baseline_code": old["code"], "cases_sha256": old["data_sha256"],
+                "baseline_sha256": BASELINE_SHA256, "clock": suite["clock"], "profiles": CURRENT_PROFILES,
+                "baseline_profiles": old["profiles"], "baseline_version": old["version"],
+                "changed_profiles": sorted(k for k, v in CURRENT_PROFILES.items() if old["profiles"][k] != v),
                 "python": platform.python_version(), "django": django.get_version(), "postgres": pg,
                 "model": None, "cost_per_success": None})
             return report

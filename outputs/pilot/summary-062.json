@@ -1,0 +1,1551 @@
+{
+  "version": "0.62",
+  "live": true,
+  "mode": "human_interactive",
+  "series": [
+    {
+      "lab": {
+        "manual54.py": "9428c587d96cbdc42cefbb344ff7202d935a220f60d90a732b647b157e225058",
+        "receipt55.py": "c7b7f49076c76a3a599c0619c4770250196b34b409211e21d82a7f253f94f4ff",
+        "manual61.py": "b69b3cd239e3d5e64eef85e0d2f6c6be983ad5bb1e0c20c50c8beff46cb8aa35"
+      },
+      "label": "A",
+      "path": "outputs/pilot/live-062-A.jsonl",
+      "code": "5f10c587b5cb15f8e1175c82e0d75b8adb43b5309f36e84723a8980d4e62c4be",
+      "dialogues": [
+        {
+          "provider": "openai",
+          "profile": "hotel",
+          "turns": 3,
+          "model_turn_ms": [
+            8266,
+            5844,
+            1484
+          ],
+          "calls": 5,
+          "api_ms": 15376,
+          "usd": "0.002737775",
+          "waiting": true,
+          "submitted": null,
+          "received": false,
+          "actions": [],
+          "answers": [
+            {
+              "text": "Добрый вечер! Мы с мужем и дочкой завтра к вам, на пару ночей. Во сколько обойдётся один Twin?",
+              "reply": "Подскажите, пожалуйста, сколько лет ребёнку?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Ей шесть. Пока хочу просто понять, сколько выйдет за весь отдых.",
+              "reply": "Демо · Twin. Заезд 21.12.2026, выезд 23.12.2026. Номеров — 1, взрослых — 2, один ребёнок (6 лет). За номер за ночь для двух взрослых и одного ребёнка — 6 700 KGS. Итого 13 400 KGS. Это предварительный расчёт.",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "attribute_check",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                },
+                {
+                  "code": "attribute_verified",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Нам подходит. Как передать заявку менеджеру?",
+              "reply": null,
+              "intent": null,
+              "reason": "model_handoff",
+              "notice": null,
+              "checks": []
+            }
+          ],
+          "errors": [],
+          "employee": [],
+          "actor": null
+        },
+        {
+          "provider": "anthropic",
+          "profile": "hotel",
+          "turns": 1,
+          "model_turn_ms": [
+            16859
+          ],
+          "calls": 2,
+          "api_ms": 16812,
+          "usd": "0.0028417",
+          "waiting": true,
+          "submitted": null,
+          "received": false,
+          "actions": [],
+          "answers": [
+            {
+              "text": "Добрый вечер! Мы с мужем и дочкой завтра к вам, на пару ночей. Во сколько обойдётся один Twin?",
+              "reply": null,
+              "intent": null,
+              "reason": "verification_failed",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "output_limit",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "errors": [
+            "output_limit"
+          ],
+          "employee": [],
+          "actor": null
+        }
+      ]
+    },
+    {
+      "lab": {
+        "manual54.py": "d6c85f4a91da2fb6d8e3239bc1b1e6cb055de6950a3b199c287c838759d718bf",
+        "receipt55.py": "c7b7f49076c76a3a599c0619c4770250196b34b409211e21d82a7f253f94f4ff",
+        "manual61.py": "b69b3cd239e3d5e64eef85e0d2f6c6be983ad5bb1e0c20c50c8beff46cb8aa35"
+      },
+      "label": "B",
+      "path": "outputs/pilot/live-062-B.jsonl",
+      "code": "f54e72dac15fd23f5e7a4ecaaa8877e5553d982a1b2d833f9e11647f392a030b",
+      "dialogues": [
+        {
+          "provider": "openai",
+          "profile": "hotel",
+          "turns": 5,
+          "model_turn_ms": [
+            9781,
+            5171,
+            3547,
+            2984,
+            15516
+          ],
+          "calls": 10,
+          "api_ms": 36594,
+          "usd": "0.002978290",
+          "waiting": false,
+          "submitted": "13400.00",
+          "received": true,
+          "actions": [
+            [
+              "/review",
+              null,
+              null,
+              null,
+              "13400.00"
+            ],
+            [
+              "accept",
+              null,
+              "requested",
+              null,
+              "13400.00"
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/confirm",
+              "1",
+              null,
+              "draft",
+              null
+            ],
+            [
+              "/review",
+              "2",
+              "offered",
+              "none",
+              "20100.00"
+            ],
+            [
+              "/accept",
+              "2",
+              "requested",
+              null,
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "pending",
+              null
+            ],
+            [
+              "/approve",
+              "1",
+              null,
+              "approved",
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "approved",
+              null
+            ],
+            [
+              "/move",
+              "1",
+              "declined",
+              null,
+              null
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "take_request",
+              2,
+              null,
+              null,
+              "20100.00"
+            ],
+            [
+              "/deal",
+              null,
+              "lead",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/client",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/reply",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "processed",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Добрый вечер! Мы с мужем и дочкой завтра к вам, на пару ночей. Во сколько обойдётся один Twin?",
+              "reply": "Подскажите, пожалуйста, сколько лет ребёнку?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Ей шесть. Пока хочу просто понять, сколько выйдет за весь отдых.",
+              "reply": "Подскажите, пожалуйста, сколько лет ребёнку?",
+              "intent": null,
+              "reason": "disputed_field",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "attribute_check",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                },
+                {
+                  "code": "not_confirmed",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Дочке шесть лет.",
+              "reply": "Демо · Twin. Заезд 21.12.2026, выезд 23.12.2026. Номеров — 1, взрослых — 2, один ребёнок (6 лет). За номер за ночь для двух взрослых и одного ребёнка — 6 700 KGS. Итого 13 400 KGS. Если всё подходит, подтвердите отправку заявки.",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "attribute_check",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                },
+                {
+                  "code": "attribute_verified",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Нам подходит. Как передать заявку менеджеру?",
+              "reply": "Проверьте расчёт, укажите контакт в форме и подтвердите отправку. Тогда отдел продаж получит заявку.",
+              "intent": null,
+              "reason": "price_discussion",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Планы немного поменялись. Давайте задержимся ещё на одну ночь, только выезд сдвиньте.",
+              "reply": "Выезд — 24.12.2026. Пересчитать стоимость с этими изменениями?",
+              "intent": "change",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "date_shift",
+                  "phase": "primary"
+                },
+                {
+                  "code": "reconnect",
+                  "phase": "verification"
+                },
+                {
+                  "code": "date_shift",
+                  "phase": "verification"
+                },
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [
+            "Уточните, до какого числа в итоге? И можно без звонка, напишите здесь.",
+            "В обновлённой заявке выезд 24 декабря. За три ночи получается 20 100 сомов. Продолжим здесь, без звонка. Бронь пока не подтверждена."
+          ],
+          "actor": "employee"
+        },
+        {
+          "provider": "anthropic",
+          "profile": "sport",
+          "turns": 4,
+          "model_turn_ms": [
+            8984,
+            5235,
+            4844,
+            5282
+          ],
+          "calls": 8,
+          "api_ms": 24093,
+          "usd": "0.0041531",
+          "waiting": false,
+          "submitted": "1000.00",
+          "received": false,
+          "actions": [
+            [
+              "/review",
+              null,
+              null,
+              null,
+              "1000.00"
+            ],
+            [
+              "accept",
+              null,
+              "requested",
+              null,
+              "1000.00"
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/confirm",
+              "1",
+              null,
+              "pending",
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "pending",
+              null
+            ],
+            [
+              "/approve",
+              "1",
+              null,
+              "approved",
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "approved",
+              null
+            ],
+            [
+              "/move",
+              "1",
+              "declined",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Мы с подругой хотим попробовать йогу разок, без абонемента. Сколько за двоих?",
+              "reply": "Демо · Йога — 1 000 KGS за всю группу. Вам подходит это занятие?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Да, это занятие нам подходит.",
+              "reply": "Демо · Йога. Участников — 2. Одно занятие на участника — 500 KGS. Итого 1 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+              "intent": null,
+              "reason": "choose_displayed",
+              "notice": null,
+              "checks": []
+            },
+            {
+              "text": "Извините, заболели обе. Отмените нашу заявку на йогу целиком, пожалуйста.",
+              "reply": "Отправить запрос на отмену вашей заявки?",
+              "intent": "cancel",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            },
+            {
+              "text": "Получилось отменить? С нас ничего за это не спишут?",
+              "reply": "Отдел продаж отменил эту заявку. Если вы уже оплатили услугу, возврат нужно уточнить отдельно.",
+              "intent": "consult",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [],
+          "actor": "admin"
+        }
+      ]
+    },
+    {
+      "lab": {
+        "manual54.py": "d6c85f4a91da2fb6d8e3239bc1b1e6cb055de6950a3b199c287c838759d718bf",
+        "receipt55.py": "c7b7f49076c76a3a599c0619c4770250196b34b409211e21d82a7f253f94f4ff",
+        "manual61.py": "b69b3cd239e3d5e64eef85e0d2f6c6be983ad5bb1e0c20c50c8beff46cb8aa35"
+      },
+      "label": "C",
+      "path": "outputs/pilot/live-062-C.jsonl",
+      "code": "567521981efe18908b0452990e08389b1457e43ee80a7eb5825bab92482272b0",
+      "dialogues": [
+        {
+          "provider": "openai",
+          "profile": "hotel",
+          "turns": 5,
+          "model_turn_ms": [
+            9610,
+            4828,
+            3188,
+            4484,
+            3813
+          ],
+          "calls": 10,
+          "api_ms": 25609,
+          "usd": "0.00240799",
+          "waiting": false,
+          "submitted": "13400.00",
+          "received": true,
+          "actions": [
+            [
+              "/review",
+              null,
+              null,
+              null,
+              "13400.00"
+            ],
+            [
+              "accept",
+              null,
+              "requested",
+              null,
+              "13400.00"
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/confirm",
+              "1",
+              null,
+              "draft",
+              null
+            ],
+            [
+              "/review",
+              "2",
+              "offered",
+              "none",
+              "20100.00"
+            ],
+            [
+              "/accept",
+              "2",
+              "requested",
+              null,
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "pending",
+              null
+            ],
+            [
+              "/approve",
+              "1",
+              null,
+              "approved",
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "approved",
+              null
+            ],
+            [
+              "/move",
+              "1",
+              "declined",
+              null,
+              null
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "take_request",
+              2,
+              null,
+              null,
+              "20100.00"
+            ],
+            [
+              "/deal",
+              null,
+              "lead",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/client",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/reply",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "processed",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Добрый вечер! Мы с мужем и дочкой завтра к вам, на пару ночей. Во сколько обойдётся один Twin?",
+              "reply": "Подскажите, пожалуйста, сколько лет ребёнку?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Ей шесть. Пока хочу просто понять, сколько выйдет за весь отдых.",
+              "reply": "Демо · Twin. Заезд 21.12.2026, выезд 23.12.2026. Номеров — 1, взрослых — 2, один ребёнок (6 лет). За номер за ночь для двух взрослых и одного ребёнка — 6 700 KGS. Итого 13 400 KGS. Это предварительный расчёт.",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "attribute_check",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                },
+                {
+                  "code": "attribute_verified",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Нам подходит. Как передать заявку менеджеру?",
+              "reply": "Проверьте расчёт, укажите контакт в форме и подтвердите отправку. Тогда отдел продаж получит заявку.",
+              "intent": null,
+              "reason": "price_discussion",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Биз дагы бир түнгө калалы дедик. Чыгуу күнүн бир күнгө жылдырып коёсузбу?",
+              "reply": "Кетүү күнү — 2026-12-24. Ушул өзгөртүүлөр менен бааны кайра эсептейинби?",
+              "intent": "change",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "date_shift",
+                  "phase": "primary"
+                },
+                {
+                  "code": "date_shift",
+                  "phase": "verification"
+                },
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            },
+            {
+              "text": "А за три ночи тогда сколько всего с нас, с ребёнком?",
+              "reply": "Демо. По вашей заявке — 20 100 KGS.",
+              "intent": "consult",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [
+            "Хотелось бы всё согласовать здесь, без звонков. Бронь уже подтверждена?",
+            "Продолжим в этом чате. Вижу обновлённую заявку с выездом 24 декабря, подтверждения брони пока нет."
+          ],
+          "actor": "employee"
+        }
+      ]
+    },
+    {
+      "lab": {
+        "manual54.py": "d6c85f4a91da2fb6d8e3239bc1b1e6cb055de6950a3b199c287c838759d718bf",
+        "receipt55.py": "c7b7f49076c76a3a599c0619c4770250196b34b409211e21d82a7f253f94f4ff",
+        "manual61.py": "b69b3cd239e3d5e64eef85e0d2f6c6be983ad5bb1e0c20c50c8beff46cb8aa35"
+      },
+      "label": "D",
+      "path": "outputs/pilot/live-062-D.jsonl",
+      "code": "2b9535763c4e3dac64592fd8ba6a352f39ffc22f23e568bacf7d5be2e4a67fe2",
+      "dialogues": [
+        {
+          "provider": "openai",
+          "profile": "hotel",
+          "turns": 5,
+          "model_turn_ms": [
+            8234,
+            3719,
+            3313,
+            3484,
+            4344
+          ],
+          "calls": 10,
+          "api_ms": 22766,
+          "usd": "0.002286265",
+          "waiting": false,
+          "submitted": "13400.00",
+          "received": true,
+          "actions": [
+            [
+              "/review",
+              null,
+              null,
+              null,
+              "13400.00"
+            ],
+            [
+              "accept",
+              null,
+              "requested",
+              null,
+              "13400.00"
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/pause",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/confirm",
+              "1",
+              null,
+              "draft",
+              null
+            ],
+            [
+              "/review",
+              "2",
+              "offered",
+              "none",
+              "20100.00"
+            ],
+            [
+              "/accept",
+              "2",
+              "requested",
+              null,
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "pending",
+              null
+            ],
+            [
+              "/approve",
+              "1",
+              null,
+              "approved",
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "approved",
+              null
+            ],
+            [
+              "/move",
+              "1",
+              "declined",
+              null,
+              null
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "take_request",
+              2,
+              null,
+              null,
+              "20100.00"
+            ],
+            [
+              "/deal",
+              null,
+              "lead",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/client",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/reply",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "reviewing",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "processed",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Добрый вечер! Мы с мужем и дочкой завтра к вам, на пару ночей. Во сколько обойдётся один Twin?",
+              "reply": "Подскажите, пожалуйста, сколько лет ребёнку?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Ей шесть. Пока хочу просто понять, сколько выйдет за весь отдых.",
+              "reply": "Демо · Twin. Заезд 21.12.2026, выезд 23.12.2026. Номеров — 1, взрослых — 2, один ребёнок (6 лет). За номер за ночь для двух взрослых и одного ребёнка — 6 700 KGS. Итого 13 400 KGS. Это предварительный расчёт.",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "attribute_check",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                },
+                {
+                  "code": "attribute_verified",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Нам подходит. Как передать заявку менеджеру?",
+              "reply": "Проверьте расчёт, укажите контакт в форме и подтвердите отправку. Тогда отдел продаж получит заявку.",
+              "intent": null,
+              "reason": "price_discussion",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Биз дагы бир түнгө калалы дедик. Чыгуу күнүн бир күнгө жылдырып коёсузбу?",
+              "reply": "Кетүү күнү — 2026-12-24. Ушул өзгөртүүлөр менен бааны кайра эсептейинби?",
+              "intent": "change",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "date_shift",
+                  "phase": "primary"
+                },
+                {
+                  "code": "date_shift",
+                  "phase": "verification"
+                },
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            },
+            {
+              "text": "А за три ночи тогда сколько всего с нас, с ребёнком?",
+              "reply": "Демо. По вашей заявке — 20 100 KGS.",
+              "intent": "consult",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [
+            "Можем дальше здесь, без звонков? Бронь уже подтвердили?",
+            "Да, продолжим здесь. У нас заявка на три ночи до 24 декабря, подтверждения брони пока нет."
+          ],
+          "actor": "employee"
+        },
+        {
+          "provider": "anthropic",
+          "profile": "sport",
+          "turns": 4,
+          "model_turn_ms": [
+            10172,
+            3157,
+            3047,
+            3469
+          ],
+          "calls": 8,
+          "api_ms": 19624,
+          "usd": "0.0041871",
+          "waiting": false,
+          "submitted": "1000.00",
+          "received": false,
+          "actions": [
+            [
+              "/review",
+              null,
+              null,
+              null,
+              "1000.00"
+            ],
+            [
+              "accept",
+              null,
+              "requested",
+              null,
+              "1000.00"
+            ],
+            [
+              "queued",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/confirm",
+              "1",
+              null,
+              "pending",
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "pending",
+              null
+            ],
+            [
+              "/approve",
+              "1",
+              null,
+              "approved",
+              null
+            ],
+            [
+              "/review",
+              "1",
+              "requested",
+              "approved",
+              null
+            ],
+            [
+              "/move",
+              "1",
+              "declined",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Мы с подругой хотим попробовать йогу разок, без абонемента. Сколько за двоих?",
+              "reply": "Демо · Йога — 1 000 KGS за всю группу. Вам подходит это занятие?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Да, это занятие нам подходит.",
+              "reply": "Демо · Йога. Участников — 2. Одно занятие на участника — 500 KGS. Итого 1 000 KGS. Если всё подходит, подтвердите отправку заявки.",
+              "intent": null,
+              "reason": "choose_displayed",
+              "notice": null,
+              "checks": []
+            },
+            {
+              "text": "Извините, заболели обе. Отмените нашу заявку на йогу целиком, пожалуйста.",
+              "reply": "Отправить запрос на отмену вашей заявки?",
+              "intent": "cancel",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            },
+            {
+              "text": "Получилось отменить? С нас ничего за это не спишут?",
+              "reply": "Отдел продаж отменил эту заявку. Будет ли списание или возврат, пока подтвердить не могу.",
+              "intent": "consult",
+              "reason": "interpreted",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [],
+          "actor": "admin"
+        },
+        {
+          "provider": "openai",
+          "profile": "sport",
+          "turns": 3,
+          "model_turn_ms": [
+            4875,
+            2078
+          ],
+          "calls": 4,
+          "api_ms": 6859,
+          "usd": "0.0010936",
+          "waiting": false,
+          "submitted": null,
+          "received": true,
+          "actions": [
+            [
+              "/handoff",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "waiting",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "take",
+              1,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "lead",
+              null,
+              null
+            ],
+            [
+              "/client",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/reply",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "lead",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "declined",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Привет! Хочу на разовое занятие йогой с друзьями. Нас трое, сколько получается на всех?",
+              "reply": "Демо · Йога — 1 500 KGS за всю группу. Вам подходит это занятие?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Да, подходит.",
+              "reply": "Демо · Йога. Участников — 3. Одно занятие на участника — 500 KGS. Итого 1 500 KGS. Если всё подходит, подтвердите отправку заявки.",
+              "intent": null,
+              "reason": "choose_displayed",
+              "notice": null,
+              "checks": []
+            },
+            {
+              "text": "Телефон не дам, позовите менеджера сюда, пожалуйста.",
+              "reply": "Для расчёта контакт не нужен. Заявка уйдёт в отдел продаж только после вашего подтверждения в форме. Сотрудника можно позвать прямо в этот чат без заявки.",
+              "intent": null,
+              "reason": null,
+              "notice": null,
+              "checks": []
+            }
+          ],
+          "errors": [],
+          "employee": [
+            "Пока не записывайте, просто уточню, 1500 за троих или за каждого?",
+            "За троих, по 500 сомов с человека. Без вашего подтверждения заявку не отправляем."
+          ],
+          "actor": "employee"
+        },
+        {
+          "provider": "anthropic",
+          "profile": "hotel",
+          "turns": 2,
+          "model_turn_ms": [
+            15703,
+            6078
+          ],
+          "calls": 4,
+          "api_ms": 21703,
+          "usd": "0.0040286",
+          "waiting": false,
+          "submitted": null,
+          "received": true,
+          "actions": [
+            [
+              "/handoff",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "waiting",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "take",
+              1,
+              null,
+              null,
+              null
+            ],
+            [
+              "/client",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/reply",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "lead",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "reviewing",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Добрый вечер! Мы с мужем и дочкой завтра к вам, на пару ночей. Во сколько обойдётся один Twin?",
+              "reply": "Подскажите, пожалуйста, сколько лет ребёнку?",
+              "intent": null,
+              "reason": "model_fields",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "verified",
+                  "phase": "verification",
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "text": "Ей шесть. Пока хочу просто понять, сколько выйдет за весь отдых.",
+              "reply": "Подскажите, пожалуйста, сколько лет ребёнку?",
+              "intent": null,
+              "reason": "disputed_field",
+              "notice": null,
+              "checks": [
+                {
+                  "code": "attribute_check",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                },
+                {
+                  "code": "not_confirmed",
+                  "phase": "verification",
+                  "fields": [
+                    "children_ages"
+                  ]
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [
+            "Я уже ответила про возраст. Подскажите, вы видите моё сообщение?",
+            "Вижу, спасибо. Вы написали, что дочке шесть. Повторять не нужно, заявку не оформляю."
+          ],
+          "actor": "employee"
+        },
+        {
+          "provider": "openai",
+          "profile": "sport",
+          "turns": 1,
+          "model_turn_ms": [
+            5656
+          ],
+          "calls": 1,
+          "api_ms": 5610,
+          "usd": "0.00056005",
+          "waiting": true,
+          "submitted": null,
+          "received": true,
+          "actions": [
+            [
+              "waiting",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "take",
+              1,
+              null,
+              null,
+              null
+            ],
+            [
+              "/client",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/reply",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "/deal",
+              null,
+              "lead",
+              null,
+              null
+            ],
+            [
+              "/move",
+              null,
+              "reviewing",
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Hey, can I get a price for a single yoga class for me and two friends? No membership.",
+              "reply": null,
+              "intent": null,
+              "reason": "verification_failed",
+              "notice": "Запрос в очереди. Ожидаем сотрудника.",
+              "checks": [
+                {
+                  "code": "numeric_conflict",
+                  "phase": "primary",
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [
+            "Just to be clear, there are three of us. Did my message come through?",
+            "Yes, I can see your request for three people. I’ll check the price of a single session for everyone."
+          ],
+          "actor": "employee"
+        },
+        {
+          "provider": "openai",
+          "profile": "sport",
+          "turns": 1,
+          "model_turn_ms": [
+            10203
+          ],
+          "calls": 3,
+          "api_ms": 10156,
+          "usd": "0.001026775",
+          "waiting": true,
+          "submitted": null,
+          "received": false,
+          "actions": [
+            [
+              "waiting",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "answers": [
+            {
+              "text": "Hey, can I get a price for a single yoga class for three people? No membership.",
+              "reply": null,
+              "intent": null,
+              "reason": "verification_failed",
+              "notice": "Запрос в очереди. Ожидаем сотрудника.",
+              "checks": [
+                {
+                  "code": "overlap",
+                  "phase": "verification",
+                  "fields": []
+                },
+                {
+                  "code": "evidence_mismatch",
+                  "phase": "verification",
+                  "fields": [
+                    "kind"
+                  ]
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "employee": [],
+          "actor": null
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "output/release62.log": 1658,
+    "output/additional62.log": 234
+  },
+  "limits_usd_per_provider": "0.02",
+  "currency": "USD",
+  "release_code": "2b9535763c4e3dac64592fd8ba6a352f39ffc22f23e568bacf7d5be2e4a67fe2",
+  "models": {
+    "openai": [
+      "gpt-6-luna",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ],
+    "anthropic": [
+      "claude-haiku-5-5",
+      "0.10",
+      "0.50",
+      "0.01",
+      "0.125"
+    ]
+  },
+  "profile_sha256": {
+    "hotel": "41e7031e35a29cc756fe1716321096b5275cd10db5771c5b787e7103956f78c7",
+    "sport": "db7e6cb499e6b05eca72864c36990b31c4089a74f86b99362169854e9a80cb2d"
+  },
+  "providers": {
+    "openai": "0.013090745",
+    "anthropic": "0.0152105"
+  },
+  "estimated_usd": "0.028301245",
+  "turns": 34,
+  "calls": 65
+}

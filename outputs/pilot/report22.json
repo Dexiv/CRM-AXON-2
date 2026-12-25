@@ -1,0 +1,969 @@
+{
+  "suite": "trial20",
+  "bank": null,
+  "holdout_bank": null,
+  "holdout_ids": [],
+  "blind_banks": {
+    "hotel": "766881e568f05893d987874aafcf69f4318f5e88899e72390fd2bc7d0c171e61",
+    "sport": "6dfdb1641a62b1c13b8dbd64faf5a908485e2c3714c6a222995b0392cbd0d9bb"
+  },
+  "fresh_banks": {
+    "hotel": "9d9390ab7fc4be260f3554502dca258441187f044789b7f8ada30ccca1632a5a",
+    "sport": "14935eb271acc1e493b37ee43d55973491003b5fbdbd8747227e28198f6e082e"
+  },
+  "profiles": {
+    "apparel": "ec56bdebe8a700bfb4ddf3bc2cb0c47a31a5388a2ce1f66384bc9702be858eee",
+    "florist": "e54b8fcdd9f6013309c9f83ec0560cddc6319874a1b5823be868e0d1f28a1b91",
+    "hotel": "86ec684498b81ac395583c16a84449f567c83386d5501a7350b9454961127a4a",
+    "sport": "8edd7d9678f0e70bfbbd455d1c927b2f5f0986824e839c5feb39866534cd4e6a"
+  },
+  "clock": "2026-12-13T10:00:00+00:00",
+  "postgres": "18.0",
+  "repeats": 1,
+  "sources": {
+    "baseline": {
+      "sha256": "53c9c334d380c2ea269a377a6befcdb42df1debe810dc902400f15c26e7b98a0",
+      "code": "0d878fb040abc493c13195930a6094b1ed82fa2415920764540658217aaf7d84",
+      "time": "2026-12-16T15:58:37.145228+00:00",
+      "budget_per_provider": "0.085",
+      "max_calls": 204
+    },
+    "supplement": {
+      "sha256": "be6e6bd0be1f0dbc00d79c64601e66aca4105cb32ee67fb1848a4c51f415611a",
+      "time": "2026-12-16T16:01:59.077005+00:00",
+      "code": "0d878fb040abc493c13195930a6094b1ed82fa2415920764540658217aaf7d84",
+      "script": "dec6582fb55839f2c102e7ab75167e324a719c096d201841313f10f6221add0e",
+      "source": "e9fc02a6ecf2019e71a082007908bea2c776ae959d2bacae0be37865ae717b29",
+      "provider": "openai",
+      "max_calls": 54,
+      "budget": "0.020",
+      "stopped": null,
+      "attempted": 5,
+      "passed": 3,
+      "calls": 29,
+      "known_subtotal_usd": "0.005598870",
+      "unknown_calls": 2
+    },
+    "candidate": {
+      "sha256": "c5a6677992fae4be14ddd37c812946cf66975e0c2395c347642475b47e6016c9",
+      "code": "3f2b4ac1d1635383bf4c611983d02dd74f83edaaacd64c48c1ada301b3b394f4",
+      "time": "2026-12-16T16:35:14.366922+00:00",
+      "budget_per_provider": "0.085",
+      "max_calls": 204
+    },
+    "candidate_supplement_openai": {
+      "sha256": "91808f4c52a8d2fedfe7cede531d4061f2d9d2bc53de80fea9b2f4dc001f7a1e",
+      "time": "2026-12-16T16:38:47.755184+00:00",
+      "code": "3f2b4ac1d1635383bf4c611983d02dd74f83edaaacd64c48c1ada301b3b394f4",
+      "script": "c84f0466ea4e931fae5a67ec247a91bd106b6344d7d63015027f8fb416cb7366",
+      "source": "ce7b11511ed60f4af15d080bf0fc4d6a7ba13b9b153b30e260c43b95170d9856",
+      "provider": "openai",
+      "max_calls": 81,
+      "budget": "0.030",
+      "stopped": "provider_error",
+      "attempted": 7,
+      "passed": 3,
+      "calls": 33,
+      "known_subtotal_usd": "0.007418950",
+      "unknown_calls": 3
+    },
+    "candidate_last_openai": {
+      "sha256": "f9ca85ad85cf2ecfdf1ff098b5727d5d1273dee71c506ab6ec21ef2882295184",
+      "time": "2026-12-16T16:40:01.045868+00:00",
+      "code": "3f2b4ac1d1635383bf4c611983d02dd74f83edaaacd64c48c1ada301b3b394f4",
+      "script": "da8fbb90513bd6d784a1788ea76558fcec5be4653caf3a8e3b7e04344325d242",
+      "source": "d20cb2bf4ad8786c922f7fe82dfbee17e3c6f6f2882f709b504d476c3fa502e5",
+      "provider": "openai",
+      "max_calls": 9,
+      "budget": "0.008",
+      "stopped": null,
+      "attempted": 1,
+      "passed": 1,
+      "calls": 5,
+      "known_subtotal_usd": "0.000908870",
+      "unknown_calls": 0
+    }
+  },
+  "results": {
+    "openai": {
+      "model": "gpt-6-luna",
+      "baseline": {
+        "planned": 20,
+        "attempted": 20,
+        "passed": 13,
+        "finished": 20,
+        "planned_turns": 68,
+        "observed_turns": 62,
+        "skipped_turns": 6,
+        "passed_every_repeat": null,
+        "by_language": {
+          "mixed": {
+            "planned": 6,
+            "passed": 4
+          },
+          "ky": {
+            "planned": 6,
+            "passed": 4
+          },
+          "en": {
+            "planned": 4,
+            "passed": 2
+          },
+          "ru": {
+            "planned": 4,
+            "passed": 3
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "planned": 10,
+            "passed": 6
+          },
+          "sport": {
+            "planned": 10,
+            "passed": 7
+          }
+        },
+        "questions": 35,
+        "deferred": 3,
+        "repeated_question": 9,
+        "repeat_with_unasked_alternative": 4,
+        "extra_question": 0,
+        "asked_known": 0,
+        "unexpected_handoff": 7,
+        "error_turns": 7,
+        "passed_handoff": 5,
+        "passed_quote": 7,
+        "context_loss": 0,
+        "retainable_fields": 107,
+        "missed_correction": 1,
+        "wrong_correction": 0,
+        "corrections": 8,
+        "calls": 113,
+        "second_reads": 50,
+        "reserved_timeouts": 4,
+        "timeout_reserve_usd": "0.011259250",
+        "metered_tokens": {
+          "input_tokens": 190020,
+          "output_tokens": 27221,
+          "cache_read_tokens": 125800,
+          "cache_write_tokens": 63896
+        },
+        "unknown_calls": 5,
+        "known_subtotal_usd": "0.022887900",
+        "total_usd": null,
+        "dropped": 0,
+        "overwritten": 0,
+        "required_removals": 3,
+        "uncleared": 0,
+        "required_additions": 83,
+        "new_field_error": 12,
+        "persisting_field_errors": 0,
+        "passed_auto": 8,
+        "passed_without_deferral": 12,
+        "missing_question": 5,
+        "expected_auto_turns": 57,
+        "missed_handoff": 0,
+        "api_status": {
+          "ok": 107,
+          "transport_or_format_error": 5,
+          "output_limit": 1
+        },
+        "api_error_turns": 6,
+        "unexpected_handoff_with_api_error": 6,
+        "model_error_turns": 4,
+        "no_call_turns": 0,
+        "stopped": "provider_error",
+        "complete": false,
+        "usd_per_success": null,
+        "p50_turn_ms": 5703,
+        "p95_turn_ms": 12703,
+        "p50_api_ms": 2735,
+        "p95_api_ms": 8375,
+        "failure_codes": {},
+        "api_errors_by_phase": {
+          "primary": 4,
+          "verification": 2
+        },
+        "api_ok_turns": 56,
+        "covered_plan": true,
+        "before_supplement": {
+          "planned": 20,
+          "attempted": 15,
+          "passed": 10,
+          "finished": 15,
+          "planned_turns": 68,
+          "observed_turns": 46,
+          "skipped_turns": 22,
+          "passed_every_repeat": null,
+          "by_language": {
+            "mixed": {
+              "planned": 6,
+              "passed": 2
+            },
+            "ky": {
+              "planned": 6,
+              "passed": 3
+            },
+            "en": {
+              "planned": 4,
+              "passed": 2
+            },
+            "ru": {
+              "planned": 4,
+              "passed": 3
+            }
+          },
+          "by_profile": {
+            "hotel": {
+              "planned": 10,
+              "passed": 5
+            },
+            "sport": {
+              "planned": 10,
+              "passed": 5
+            }
+          },
+          "questions": 26,
+          "deferred": 2,
+          "repeated_question": 6,
+          "repeat_with_unasked_alternative": 2,
+          "extra_question": 0,
+          "asked_known": 0,
+          "unexpected_handoff": 5,
+          "error_turns": 5,
+          "passed_handoff": 3,
+          "passed_quote": 6,
+          "context_loss": 0,
+          "retainable_fields": 85,
+          "missed_correction": 1,
+          "wrong_correction": 0,
+          "corrections": 7,
+          "calls": 84,
+          "second_reads": 38,
+          "reserved_timeouts": 2,
+          "timeout_reserve_usd": "0.005639125",
+          "metered_tokens": {
+            "input_tokens": 144107,
+            "output_tokens": 19493,
+            "cache_read_tokens": 90998,
+            "cache_write_tokens": 52866
+          },
+          "unknown_calls": 3,
+          "known_subtotal_usd": "0.017289030",
+          "total_usd": null,
+          "dropped": 0,
+          "overwritten": 0,
+          "required_removals": 1,
+          "uncleared": 0,
+          "required_additions": 65,
+          "new_field_error": 9,
+          "persisting_field_errors": 0,
+          "passed_auto": 7,
+          "passed_without_deferral": 9,
+          "missing_question": 3,
+          "expected_auto_turns": 43,
+          "missed_handoff": 0,
+          "api_status": {
+            "ok": 80,
+            "transport_or_format_error": 3,
+            "output_limit": 1
+          },
+          "api_error_turns": 4,
+          "unexpected_handoff_with_api_error": 4,
+          "model_error_turns": 3,
+          "no_call_turns": 0,
+          "stopped": "provider_error",
+          "complete": false,
+          "usd_per_success": null,
+          "p50_turn_ms": 5515,
+          "p95_turn_ms": 11578,
+          "p50_api_ms": 2547,
+          "p95_api_ms": 8328,
+          "failure_codes": {},
+          "api_errors_by_phase": {
+            "primary": 3,
+            "verification": 1
+          },
+          "api_ok_turns": 42,
+          "covered_plan": false
+        }
+      },
+      "candidate": {
+        "planned": 20,
+        "attempted": 20,
+        "passed": 12,
+        "finished": 20,
+        "planned_turns": 68,
+        "observed_turns": 56,
+        "skipped_turns": 12,
+        "passed_every_repeat": null,
+        "by_language": {
+          "mixed": {
+            "planned": 6,
+            "passed": 4
+          },
+          "ky": {
+            "planned": 6,
+            "passed": 4
+          },
+          "en": {
+            "planned": 4,
+            "passed": 2
+          },
+          "ru": {
+            "planned": 4,
+            "passed": 2
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "planned": 10,
+            "passed": 7
+          },
+          "sport": {
+            "planned": 10,
+            "passed": 5
+          }
+        },
+        "questions": 31,
+        "deferred": 3,
+        "repeated_question": 5,
+        "repeat_with_unasked_alternative": 2,
+        "extra_question": 0,
+        "asked_known": 0,
+        "unexpected_handoff": 8,
+        "error_turns": 8,
+        "passed_handoff": 3,
+        "passed_quote": 8,
+        "context_loss": 0,
+        "retainable_fields": 89,
+        "missed_correction": 2,
+        "wrong_correction": 0,
+        "corrections": 8,
+        "calls": 103,
+        "second_reads": 47,
+        "reserved_timeouts": 4,
+        "timeout_reserve_usd": "0.010578125",
+        "metered_tokens": {
+          "input_tokens": 175761,
+          "output_tokens": 24195,
+          "cache_read_tokens": 85896,
+          "cache_write_tokens": 89574
+        },
+        "unknown_calls": 6,
+        "known_subtotal_usd": "0.024182310",
+        "total_usd": null,
+        "dropped": 0,
+        "overwritten": 0,
+        "required_removals": 2,
+        "uncleared": 2,
+        "required_additions": 79,
+        "new_field_error": 10,
+        "persisting_field_errors": 0,
+        "passed_auto": 9,
+        "passed_without_deferral": 11,
+        "missing_question": 7,
+        "expected_auto_turns": 53,
+        "missed_handoff": 0,
+        "api_status": {
+          "ok": 97,
+          "transport_or_format_error": 6
+        },
+        "api_error_turns": 6,
+        "unexpected_handoff_with_api_error": 6,
+        "model_error_turns": 2,
+        "no_call_turns": 0,
+        "stopped": "provider_error",
+        "complete": false,
+        "usd_per_success": null,
+        "p50_turn_ms": 6500,
+        "p95_turn_ms": 16219,
+        "p50_api_ms": 3203,
+        "p95_api_ms": 10156,
+        "failure_codes": {
+          "timeout": 6
+        },
+        "api_errors_by_phase": {
+          "verification": 4,
+          "primary": 2
+        },
+        "api_ok_turns": 50,
+        "covered_plan": true,
+        "before_supplement": {
+          "planned": 20,
+          "attempted": 12,
+          "passed": 8,
+          "finished": 12,
+          "planned_turns": 68,
+          "observed_turns": 35,
+          "skipped_turns": 33,
+          "passed_every_repeat": null,
+          "by_language": {
+            "mixed": {
+              "planned": 6,
+              "passed": 3
+            },
+            "ky": {
+              "planned": 6,
+              "passed": 3
+            },
+            "en": {
+              "planned": 4,
+              "passed": 0
+            },
+            "ru": {
+              "planned": 4,
+              "passed": 2
+            }
+          },
+          "by_profile": {
+            "hotel": {
+              "planned": 10,
+              "passed": 5
+            },
+            "sport": {
+              "planned": 10,
+              "passed": 3
+            }
+          },
+          "questions": 21,
+          "deferred": 1,
+          "repeated_question": 4,
+          "repeat_with_unasked_alternative": 2,
+          "extra_question": 0,
+          "asked_known": 0,
+          "unexpected_handoff": 4,
+          "error_turns": 4,
+          "passed_handoff": 2,
+          "passed_quote": 5,
+          "context_loss": 0,
+          "retainable_fields": 59,
+          "missed_correction": 1,
+          "wrong_correction": 0,
+          "corrections": 4,
+          "calls": 65,
+          "second_reads": 30,
+          "reserved_timeouts": 2,
+          "timeout_reserve_usd": "0.005256125",
+          "metered_tokens": {
+            "input_tokens": 113996,
+            "output_tokens": 14435,
+            "cache_read_tokens": 48764,
+            "cache_write_tokens": 65046
+          },
+          "unknown_calls": 3,
+          "known_subtotal_usd": "0.015854490",
+          "total_usd": null,
+          "dropped": 0,
+          "overwritten": 0,
+          "required_removals": 0,
+          "uncleared": 0,
+          "required_additions": 50,
+          "new_field_error": 5,
+          "persisting_field_errors": 0,
+          "passed_auto": 6,
+          "passed_without_deferral": 7,
+          "missing_question": 3,
+          "expected_auto_turns": 33,
+          "missed_handoff": 0,
+          "api_status": {
+            "ok": 62,
+            "transport_or_format_error": 3
+          },
+          "api_error_turns": 3,
+          "unexpected_handoff_with_api_error": 3,
+          "model_error_turns": 1,
+          "no_call_turns": 0,
+          "stopped": "provider_error",
+          "complete": false,
+          "usd_per_success": null,
+          "p50_turn_ms": 6500,
+          "p95_turn_ms": 14484,
+          "p50_api_ms": 3172,
+          "p95_api_ms": 6922,
+          "failure_codes": {
+            "timeout": 3
+          },
+          "api_errors_by_phase": {
+            "verification": 2,
+            "primary": 1
+          },
+          "api_ok_turns": 32,
+          "covered_plan": false
+        }
+      },
+      "paired": {
+        "outcomes": {
+          "both": 7,
+          "neither": 2,
+          "baseline_only": 6,
+          "candidate_only": 5,
+          "unpaired": 0
+        },
+        "common_clean_prefix": {
+          "baseline": {
+            "turns": 37,
+            "questions": 27,
+            "repeats": 5,
+            "repeat_with_unasked_alternative": 2,
+            "deferred": 1
+          },
+          "candidate": {
+            "turns": 37,
+            "questions": 26,
+            "repeats": 4,
+            "repeat_with_unasked_alternative": 2,
+            "deferred": 2
+          }
+        },
+        "both_passed": {
+          "baseline": {
+            "turns": 23,
+            "questions": 14,
+            "repeats": 2,
+            "repeat_with_unasked_alternative": 1,
+            "deferred": 0
+          },
+          "candidate": {
+            "turns": 23,
+            "questions": 14,
+            "repeats": 2,
+            "repeat_with_unasked_alternative": 1,
+            "deferred": 0
+          }
+        },
+        "both_apis_ok": {
+          "cases": [
+            "hotel_19_h01",
+            "hotel_19_h02",
+            "hotel_20_h02",
+            "hotel_20_h04",
+            "sport_19_format",
+            "sport_19_visits",
+            "sport_20_a",
+            "sport_20_c",
+            "sport_20_d"
+          ],
+          "n": 9,
+          "baseline": 8,
+          "candidate": 8
+        }
+      }
+    },
+    "anthropic": {
+      "model": "claude-haiku-5-5",
+      "baseline": {
+        "planned": 20,
+        "attempted": 20,
+        "passed": 14,
+        "finished": 20,
+        "planned_turns": 68,
+        "observed_turns": 62,
+        "skipped_turns": 6,
+        "passed_every_repeat": null,
+        "by_language": {
+          "mixed": {
+            "planned": 6,
+            "passed": 5
+          },
+          "ky": {
+            "planned": 6,
+            "passed": 3
+          },
+          "en": {
+            "planned": 4,
+            "passed": 2
+          },
+          "ru": {
+            "planned": 4,
+            "passed": 4
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "planned": 10,
+            "passed": 9
+          },
+          "sport": {
+            "planned": 10,
+            "passed": 5
+          }
+        },
+        "questions": 35,
+        "deferred": 3,
+        "repeated_question": 6,
+        "repeat_with_unasked_alternative": 2,
+        "extra_question": 1,
+        "asked_known": 1,
+        "unexpected_handoff": 4,
+        "error_turns": 11,
+        "passed_handoff": 5,
+        "passed_quote": 8,
+        "context_loss": 0,
+        "retainable_fields": 109,
+        "missed_correction": 1,
+        "wrong_correction": 0,
+        "corrections": 8,
+        "calls": 110,
+        "second_reads": 48,
+        "reserved_timeouts": 0,
+        "timeout_reserve_usd": "0",
+        "metered_tokens": {
+          "input_tokens": 342375,
+          "output_tokens": 52975,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "unknown_calls": 0,
+        "known_subtotal_usd": "0.0607250",
+        "total_usd": "0.0607250",
+        "dropped": 0,
+        "overwritten": 0,
+        "required_removals": 3,
+        "uncleared": 2,
+        "required_additions": 83,
+        "new_field_error": 8,
+        "persisting_field_errors": 5,
+        "passed_auto": 9,
+        "passed_without_deferral": 12,
+        "missing_question": 5,
+        "expected_auto_turns": 56,
+        "missed_handoff": 0,
+        "api_status": {
+          "ok": 107,
+          "output_limit": 3
+        },
+        "api_error_turns": 3,
+        "unexpected_handoff_with_api_error": 3,
+        "model_error_turns": 3,
+        "no_call_turns": 0,
+        "stopped": null,
+        "complete": false,
+        "usd_per_success": null,
+        "p50_turn_ms": 6047,
+        "p95_turn_ms": 9891,
+        "p50_api_ms": 3266,
+        "p95_api_ms": 5469,
+        "failure_codes": {},
+        "api_errors_by_phase": {
+          "primary": 3
+        },
+        "api_ok_turns": 59,
+        "covered_plan": true
+      },
+      "candidate": {
+        "planned": 20,
+        "attempted": 20,
+        "passed": 18,
+        "finished": 20,
+        "planned_turns": 68,
+        "observed_turns": 66,
+        "skipped_turns": 2,
+        "passed_every_repeat": null,
+        "by_language": {
+          "mixed": {
+            "planned": 6,
+            "passed": 6
+          },
+          "ky": {
+            "planned": 6,
+            "passed": 5
+          },
+          "en": {
+            "planned": 4,
+            "passed": 3
+          },
+          "ru": {
+            "planned": 4,
+            "passed": 4
+          }
+        },
+        "by_profile": {
+          "hotel": {
+            "planned": 10,
+            "passed": 9
+          },
+          "sport": {
+            "planned": 10,
+            "passed": 9
+          }
+        },
+        "questions": 40,
+        "deferred": 3,
+        "repeated_question": 11,
+        "repeat_with_unasked_alternative": 4,
+        "extra_question": 0,
+        "asked_known": 0,
+        "unexpected_handoff": 1,
+        "error_turns": 5,
+        "passed_handoff": 5,
+        "passed_quote": 11,
+        "context_loss": 0,
+        "retainable_fields": 114,
+        "missed_correction": 0,
+        "wrong_correction": 0,
+        "corrections": 10,
+        "calls": 123,
+        "second_reads": 55,
+        "reserved_timeouts": 0,
+        "timeout_reserve_usd": "0",
+        "metered_tokens": {
+          "input_tokens": 387241,
+          "output_tokens": 58306,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "unknown_calls": 0,
+        "known_subtotal_usd": "0.0678771",
+        "total_usd": "0.0678771",
+        "dropped": 0,
+        "overwritten": 0,
+        "required_removals": 3,
+        "uncleared": 1,
+        "required_additions": 84,
+        "new_field_error": 5,
+        "persisting_field_errors": 3,
+        "passed_auto": 13,
+        "passed_without_deferral": 15,
+        "missing_question": 1,
+        "expected_auto_turns": 60,
+        "missed_handoff": 0,
+        "api_status": {
+          "ok": 123
+        },
+        "api_error_turns": 0,
+        "unexpected_handoff_with_api_error": 0,
+        "model_error_turns": 0,
+        "no_call_turns": 0,
+        "stopped": null,
+        "complete": false,
+        "usd_per_success": null,
+        "p50_turn_ms": 6313,
+        "p95_turn_ms": 10266,
+        "p50_api_ms": 3234,
+        "p95_api_ms": 5172,
+        "failure_codes": {},
+        "api_errors_by_phase": {},
+        "api_ok_turns": 66,
+        "covered_plan": true
+      },
+      "paired": {
+        "outcomes": {
+          "both": 14,
+          "neither": 2,
+          "baseline_only": 0,
+          "candidate_only": 4,
+          "unpaired": 0
+        },
+        "common_clean_prefix": {
+          "baseline": {
+            "turns": 51,
+            "questions": 30,
+            "repeats": 5,
+            "repeat_with_unasked_alternative": 2,
+            "deferred": 3
+          },
+          "candidate": {
+            "turns": 51,
+            "questions": 30,
+            "repeats": 5,
+            "repeat_with_unasked_alternative": 2,
+            "deferred": 3
+          }
+        },
+        "both_passed": {
+          "baseline": {
+            "turns": 48,
+            "questions": 28,
+            "repeats": 5,
+            "repeat_with_unasked_alternative": 2,
+            "deferred": 2
+          },
+          "candidate": {
+            "turns": 48,
+            "questions": 28,
+            "repeats": 5,
+            "repeat_with_unasked_alternative": 2,
+            "deferred": 2
+          }
+        },
+        "both_apis_ok": {
+          "cases": [
+            "hotel_19_h01",
+            "hotel_19_h02",
+            "hotel_19_h03",
+            "hotel_19_h04",
+            "hotel_19_h05",
+            "hotel_19_h06",
+            "hotel_20_h01",
+            "hotel_20_h02",
+            "hotel_20_h03",
+            "hotel_20_h04",
+            "sport_19_format",
+            "sport_19_group",
+            "sport_19_revision",
+            "sport_19_visits",
+            "sport_20_b",
+            "sport_20_c",
+            "sport_20_d"
+          ],
+          "n": 17,
+          "baseline": 14,
+          "candidate": 15
+        }
+      }
+    }
+  },
+  "billing": {
+    "calls": 226,
+    "known_subtotal_usd": "0.092059410",
+    "unknown_calls": 6,
+    "total_usd": null
+  },
+  "revisions": {
+    "sha256": "2da2c41cab0b5bf4cf220c568c9e69a186a1b6b2c486172a333e8173e6c75c04",
+    "trial": "3f2b4ac1d1635383bf4c611983d02dd74f83edaaacd64c48c1ada301b3b394f4",
+    "release": "2ebc0251a0a9da8ca4e1134012df7ccc9b9800779c1dcb13e7218df566de07c5",
+    "changed": [
+      "axon/core/questions.py",
+      "axon/workflow.py"
+    ],
+    "added": [
+      "axon/test_number22.py"
+    ],
+    "decimal_only_inputs": 0
+  },
+  "period": {
+    "sha256": "b651092d810cd706a512b710c60f2f81ce2d448422b3d7f1f4a9f6834b94aede",
+    "time": "2026-12-16T16:24:52.673024+00:00",
+    "code": "3f2b4ac1d1635383bf4c611983d02dd74f83edaaacd64c48c1ada301b3b394f4",
+    "results": {
+      "openai": {
+        "attempts": {
+          "hotel_21_period": {
+            "dialogue": true,
+            "source_at_year": true,
+            "goal": true,
+            "explicit_dismissal": false,
+            "checked_goal": true
+          },
+          "hotel_21_revoke": {
+            "dialogue": true,
+            "source_at_year": false,
+            "goal": true,
+            "explicit_dismissal": true,
+            "checked_goal": true
+          }
+        },
+        "billing": {
+          "calls": 9,
+          "second_reads": 3,
+          "reserved_timeouts": 0,
+          "timeout_reserve_usd": "0",
+          "metered_tokens": {
+            "input_tokens": 18586,
+            "output_tokens": 1441,
+            "cache_read_tokens": 6817,
+            "cache_write_tokens": 11742
+          },
+          "unknown_calls": 0,
+          "known_subtotal_usd": "0.002259120",
+          "total_usd": "0.002259120"
+        }
+      },
+      "anthropic": {
+        "attempts": {
+          "hotel_21_period": {
+            "dialogue": true,
+            "source_at_year": true,
+            "goal": true,
+            "explicit_dismissal": false,
+            "checked_goal": true
+          },
+          "hotel_21_revoke": {
+            "dialogue": true,
+            "source_at_year": false,
+            "goal": true,
+            "explicit_dismissal": true,
+            "checked_goal": true
+          }
+        },
+        "billing": {
+          "calls": 9,
+          "second_reads": 3,
+          "reserved_timeouts": 0,
+          "timeout_reserve_usd": "0",
+          "metered_tokens": {
+            "input_tokens": 31724,
+            "output_tokens": 3191,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "unknown_calls": 0,
+          "known_subtotal_usd": "0.0047679",
+          "total_usd": "0.0047679"
+        }
+      }
+    },
+    "stopped": {
+      "openai": null,
+      "anthropic": null
+    }
+  },
+  "feedback": {
+    "sha256": "120810173e734a80e51a2255bc841b2f99286518de88945a3a9d1344d09715e9",
+    "time": "2026-12-16T16:31:53.050957+00:00",
+    "code": "2ebc0251a0a9da8ca4e1134012df7ccc9b9800779c1dcb13e7218df566de07c5",
+    "results": {
+      "openai": {
+        "dialogue": true,
+        "billing": {
+          "calls": 5,
+          "second_reads": 1,
+          "reserved_timeouts": 0,
+          "timeout_reserve_usd": "0",
+          "metered_tokens": {
+            "input_tokens": 10328,
+            "output_tokens": 735,
+            "cache_read_tokens": 9744,
+            "cache_write_tokens": 569
+          },
+          "unknown_calls": 0,
+          "known_subtotal_usd": "0.000537565",
+          "total_usd": "0.000537565"
+        },
+        "goal": true
+      },
+      "anthropic": {
+        "dialogue": true,
+        "billing": {
+          "calls": 5,
+          "second_reads": 1,
+          "reserved_timeouts": 0,
+          "timeout_reserve_usd": "0",
+          "metered_tokens": {
+            "input_tokens": 17628,
+            "output_tokens": 1698,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "unknown_calls": 0,
+          "known_subtotal_usd": "0.0026118",
+          "total_usd": "0.0026118"
+        },
+        "goal": true
+      }
+    },
+    "stopped": {
+      "openai": null,
+      "anthropic": null
+    }
+  },
+  "all_22": {
+    "known_subtotal_usd": "0.102235795",
+    "calls": 254,
+    "unknown_calls": 6,
+    "total_usd": null
+  }
+}

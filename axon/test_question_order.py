@@ -107,9 +107,9 @@ class QuestionOrderFlow(Lab, TestCase):
     def test_publish_and_rollback_do_not_reorder_existing_chats(self):
         self.draft(["adults"])
         self.edit(action="publish", revision=3)
-        self.assertIn("год", self.send(command("quote"))["reply"])
+        self.assertEqual(self.send(command("quote"))["reply"], "Когда планируете заехать?")
         self.open()
         self.edit(action="rollback", revision=4, number=1)
         self.assertIn("взрослых", self.send(command("quote"))["reply"])
         self.open()
-        self.assertIn("год", self.send(command("quote"))["reply"])
+        self.assertEqual(self.send(command("quote"))["reply"], "Когда планируете заехать?")

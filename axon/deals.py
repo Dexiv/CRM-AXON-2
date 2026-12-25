@@ -5,6 +5,7 @@ from django.db.models.fields.json import KeyTextTransform, KeyTransform
 from django.db.models.functions import Coalesce
 
 from architecture.profiles.validator import ID, keys, require, string
+from . import aftercare_state
 from .core import pipeline
 from .core.common import Conflict, digest
 from .models import (Audit, CaseEvent, Conversation, DealTransition, Membership, Message,
@@ -68,6 +69,17 @@ def parse(data):
     return canonical_id(data["event_id"])
 
 
+def locked_submission(chat, case, actor):
+    """Caller holds conversation and case locks. Replay and check the original consent."""
+    turn = turn_class(chat.version.config)(chat, actor, case=case)
+    turn.state = turn.restore()
+    if digest(turn.facts()) != digest(case.fields):
+        raise Conflict("projection_mismatch")
+    ops = list(Operation.objects.select_for_update().filter(
+        tenant_id=chat.tenant_id, case=case).order_by("pk"))
+    return ops, submission_evidence(chat, case, turn.submission_record(ops))
+
+
 class Deal:
     def __init__(self, chat, case, actor):
         self.chat, self.case, self.actor = chat, case, actor
@@ -80,14 +92,11 @@ class Deal:
                                  for edge in self.graph["transitions"]):
             raise Conflict("projection_mismatch")
         # A deal decision can rely only on facts reproducible from this case's journal.
-        turn = turn_class(chat.version.config)(chat, actor, case=case)
-        turn.state = turn.restore()
-        if digest(turn.facts()) != digest(case.fields):
-            raise Conflict("projection_mismatch")
-        ops = list(Operation.objects.select_for_update().filter(**self.scope).order_by("pk"))
-        self.unresolved = any(op.state in ("pending", "unknown") for op in ops)
-        self.proof = submission_evidence(chat, case, turn.submission_record(ops))
-        self.context = dict(facts=case.fields, submitted=bool(self.proof), unresolved=self.unresolved,
+        ops, self.proof = locked_submission(chat, case, actor)
+        active, retired = aftercare_state.restrictions(case)
+        self.unresolved = active or any(op.state in ("pending", "unknown") for op in ops)
+        self.context = dict(facts=case.fields, submitted=bool(self.proof) and not retired,
+                            unresolved=self.unresolved,
                             disputed=set(case.focus.get("recheck", ())), pending=bool(chat.pending_input))
 
     @property

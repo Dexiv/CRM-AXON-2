@@ -1,10 +1,13 @@
 # Windows PowerShell / PowerShell 7. Setup never starts a paid run.
 param(
-    [ValidateSet("Setup", "Smoke", "Compare")][string]$Mode = "Setup",
+    [ValidateSet("Setup", "Smoke", "Compare", "Manual")][string]$Mode = "Setup",
     [ValidateSet("Original", "Core", "Qwen", "QwenControl")][string]$Panel = "Original",
     [ValidateSet("Base", "Holdout", "Combined", "Continuity", "Dialogue", "Blind", "Trial20")][string]$Suite = "Base"
 )
 $ErrorActionPreference = "Stop"
+if ($Mode -eq "Manual" -and ($Panel -ne "Core" -or $Suite -ne "Base")) {
+    throw "Manual input requires -Panel Core and no scripted suite."
+}
 if ($env:OS -ne "Windows_NT") { throw "Windows DPAPI is required." }
 $root = Split-Path -Parent $PSScriptRoot
 $store = Join-Path $root "private\pilot.dpapi.json"
@@ -51,6 +54,11 @@ try {
         } finally {
             $secret.Dispose()
         }
+    }
+    if ($Mode -eq "Manual") {
+        & (Join-Path $root ".venv\Scripts\python.exe") -X utf8 -B (Join-Path $root "tests\manual54.py") --live
+        if ($LASTEXITCODE -ne 0) { throw "Manual lab interrupted." }
+        return
     }
     # The first continuity dialogue has six turns and needs ten calls even without retries.
     $smokeCalls = if ($Suite -in "Continuity", "Dialogue") { "18" } else { "9" }

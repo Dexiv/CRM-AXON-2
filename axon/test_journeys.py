@@ -69,7 +69,8 @@ class SalesJourneys(Journey, Lab, TestCase):
         self.assertEqual(offer["calculation"], basis)
         self.assertIn(terms, row.evidence["item"]["terms"])
         self.assertIn(terms, result["reply"])
-        self.assertIn(f"{total:.2f} KGS", result["reply"])
+        visible_total = f"{total:,.2f}".replace(",", " ").replace(".", ",").removesuffix(",00")
+        self.assertIn(f"Итого {visible_total} KGS.", result["reply"])
         self.assertEqual(self.read()["offer"]["id"], offer["id"])
         self.assertFalse(Operation.objects.exists())
         return offer

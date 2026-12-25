@@ -1,0 +1,357 @@
+{
+  "policy": {
+    "version": 1,
+    "campaigns": [
+      {
+        "id": "new_year",
+        "from": "2026-12-31",
+        "mode": "exclusive",
+        "stay": "arrive",
+        "rates": [
+          "ny-package"
+        ],
+        "until": "2027-01-04",
+        "nights": [
+          1,
+          2,
+          4
+        ],
+        "enabled": true,
+        "sales_from": "2026-11-01",
+        "entitlement": null,
+        "sales_until": "2027-01-01"
+      },
+      {
+        "id": "retreat",
+        "from": "2027-01-30",
+        "mode": "parallel",
+        "stay": "within",
+        "rates": [
+          "retreat-pass"
+        ],
+        "until": "2027-02-02",
+        "enabled": true,
+        "sales_from": "2026-11-01",
+        "entitlement": "retreat-2027",
+        "sales_until": "2027-02-02"
+      }
+    ],
+    "regular_rates": [
+      "rate-a",
+      "family-test"
+    ]
+  },
+  "catalog": {
+    "rate-a": {
+      "label": "Демо · Twin",
+      "stock": 1,
+      "terms": "За номер за ночь, два взрослых",
+      "adults": 2,
+      "nightly": "5000.00",
+      "category": "Twin",
+      "stop_dates": [
+        "2027-03-15"
+      ]
+    },
+    "ny-package": {
+      "label": "Демо · Новогодний пакет Twin",
+      "stock": 1,
+      "terms": "За весь заезд для двух взрослых.",
+      "adults": 2,
+      "category": "Twin",
+      "packages": {
+        "1": "12000.00",
+        "2": "20000.00",
+        "4": "32000.00"
+      },
+      "stop_dates": [
+        "2027-03-15"
+      ],
+      "package_terms": {
+        "1": "Включены банкет и бранч.",
+        "2": "Включены банкет, бранч, обед и ужин 1 января.",
+        "4": "Включены банкет, бранч, обеды и ужины с 1 по 3 января."
+      }
+    },
+    "retreat-pass": {
+      "label": "Демо · Ретрит Twin",
+      "stock": 1,
+      "terms": "За номер за ночь для участников",
+      "adults": 2,
+      "nightly": "4000.00",
+      "category": "Twin",
+      "stop_dates": [
+        "2027-03-15"
+      ]
+    },
+    "family-test": {
+      "label": "Демо · Twin",
+      "stock": 1,
+      "terms": "За номер за ночь для двух взрослых и одного ребёнка",
+      "adults": 2,
+      "nightly": "6700.00",
+      "category": "Twin",
+      "stop_dates": [
+        "2027-03-15"
+      ],
+      "child_age_bands": [
+        [
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "profile": {
+    "id": "hotel",
+    "hours": {
+      "open": "09:00",
+      "close": "18:00"
+    },
+    "title": "Гостиница",
+    "fields": [
+      {
+        "id": "check_in",
+        "type": "date",
+        "title": "Заезд",
+        "required": [
+          "search",
+          "quote",
+          "request"
+        ]
+      },
+      {
+        "id": "check_out",
+        "type": "date",
+        "title": "Выезд",
+        "required": [
+          "search",
+          "quote",
+          "request"
+        ]
+      },
+      {
+        "id": "adults",
+        "max": 12,
+        "min": 1,
+        "type": "number",
+        "title": "Взрослые",
+        "required": [
+          "search",
+          "quote",
+          "request"
+        ]
+      },
+      {
+        "id": "children_ages",
+        "type": "text",
+        "title": "Возраст детей",
+        "required": [
+          "search",
+          "quote",
+          "request"
+        ],
+        "max_length": 23
+      },
+      {
+        "id": "rooms",
+        "max": 6,
+        "min": 1,
+        "type": "number",
+        "title": "Номера",
+        "required": [
+          "search",
+          "quote",
+          "request"
+        ]
+      },
+      {
+        "id": "category",
+        "type": "choice",
+        "title": "Категория",
+        "values": [
+          "Twin",
+          "Double",
+          "Family"
+        ],
+        "required": []
+      },
+      {
+        "id": "guest_count",
+        "max": 20,
+        "min": 1,
+        "type": "number",
+        "title": "Всего гостей",
+        "required": []
+      },
+      {
+        "id": "contact",
+        "type": "text",
+        "title": "Способ связи",
+        "required": [
+          "request"
+        ],
+        "max_length": 100
+      }
+    ],
+    "stages": [
+      {
+        "id": "intake",
+        "title": "Уточнение запроса",
+        "operations": [
+          "search",
+          "quote",
+          "handoff"
+        ]
+      },
+      {
+        "id": "offered",
+        "title": "Предложение",
+        "operations": [
+          "request",
+          "handoff"
+        ]
+      },
+      {
+        "id": "requested",
+        "title": "Заявка на рассмотрении",
+        "operations": [
+          "status",
+          "handoff"
+        ]
+      }
+    ],
+    "adapter": "exely",
+    "handoff": "sales",
+    "currency": "KGS",
+    "language": "ru",
+    "timezone": "Asia/Bishkek",
+    "discounts": "disabled",
+    "transitions": [
+      {
+        "to": "offered",
+        "from": "intake",
+        "event": "offer_verified"
+      },
+      {
+        "to": "intake",
+        "from": "offered",
+        "event": "facts_changed"
+      },
+      {
+        "to": "requested",
+        "from": "offered",
+        "event": "request_saved"
+      }
+    ],
+    "schema_version": 1
+  },
+  "assistant": {
+    "codes": {
+      "children_ages": [
+        "none"
+      ]
+    },
+    "guides": {
+      "category": {
+        "scope": "Overview or comparison of room categories, alternatives after rejecting one, and how to choose. No inventory, amenities or guarantees.",
+        "answers": {
+          "en": "The categories are Twin, Double and Family. Consider your group size and whether you need separate beds. The exact layout needs a separate check.",
+          "ky": "Каталогдо Twin, Double жана Family категориялары көрсөтүлгөн. Тандоодо топтун курамын жана өзүнчө керебеттер керекпи же жокпу эске алыңыз. Бөлмөнүн планын өзүнчө тактоо керек.",
+          "ru": "В каталоге три категории — Twin, Double и Family. Для выбора важны состав группы и то, нужны ли раздельные кровати. Конкретную планировку нужно уточнить отдельно."
+        }
+      },
+      "children_ages": {
+        "scope": "How a possible change in the party, especially children, affects the calculation. Explain which inputs are needed, never calculate an amount.",
+        "answers": {
+          "en": "The calculation depends on dates and who is travelling. For adults only, child ages are unnecessary. If children join, the calculation needs each child's age.",
+          "ky": "Эсептөө сапардын күндөрүнө жана топтун курамына жараша болот. Чоңдор гана барса, балдардын жашы кереги жок. Балдар кошулса, ар биринин жашын эске алуу керек.",
+          "ru": "Расчёт зависит от дат и состава группы. Для поездки только со взрослыми возраст детей не нужен. Если поедут дети, для расчёта потребуется возраст каждого ребёнка."
+        }
+      }
+    },
+    "calendar": {
+      "end": "check_out",
+      "start": "check_in",
+      "events": {
+        "new_year": "Новогодний пакет"
+      },
+      "weekend": [
+        6,
+        7
+      ]
+    },
+    "questions": {
+      "adults": "Сколько взрослых приедет?",
+      "category": "Какую категорию вы рассматриваете?",
+      "check_in": "Если день и месяц уже указали, достаточно года. Когда планируете заехать?",
+      "check_out": "Когда планируете выехать или на сколько ночей остановитесь?",
+      "guest_count": "Сколько всего гостей приедет, включая детей?",
+      "children_ages": "Сколько лет каждому ребёнку?"
+    },
+    "continuity": {
+      "days": 30,
+      "states": {
+        "active": {
+          "from": [
+            "arriving",
+            "active"
+          ],
+          "labels": {
+            "en": "Checked in",
+            "ky": "Жайгашты",
+            "ru": "Гость заселён"
+          },
+          "minutes": 60
+        },
+        "arriving": {
+          "from": [
+            "start",
+            "arriving"
+          ],
+          "labels": {
+            "en": "Checking in",
+            "ky": "Катталууда",
+            "ru": "Оформление заезда"
+          },
+          "minutes": 60
+        },
+        "departed": {
+          "from": [
+            "active",
+            "departed"
+          ],
+          "labels": {
+            "en": "Checked out",
+            "ky": "Чыгып кетти",
+            "ru": "Гость выехал"
+          },
+          "minutes": 60
+        }
+      },
+      "preferences": [
+        "category"
+      ]
+    },
+    "instructions": "Собирай параметры одной заявки на проживание. Не соглашайся на торг и не подтверждай бронь. Если условие гостя нельзя выразить полями профиля, категория неизвестна или две части сообщения противоречат друг другу, передай обращение сотруднику. При неполном периоде уточни недостающую дату, не придумывай год. Учитывай исправления гостя. Не заменяй названную категорию более дешёвой.",
+    "integer_lists": {
+      "children_ages": {
+        "max": 17,
+        "min": 0,
+        "max_items": 8
+      }
+    },
+    "field_guidance": {
+      "rooms": "Количество номеров во всей заявке. Не выводи из длительности или состава группы.",
+      "adults": "Общее число взрослых. Не подменяй его общим числом гостей или числом мест в одной комнате.",
+      "category": "Только однозначно определённый вариант из списка. Если название неизвестно, не предлагай замену автоматически.",
+      "check_in": "Начало проживания. Если указан период без года, не заполняй даты. Запроси уточнение по этому полю.",
+      "check_out": "Окончание проживания. При уточнении года используй весь ранее указанный период.",
+      "guest_count": "Заполняй только при прямом указании общего числа гостей отдельным числительным. При перечислении состава семьи, даже полностью известного, оставь это поле пустым. Не вычисляй сумму. Не цитируй перечень участников как общее число.",
+      "children_ages": "Код none только при явном отсутствии детей. Иначе укажи все возрасты детей по порядку, даже если возраст один. Цитируй возраст без количества детей. Когда возраст неизвестен, уточни его. Если это меняет прежний состав и нет полного нового списка, передай сотруднику."
+    },
+    "review_changes": {
+      "children_ages": "shorter_list"
+    }
+  }
+}

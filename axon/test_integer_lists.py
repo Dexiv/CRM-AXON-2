@@ -20,6 +20,35 @@ def proposed(value, evidence):
 
 
 class IntegerLists(TestCase):
+    def test_new_spoken_attribute_never_accepts_truncated_or_competing_counts(self):
+        def extract(text, claim):
+            packet = dict(sample(text), missing=["note", "color"], quote_intake=True)
+            return reasoning.checked(packet, update(change("note", "6", claim),
+                                                    change("color", "Синий", "синий")), 1)
+
+        self.assertEqual(extract("Размер шесть, цвет синий", "шесть").patch["note"], "6")
+        for text, claim in (("Размер шесть или семь, синий", "шесть"), ("Размер шесть, семь, синий", "шесть"),
+                            ("Размер шесть, 7, синий", "шесть"), ("Размер шестнадцать, синий", "шест"),
+                            ("Размер семь, синий", "семь")):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                extract(text, claim)
+
+    def test_spoken_value_requires_full_answer_and_two_agreeing_reads(self):
+        for text in ("Ему шесть.", "She is six", "Алты жашта"):
+            data=sample(text,asked=["note"])
+            result=proposed("6",text)
+            self.assertEqual(reasoning.interpret(data,lambda packet:result).intent,"handoff")
+            with patch.object(model_transport,"_invoke",return_value=proposed("7",text)):
+                self.assertFalse(model_transport.verify_priced(data,result["changes"]))
+            with patch.object(model_transport,"_invoke",return_value=result):
+                self.assertTrue(model_transport.verify_priced(data,result["changes"]))
+        for data,raw,span in ((sample("Six"),"6","Six"),
+            (sample("Five or six?",asked=["note"]),"6","six"),
+            (sample("Six",asked=["note"],facts={"note":"7"}),"6","Six"),
+            (sample("Six",asked=["note"]),"6,6","Six")):
+            with self.assertRaises(ValueError):
+                reasoning.checked(data,proposed(raw,span),1)
+
     def test_full_value_including_repetitions_and_zero(self):
         for excerpt, value in [("4 и 9", "4,9"), ("0, 17, 0", "0,17,0"),
                                ("по 6 и 6", "6,6"), ("пусто", "empty")]:
