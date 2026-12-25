@@ -348,6 +348,9 @@ def verify(url, pin, owner_sql):
             click("Заявки")
             page.get_by_label("Профиль").select_option("sport")
             has("Ассистент ведёт диалог")
+            # Count only after the sport queue has finished loading: a late load would replace the appended page.
+            page.wait_for_load_state("networkidle")
+            expect(page.get_by_role("button", name="Показать ещё")).to_be_enabled()
             before_more = page.locator(".line").count()
             click("Показать ещё")
             expect(page.locator(".line")).not_to_have_count(before_more)

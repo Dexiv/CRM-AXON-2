@@ -24,6 +24,7 @@ from funnel import check_boundary, contract_fields, diagnose, public_fields
 from general import profile_entries
 from case_form import case_form
 from detail import explained
+import booking
 import directory
 import report
 import service
@@ -232,6 +233,12 @@ def chat_form(request, data, tenant, chat_id):
     return case_form(request, tenant, chat_id)
 
 
+@views.endpoint("GET")
+def case_booking(request, data, tenant, case_id):
+    """AXON 0.77 booking of a case for its card (admin or assignee): see booking."""
+    return booking.case_booking(request, tenant, case_id)
+
+
 @views.endpoint("GET", "POST")
 def case_service(request, data, tenant, case_id):
     """E03: due date and team notes of a case: see service."""
@@ -346,6 +353,7 @@ urlpatterns = [
     path("api/<slug:slug>/part1/queue", queue),
     path("api/<slug:slug>/part1/chats/<uuid:chat_id>/form", chat_form),
     path("api/<slug:slug>/part1/cases/<uuid:case_id>/service", case_service),
+    path("api/<slug:slug>/part1/cases/<uuid:case_id>/booking", case_booking),
     path("api/<slug:slug>/part1/notifications", notifications),
     path("api/<slug:slug>/part1/transfers", transfers),
     path("api/<slug:slug>/part1/team", team),

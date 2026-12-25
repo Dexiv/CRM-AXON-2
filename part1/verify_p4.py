@@ -118,17 +118,76 @@ def check_admin_opens_sale(s):
     assert get(s, f"chats/{chat['id']}?case_id={chat['case_id']}")["mode"] == "auto"
 
 
+def open_card_of(s, case):
+    page = s.page
+    s.click("Заявки")
+    page.get_by_label("Профиль").select_option("hotel")
+    page.get_by_role("region", name="Очередь").locator(".line").filter(has_text=case[:8]).get_by_role("button", name="Открыть").click()
+    return page.get_by_role("region", name="Бронь")
+
+
+def check_booking_confirmed(s):
+    """Package 4: the administrator confirms the booking of a submitted request under an external number."""
+    chat = submitted_by_guest(s)
+    case = chat["case_id"]
+    panel = open_card_of(s, case)
+    expect(panel).to_contain_text("Бронь не подтверждена")
+    panel.get_by_label("Внешний номер брони").fill("EX-P4-1")
+    panel.get_by_label("Основание подтверждения").fill("Подтверждено в Exely по телефону")
+    panel.get_by_role("button", name="Подтвердить бронь").click()
+    expect(panel).to_contain_text("Подтверждена сотрудником · № EX-P4-1 · demo")
+    booking = get(s, f"part1/cases/{case}/booking")
+    assert booking["status"] == "confirmed" and booking["reason"] == "Подтверждено в Exely по телефону", booking
+    info = get(s, f"cases/{case}/confirmation")
+    again = s.post(f"cases/{case}/confirmation", {"event_id": str(uuid4()), "action": "confirm", "offer_id": info["offer_id"],
+                                                   "expected_case_revision": info["case_revision"],
+                                                   "expected_deal_revision": info["deal_revision"],
+                                                   "reason": "второй раз", "reference": "EX-P4-2"})
+    assert again.status == 409 and again.json()["error"] == "operation_exists", again.text()
+    assert get(s, "part1/summary?profile=hotel")["money"]["booked"]["count"] >= 1
+    relogin(s, "employee_b")
+    assert status(s, f"part1/cases/{case}/booking") == 404
+    relogin(s, "admin2")
+    assert status(s, f"part1/cases/{case}/booking") == 403
+    relogin(s, "demo")
+
+
+def check_booking_unresolved(s):
+    """A supplier reserve without a result (seeded: no Exely on the stand) is reviewed: marked unknown, then reconciled."""
+    chat = submitted_by_guest(s)
+    case = chat["case_id"]
+    offer = get(s, f"cases/{case}/confirmation")["offer_id"]
+    s.owner_sql("INSERT INTO axon_operation (id, tenant_id, case_id, offer_id, action_key, kind, state, receipt, created_at) "
+                f"SELECT gen_random_uuid(), tenant_id, id, '{offer}', 'p4-reserve-{case}', 'reserve', 'pending', '', "
+                f"now() - interval '20 minutes' FROM axon_case WHERE id = '{case}'")
+    queued = get(s, "confirmations")["operations"]
+    assert any(o["case_id"] == case and o["review_required"] for o in queued), queued
+    panel = open_card_of(s, case)
+    expect(panel).to_contain_text("Резерв у поставщика без результата")
+    panel.get_by_label("Основание решения").fill("Поставщик не ответил")
+    panel.get_by_role("button", name="Отметить исход неизвестным").click()
+    expect(panel.get_by_role("button", name="Сверено: бронь есть")).to_be_visible()
+    panel.get_by_label("Номер у поставщика").fill("R-P4-9")
+    panel.get_by_label("Основание решения").fill("Сверено в кабинете поставщика")
+    panel.get_by_role("button", name="Сверено: бронь есть").click()
+    expect(panel).to_contain_text("Подтверждена у поставщика · № R-P4-9")
+
+
 def run_p4(s):
     relogin(s, "demo")
     case = check_core_routes(s)
     check_core_routes_closed(s, case)
     check_session_route(s)
     check_sales_queue(s)
+    check_booking_confirmed(s)
+    check_booking_unresolved(s)
     print("PASS: AXON 0.77 routes in part 1: confirmations and aftercare queues and case views for the administrator, "
           "refused to the guest token, an employee and the other tenant; the guest session end refuses the old token; "
           "sales queue: an employee sees a submitted request without an owner depersonalized and cannot open its card, "
           "deal, notes, staff record or transfer before taking it, the summary equals the "
           "queue, «Взять заявку» in the browser makes them the owner, the administrator sees it with another employee "
-          "and opens a waiting request without taking it, "
+          "and opens a waiting request without taking it; booking: the administrator confirms it in the card under an "
+          "external number, a second confirmation is refused, the summary counts bookings apart, another employee gets 404 and "
+          "the other tenant 403, a seeded stalled supplier reserve is listed for review, marked unknown and reconciled, "
           "closed to the other tenant",
           flush=True)

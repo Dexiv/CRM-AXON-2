@@ -14,6 +14,7 @@ import {Transfer} from './Transfer'
 import {dueLabel} from './serviceRecords'
 import {StaffIntake} from './StaffIntake'
 import {IntakeRecord} from './IntakeRecord'
+import {BookingPanel, UnresolvedBookings} from './BookingPanel'
 
 type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number, due_at?: string | null, overdue?: boolean | null,
   /** AXON 0.77 sales queue: a submitted request without an owner that a staff member may take. */
@@ -181,6 +182,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         <option value="all">Все</option><option value="0">Открытые</option><option value="1">Закрытые</option></select></label>
     </div>
     <Notifications fetch={fetch} stamp={String(stamp)} overdueOnly={overdue} toggleOverdue={() => setOverdue(o => !o)}/>
+    {user.role === 'admin' && <UnresolvedBookings fetch={fetch} stamp={stamp}/>}
     {picked.length > 0 && <Transfer chats={picked} me={user.member} run={run} fetch={fetch} note={note} clear={() => pick([])}
       done={async () => { await load(); if (selected) await read(selected.row).catch(() => select(undefined)) }}/>}
     <p>Подпись этапа берётся из версии разговора. Взятие диалога назначает вам все его заявки, этап каждой меняется отдельно.</p>
@@ -223,7 +225,9 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
           fetch={fetch} run={run} close={() => showCustomer(undefined)}
           open={async row => { showCustomer(undefined); why(''); text(''); await read(row) }}/>}
         <CaseSummary chat={selected.chat} deal={selected.deal} form={selected.form} version={selected.row.version} me={user.member} role={user.role}/>
-        <IntakeRecord key={selected.row.id} caseId={selected.row.id} run={run} fetch={fetch} note={note}/>
+        <BookingPanel key={'booking-' + selected.row.id} caseId={selected.row.id} admin={user.role === 'admin'} run={run} fetch={fetch} note={note}
+          stamp={[selected.chat.revision, selected.deal.revision, stamp].join(':')} changed={async () => { await load(); await read(selected.row) }}/>
+        <IntakeRecord key={'intake-' + selected.row.id} caseId={selected.row.id} run={run} fetch={fetch} note={note}/>
         {selected.deal.enabled && <>
           <h3>Куда можно перевести</h3>
           <div className="row transitions">{selected.deal.available.map(x => <button key={x.to} aria-pressed={intent?.to === x.to} onClick={e => { intentOpener.current = e.currentTarget; choose(x); why('') }}>{x.title}</button>)}</div>

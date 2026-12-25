@@ -124,10 +124,15 @@ def money(rows, tenant):
         confirmed_count += 1
         if isinstance(witness[0], Operation):
             confirmed = add_total(confirmed, witness[0].offer.currency, witness[0].offer.total)
+    # AXON 0.77: a booking (supplier reserve or staff manual_confirm) is a third status, apart from the offer and
+    # the guest's confirmed submission.
+    booked = Operation.objects.filter(tenant=tenant, case__in=ids, kind__in=("reserve", "manual_confirm"),
+                                      state="succeeded").values("case_id").distinct().count()
     as_text = lambda totals: {k: str(v) for k, v in sorted(totals.items())}  # noqa: E731
     return {"offered": {"count": count, "totals": as_text(offered)},
             "confirmed": {"count": confirmed_count, "totals": as_text(confirmed), "unverifiable": unverifiable,
-                          "truncated": len(candidates) > CONFIRM_LIMIT}}
+                          "truncated": len(candidates) > CONFIRM_LIMIT},
+            "booked": {"count": booked}}
 
 
 def workload(rows, tenant, late):

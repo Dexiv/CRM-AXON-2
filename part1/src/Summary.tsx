@@ -69,7 +69,8 @@ export function Summary({code, run, fetch = run, role, note}: Props & {role: Rol
         {Object.entries(data.by_mode).map(([m, n]) => <tr key={m}><th scope="row">{modeName[m] ?? m}</th><td>{n}</td></tr>)}</tbody></table>
       <table aria-label="Суммы"><caption>Суммы</caption><tbody>
         <tr><th scope="row">Последние предложения ({data.money.offered.count})</th><td>{money(data.money.offered)}</td></tr>
-        <tr><th scope="row">Подтверждено гостем ({data.money.confirmed.count})</th><td>{money(data.money.confirmed)}</td></tr></tbody></table>
+        <tr><th scope="row">Подтверждено гостем ({data.money.confirmed.count})</th><td>{money(data.money.confirmed)}</td></tr>
+        <tr><th scope="row">Бронь подтверждена ({data.money.booked?.count ?? 0})</th><td>поставщиком или сотрудником</td></tr></tbody></table>
       <small>Предложение — расчёт, выданный гостю. Подтверждённая — заявка, подачу которой сервер проверил так же, как в карточке («Подача подтверждена»).
         {data.money.confirmed.truncated ? ' Проверено только первые 1000 подтверждений.' : ''}
         {data.money.confirmed.unverifiable ? ` Не удалось проверить подачу: ${data.money.confirmed.unverifiable} — они не входят в подтверждённые.` : ''}</small>
