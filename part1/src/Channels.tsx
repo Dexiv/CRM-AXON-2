@@ -4,6 +4,7 @@ import {callbackUrl, reviewChoices, windowSeconds, enableRefusal, chatCases, uni
 import type {ChannelInfo, Review, ReviewGroup, CaseRef} from './channelRules'
 import {modeName} from './shared'
 import {DeliveryPanel} from './DeliveryPanel'
+import {ChannelBot} from './ChannelBot'
 import type {Props} from './shared'
 
 type Decision = {group: ReviewGroup, action: 'route' | 'open' | 'handoff', target?: CaseRef}
@@ -142,6 +143,7 @@ export function Channels({code, run, fetch = run, note}: Props & {note: (s: stri
     {!channels.length && <p>Каналов пока нет.</p>}
     {channels.map(c => <ChannelSettings key={[c.id, c.enabled, c.collect_seconds, c.review_topics, c.guest_choices].join(':')} channel={c} run={run}
       saved={next => { setChannels(list => list.map(x => x.id === next.id ? next : x)); note('Настройки канала сохранены.') }}/>)}
+    {channels.filter(c => c.provider === 'telegram').map(c => <ChannelBot key={'bot-' + c.id} channel={c} run={run} note={note}/>)}
     {channels.length > 0 && <section className="panel" aria-label="Очередь разбора">
       <div className="spread"><h2>Очередь разбора</h2>
         <div className="row">{channels.length > 1 && <label>Канал<select value={selected} onChange={e => setSelected(e.target.value)}>

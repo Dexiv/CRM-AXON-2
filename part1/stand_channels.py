@@ -1,0 +1,251 @@
+"""Telegram channel and model of the MANUAL stand, configured from part1/.env.stand.
+
+`tools.local.cluster()` and `local.load_runtime()` remove every AXON_* variable, so whatever the core must
+see is set here, after load_runtime, in this process only:
+- TELEGRAM_BOT_TOKEN: a Telegram channel of nomad-lab for this bot (account = bot id), enabled, with
+  AXON_CHANNEL_<id>_SECRET (random per run), _TOKEN and _ALLOW_SEND=1; then a poller (telegram_poll) and
+  the channel loop (channel_loop) in background threads;
+- OPENROUTER_API_KEY (+ optional OPENROUTER_MODEL): AXON_OPENAI_API_KEY, AXON_OPENAI_MODEL and
+  AXON_MODEL_ORGS for nomad-lab, and an adapter for the core's dispatch hook openai_provider._post that
+  sends the core's own Responses API body to OpenRouter instead of api.openai.com.
+
+Only allowlisted keys are read; values are never printed. Automated checks never read this file: the
+browser check (verify_p5) installs in-process fakes instead. Without the file the stand works as before.
+"""
+import json
+import os
+import time
+import re
+import secrets
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+ALLOWED = ("TELEGRAM_BOT_TOKEN", "OPENROUTER_API_KEY", "OPENROUTER_MODEL")
+DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+OPENROUTER_HOST = "openrouter.ai"
+OPENROUTER_PATH = "/api/v1/responses"
+SLUG = "nomad-lab"
+PROFILE = "hotel"
+KEY = re.compile(r"[!-~]{1,512}")  # the core's own check of AXON_OPENAI_API_KEY
+MODEL = re.compile(r"[A-Za-z0-9_.:/-]{1,128}")
+SECRET = re.compile(r"[A-Za-z0-9_-]{16,256}")  # what the core accepts for a Telegram webhook secret
+
+
+@dataclass(frozen=True)
+class StandSettings:
+    token: str | None
+    key: str | None
+    model: str
+
+
+def parse_env_text(text: str) -> dict:
+    """KEY=VALUE lines; comments, blanks, unknown keys and empty values are ignored."""
+    values = {}
+    for line in text.lstrip("\ufeff").splitlines():
+        name, sep, value = line.partition("=")
+        name, value = name.strip(), value.strip()
+        if not sep or name.startswith("#") or name not in ALLOWED:
+            continue
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1].strip()
+        if value:
+            values[name] = value
+    return values
+
+
+def read_env_file(path: Path) -> dict:
+    try:
+        return parse_env_text(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except UnicodeDecodeError:
+        raise ValueError("файл .env.stand не в кодировке UTF-8") from None
+
+
+def settings_of(values: dict) -> StandSettings:
+    """Validated settings; an error names the key, never the value."""
+    from telegram_poll import TOKEN
+    token, key = values.get("TELEGRAM_BOT_TOKEN"), values.get("OPENROUTER_API_KEY")
+    model = values.get("OPENROUTER_MODEL", DEFAULT_MODEL)
+    if token is not None and not TOKEN.fullmatch(token):
+        raise ValueError("TELEGRAM_BOT_TOKEN: неверный формат")
+    if key is not None and not KEY.fullmatch(key):
+        raise ValueError("OPENROUTER_API_KEY: неверный формат")
+    if not MODEL.fullmatch(model):
+        raise ValueError("OPENROUTER_MODEL: неверный формат")
+    if not model.endswith(":free"):
+        raise ValueError("OPENROUTER_MODEL: на стенде разрешены только бесплатные модели (окончание :free)")
+    return StandSettings(token=token, key=key, model=model)
+
+
+def bot_id(token: str) -> str:
+    return token.split(":", 1)[0]
+
+
+def model_alias(model: str) -> str:
+    """The core accepts no '/' in AXON_OPENAI_MODEL; the adapter puts the real id back into the body."""
+    return re.sub(r"[^A-Za-z0-9_.:-]", "_", model)[:128]
+
+
+def channel_env(channel_id, token: str, secret: str) -> dict:
+    if not SECRET.fullmatch(secret):
+        raise ValueError("secret")
+    prefix = f"AXON_CHANNEL_{channel_id.hex.upper()}_"
+    return {prefix + "SECRET": secret, prefix + "TOKEN": token, prefix + "ALLOW_SEND": "1"}
+
+
+def model_env(key: str, model: str, tenant_id) -> dict:
+    # axon.workflow.Turn.reserve: AXON_MODEL_ORGS is a comma-separated list of organization ids.
+    return {"AXON_OPENAI_API_KEY": key, "AXON_OPENAI_MODEL": model_alias(model), "AXON_MODEL_ORGS": str(tenant_id)}
+
+
+def make_openrouter_post(model: str, *, exchange: Callable | None = None) -> Callable:
+    """The core's _post contract (body bytes, key) -> parsed response, over the core's own _exchange
+    (same turn deadline, socket timeouts, response size limit and single reconnect)."""
+    from http.client import HTTPSConnection
+    from axon.core import openai_provider as api
+    send = exchange or api._exchange
+
+    def post(body: bytes, key: str) -> dict:
+        payload = json.loads(body.decode("utf-8"), object_pairs_hook=api._unique)
+        # The free Nemotron models reason first, and the reasoning spends the core's max_output_tokens: the
+        # answer arrives incomplete and the core hands the dialogue over. Without reasoning the structured
+        # answer comes in about 2 s (checked 26.12.2026).
+        wire = api._json({**payload, "model": model, "reasoning": {"enabled": False}}).encode("utf-8")
+        headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json"}
+        started = time.monotonic()
+        try:
+            _, raw = send(HTTPSConnection, OPENROUTER_HOST, OPENROUTER_PATH, headers, wire)
+            response = json.loads(raw.decode("utf-8"), object_pairs_hook=api._unique)
+        except Exception as exc:
+            note_model_call(lambda: {"outcome": "error", "error": type(exc).__name__ + ": " + str(exc)[:160]}, started)
+            raise
+        note_model_call(lambda: response_summary(response), started)
+        return response
+    return post
+
+
+# The last model call, without any text of the dialogue or the key: why the core accepted or refused it.
+LAST_MODEL_CALL: dict = {}
+
+
+def response_summary(response: dict) -> dict:
+    output = response.get("output") if isinstance(response.get("output"), list) else []
+    parts = [[c.get("type") for c in x.get("content", [])] for x in output if isinstance(x, dict) and x.get("type") == "message"]
+    return {"outcome": response.get("status"), "types": [x.get("type") for x in output if isinstance(x, dict)],
+            "parts": parts, "incomplete": response.get("incomplete_details"),
+            "error": (response.get("error") or {}).get("message", "")[:160] if isinstance(response.get("error"), dict) else None}
+
+
+def note_model_call(summarize, started: float) -> None:
+    """Diagnostics only: an odd response shape or a console that cannot print must never turn a call into a failure."""
+    try:
+        LAST_MODEL_CALL.clear()
+        LAST_MODEL_CALL.update(summarize(), seconds=round(time.monotonic() - started, 1))
+        print("Модель:", json.dumps(LAST_MODEL_CALL, ensure_ascii=True), flush=True)
+    except Exception:  # noqa: BLE001 - diagnostics must not change the outcome of the call
+        pass
+
+
+def install_openrouter(model: str) -> Callable[[], None]:
+    from axon.core import openai_provider as api
+    original = api._post
+    api._post = make_openrouter_post(model)
+
+    def restore() -> None:
+        api._post = original
+    return restore
+
+
+# Database side (after load_runtime, in the stand process).
+
+def tenant_id(slug: str = SLUG):
+    from django.db import transaction
+    from axon.channels.http import scope
+    with transaction.atomic():
+        return scope(slug).pk
+
+
+def ensure_channel(slug: str, account: str, env_for: Callable, profile: str = PROFILE):
+    """The organization's Telegram channel for this bot, enabled, with its credentials set first.
+
+    Created and enabled as the core's channels/toggle endpoints do, with the same audit records,
+    on behalf of the organization's first administrator (the stand has no request here)."""
+    import os
+    from django.db import transaction
+    from axon.channels import http as channel_http
+    from axon.models import Channel, Membership, Profile
+    with transaction.atomic():
+        tenant = channel_http.scope(slug)
+        actor = Membership.objects.filter(tenant=tenant, role="admin", enabled=True).order_by("pk").first()
+        channel = Channel.objects.select_for_update().filter(tenant=tenant, provider="telegram", account=account).first()
+        if channel is None:
+            channel = Channel.objects.create(tenant=tenant, provider="telegram", account=account, enabled=False,
+                                             profile=Profile.objects.get(tenant=tenant, code=profile, active__isnull=False))
+            channel_http._audit_settings(actor, channel, "channel.created")
+        os.environ.update(env_for(channel.pk))
+        if not channel.enabled:
+            channel.enabled = True
+            channel.save(update_fields=["enabled"])
+            channel_http._audit_settings(actor, channel, "channel.enabled")
+        return channel.pk
+
+
+def configure_model(settings: StandSettings, slug: str = SLUG) -> Callable[[], None] | None:
+    import os
+    if not settings.key:
+        return None
+    os.environ.update(model_env(settings.key, settings.model, tenant_id(slug)))
+    restore = install_openrouter(settings.model)
+    print(f"Модель ассистента: {settings.model} (OpenRouter)", flush=True)
+    return restore
+
+
+def start_telegram(settings: StandSettings, port: int, slug: str = SLUG, api=None):
+    """Channel, credentials, webhook check, poller and loop. Returns the running ChannelRuntime or None."""
+    from channel_loop import ChannelRuntime
+    from telegram_poll import TelegramApi, TelegramError
+    api = api or TelegramApi(settings.token)
+    try:
+        me = api.get_me()
+        if api.get_webhook_info().get("url"):
+            api.delete_webhook()
+            print("Telegram: у бота был вебхук — снят для опроса, ожидающие сообщения сохранены", flush=True)
+    except TelegramError as error:
+        print(f"Telegram: бот недоступен ({error.code}), канал не запущен", flush=True)
+        return None
+    secret = secrets.token_urlsafe(32)
+    channel_id = ensure_channel(slug, bot_id(settings.token), lambda pk: channel_env(pk, settings.token, secret))
+    runtime = ChannelRuntime(slug, channel_id, api=api, port=port, secret=secret, bot=me.get("username") or "")
+    runtime.start()
+    print(f"Telegram: бот @{me.get('username', '?')}, канал nomad-lab подключён", flush=True)
+    print("Telegram: опрос запущен", flush=True)
+    return runtime
+
+
+def start_manual(env_path: Path, port: int) -> Callable[[], None]:
+    """Everything the .env.stand file enables; returns a stop function (also when nothing was started)."""
+    try:
+        values = read_env_file(env_path)
+        if not values:
+            print("Каналы: файла part1/.env.stand нет — Telegram и модель выключены", flush=True)
+            return lambda: None
+        settings = settings_of(values)
+    except ValueError as error:
+        print(f"Каналы: {error} — Telegram и модель выключены", flush=True)
+        return lambda: None
+    restore = configure_model(settings)
+    if not settings.key:
+        print("Модель ассистента: ключа нет — ассистент передаёт диалоги сотруднику", flush=True)
+    runtime = start_telegram(settings, port) if settings.token else None
+
+    def stop() -> None:
+        ended = runtime.stop() if runtime else True
+        # A loop thread still inside a model turn would send the next call through the restored hook to
+        # api.openai.com with the OpenRouter key: the adapter stays until that thread has ended.
+        if restore and ended:
+            for name in ("AXON_OPENAI_API_KEY", "AXON_MODEL_ORGS"):
+                os.environ.pop(name, None)
+            restore()
+    return stop

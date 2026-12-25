@@ -39,3 +39,31 @@ label.inline input{min-height:auto;width:18px;height:18px}.confirm ul{margin:0;p
 table{border-collapse:collapse;width:100%;font-size:15px}caption{text-align:left;font-weight:650;padding:6px 0}th,td{border-top:1px solid var(--line);padding:7px 8px;text-align:left}td{font-variant-numeric:tabular-nums}.note{white-space:pre-wrap;border-top:1px solid var(--line);padding-top:8px}
 .stack-tight{display:grid;gap:10px}.status{font-weight:600;color:var(--green)}.status.warn{color:var(--danger)}
 code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mist);border:1px solid var(--line);padding:6px 9px;border-radius:7px;font-size:14px}
+.inbox{display:grid;gap:16px;grid-template-columns:minmax(240px,290px) minmax(0,1fr) minmax(230px,280px);align-items:start;margin-top:16px}
+.inbox>.panel{padding:16px;gap:12px}.inbox h2{font-size:19px}
+@media(max-width:1100px){.inbox{grid-template-columns:minmax(230px,290px) minmax(0,1fr)}.inbox>.dialogue-panel{grid-column:1/-1}}
+@media(max-width:760px){.inbox{grid-template-columns:1fr}.inbox>.dialogue-panel{grid-column:auto}}
+.tabs{gap:6px}.tabs button{min-height:40px;padding:6px 10px;font-size:14px}.sr-label{font-weight:500;font-size:14px}
+.conversations{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:6px;max-height:62vh;overflow-y:auto}
+.conversations button{width:100%;text-align:left;display:grid;gap:3px;font-weight:400;padding:10px 12px;border-color:var(--line)}
+.conversations button[aria-current=true]{background:var(--mint);border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
+.conv-top{display:flex;gap:8px;align-items:baseline;justify-content:space-between}.conv-top time{font-size:13px;color:var(--muted);flex:none}
+.conv-preview{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badges{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.badge{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:999px;background:var(--mist);border:1px solid var(--line);color:var(--muted)}
+.badge.mode-auto{color:var(--blue);border-color:#b9cdea}.badge.mode-waiting{color:var(--danger);border-color:#e8b9bd;background:#fff6f6}
+.badge.mode-human{color:var(--green);border-color:#a9d8c8}.typing-badge{color:var(--blue)}.dot{color:var(--danger);font-size:14px;margin-left:auto}
+.thread{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:10px;height:min(56vh,560px);overflow-y:auto;background:var(--mist);border-radius:10px;border:1px solid var(--line)}
+.bubble{max-width:85%;padding:8px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:grid;gap:2px}
+.bubble .body{white-space:pre-wrap}.bubble.guest{align-self:flex-start;border-bottom-left-radius:3px}
+.bubble.assistant{align-self:flex-end;background:#e8f0fb;border-color:#b9cdea;border-bottom-right-radius:3px}
+.bubble.staff{align-self:flex-end;background:var(--mint);border-color:#a9d8c8;border-bottom-right-radius:3px}
+.bubble.greeting{border-style:dashed}.bubble.system{align-self:center;background:none;border:0;color:var(--muted);font-size:14px;text-align:center;max-width:100%}
+.bubble .who{font-size:13px;font-weight:650}.bubble.assistant .who{color:var(--blue)}.bubble.staff .who{color:var(--green)}
+.meta{font-size:12px;color:var(--muted)}.meta .problem,.meta.problem{color:var(--danger);font-weight:600}
+.typing{color:var(--blue);font-size:14px;min-height:1.5em}.composer textarea{min-height:88px;resize:vertical;width:100%}
+.inline-error{color:var(--danger);background:#ffe7e6;padding:8px 12px;border-radius:9px;font-size:15px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fact{display:contents}.case-block{border-top:1px solid var(--line);padding-top:12px}.dialogue-panel .facts{grid-template-columns:1fr;gap:0}
+.dialogue-panel .facts dd{margin-bottom:6px}.greeting-preview{white-space:pre-wrap}
+.inbox>.dialogue-panel{flex-wrap:nowrap}.inbox>.dialogue-panel>*{padding:0;border-radius:0}.inbox>.dialogue-panel>.case-block{padding-top:12px}

@@ -9,6 +9,7 @@ import {GuestForm} from './GuestForm'
 import {GuestIntake} from './GuestIntake'
 import {Cases} from './Cases'
 import {Channels} from './Channels'
+import {Dialogues} from './Dialogues'
 import {Summary} from './Summary'
 import {Customers} from './Customers'
 import {Team} from './Team'
@@ -25,6 +26,8 @@ export function App(){
  const [error,setError]=useState('')
  const [note,setNote]=useState('')
  const [dirty,setDirty]=useState(false)
+ /** «Открыть карточку» in «Диалоги»: the case the «Заявки» screen opens once when it mounts. */
+ const [caseToOpen,setCaseToOpen]=useState<string>()
  const locked=useRef(false)
  const loading=useRef(0)
  const focusBack=useRef<{el:HTMLElement,since:number}|null>(null)
@@ -59,10 +62,12 @@ export function App(){
  }
  function canLeave(){return !dirty||confirm('Есть несохранённые правки. Уйти без сохранения?')}
  function go(next:Tab,other=code){
-  if(next===tab&&other===code)return
-  if(!canLeave())return
+  if(next===tab&&other===code)return true
+  if(!canLeave())return false
   setDirty(false);setError('');setNote('');setTab(next);setCode(other)
+  return true
  }
+ function openCase(id:string){setCaseToOpen(id);if(!go('cases'))setCaseToOpen(undefined)}
  async function enter(slug:string){
   setOrganization(slug);setOrg(slug)
   const who=await api<User>(root+'/part1/me')
@@ -86,7 +91,7 @@ export function App(){
   window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)
  },[dirty])
  const general=user?.profiles.find(p=>p.code===code&&p.schema===2)
- const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['cases','Заявки'],['customers','Клиенты'],['summary','Сводка'],['channels','Каналы'],['team','Команда']]:[['cases','Заявки'],['customers','Клиенты'],['summary','Сводка']]
+ const tabs:[Tab,string][] = user?.experiment?[['process','Бизнес-процесс']]:user?.role==='admin'?[['process','Бизнес-процесс'],['guest','Путь гостя'],['dialogues','Диалоги'],['cases','Заявки'],['customers','Клиенты'],['summary','Сводка'],['channels','Каналы'],['team','Команда']]:[['dialogues','Диалоги'],['cases','Заявки'],['customers','Клиенты'],['summary','Сводка']]
  return <><header><b className="brand">AXON</b><span>Часть 1 · Учебный стенд</span>
  {user&&<>{orgs.length>1?<select className="right" aria-label="Организация" disabled={busy} value={org} onChange={e=>switchOrganization(e.target.value)}>
   {orgs.map(m=><option key={m.slug} value={m.slug}>{m.name} · {roles[m.role]}</option>)}</select>:<span className="right">{user.organization}</span>}
@@ -113,7 +118,7 @@ export function App(){
  <section key={org+tab+code}>
  {general&&tab==='process'?<p className="panel">Профиль «{general.title}» универсальной схемы v2 создан и опубликован конструктором AXON. Редактор воронки части 1 работает с профилями гостиницы и спортклуба; для этого профиля откройте «Путь гостя» и «Заявки».</p>
  :general&&tab==='guest'?<GuestIntake code={code} title={general.title} run={run} go={go}/>
- :tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:tab==='summary'?<Summary code={code} role={user.role} run={run} fetch={fetchScreen} note={setNote}/>:tab==='channels'?<Channels code={code} run={run} fetch={fetchScreen} note={setNote}/>:tab==='customers'?<Customers run={run} fetch={fetchScreen} note={setNote}/>:tab==='team'?<Team org={org} run={run} fetch={fetchScreen}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote}/>}
+ :tab==='process'?<Editor code={code} run={run} fetch={fetchScreen} dirty={dirty} setDirty={setDirty} note={setNote} go={go} locked={user.experiment?.interface}/>:tab==='guest'?<GuestForm arrival={user.arrival} code={code} run={run} fetch={fetchScreen} go={go}/>:tab==='summary'?<Summary code={code} role={user.role} run={run} fetch={fetchScreen} note={setNote}/>:tab==='channels'?<Channels code={code} run={run} fetch={fetchScreen} note={setNote}/>:tab==='dialogues'?<Dialogues user={user} org={org} run={run} note={setNote} openCase={openCase}/>:tab==='customers'?<Customers run={run} fetch={fetchScreen} note={setNote}/>:tab==='team'?<Team org={org} run={run} fetch={fetchScreen}/>:<Cases code={code} user={user} run={run} fetch={fetchScreen} note={setNote} initialCase={caseToOpen} consumed={()=>setCaseToOpen(undefined)}/>}
  </section></>}
  </fieldset></main></>
 }

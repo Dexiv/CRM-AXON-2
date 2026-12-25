@@ -24,7 +24,9 @@ type QueueRow = Row & {stage_title: string | null, next: string, closed_at: stri
 type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
 type Selected = {row: QueueRow, chat: Chat, deal: Deal, form?: Form}
 
-export function Cases({code, run, fetch = run, user, note}: Props & {user: User, note: (s: string) => void}) {
+/** initialCase: «Открыть карточку» from «Диалоги» opens this case once the screen is mounted; consumed clears the request. */
+export function Cases({code, run, fetch = run, user, note, initialCase, consumed}: Props & {user: User, note: (s: string) => void,
+  initialCase?: string, consumed?: () => void}) {
   const [rows, setRows] = useState<QueueRow[]>([])
   const [cursor, setCursor] = useState<string | null>(null)
   const [stages, setStages] = useState<Stage[]>([])
@@ -48,6 +50,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   const last = useRef<{body: string, id: string} | null>(null)
   const intentOpener = useRef<HTMLButtonElement | null>(null)
   const createOpener = useRef<HTMLButtonElement>(null)
+  const cardRef = useRef<HTMLElement>(null)
 
   function query(after?: string) {
     const p = new URLSearchParams({profile: code, closed, limit: '50'})
@@ -86,6 +89,16 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   }
   useEffect(() => { fetch(load) }, [code, version, mode, closed, search, overdue])
   useEffect(() => { if (!version) setView('list') }, [version])
+  useEffect(() => {
+    if (!initialCase) return
+    consumed?.()
+    fetch(async () => {
+      const row = await rowById(initialCase)
+      if (!row) throw Error('Заявка вам недоступна: её передали другому сотруднику или доступ изменился.')
+      await read(row)
+      focusSoon(() => cardRef.current)
+    })
+  }, [])
   // Keyboard users land in the confirmation, where Escape cancels it and returns to the chosen transition.
   useEffect(() => { if (intent) focusSoon(() => document.querySelector<HTMLElement>('form[aria-label="Подтверждение перехода"] :is(textarea, button)')) }, [intent])
 
@@ -212,7 +225,7 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
         {data.map(card)}
         {cursor && <button onClick={() => run(more)}>Показать ещё</button>}
       </section>}
-      {selected ? <article className="panel">
+      {selected ? <article className="panel" ref={cardRef} tabIndex={-1} aria-label="Карточка заявки">
         <div className="spread"><h2>{selected.deal.title || 'Без воронки'}</h2><small>v{selected.row.version} · {selected.row.id.slice(0, 8)}</small></div>
         {rows.filter(r => r.chat_id === selected.row.chat_id && r.id !== selected.row.id).length > 0 && <div className="row">
           <small>Другие заявки этого разговора:</small>

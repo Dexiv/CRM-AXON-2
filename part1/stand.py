@@ -182,10 +182,17 @@ def main():
                         http.shutdown()
                         worker.join()
                 else:
-                    print(f"Open {url}\nDemo password for this run: {pin}\nCtrl+C stops AXON and discards the test database.", flush=True)
+                    # Telegram and the model only from part1/.env.stand, only here: automated runs never read it.
+                    from stand_channels import start_manual
+                    # The browser first: a process started later would inherit the channel and model secrets.
                     if "--no-browser" not in sys.argv:
                         webbrowser.open(url)
-                    http.serve_forever()
+                    stop_channels = start_manual(HERE / ".env.stand", http.server_port)
+                    print(f"Open {url}\nDemo password for this run: {pin}\nCtrl+C stops AXON and discards the test database.", flush=True)
+                    try:
+                        http.serve_forever()
+                    finally:
+                        stop_channels()
         except KeyboardInterrupt:
             print("Stopping AXON.")
         finally:

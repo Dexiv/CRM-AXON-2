@@ -25,10 +25,15 @@ from general import profile_entries
 from case_form import case_form
 from detail import explained
 import booking
+import channel_greeting
+import channel_loop
+import dialogue_request
 import directory
+import inbox
 import report
 import service
 import staff_intake
+import takeover
 import team_admin
 import transfer
 
@@ -337,6 +342,45 @@ def member_check(request, data, tenant):
     return team_admin.check(tenant, data)
 
 
+@views.endpoint("GET")
+def inbox_list(request, data, tenant):
+    """«Диалоги»: conversations of every channel the actor may see: see inbox."""
+    return inbox.listing(request, tenant)
+
+
+@views.endpoint("GET")
+def inbox_messages(request, data, tenant, chat_id):
+    """«Диалоги»: the history of one conversation, cases the actor may open only."""
+    return inbox.messages(request, tenant, chat_id)
+
+
+@explained
+@views.endpoint("POST")
+def inbox_takeover(request, data, tenant, chat_id):
+    """«Перехватить диалог» at the assistant: the administrator, through the core's handoff and take."""
+    return takeover.takeover(request, data, tenant, chat_id)
+
+
+@explained
+@views.endpoint("GET", "POST")
+def case_dialogue_request(request, data, tenant, case_id):
+    """«Оформить заявку из диалога»: the E01 staff snapshot on the case of a channel dialogue."""
+    return dialogue_request.dialogue_request(request, data, tenant, case_id)
+
+
+@explained
+@views.endpoint("GET", "POST")
+def channel_greeting_view(request, data, tenant, channel_id):
+    """The bot's greeting on /start, per channel (administrator)."""
+    return channel_greeting.greeting(request, data, tenant, channel_id)
+
+
+@views.endpoint("GET")
+def channel_runtime(request, data, tenant, channel_id):
+    """Whether this stand polls and processes the channel, with counters (administrator)."""
+    return channel_loop.runtime_status(request, tenant, channel_id)
+
+
 @never_cache
 def index(request):
     return FileResponse((DIST / "index.html").open("rb"), content_type="text/html")
@@ -362,6 +406,12 @@ urlpatterns = [
     path("api/<slug:slug>/part1/journal", journal),
     path("api/<slug:slug>/part1/intake", intake),
     path("api/<slug:slug>/part1/intake/<uuid:case_id>", case_intake),
+    path("api/<slug:slug>/part1/intake/<uuid:case_id>/dialogue", case_dialogue_request),
+    path("api/<slug:slug>/part1/inbox", inbox_list),
+    path("api/<slug:slug>/part1/inbox/<uuid:chat_id>", inbox_messages),
+    path("api/<slug:slug>/part1/inbox/<uuid:chat_id>/takeover", inbox_takeover),
+    path("api/<slug:slug>/part1/channels/<uuid:channel_id>/greeting", channel_greeting_view),
+    path("api/<slug:slug>/part1/channels/<uuid:channel_id>/runtime", channel_runtime),
     path("api/<slug:slug>/part1/customers", customer_list),
     path("api/<slug:slug>/part1/customers/<uuid:customer_id>", customer_editor),
     path("api/<slug:slug>/part1/members", members),
