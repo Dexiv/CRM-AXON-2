@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.static import serve
 
 from architecture.profiles.validator import keys, require
-from axon import customers, deals, studio, views
+from axon import aftercare, confirmations, continuity, customers, deals, studio, views
 from axon.core import pipeline
 from axon.channels import deliveries, http as channel_http, review, routing
 from axon.models import Audit, Membership, Profile, ProfileVersion
@@ -369,6 +369,15 @@ urlpatterns = [
     path("api/<slug:slug>/cases", views.cases),
     path("api/<slug:slug>/cases/<uuid:case_id>/deal", deals.detail),
     path("api/<slug:slug>/customers/<uuid:customer_id>", customers.detail),
+    # AXON 0.77, the same handlers as axon.urls: booking confirmation and post-submission changes (administrator),
+    # service observations, and the guest's draft access and session end.
+    path("api/<slug:slug>/confirmations", confirmations.queue),
+    path("api/<slug:slug>/cases/<uuid:case_id>/confirmation", confirmations.detail),
+    path("api/<slug:slug>/aftercare", aftercare.queue),
+    path("api/<slug:slug>/cases/<uuid:case_id>/aftercare", aftercare.detail),
+    path("api/<slug:slug>/cases/<uuid:case_id>/service", continuity.observe),
+    path("api/<slug:slug>/chats/<uuid:chat_id>/draft-access", views.draft_access),
+    path("api/<slug:slug>/chats/<uuid:chat_id>/preference", continuity.preference),
     path("api/<slug:slug>/channels", channel_http.channels),
     path("api/<slug:slug>/channels/<uuid:channel_id>", channel_http.toggle),
     path("api/<slug:slug>/channels/<uuid:channel_id>/review", review.queue),

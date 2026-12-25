@@ -61,3 +61,15 @@ describe('organization scope', () => {
     expect(await api<{ok: boolean}>('/api/x')).toEqual({ok: true})
   })
 })
+
+describe('AXON 0.77 refusal codes', () => {
+  // confirmations.py, aftercare.py, continuity.py and the guest quota of views.py: each refusal reaches the page in Russian.
+  const codes = ['accepted_offer_required', 'operation_exists', 'case_closed', 'receipt_already_bound', 'not_stalled',
+    'unresolved_operation_required', 'operation_unresolved', 'supplier_decision_required', 'interpretation_pending',
+    'request_under_review', 'request_retired', 'no_active_request', 'replacement_consent_required', 'replacement_mismatch',
+    'unchanged_request', 'stale_replacement', 'missing_replacement_consent', 'active_replacement_required',
+    'contact_unavailable', 'confirmation_required', 'transition', 'rate_limited']
+  it.each(codes)('explains %s', code => {
+    expect(explain[code]?.trim()).toBeTruthy()
+  })
+})
