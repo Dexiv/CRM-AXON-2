@@ -6,7 +6,10 @@ PART1_VERIFY_ONLY=p4 while debugging).
 """
 from uuid import uuid4
 
+from playwright.sync_api import expect
+
 from verify_flows import relogin
+from verify_p2 import get, membership, queue_rows
 
 ADMIN_ONLY = ("confirmations", "aftercare")
 
@@ -52,11 +55,80 @@ def check_session_route(s):
     assert status(s, f"chats/{chat['id']}?case_id={chat['case_id']}", **{"X-Chat-Token": chat["token"]}) == 403
 
 
+def submitted_by_guest(s):
+    """The guest path in the browser up to «Подтвердить заявку», without calling a person: the chat stays automatic."""
+    page = s.page
+    s.click("Заявки")
+    page.get_by_label("Профиль").select_option("hotel")
+    s.click("Путь гостя")
+    with page.expect_response(lambda r: r.url.endswith("/chats") and r.request.method == "POST") as info:
+        s.click("Получить расчёт")
+    chat = info.value.json()
+    s.has("Предложение действует")
+    with page.expect_response(lambda r: f"chats/{chat['id']}" in r.url and r.request.method == "POST") as accepted:
+        s.click("Подтвердить заявку")
+    assert accepted.value.status == 200, accepted.value.text()
+    return chat
+
+
+def check_sales_queue(s):
+    """Package 3: an employee sees a submitted request without an owner, depersonalized, and takes it."""
+    page = s.page
+    chat = submitted_by_guest(s)
+    case = chat["case_id"]
+    relogin(s, "employee_b")
+    rows = queue_rows(s, profile="hotel")
+    row = next((r for r in rows if r["id"] == case), None)
+    assert row and row["next"] == "Взять заявку" and row["customer"] is None and row["deal_stage"] is None, row
+    assert get(s, "part1/summary?profile=hotel")["total"] == len(rows)
+    # Before taking: listed only. The card, the deal, notes, the staff record and transfer stay closed (404 / empty).
+    for path in (f"chats/{chat['id']}?case_id={case}", f"cases/{case}/deal", f"part1/cases/{case}/service",
+                 f"part1/intake/{case}"):
+        assert status(s, path) == 404, ("before taking", path, status(s, path))
+    assert get(s, f"part1/transfers?chat={chat['id']}")["conversations"] == []
+    s.click("Заявки")
+    page.get_by_label("Профиль").select_option("hotel")
+    line = page.get_by_role("region", name="Очередь").locator(".line").filter(has_text=case[:8])
+    line.get_by_role("button", name="Взять заявку").click()
+    s.has("Заявка закреплена за вами")
+    detail = get(s, f"chats/{chat['id']}?case_id={case}")
+    assert detail["mode"] == "human" and detail["owner"] == membership(s, "employee_b", "nomad-lab"), detail
+    mine = next(r for r in queue_rows(s, profile="hotel") if r["id"] == case)
+    assert mine["next"] == "Ответить гостю и перевести этап", mine
+    relogin(s, "demo")
+    other = next(r for r in queue_rows(s, profile="hotel") if r["id"] == case)
+    assert other["next"] == "У другого сотрудника", other
+    check_admin_opens_sale(s)
+    relogin(s, "admin2")
+    assert status(s, "part1/queue?profile=hotel") == 403
+    relogin(s, "demo")
+
+
+def check_admin_opens_sale(s):
+    """The administrator keeps «Открыть» on a request waiting for sales: looking must not take it."""
+    page = s.page
+    chat = submitted_by_guest(s)
+    s.click("Заявки")
+    page.get_by_label("Профиль").select_option("hotel")
+    line = page.get_by_role("region", name="Очередь").locator(".line").filter(has_text=chat["case_id"][:8])
+    expect(line).to_contain_text("Заявка ждёт сотрудника")
+    expect(line.get_by_role("button", name="Взять заявку")).to_have_count(0)
+    line.get_by_role("button", name="Открыть").click()
+    s.has("Состояние сбора")
+    assert get(s, f"chats/{chat['id']}?case_id={chat['case_id']}")["mode"] == "auto"
+
+
 def run_p4(s):
     relogin(s, "demo")
     case = check_core_routes(s)
     check_core_routes_closed(s, case)
     check_session_route(s)
+    check_sales_queue(s)
     print("PASS: AXON 0.77 routes in part 1: confirmations and aftercare queues and case views for the administrator, "
-          "refused to the guest token, an employee and the other tenant; the guest session end refuses the old token",
+          "refused to the guest token, an employee and the other tenant; the guest session end refuses the old token; "
+          "sales queue: an employee sees a submitted request without an owner depersonalized and cannot open its card, "
+          "deal, notes, staff record or transfer before taking it, the summary equals the "
+          "queue, «Взять заявку» in the browser makes them the owner, the administrator sees it with another employee "
+          "and opens a waiting request without taking it, "
+          "closed to the other tenant",
           flush=True)

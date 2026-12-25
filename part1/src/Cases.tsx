@@ -15,7 +15,9 @@ import {dueLabel} from './serviceRecords'
 import {StaffIntake} from './StaffIntake'
 import {IntakeRecord} from './IntakeRecord'
 
-type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number, due_at?: string | null, overdue?: boolean | null}
+type QueueRow = Row & {stage_title: string | null, next: string, closed_at: string | null, cases_in_chat: number, due_at?: string | null, overdue?: boolean | null,
+  /** AXON 0.77 sales queue: a submitted request without an owner that a staff member may take. */
+  sale?: boolean}
 type Page = {cases: QueueRow[], next: string | null, stages?: Stage[]}
 type Selected = {row: QueueRow, chat: Chat, deal: Deal, form?: Form}
 
@@ -132,6 +134,19 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
   const movable = (r: QueueRow) => r.mode === 'human' && !r.closed_at && (user.role === 'admin' || r.assignee === user.member)
   const contact = selected && contactLine(selected.chat.contacts, selected.chat.contact_source)
   const take = (r: QueueRow) => <button className="primary" onClick={() => run(() => command(r, {action: 'take'}))}>Взять диалог</button>
+  /** The server decides: a request that left the sales queue meanwhile (taken by someone else, changed or cancelled
+   *  by the guest, a person called, the chat closed) is refused, so the queue is reloaded and says why it may be. */
+  async function takeRequest(r: QueueRow) {
+    try { await command(r, {action: 'take_request'}) } catch (e) {
+      if (e instanceof ApiError && (e.code === 'not_found' || e.code === 'request_not_available')) {
+        await load()
+        throw Error('Заявка больше не ждёт сотрудника: её взял другой сотрудник, гость её меняет или разговор закрыт. Очередь обновлена.')
+      }
+      throw e
+    }
+    note('Заявка закреплена за вами: ассистент остановлен, отвечаете вы.')
+  }
+  const takeSale = (r: QueueRow) => <button className="primary" onClick={() => run(() => takeRequest(r))}>Взять заявку</button>
   const card = (r: QueueRow) => <div className="line" key={r.id} draggable={view === 'board'}
     onDragStart={e => e.dataTransfer.setData('text/plain', r.id)}>
     <div><b>{r.customer || 'Свободный диалог'}</b><small>{r.id.slice(0, 8)} · v{r.version} · {modeName[r.mode]}</small>
@@ -141,7 +156,8 @@ export function Cases({code, run, fetch = run, user, note}: Props & {user: User,
       {r.due_at && <small className={r.overdue ? 'overdue' : undefined}>{dueLabel(r.due_at, !!r.overdue)}</small>}
       {movable(r) && <label className="inline row"><input type="checkbox" checked={picked.includes(r.chat_id)}
         onChange={() => pick(list => list.includes(r.chat_id) ? list.filter(c => c !== r.chat_id) : [...list, r.chat_id])}/>Передать разговор</label>}</div>
-    {r.mode === 'waiting' && user.role === 'employee' && !r.assignee ? take(r)
+    {r.sale && !r.assignee && user.role === 'employee' ? takeSale(r)
+      : r.mode === 'waiting' && user.role === 'employee' && !r.assignee ? take(r)
       : view === 'board' ? <button onClick={() => openToMove(r)}>Открыть и перевести</button>
       : <button aria-pressed={selected?.row.id === r.id} onClick={() => run(async () => { why(''); text(''); await read(r) })}>Открыть</button>}
   </div>

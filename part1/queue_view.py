@@ -1,6 +1,7 @@
 """Work queue with keyset pagination, labels from each conversation's version and a next step.
 
-Uses the same access rules as axon.views.cases (accessible with queue=True) and the same
+Uses the same access rules as axon.views.cases (accessible with queue=True), plus AXON 0.77's sales queue
+(accessible with queue="sales": submitted requests without an owner that an employee may take), and the same
 deal stage annotation; the difference is a cursor on (updated_at, id) instead of an offset,
 so cases created on top during a traversal do not shift the pages.
 """
@@ -26,7 +27,7 @@ def decode_cursor(text):
     return when, UUID(key)
 
 
-def next_step(*, mode, assignee, me, role, closed, review, kind):
+def next_step(*, mode, assignee, me, role, closed, review, kind, sale=False):
     """One action or one concrete reason to wait, as the queue's «Дальше» column."""
     if closed:
         return "Закрыто"
@@ -36,6 +37,8 @@ def next_step(*, mode, assignee, me, role, closed, review, kind):
         return "Завершена"
     if kind == "lost":
         return "Отказ"
+    if sale and assignee is None:
+        return "Взять заявку" if role == "employee" else "Заявка ждёт сотрудника"
     if mode == "waiting" and assignee is None:
         return "Взять диалог" if role == "employee" else "Ждёт сотрудника"
     if mode == "auto":
@@ -56,7 +59,8 @@ def filtered(query, tenant, actor):
     from service import due_map, overdue_q, with_service
     for name in FILTERS:
         require(len(query.getlist(name)) <= 1, name)
-    rows = with_service(with_deal_stage(views.accessible(tenant, actor, queue=True))).select_related(
+    visible = views.accessible(tenant, actor, queue=True) | views.accessible(tenant, actor, queue="sales")
+    rows = with_service(with_deal_stage(visible)).select_related(
         "conversation__customer", "conversation__channel_thread", "conversation__version__profile"
     ).defer("conversation__version__config", "conversation__version__profile__draft")
     code = query.get("profile")
@@ -114,6 +118,9 @@ def present(found, tenant, actor):
     graphs = {v["id"]: (v["config"].get("pipeline") or {}) for v in ProfileVersion.objects.filter(
         tenant=tenant, id__in={r.conversation.version_id for r in found}).values("id", "config")}
     now, dues = timezone.now(), due_map(tenant) if found else {}
+    # One query per page: which rows are submitted requests waiting for a salesperson (AXON 0.77 open_sales).
+    from axon import views
+    sales = set(views.open_sales(tenant).filter(pk__in=[r.id for r in found]).values_list("pk", flat=True)) if found else set()
 
     def row(r):
         graph = graphs.get(r.conversation.version_id, {})
@@ -129,12 +136,12 @@ def present(found, tenant, actor):
             "customer": r.conversation.customer.name if mine else None,
             "deal_stage": r.deal_stage if mine else None, "deal_review": r.deal_review if mine else None,
             "stage_title": stage["title"] if stage else None, "updated_at": r.updated_at,
-            "cases_in_chat": getattr(r, "cases_in_chat", None),
+            "cases_in_chat": getattr(r, "cases_in_chat", None), "sale": r.id in sales,
             "due_at": due if mine else None,
             "overdue": is_overdue(due, now, closed=closed_at is not None, kind=r.deal_kind) if mine else None,
             "next": next_step(mode=r.conversation.mode, assignee=r.assignee_id, me=actor.pk, role=actor.role,
                               closed=closed_at is not None, review=bool(r.deal_review) and mine,
-                              kind=stage["kind"] if stage else "open"),
+                              kind=stage["kind"] if stage else "open", sale=r.id in sales),
         }
     return [row(r) for r in found]
 

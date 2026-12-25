@@ -68,7 +68,8 @@ describe('AXON 0.77 refusal codes', () => {
     'unresolved_operation_required', 'operation_unresolved', 'supplier_decision_required', 'interpretation_pending',
     'request_under_review', 'request_retired', 'no_active_request', 'replacement_consent_required', 'replacement_mismatch',
     'unchanged_request', 'stale_replacement', 'missing_replacement_consent', 'active_replacement_required',
-    'contact_unavailable', 'confirmation_required', 'transition', 'rate_limited']
+    'contact_unavailable', 'confirmation_required', 'transition', 'rate_limited',
+    'request_not_available', 'submission_unverified']
   it.each(codes)('explains %s', code => {
     expect(explain[code]?.trim()).toBeTruthy()
   })
