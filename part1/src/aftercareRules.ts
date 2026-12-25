@@ -26,3 +26,19 @@ export function requestView(s: Snapshot) {
     : null
   return {headline, decide: s.state === 'pending'}
 }
+
+/** The replacement case as the administrator's card reads it (GET chats/<chat>?case_id=<replacement>). */
+export type ReplacementDetail = {case_number: number, fields: Record<string, unknown>,
+  offer_history?: {id: string, total: string, currency: string}[], operations?: {kind: string, state: string, offer_id: string | null}[]}
+
+const day = (v: unknown) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split('-').reverse().join('.') : null
+
+/** What the guest asks for instead: the replacement's stay and the price of the offer they confirmed (else the newest). */
+export function replacementSummary(d: ReplacementDetail) {
+  const accepted = d.operations?.find(o => o.kind === 'request' && o.state === 'succeeded')?.offer_id
+  const offers = d.offer_history ?? []
+  const offer = offers.find(o => o.id === accepted) ?? offers[0]
+  const start = day(d.fields.check_in), end = day(d.fields.check_out)
+  return {title: 'Замена №' + d.case_number, dates: start && end ? 'заезд ' + start + ', выезд ' + end : null,
+    price: offer ? Number(offer.total).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ' + offer.currency : null}
+}

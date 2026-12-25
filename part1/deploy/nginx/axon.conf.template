@@ -12,6 +12,8 @@ client_max_body_size 1m;
 # AXON itself has no rate limits: password guessing, open web chat creation, webhook floods.
 limit_req_zone $binary_remote_addr zone=axon_login:10m rate=5r/m;
 limit_req_zone $binary_remote_addr zone=axon_chats:10m rate=30r/m;
+# The web chat page reads its greeting once per visit; its own zone keeps visits from using up chat creation.
+limit_req_zone $binary_remote_addr zone=axon_greeting:10m rate=60r/m;
 limit_req_zone $binary_remote_addr zone=axon_hooks:10m rate=20r/s;
 # Part 1 reports recompute counts and money on every request (report.py): summary, CSV pages, journal pages.
 # A burst lets one export follow its pages; a loop of requests is slowed down.
@@ -70,6 +72,12 @@ server {
 
     location ~ ^/api/[^/]+/chats$ {
         limit_req zone=axon_chats burst=10 nodelay;
+        proxy_pass http://axon_app;
+    }
+
+    # The web chat's public greeting (part1/web_chat.py): read once per visitor page, no sign-in.
+    location ~ ^/api/[^/]+/part1/web-chat$ {
+        limit_req zone=axon_greeting burst=20 nodelay;
         proxy_pass http://axon_app;
     }
 

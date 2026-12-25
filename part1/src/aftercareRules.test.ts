@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest'
-import {lifecycleText, requestView} from './aftercareRules'
+import {lifecycleText, replacementSummary, requestView} from './aftercareRules'
 
 describe('lifecycleText', () => {
   it('names the state of a submitted request after the guest asked to change it', () => {
@@ -27,5 +27,20 @@ describe('requestView', () => {
     expect(requestView(snap('rejected')).headline).toBe('Запрос гостя отклонён')
     expect(requestView(snap('withdrawn')).headline).toBe('Гость отозвал запрос')
     expect(requestView({state: 'none', revision: 0, offer_id: null}).headline).toBeNull()
+  })
+})
+
+describe('replacementSummary', () => {
+  const offers = [{id: 'new', total: '30000.00', currency: 'KGS'}, {id: 'old', total: '21600.00', currency: 'KGS'}]
+  it('shows the dates and the price the guest confirmed for the replacement', () => {
+    expect(replacementSummary({case_number: 2, fields: {check_in: '2027-01-07', check_out: '2027-01-09'}, offer_history: offers,
+      operations: [{kind: 'request', state: 'succeeded', offer_id: 'old'}]}))
+      .toEqual({title: 'Замена №2', dates: 'заезд 07.01.2027, выезд 09.01.2027', price: '21 600 KGS'})
+  })
+  it('without a confirmed offer takes the newest quote; without dates says nothing of them', () => {
+    expect(replacementSummary({case_number: 3, fields: {service: 'yoga'}, offer_history: offers, operations: []}))
+      .toEqual({title: 'Замена №3', dates: null, price: '30 000 KGS'})
+    expect(replacementSummary({case_number: 2, fields: {check_in: 'x'}}))
+      .toEqual({title: 'Замена №2', dates: null, price: null})
   })
 })

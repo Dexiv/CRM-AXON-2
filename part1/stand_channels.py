@@ -21,8 +21,19 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-ALLOWED = ("TELEGRAM_BOT_TOKEN", "OPENROUTER_API_KEY", "OPENROUTER_MODEL")
+ALLOWED = ("TELEGRAM_BOT_TOKEN", "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL", "MODEL_TRACE")
+# MODEL_TRACE=1: each model request and answer (never the key) goes to part1/results/model-trace.jsonl
+# (git-ignored) to see why the core accepted or refused an answer. Off by default: it holds dialogue text.
+TRACE_FILE = Path(__file__).resolve().parent / "results" / "model-trace.jsonl"
+TRACE = {"on": False}
 DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+# Gemini (Google AI Studio key, free tier) is preferred when present. End-to-end on the core's real dialogue
+# (26.12.2026): gemini-3.5-flash-lite handled the opening turn every time («Когда планируете заехать?») and handed a
+# message with dates over to staff (the core's primary and verification readings disagreed, plus free-tier 503s);
+# gemini-3.1-flash-lite and gemini-3-flash-preview were refused on the opening turn; the free OpenRouter models
+# failed the schema. A paid model the core was built for is the real fix; free models stay on the stand.
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_HOST = "generativelanguage.googleapis.com"
 OPENROUTER_HOST = "openrouter.ai"
 OPENROUTER_PATH = "/api/v1/responses"
 SLUG = "nomad-lab"
@@ -37,6 +48,8 @@ class StandSettings:
     token: str | None
     key: str | None
     model: str
+    gemini_key: str | None = None
+    gemini_model: str = GEMINI_MODEL
 
 
 def parse_env_text(text: str) -> dict:
@@ -76,7 +89,12 @@ def settings_of(values: dict) -> StandSettings:
         raise ValueError("OPENROUTER_MODEL: неверный формат")
     if not model.endswith(":free"):
         raise ValueError("OPENROUTER_MODEL: на стенде разрешены только бесплатные модели (окончание :free)")
-    return StandSettings(token=token, key=key, model=model)
+    gemini_key, gemini_model = values.get("GEMINI_API_KEY"), values.get("GEMINI_MODEL", GEMINI_MODEL)
+    if gemini_key is not None and not KEY.fullmatch(gemini_key):
+        raise ValueError("GEMINI_API_KEY: неверный формат")
+    if not re.fullmatch(r"gemini-[a-z0-9.-]{1,60}", gemini_model):
+        raise ValueError("GEMINI_MODEL: неверный формат")
+    return StandSettings(token=token, key=key, model=model, gemini_key=gemini_key, gemini_model=gemini_model)
 
 
 def bot_id(token: str) -> str:
@@ -122,6 +140,8 @@ def make_openrouter_post(model: str, *, exchange: Callable | None = None) -> Cal
             note_model_call(lambda: {"outcome": "error", "error": type(exc).__name__ + ": " + str(exc)[:160]}, started)
             raise
         note_model_call(lambda: response_summary(response), started)
+        if TRACE["on"]:
+            trace(payload, response)
         return response
     return post
 
@@ -138,6 +158,15 @@ def response_summary(response: dict) -> dict:
             "error": (response.get("error") or {}).get("message", "")[:160] if isinstance(response.get("error"), dict) else None}
 
 
+def trace(payload: dict, response: dict) -> None:
+    try:
+        TRACE_FILE.parent.mkdir(exist_ok=True)
+        with TRACE_FILE.open("a", encoding="utf-8") as out:
+            out.write(json.dumps({"request": payload, "response": response}, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001 - a trace must never change the call
+        pass
+
+
 def note_model_call(summarize, started: float) -> None:
     """Diagnostics only: an odd response shape or a console that cannot print must never turn a call into a failure."""
     try:
@@ -149,9 +178,86 @@ def note_model_call(summarize, started: float) -> None:
 
 
 def install_openrouter(model: str) -> Callable[[], None]:
+    return install_post(make_openrouter_post(model))
+
+
+def gemini_text(value) -> str:
+    """Responses API input (a string or a list of items with text content) as one user text."""
+    if isinstance(value, str):
+        return value
+    texts = []
+    for item in value if isinstance(value, list) else []:
+        content = item.get("content") if isinstance(item, dict) else None
+        if isinstance(content, str):
+            texts.append(content)
+        elif isinstance(content, list):
+            texts += [c.get("text", "") for c in content if isinstance(c, dict) and isinstance(c.get("text"), str)]
+    return "\n".join(texts)
+
+
+def gemini_request(payload: dict, model: str) -> dict:
+    """The core's Responses API body as Gemini generateContent: instructions, input, the strict JSON schema, the limit."""
+    generation = {"responseMimeType": "application/json", "maxOutputTokens": payload.get("max_output_tokens", 1024),
+                  # Temperature 0: the primary and the verification readings must agree, sampling made them differ.
+                  "temperature": 0,
+                  # Thinking would spend the core's output limit, as with the free OpenRouter models.
+                  "thinkingConfig": {"thinkingBudget": 0} if model.startswith("gemini-2.") else {"thinkingLevel": "low"}}
+    schema = ((payload.get("text") or {}).get("format") or {}).get("schema")
+    if schema is not None:
+        generation["responseJsonSchema"] = schema
+    wire = {"contents": [{"role": "user", "parts": [{"text": gemini_text(payload.get("input", ""))}]}],
+            "generationConfig": generation}
+    if payload.get("instructions"):
+        wire["systemInstruction"] = {"parts": [{"text": payload["instructions"]}]}
+    return wire
+
+
+def gemini_response(answer: dict) -> dict:
+    """Gemini's answer in the Responses shape the core checks (axon.core.openai_provider._answer)."""
+    candidates = answer.get("candidates") if isinstance(answer, dict) else None
+    first = candidates[0] if isinstance(candidates, list) and candidates and isinstance(candidates[0], dict) else {}
+    parts = ((first.get("content") or {}).get("parts")) or []
+    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought") and isinstance(p.get("text"), str))
+    reason = first.get("finishReason")
+    if reason == "MAX_TOKENS":
+        return {"status": "incomplete", "error": None, "incomplete_details": {"reason": "max_output_tokens"}, "output": []}
+    if reason != "STOP" or not text:
+        return {"status": "failed", "error": {"message": f"gemini_{reason or 'empty'}"}, "incomplete_details": None, "output": []}
+    usage = answer.get("usageMetadata") or {}
+    return {"status": "completed", "error": None, "incomplete_details": None,
+            "output": [{"type": "message", "role": "assistant", "status": "completed",
+                        "content": [{"type": "output_text", "text": text}]}],
+            "usage": {"input_tokens": usage.get("promptTokenCount"), "output_tokens": usage.get("candidatesTokenCount")}}
+
+
+def make_gemini_post(model: str, *, exchange: Callable | None = None) -> Callable:
+    """The core's _post contract over the core's own _exchange, to Gemini generateContent (key in x-goog-api-key)."""
+    from http.client import HTTPSConnection
+    from axon.core import openai_provider as api
+    send = exchange or api._exchange
+
+    def post(body: bytes, key: str) -> dict:
+        payload = json.loads(body.decode("utf-8"), object_pairs_hook=api._unique)
+        wire = json.dumps(gemini_request(payload, model), ensure_ascii=False).encode("utf-8")
+        headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
+        started = time.monotonic()
+        try:
+            _, raw = send(HTTPSConnection, GEMINI_HOST, f"/v1beta/models/{model}:generateContent", headers, wire)
+            response = gemini_response(json.loads(raw.decode("utf-8")))
+        except Exception as exc:
+            note_model_call(lambda: {"outcome": "error", "error": type(exc).__name__ + ": " + str(exc)[:160]}, started)
+            raise
+        note_model_call(lambda: response_summary(response), started)
+        if TRACE["on"]:
+            trace(payload, response)
+        return response
+    return post
+
+
+def install_post(post: Callable) -> Callable[[], None]:
     from axon.core import openai_provider as api
     original = api._post
-    api._post = make_openrouter_post(model)
+    api._post = post
 
     def restore() -> None:
         api._post = original
@@ -194,6 +300,11 @@ def ensure_channel(slug: str, account: str, env_for: Callable, profile: str = PR
 
 def configure_model(settings: StandSettings, slug: str = SLUG) -> Callable[[], None] | None:
     import os
+    if settings.gemini_key:
+        os.environ.update(model_env(settings.gemini_key, settings.gemini_model, tenant_id(slug)))
+        restore = install_post(make_gemini_post(settings.gemini_model))
+        print(f"Модель ассистента: {settings.gemini_model} (Google Gemini)", flush=True)
+        return restore
     if not settings.key:
         return None
     os.environ.update(model_env(settings.key, settings.model, tenant_id(slug)))
@@ -235,8 +346,11 @@ def start_manual(env_path: Path, port: int) -> Callable[[], None]:
     except ValueError as error:
         print(f"Каналы: {error} — Telegram и модель выключены", flush=True)
         return lambda: None
+    TRACE["on"] = values.get("MODEL_TRACE") == "1"
+    if TRACE["on"]:
+        print("Модель: трассировка включена — part1/results/model-trace.jsonl (текст диалогов, не коммитить)", flush=True)
     restore = configure_model(settings)
-    if not settings.key:
+    if not settings.key and not settings.gemini_key:
         print("Модель ассистента: ключа нет — ассистент передаёт диалоги сотруднику", flush=True)
     runtime = start_telegram(settings, port) if settings.token else None
 

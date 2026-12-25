@@ -120,5 +120,61 @@ class OpenRouter(unittest.TestCase):
         self.assertIs(openai_provider._post, original)
 
 
+class Gemini(unittest.TestCase):
+    """The core's Responses API body in Gemini's generateContent, and Gemini's answer in the core's Responses shape."""
+    schema = {"type": "object", "additionalProperties": False, "required": ["intent"],
+              "properties": {"intent": {"type": "string", "enum": ["clarify"]}}}
+    body = {"model": "gemini-x", "store": False, "max_output_tokens": 1024, "instructions": "Правила",
+            "input": "{\"text\":\"привет\"}", "text": {"format": {"type": "json_schema", "name": "p", "strict": True, "schema": schema}}}
+
+    def test_request_keeps_instructions_input_schema_and_limit(self):
+        from stand_channels import gemini_request
+        wire = gemini_request(self.body, "gemini-3.5-flash-lite")
+        self.assertEqual(wire["systemInstruction"], {"parts": [{"text": "Правила"}]})
+        self.assertEqual(wire["contents"], [{"role": "user", "parts": [{"text": "{\"text\":\"привет\"}"}]}])
+        self.assertEqual(wire["generationConfig"]["responseJsonSchema"], self.schema)
+        self.assertEqual(wire["generationConfig"]["responseMimeType"], "application/json")
+        self.assertEqual(wire["generationConfig"]["maxOutputTokens"], 1024)
+        self.assertEqual(wire["generationConfig"]["thinkingConfig"], {"thinkingLevel": "low"})
+        self.assertEqual(wire["generationConfig"]["temperature"], 0)
+
+    def test_older_models_get_no_thinking_budget(self):
+        from stand_channels import gemini_request
+        self.assertEqual(gemini_request(self.body, "gemini-2.5-flash")["generationConfig"]["thinkingConfig"], {"thinkingBudget": 0})
+
+    def test_list_input_is_joined_as_user_text(self):
+        from stand_channels import gemini_request
+        body = {**self.body, "input": [{"role": "user", "content": "один"}, {"role": "user", "content": [{"type": "input_text", "text": "два"}]}]}
+        self.assertEqual(gemini_request(body, "gemini-3.5-flash-lite")["contents"][0]["parts"][0]["text"], "один\nдва")
+
+    def test_answer_becomes_a_completed_responses_message(self):
+        from stand_channels import gemini_response
+        answer = {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "{\"intent\": \"clarify\"}"}]}}],
+                  "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 3}}
+        self.assertEqual(gemini_response(answer), {
+            "status": "completed", "error": None, "incomplete_details": None,
+            "output": [{"type": "message", "role": "assistant", "status": "completed",
+                        "content": [{"type": "output_text", "text": "{\"intent\": \"clarify\"}"}]}],
+            "usage": {"input_tokens": 10, "output_tokens": 3}})
+
+    def test_thoughts_are_left_out_and_a_cut_answer_is_incomplete(self):
+        from stand_channels import gemini_response
+        thought = {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "думаю", "thought": True}, {"text": "{}"}]}}]}
+        self.assertEqual(gemini_response(thought)["output"][0]["content"][0]["text"], "{}")
+        cut = gemini_response({"candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": "{"}]}}]})
+        self.assertEqual((cut["status"], cut["incomplete_details"]), ("incomplete", {"reason": "max_output_tokens"}))
+
+    def test_a_blocked_or_empty_answer_is_refused(self):
+        from stand_channels import gemini_response
+        for bad in ({}, {"candidates": []}, {"candidates": [{"finishReason": "SAFETY", "content": {"parts": []}}]}):
+            with self.subTest(bad=bad):
+                self.assertEqual(gemini_response(bad)["status"], "failed")
+
+    def test_gemini_key_is_read_and_preferred(self):
+        from stand_channels import settings_of
+        s = settings_of({"GEMINI_API_KEY": "AQ.abc_DEF-123", "OPENROUTER_API_KEY": "sk-or-v1-" + "a" * 64})
+        self.assertEqual((s.gemini_key, s.gemini_model), ("AQ.abc_DEF-123", "gemini-3.5-flash-lite"))
+
+
 if __name__ == "__main__":
     unittest.main()

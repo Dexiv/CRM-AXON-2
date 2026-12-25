@@ -1,19 +1,27 @@
 import {useState, useRef, useEffect} from 'react'
 import {api, ApiError, root} from './api'
 import type {Run} from './shared'
-import {lifecycleText, requestView} from './aftercareRules'
-import type {Lifecycle, Snapshot} from './aftercareRules'
+import {lifecycleText, replacementSummary, requestView} from './aftercareRules'
+import type {Lifecycle, ReplacementDetail, Snapshot} from './aftercareRules'
 
-type Row = {id: string, lifecycle?: Lifecycle | null, replaced_by?: number | null, replaces?: number | null}
+type Row = {id: string, chat_id?: string, lifecycle?: Lifecycle | null, replaced_by?: number | null, replaces?: number | null}
 type Props = {row: Row, admin: boolean, run: Run, fetch: Run, note: (s: string) => void, stamp: string,
   changed: () => Promise<void>, offerLost: (() => void) | null}
 
 /** AXON 0.77 request after submission: the state for whoever opens the card, the decision for the administrator. */
 export function AftercarePanel({row, admin, run, fetch, note, stamp, changed, offerLost}: Props) {
   const [snap, setSnap] = useState<Snapshot | null>(null)
+  const [replacement, setReplacement] = useState<ReplacementDetail | null>(null)
   const [reason, setReason] = useState('')
   const last = useRef<{body: string, id: string} | null>(null)
-  async function load() { setSnap((await api<{aftercare: Snapshot}>(root + '/cases/' + row.id + '/aftercare')).aftercare) }
+  /** The request and, for a change, the replacement case through the card's own reading (the core's GET chats/<id>). */
+  async function load() {
+    const next = (await api<{aftercare: Snapshot}>(root + '/cases/' + row.id + '/aftercare')).aftercare
+    setSnap(next)
+    const other = next.replacement_case_id
+    setReplacement(other && row.chat_id
+      ? await api<ReplacementDetail>(root + '/chats/' + row.chat_id + '?case_id=' + encodeURIComponent(other)) : null)
+  }
   useEffect(() => { if (admin) fetch(load) }, [row.id, stamp])
   const text = lifecycleText(row.lifecycle, row.replaced_by, row.replaces)
   const view = snap ? requestView(snap) : {headline: null, decide: false}
@@ -38,6 +46,7 @@ export function AftercarePanel({row, admin, run, fetch, note, stamp, changed, of
     <b>Запрос гостя после подачи</b>
     {text && <div className={row.lifecycle === 'cancel_pending' || row.lifecycle === 'change_pending' ? 'status warn' : 'status'}>{text}</div>}
     {view.headline && <small>{view.headline}</small>}
+    {admin && replacement && <Replacement detail={replacement}/>}
     {admin && view.decide && <form className="stack-tight" aria-label="Решение по запросу гостя" onSubmit={e => e.preventDefault()}>
       <small>Одобрение меняет только заявку в CRM. Бронь у поставщика меняйте отдельно.</small>
       <label>Основание решения по запросу<textarea required maxLength={500} value={reason} onChange={e => setReason(e.target.value)}/></label>
@@ -46,6 +55,12 @@ export function AftercarePanel({row, admin, run, fetch, note, stamp, changed, of
     {cancelled && offerLost && <div className="row"><small>Сделка ещё открыта: сервер не закрывает её сам.</small>
       <button type="button" onClick={offerLost}>Перевести в «Отказ»</button></div>}
   </section>
+}
+
+function Replacement({detail}: {detail: ReplacementDetail}) {
+  const r = replacementSummary(detail)
+  return <div className="line" role="group" aria-label="Изменённая заявка"><div><b>{r.title}</b>
+    <small>{[r.dates, r.price].filter(Boolean).join(' · ') || 'Даты и цена замены ещё не рассчитаны.'}</small></div></div>
 }
 
 type Queued = Snapshot & {case_id: string}

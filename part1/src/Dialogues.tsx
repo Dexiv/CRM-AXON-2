@@ -8,6 +8,7 @@ import {DialogueList} from './DialogueList'
 import {DialogueThread} from './DialogueThread'
 import {DialoguePanel} from './DialoguePanel'
 import type {Run} from './shared'
+import {staffChatUrl} from './chat/chatRules'
 
 type Props = {user: User, org: string, run: Run, note: (s: string) => void, openCase: (caseId: string) => void}
 const NARROW = '(max-width: 1100px)'
@@ -44,7 +45,9 @@ export function Dialogues({user, org, run, note, openCase}: Props) {
     setSelected(s => s && {...s, openable: true, mode: 'human', owner: user.member, owner_name: user.name})
   }
   return <><div className="spread"><h1>Диалоги</h1>
-    <small>Список обновляется каждые {LIST_SECONDS} с, открытый диалог — каждые {THREAD_SECONDS} с.</small></div>
+    <small>Список обновляется каждые {LIST_SECONDS} с, открытый диалог — каждые {THREAD_SECONDS} с.</small>
+    {/* The visitor's page as a website would link it; a new tab, so this screen and its polling stay as they are. */}
+    <a href={staffChatUrl(org)} target="_blank" rel="noopener noreferrer">Открыть веб-чат сайта</a></div>
     <div className="inbox">
       <DialogueList role={user.role} me={user.member} filter={list.filter} setFilter={list.choose} items={list.items} loaded={list.loaded}
         next={list.next} more={list.more} search={search} setSearch={setSearch} selected={chatId} select={select} seen={seen} error={list.error}/>

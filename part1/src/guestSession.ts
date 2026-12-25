@@ -38,6 +38,14 @@ export function phaseOf(stage: string, mode: string, hasOffer: boolean): Phase {
   return stage === 'offered' && hasOffer ? 'offered' : 'start'
 }
 
+/** Which chat reopened with a stored key comes back. The hotel and sport page: a draft before submission that the
+ *  assistant leads; the schema v2 form: any stage before submission while the assistant leads; the web chat: the
+ *  whole conversation (also submitted or led by staff), since the visitor goes on writing in it. */
+export type Restorable = (stage: string, mode: string) => boolean
+export const draftOfV1: Restorable = (stage, mode) => ['intake', 'offered'].includes(stage) && mode === 'auto'
+export const draftOfV2: Restorable = (stage, mode) => mode === 'auto' && stage !== 'submitted'
+export const anyChat: Restorable = () => true
+
 /** Sign-out: the guest drafts of this tab belong to the staff session that opened them; device ones stay (opt-in). */
 export function forgetTabOpenings(tab: Storage) {
   const names = Array.from({length: tab.length}, (_, i) => tab.key(i)).filter((k): k is string => !!k && k.startsWith('axon.opening:'))

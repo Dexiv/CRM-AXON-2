@@ -11,6 +11,7 @@ from verify_p2 import run_p2
 from verify_p3 import run_p3
 from verify_p4 import run_p4
 from verify_p5 import run_p5
+from verify_p6 import run_p6
 
 
 def verify(url, pin, owner_sql):
@@ -57,9 +58,9 @@ def verify(url, pin, owner_sql):
             has("Действует v2")
             base = url.split("/part1/")[0]
             only = os.environ.get("PART1_VERIFY_ONLY")
-            if only in ("p3", "p4", "p5"):
+            if only in ("p3", "p4", "p5", "p6"):
                 # Debugging shortcut for the last blocks; check_all.py and the full run never set it.
-                block = {"p3": run_p3, "p4": run_p4, "p5": run_p5}[only]
+                block = {"p3": run_p3, "p4": run_p4, "p5": run_p5, "p6": run_p6}[only]
                 block(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click,
                             has=has, login=login, owner_sql=owner_sql, channel_id=""))
                 assert not errors, errors
@@ -563,6 +564,9 @@ def verify(url, pin, owner_sql):
                          login=login, owner_sql=owner_sql, channel_id=channel["id"]))
             # Channels package A: Telegram polling, greeting, channel loop, «Диалоги» API, takeover, request: see verify_p5.
             run_p5(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click, has=has,
+                         login=login, owner_sql=owner_sql, channel_id=channel["id"]))
+            # Channels package C: the website visitor's web chat and two leftovers: see verify_p6.
+            run_p6(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click, has=has,
                          login=login, owner_sql=owner_sql, channel_id=channel["id"]))
             assert not errors, errors
             print("PASS: Django, CSRF, PostgreSQL, guest categories from profile + no-offer, two tenants + membership switch + cross-tenant 403, admin/employee, catalog price gate, used category value, own field, wizard gating, delete consequences + Escape, direct editor issue, detour, lost, scenario set confirm + stale, rule focus, reason required, publish, two tabs keep my edits, pinned v2/v3, hotel + sport, reply, reload, history + rollback v2 -> v4 on current terms, queue cursor over 155 cases, version labels, board, owner recovery with epoch, stale decision refreshes the card, profile export/import with tamper, wrong code and dead-end refusals, customer card with case/shared contact, server search, no contact in export, search/URL closed to another employee and tenant, channel connect with secrets check, collect window 0-5, review queue route / new case / handoff without spending the input, two-case routing with a queued follow-up and a queue change refused then retried, stale history, channels closed to employee and other tenant")

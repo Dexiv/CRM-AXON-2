@@ -36,6 +36,7 @@ import staff_intake
 import takeover
 import team_admin
 import transfer
+import web_chat
 
 DIST = Path(__file__).parent / "dist"
 
@@ -381,13 +382,26 @@ def channel_runtime(request, data, tenant, channel_id):
     return channel_loop.runtime_status(request, tenant, channel_id)
 
 
+@views.endpoint("GET")
+def web_chat_greeting(request, data, tenant):
+    """Web chat: the greeting of the visitor's page. Public and read-only, only the text: see web_chat."""
+    return web_chat.public_greeting(request, tenant)
+
+
 @never_cache
 def index(request):
     return FileResponse((DIST / "index.html").open("rb"), content_type="text/html")
 
 
+@never_cache
+def chat_page(request):
+    """The website visitor's web chat (second Vite entry): ?org=<slug>&profile=hotel|sport, checked by the page."""
+    return FileResponse((DIST / "chat.html").open("rb"), content_type="text/html")
+
+
 urlpatterns = [
     path("part1/", index),
+    path("part1/chat.html", chat_page),
     path("part1/assets/<str:path>", serve, {"document_root": DIST / "assets"}),
     path("api/part1/memberships", memberships),
     path("api/<slug:slug>/part1/me", context),
@@ -412,6 +426,7 @@ urlpatterns = [
     path("api/<slug:slug>/part1/inbox/<uuid:chat_id>/takeover", inbox_takeover),
     path("api/<slug:slug>/part1/channels/<uuid:channel_id>/greeting", channel_greeting_view),
     path("api/<slug:slug>/part1/channels/<uuid:channel_id>/runtime", channel_runtime),
+    path("api/<slug:slug>/part1/web-chat", web_chat_greeting),
     path("api/<slug:slug>/part1/customers", customer_list),
     path("api/<slug:slug>/part1/customers/<uuid:customer_id>", customer_editor),
     path("api/<slug:slug>/part1/members", members),

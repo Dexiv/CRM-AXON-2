@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest'
-import {newOpeningKey, phaseOf, saveOpening, loadOpening, clearOpening, forgetTabOpenings, formOf} from './guestSession'
+import {newOpeningKey, phaseOf, saveOpening, loadOpening, clearOpening, forgetTabOpenings, formOf, draftOfV1, draftOfV2, anyChat} from './guestSession'
 
 function memory(): Storage {
   const data = new Map<string, string>()
@@ -66,5 +66,22 @@ describe('formOf', () => {
     expect(formOf({kind: 'class', participants: 3, service: 'yoga', session_id: 'slot-2'}))
       .toEqual({kind: 'class', count: 3, service: 'yoga', session: 'slot-2'})
     expect(formOf({})).toEqual({})
+  })
+})
+
+describe('which reopened chats come back', () => {
+  it('the hotel and sport page: only a draft before submission that the assistant leads', () => {
+    expect(draftOfV1('intake', 'auto')).toBe(true)
+    expect(draftOfV1('offered', 'auto')).toBe(true)
+    expect(draftOfV1('requested', 'auto')).toBe(false)
+    expect(draftOfV1('offered', 'waiting')).toBe(false)
+  })
+  it('the schema v2 form: any stage before submission while the assistant leads', () => {
+    expect(draftOfV2('details', 'auto')).toBe(true)
+    expect(draftOfV2('submitted', 'auto')).toBe(false)
+    expect(draftOfV2('details', 'human')).toBe(false)
+  })
+  it('the web chat: the whole conversation, also after submission and with staff', () => {
+    expect(anyChat('requested', 'human')).toBe(true)
   })
 })

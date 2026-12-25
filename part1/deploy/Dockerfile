@@ -6,7 +6,8 @@ FROM node:22-bookworm-slim AS ui
 WORKDIR /src/part1
 COPY part1/package.json part1/package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
-COPY part1/tsconfig.json part1/index.html ./
+# Two pages: the CRM (index.html) and the website visitor's web chat (chat.html), see vite.config.ts.
+COPY part1/tsconfig.json part1/vite.config.ts part1/index.html part1/chat.html ./
 COPY part1/src/ src/
 # The login page of a real server shows no stand accounts (src/build.ts).
 ENV VITE_PRODUCTION=1
