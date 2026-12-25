@@ -8,6 +8,8 @@ COPY part1/package.json part1/package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY part1/tsconfig.json part1/index.html ./
 COPY part1/src/ src/
+# The login page of a real server shows no stand accounts (src/build.ts).
+ENV VITE_PRODUCTION=1
 RUN npm run build
 
 FROM python:3.12-slim-bookworm AS app

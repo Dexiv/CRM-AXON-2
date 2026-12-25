@@ -15,6 +15,9 @@ NOTE_LIMIT = 1000
 DONE_KINDS = ("completed", "lost")
 SHOWN_NOTES = 100
 FIRST_YEAR, LAST_YEAR = 2000, 2100
+# The log is append-only, so a loop of writes would grow it for good: bounds per case.
+DUE_CHANGES = 200
+NOTES_PER_CASE = 500
 
 
 def clean_note(text: object) -> str:
@@ -35,6 +38,21 @@ def clean_due(value: object) -> str | None:
         raise ValueError("due") from None
     require(moment.tzinfo is not None and FIRST_YEAR <= moment.year < LAST_YEAR, "due")
     return moment.astimezone(timezone.utc).isoformat()
+
+
+def due_change(current: str | None, due: str | None, count: int) -> None:
+    """A new due record must change the due date, and a case keeps at most DUE_CHANGES of them."""
+    from axon.core.common import Conflict
+    if due == current:
+        raise Conflict("due_unchanged")
+    if count >= DUE_CHANGES:
+        raise Conflict("due_limit")
+
+
+def note_allowed(count: int) -> None:
+    from axon.core.common import Conflict
+    if count >= NOTES_PER_CASE:
+        raise Conflict("note_limit")
 
 
 def is_overdue(due: datetime | None, now: datetime, *, closed: bool, kind: str) -> bool:
@@ -122,6 +140,7 @@ def add_note(tenant, actor, case, data):
             from axon.core.common import Conflict
             raise Conflict("event_collision")
         return
+    note_allowed(Audit.objects.filter(tenant=tenant, topic=NOTE, payload__case=str(case.pk)).count())
     Audit.objects.create(tenant=tenant, actor=actor, topic=NOTE,
                          payload={"case": str(case.pk), "event": event, "text": text})
 
@@ -132,8 +151,12 @@ def set_due(tenant, actor, case, data):
     keys(data, {"action", "due", "expected"}, "due")
     due = clean_due(data["due"])
     require(type(data["expected"]) is int and data["expected"] >= 0, "expected")
-    if data["expected"] != _due_records(tenant, case).count():
+    records = _due_records(tenant, case)
+    count = records.count()
+    if data["expected"] != count:
         raise Conflict("stale_due")
+    last = records.order_by("-created_at", "-id").first()
+    due_change(last.payload.get("due") if last else None, due, count)
     Audit.objects.create(tenant=tenant, actor=actor, topic=DUE, payload={"case": str(case.pk), "due": due})
 
 

@@ -53,5 +53,35 @@ class Overdue(unittest.TestCase):
         self.assertFalse(is_overdue(self.past, NOW, closed=False, kind="lost"))
 
 
+
+class Caps(unittest.TestCase):
+    """Service records are append-only: a loop of writes must not grow one case's log without bound."""
+
+    def test_the_same_due_date_again_is_refused(self):
+        from axon.core.common import Conflict
+        from service import due_change
+        with self.assertRaises(Conflict) as caught:
+            due_change("2027-01-01T10:00:00+00:00", "2027-01-01T10:00:00+00:00", 3)
+        self.assertEqual(str(caught.exception), "due_unchanged")
+        with self.assertRaises(Conflict):
+            due_change(None, None, 0)
+
+    def test_a_case_has_a_bounded_number_of_due_changes(self):
+        from axon.core.common import Conflict
+        from service import DUE_CHANGES, due_change
+        due_change(None, "2027-01-01T10:00:00+00:00", DUE_CHANGES - 1)
+        with self.assertRaises(Conflict) as caught:
+            due_change(None, "2027-01-01T10:00:00+00:00", DUE_CHANGES)
+        self.assertEqual(str(caught.exception), "due_limit")
+
+    def test_a_case_has_a_bounded_number_of_notes(self):
+        from axon.core.common import Conflict
+        from service import NOTES_PER_CASE, note_allowed
+        note_allowed(NOTES_PER_CASE - 1)
+        with self.assertRaises(Conflict) as caught:
+            note_allowed(NOTES_PER_CASE)
+        self.assertEqual(str(caught.exception), "note_limit")
+
+
 if __name__ == "__main__":
     unittest.main()

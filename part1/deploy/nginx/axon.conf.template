@@ -13,6 +13,9 @@ client_max_body_size 1m;
 limit_req_zone $binary_remote_addr zone=axon_login:10m rate=5r/m;
 limit_req_zone $binary_remote_addr zone=axon_chats:10m rate=30r/m;
 limit_req_zone $binary_remote_addr zone=axon_hooks:10m rate=20r/s;
+# Part 1 reports recompute counts and money on every request (report.py): summary, CSV pages, journal pages.
+# A burst lets one export follow its pages; a loop of requests is slowed down.
+limit_req_zone $binary_remote_addr zone=axon_reports:10m rate=30r/m;
 limit_req_status 429;
 
 upstream axon_app {
@@ -67,6 +70,11 @@ server {
 
     location ~ ^/api/[^/]+/chats$ {
         limit_req zone=axon_chats burst=10 nodelay;
+        proxy_pass http://axon_app;
+    }
+
+    location ~ ^/api/[^/]+/part1/(summary|export/queue|journal)$ {
+        limit_req zone=axon_reports burst=60 nodelay;
         proxy_pass http://axon_app;
     }
 

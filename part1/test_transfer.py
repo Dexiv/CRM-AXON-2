@@ -48,5 +48,18 @@ class Signature(unittest.TestCase):
         self.assertNotEqual(signature(actor, chat, target), signature(actor, chat, uuid4()))
 
 
+class Locks(unittest.TestCase):
+    """An employee must not be able to lock conversations of others by naming their ids."""
+
+    def test_an_administrator_locks_every_named_conversation(self):
+        from transfer import lockable_ids
+        self.assertEqual(lockable_ids("admin", ["a", "b"], owned=set(), replayed=set()), ["a", "b"])
+
+    def test_an_employee_locks_only_own_conversations_and_own_replays(self):
+        from transfer import lockable_ids
+        self.assertEqual(lockable_ids("employee", ["a", "b", "c"], owned={"a"}, replayed={"c"}), ["a", "c"])
+        self.assertEqual(lockable_ids("employee", ["b"], owned=set(), replayed=set()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

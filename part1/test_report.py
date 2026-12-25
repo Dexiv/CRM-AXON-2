@@ -13,6 +13,12 @@ class Cell(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertEqual(safe_cell(value), "'" + value)
 
+    def test_hidden_formula_prefixes_are_neutralized(self):
+        # Spreadsheets skip leading spaces and line breaks, and some read full-width signs as formulas.
+        for value in (" =1+1", "\n=cmd", "  @SUM(A1)", "＝1+1", "＋7", "－5", "＠A1"):
+            with self.subTest(value=value):
+                self.assertEqual(safe_cell(value), "'" + value)
+
     def test_plain_values_stay(self):
         self.assertEqual(safe_cell("Гость"), "Гость")
         self.assertEqual(safe_cell(None), "")
@@ -26,7 +32,10 @@ class Csv(unittest.TestCase):
         text = csv_text(["Клиент", "Срок"], [["=HYPERLINK(1)", None], ["Анна; \"Б\"", "2026"]], header=True)
         rows = list(csv.reader(io.StringIO(text), delimiter=";"))
         self.assertEqual(rows, [["Клиент", "Срок"], ["'=HYPERLINK(1)", ""], ["Анна; \"Б\"", "2026"]])
-        self.assertEqual(csv_text(["Клиент"], [["x"]], header=False), "x\r\n")
+        self.assertEqual(csv_text(["Клиент"], [["x"]], header=False), '"x"\r\n')
+
+    def test_every_cell_is_quoted_so_a_comma_import_cannot_split_it(self):
+        self.assertEqual(csv_text(["Клиент"], [["a,=1+1"]], header=False), '"a,=1+1"\r\n')
 
 
 class Redact(unittest.TestCase):
@@ -39,9 +48,16 @@ class Redact(unittest.TestCase):
                                  "access_token": HIDDEN})
         self.assertEqual(payload["secret"], "s")
 
+    def test_hides_other_spellings_of_secret_keys(self):
+        for key in ("accessToken", "botToken", "refresh_token", "tokens", "access_tokens", "api-key", "x-api-key",
+                    "apiKey", "private_key", "privateKey", "pwd", "session", "sessionId", "clientSecret", "Set-Cookie"):
+            with self.subTest(key=key):
+                self.assertEqual(redact({key: "v"}), {key: HIDDEN})
+
     def test_keeps_ordinary_service_fields(self):
         payload = {"case": "c", "action": "transfer", "owner": "o", "submission_verified": True, "text": "Заметка",
-                   "calls": [{"input_tokens": 120, "output_tokens": 30}]}
+                   "calls": [{"input_tokens": 120, "output_tokens": 30, "total_tokens": 150}],
+                   "keyword": "k", "monkey": 1, "tokenizer_name": "x", "possession": "p"}
         self.assertEqual(redact(payload), payload)
 
 

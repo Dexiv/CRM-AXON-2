@@ -11,13 +11,17 @@ import re
 from decimal import Decimal
 
 HIDDEN = "[скрыто]"
-# `token` as a whole word (verify_token, access_token), not the counters input_tokens/output_tokens of model usage.
-SECRET = re.compile(r"secret|(?<![a-z])token(?![a-z])|password|passwd|credential|signature|digest|api_?key|"
-                    r"authorization|cookie", re.IGNORECASE)
-FORMULA = ("=", "+", "-", "@", "\t", "\r")
+# A key is split into words first (accessToken, x-api-key, private_key → access/token, x/api/key, private/key),
+# so a secret is recognised however it is spelled; the counters of model usage are not secrets.
+SECRET_WORDS = frozenset({"secret", "secrets", "token", "tokens", "password", "passwd", "pwd", "credential",
+                          "credentials", "signature", "digest", "authorization", "cookie", "session", "apikey"})
+SECRET_PAIRS = ("api_key", "private_key", "access_key")
+USAGE_COUNTERS = frozenset({"input_tokens", "output_tokens", "total_tokens", "cached_tokens"})
+FORMULA = ("=", "+", "-", "@", "\t", "\r", "\n", "＝", "＋", "－", "＠")
 CSV_PAGE = 500
 JOURNAL_PAGE = 200
-CONFIRM_LIMIT = 1000
+# Each confirmed-total candidate replays its operations; past this the summary says the total is partial.
+CONFIRM_LIMIT = 300
 HEADER = ["Заявка", "Номер в разговоре", "Разговор", "Профиль", "Версия", "Режим", "Этап", "Клиент",
           "Срок", "Просрочена", "Дальше", "Закрыта", "Обновлена"]
 
@@ -29,23 +33,33 @@ def safe_cell(value) -> str:
     if type(value) is bool:
         return "да" if value else "нет"
     text = str(value)
-    return "'" + text if text.startswith(FORMULA) else text
+    # A spreadsheet skips leading blanks before it decides that a cell is a formula.
+    return "'" + text if text.startswith(FORMULA) or text.lstrip(" \t\r\n").startswith(FORMULA) else text
 
 
 def csv_text(columns: list, rows: list, *, header: bool = True) -> str:
     """Semicolon-separated, as a spreadsheet with a Russian locale opens it."""
     out = io.StringIO()
-    writer = csv.writer(out, delimiter=";", lineterminator="\r\n")
+    # Every cell quoted: an import that splits on commas cannot cut a value into a formula cell.
+    writer = csv.writer(out, delimiter=";", lineterminator="\r\n", quoting=csv.QUOTE_ALL)
     if header:
         writer.writerow(columns)
     writer.writerows([[safe_cell(v) for v in row] for row in rows])
     return out.getvalue()
 
 
+def secret_key(key) -> bool:
+    name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", str(key)).replace("-", "_").lower()
+    if name in USAGE_COUNTERS:
+        return False
+    words = [w for w in name.split("_") if w]
+    return any(w in SECRET_WORDS for w in words) or any(pair in "_".join(words) for pair in SECRET_PAIRS)
+
+
 def redact(value):
     """A copy without values under secret-looking keys, at any depth."""
     if isinstance(value, dict):
-        return {k: HIDDEN if SECRET.search(str(k)) else redact(v) for k, v in value.items()}
+        return {k: HIDDEN if secret_key(k) else redact(v) for k, v in value.items()}
     if isinstance(value, list):
         return [redact(v) for v in value]
     return value
@@ -111,13 +125,11 @@ def money(rows, tenant):
                           "truncated": len(candidates) > CONFIRM_LIMIT}}
 
 
-def workload(rows, tenant):
-    """Per enabled member of the organization: cases in the filter, open ones and overdue ones."""
-    from django.db.models import Count, Q
-    from django.utils import timezone
+def workload(rows, tenant, late):
+    """Per enabled member of the organization: cases in the filter, open ones and overdue ones (`late`)."""
+    from django.db.models import Count
     from axon.models import Membership
-    from service import due_map, open_q, overdue_q
-    late = overdue_q(due_map(tenant), timezone.now())
+    from service import open_q
     stats = {r["assignee"]: r for r in rows.order_by().values("assignee").annotate(
         cases=Count("id"), open=Count("id", filter=open_q()), overdue=Count("id", filter=late))}
     members = Membership.objects.filter(tenant=tenant, enabled=True, user__is_active=True).select_related("user")
@@ -142,13 +154,14 @@ def summary(request, tenant):
     mine = own(rows, actor)
     titles = stage_titles(tenant, request.GET.get("profile", ""))
     stages = _counts(mine, "deal_stage")
+    late = overdue_q(due_map(tenant), timezone.now())  # one pass over the due records for the whole summary
     return {"total": rows.count(), "role": actor.role,
             "by_stage": [{"stage": k, "title": titles.get(k, k) if k else "Без воронки", "count": n}
                          for k, n in sorted(stages.items(), key=lambda kv: (kv[0] is None, kv[0] or ""))],
             "by_mode": _counts(rows, "conversation__mode"),
-            "overdue": mine.filter(overdue_q(due_map(tenant), timezone.now())).count(),
+            "overdue": mine.filter(late).count(),
             "money": money(mine, tenant),
-            "workload": workload(rows, tenant) if actor.role == "admin" else None}
+            "workload": workload(rows, tenant, late) if actor.role == "admin" else None}
 
 
 def export_queue(request, tenant):

@@ -53,6 +53,28 @@ def signature(actor_id, chat_id, target) -> str:
     return digest(["part1.transfer", str(actor_id), str(chat_id), str(target)])
 
 
+def lockable_ids(role: str, chat_ids: list, *, owned: set, replayed: set) -> list:
+    """An administrator may lock what they name; an employee only own conversations and own earlier transfers,
+    so naming someone else's ids cannot stall their deliveries and commands (the refusal is the same not_found)."""
+    if role == "admin":
+        return list(chat_ids)
+    return [c for c in chat_ids if c in owned or c in replayed]
+
+
+def _candidates(tenant, actor, items) -> list:
+    from axon.models import Conversation, Outbox
+    ids = [i["chat_id"] for i in items]
+    if actor.role == "admin":
+        return ids
+    owned = {str(pk) for pk in Conversation.objects.filter(tenant=tenant, pk__in=ids, owner=actor)
+             .values_list("pk", flat=True)}
+    keys = [f"{i['chat_id']}/{i['event_id']}" for i in items]
+    replayed = {key.split("/")[0] for key in Outbox.objects.filter(tenant=tenant, event_key__in=keys)
+                .values_list("event_key", flat=True)}
+    # The owner is checked again on the locked row (_check): a conversation that changed hands meanwhile is refused.
+    return lockable_ids(actor.role, ids, owned=owned, replayed=replayed)
+
+
 def _lock(tenant, chat_ids):
     """Channels first, then conversations, each in key order: AXON's lock order, without cycles in a batch."""
     from axon.models import Channel, ChannelThread, Conversation
@@ -161,7 +183,8 @@ def batch(tenant, actor, data):
     from axon.core.common import Conflict
     from axon.models import Membership
     target, items = parse_batch(data)
-    chats = _lock(tenant, [i["chat_id"] for i in items])
+    chats = _lock(tenant, _candidates(tenant, actor, items))
+    # The runtime role may only read memberships (no FOR SHARE without UPDATE privilege), as in AXON's recover_owner.
     roles = dict(Membership.objects.filter(tenant=tenant, pk__in=[actor.pk, target], enabled=True,
                                           user__is_active=True).values_list("pk", "role"))
     if roles.get(actor.pk) != actor.role:
