@@ -1,68 +1,134 @@
-# nginx in front of AXON. The official image renders this template with envsubst into
-# /etc/nginx/conf.d/axon.conf, inside the http block; only ${AXON_DOMAIN} is substituted.
-
-# The query string is left out of the log: queue search text (q) may contain a guest's name or contact.
-log_format axon '$remote_addr [$time_local] "$request_method $uri" $status $body_bytes_sent $request_time';
-access_log /var/log/nginx/access.log axon;
+# nginx direct public edge. The official image renders AXON_DOMAIN only.
+# Query text and bodies are excluded from access logs; operator-only logs still require protection.
+log_format axon '$remote_addr [$time_local] "$request_method $uri" $status $body_bytes_sent $request_time $request_id';
 server_tokens off;
 
-# AXON accepts JSON bodies up to 300 000 bytes (DATA_UPLOAD_MAX_MEMORY_SIZE).
 client_max_body_size 1m;
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_session_tickets off;
 
-# AXON itself has no rate limits: password guessing, open web chat creation, webhook floods.
 limit_req_zone $binary_remote_addr zone=axon_login:10m rate=5r/m;
 limit_req_zone $binary_remote_addr zone=axon_chats:10m rate=30r/m;
-# The web chat page reads its greeting once per visit; its own zone keeps visits from using up chat creation.
+# Polling is GET; empty keys do not consume the separate per-IP command bucket.
+map $request_method $axon_chat_write_key {
+    GET     "";
+    HEAD    "";
+    OPTIONS "";
+    default $binary_remote_addr;
+}
+limit_req_zone $axon_chat_write_key zone=axon_chat_write:10m rate=30r/m;
 limit_req_zone $binary_remote_addr zone=axon_greeting:10m rate=60r/m;
 limit_req_zone $binary_remote_addr zone=axon_hooks:10m rate=20r/s;
-# Part 1 reports recompute counts and money on every request (report.py): summary, CSV pages, journal pages.
-# A burst lets one export follow its pages; a loop of requests is slowed down.
 limit_req_zone $binary_remote_addr zone=axon_reports:10m rate=30r/m;
+limit_req_zone $binary_remote_addr zone=axon_vacancy:10m rate=20r/m;
 limit_req_status 429;
+# Rate-limit notices may contain the original request line; don't emit them at error severity.
+limit_req_log_level notice;
+
+# nginx 1.28: add_header is inherited only when a location defines no add_header itself.
+# Use a server-level cache header with an empty default so static paths retain security headers.
+map $uri $axon_asset_cache {
+    default "";
+    ~^/part1/assets/ "public, max-age=2592000, immutable";
+}
 
 upstream axon_app {
     server app:8000;
     keepalive 16;
 }
 
+# Refuse unmatched Host and SNI. Never reflect a caller's host into a redirect.
 server {
+    # Override the base image's inherited main log, which includes the query string.
+    access_log /var/log/nginx/access.log axon;
+    error_log /var/log/nginx/error.log warn;
+    listen 80 default_server;
+    server_name _;
+    return 421;
+}
+server {
+    # Override the base image's inherited main log, which includes the query string.
+    access_log /var/log/nginx/access.log axon;
+    error_log /var/log/nginx/error.log warn;
+    listen 443 ssl default_server;
+    server_name _;
+    ssl_reject_handshake on;
+    return 421;
+}
+server {
+    # Override the base image's inherited main log, which includes the query string.
+    access_log /var/log/nginx/access.log axon;
+    error_log /var/log/nginx/error.log warn;
     listen 80;
     server_name ${AXON_DOMAIN};
-    # HTTP-01 challenge for Let's Encrypt, if certificates are issued with a webroot.
-    location /.well-known/acme-challenge/ { root /var/www/certbot; }
-    location / { return 301 https://$host$request_uri; }
+    # Optional read-only HTTP-01 webroot overlay; never send this path to Django.
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        try_files $uri =404;
+    }
+    location / { return 308 https://${AXON_DOMAIN}$request_uri; }
 }
 
 server {
+    # Override the base image's inherited main log, which includes the query string.
+    access_log /var/log/nginx/access.log axon;
+    error_log /var/log/nginx/error.log warn;
     listen 443 ssl;
     http2 on;
     server_name ${AXON_DOMAIN};
 
     ssl_certificate     /etc/nginx/certs/fullchain.pem;
     ssl_certificate_key /etc/nginx/certs/privkey.pem;
-    ssl_protocols TLSv1.2 TLSv1.3;
     ssl_session_cache shared:axon_tls:10m;
     ssl_session_timeout 1d;
 
     add_header Strict-Transport-Security "max-age=31536000" always;
     add_header Referrer-Policy "same-origin" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header X-Request-ID $request_id always;
+    add_header Cache-Control $axon_asset_cache;
+
+    # Edge-owned headers must not duplicate upstream policy; all status codes and assets receive them.
+    proxy_hide_header Strict-Transport-Security;
+    proxy_hide_header Referrer-Policy;
+    proxy_hide_header X-Content-Type-Options;
+    proxy_hide_header X-Frame-Options;
+    proxy_hide_header Content-Security-Policy;
+    proxy_hide_header Permissions-Policy;
+    proxy_hide_header X-Request-ID;
 
     proxy_http_version 1.1;
     proxy_set_header Connection "";
-    proxy_set_header Host $host;
-    # Fixed value, never the client's header: Django trusts it (SECURE_PROXY_SSL_HEADER).
+    proxy_set_header Host ${AXON_DOMAIN};
+    # The edge is the only trusted proxy; do not append client-supplied IP chains.
     proxy_set_header X-Forwarded-Proto https;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Host "";
+    proxy_set_header X-Forwarded-Port "";
+    proxy_set_header Forwarded "";
+    proxy_set_header X-Request-ID $request_id;
     proxy_read_timeout 35s;
 
     location = / { return 302 /part1/; }
 
-    # Built UI assets are copied into the proxy image (Dockerfile, target proxy); file names carry a hash.
-    location /part1/assets/ {
+    # Hash-named Vite assets; access only the image's built directory.
+    location ^~ /part1/assets/ {
         alias /usr/share/nginx/axon/assets/;
-        expires 30d;
-        add_header Cache-Control "public, immutable";
+        autoindex off;
+    }
+
+    # Container-only liveness/readiness. Never expose these on the public ingress.
+    location = /_health { return 404; }
+    location ^~ /_health/ { return 404; }
+
+    location ~ ^/api/[^/]+/part1/availability/ask$ {
+        limit_req zone=axon_vacancy burst=8 nodelay;
+        client_max_body_size 8k;
+        proxy_pass http://axon_app;
     }
 
     location = /api/login {
@@ -75,18 +141,22 @@ server {
         proxy_pass http://axon_app;
     }
 
-    # The web chat's public greeting (part1/web_chat.py): read once per visitor page, no sign-in.
+    location ~ ^/api/[^/]+/chats/[^/]+$ {
+        limit_req zone=axon_chat_write burst=10 nodelay;
+        proxy_pass http://axon_app;
+    }
+
     location ~ ^/api/[^/]+/part1/web-chat$ {
         limit_req zone=axon_greeting burst=20 nodelay;
         proxy_pass http://axon_app;
     }
 
-    location ~ ^/api/[^/]+/part1/(summary|export/queue|journal)$ {
+    location ~ ^/api/[^/]+/part1/(summary|export/queue|journal|inventory/calendar|room-nights)$ {
         limit_req zone=axon_reports burst=60 nodelay;
         proxy_pass http://axon_app;
     }
 
-    # Webhooks: the body is passed unchanged, AXON verifies its signature (X-Hub-Signature-256).
+    # The core verifies webhook signatures, nginx preserves the body.
     location /hooks/ {
         limit_req zone=axon_hooks burst=40;
         proxy_pass http://axon_app;
@@ -96,3 +166,4 @@ server {
         proxy_pass http://axon_app;
     }
 }
+

@@ -1,0 +1,18 @@
+import {describe,expect,it} from 'vitest'
+import {categoryState,guestQuestion,hotelToday,initialStay,kgTime,lookupParams,nightLabel,nights,safePreview,safeSnapshot,shiftDate,sourceReason,stayIssue} from './rules'
+import type {Preview,Snapshot} from './rules'
+import {permitted} from '../workspace/navigation'
+const stay={arrival:'2027-01-09',departure:'2027-01-11',guests:'2'},today='2027-01-08'
+const row={code:'comfort',label:'Comfort',capacity:2,available_units:1}
+const value:Snapshot={source:'local_demo',status:'available',reason:'checked',checked_at:'2027-01-08T18:30:00Z',...stay,guests:2,categories:[row],holds:[],horizon:null,can_manage:true}
+describe('availability at the two entry points',()=>{
+ it('changes day on Bishkek midnight, not UTC midnight or browser midnight',()=>{expect(hotelToday(new Date('2027-01-01T18:01:00Z'))).toBe('2027-01-02');expect(kgTime('2027-01-01T18:01:00Z')).toContain('00:01')})
+ it('counts occupied nights with checkout excluded at year and leap boundaries',()=>{expect(shiftDate('2028-02-28',1)).toBe('2028-02-29');expect(shiftDate('2026-12-31',1)).toBe('2027-01-01');expect(nights(stay)).toBe(2);expect(nightLabel(2)).toBe('2 ночи');expect(nightLabel(11)).toBe('11 ночей')})
+ it('does not submit impossible dates, reverse ranges, past arrival or fractional guests',()=>{for(const a of [{arrival:'2027-02-30'},{departure:'2027-01-09'},{arrival:'2027-01-01'},{guests:'1.5'},{guests:'0'},{guests:'9'},{departure:'2027-02-09'}])expect(stayIssue({...stay,...a},today)).not.toBeNull();expect(stayIssue(stay,today)).toBeNull();expect(initialStay(today)).toEqual(stay)})
+ it('passes all dates and guest count to the same server tool including when no category is specified',()=>{expect(guestQuestion(stay,'Family')).toBe('Проверь наличие номеров с 2027-01-09 по 2027-01-11 для 2 гостей. Категория: Family.');expect(guestQuestion(stay,'')).not.toContain('Категория');expect(lookupParams(stay)).toBe('arrival=2027-01-09&departure=2027-01-11&guests=2')})
+ it('distinguishes minimum capacity from actual absence',()=>{expect(categoryState(row,2)).toBe('free');expect(categoryState({...row,available_units:0},2)).toBe('busy');expect(categoryState(row,3)).toBe('capacity')})
+ it('refuses malformed payloads or an answer asserting availability without inventory evidence',()=>{expect(safeSnapshot(value)).toBe(true);expect(safeSnapshot({...value,source:'none'})).toBe(false);expect(safeSnapshot({...value,status:'unavailable'})).toBe(false);expect(safeSnapshot({...value,categories:[{...row,available_units:-1}]})).toBe(false);expect(safePreview({decision:'available',source:'none',reply:'да'} as Preview)).toBe(false);expect(safePreview({decision:'clarify',source:'none',reply:'Когда?'} as Preview)).toBe(true)})
+ it('distinguishes stale supplier snapshot, no source and a finite horizon',()=>{expect(safeSnapshot({...value,source:'pms_snapshot',data_as_of:value.checked_at,can_manage:false})).toBe(true);expect(sourceReason({...value,reason:'source_stale'})).toContain('устарел');expect(sourceReason({...value,reason:'no_source',source:'none'})).toContain('нет подключённого');expect(sourceReason({...value,reason:'outside_horizon',horizon:{start:stay.arrival,end:stay.departure}})).toContain('диапазоне')})
+ it('restricts the inventory navigation to hotel operations outside controlled experiments',()=>{const user={role:'employee' as const,experiment:null};expect(permitted(user,'hotel').map(e=>e.id)).toContain('inventory');expect(permitted(user,'sport').map(e=>e.id)).not.toContain('inventory');expect(permitted({role:'admin',experiment:{task:'A',interface:'wizard',code:'hotel'}},'hotel').map(e=>e.id)).toEqual(['process'])})
+})
+

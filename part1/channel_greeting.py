@@ -72,37 +72,54 @@ def _records(tenant, channel_id):
     return Audit.objects.filter(tenant=tenant, topic=TOPIC, payload__channel=str(channel_id))
 
 
+def _latest(records):
+    from django.db.models import F
+    # Old records have no sequence and retain their previous ordering. New
+    # records are sequenced under the channel lock, independent of wall clocks.
+    return records.order_by(F("payload__sequence").desc(nulls_last=True), "-created_at", "-id").first()
+
+
 def current_text(tenant, channel_id) -> str:
-    record = _records(tenant, channel_id).order_by("-created_at", "-id").first()
+    record = _latest(_records(tenant, channel_id))
     return record.payload["text"] if record else DEFAULT_TEXT
 
 
-def describe(tenant, channel) -> dict:
-    record = _records(tenant, channel.pk).select_related("actor__user").order_by("-created_at", "-id").first()
+def describe(tenant, channel, actor) -> dict:
+    from axon.channels.config_revision import token
+    records = _records(tenant, channel.pk)
+    record = _latest(records.select_related("actor__user"))
     text = record.payload["text"] if record else DEFAULT_TEXT
+    # Both reads happen with the authoritative channel row locked; the record
+    # cap bounds the count and immutable history prevents ABA on the same text.
+    revision = token(channel, actor, "greeting", [records.count(), str(record.pk) if record else DEFAULT_TEXT])
     return {"channel_id": channel.pk, "text": text, "default": record is None, "placeholder": PLACEHOLDER,
             "preview": render(text, tenant.name), "limit": LIMIT,
             "updated_at": record.created_at if record else None,
-            "author": record.actor.user.username if record and record.actor_id else None}
+            "author": record.actor.user.username if record and record.actor_id else None,
+            "revision": revision}
 
 
 def greeting(request, data, tenant, channel_id) -> dict:
-    """GET: the greeting of a channel; POST {"text"}: a new text. Administrator only."""
+    """Admin-only. A supplied expected_revision is compared under the channel lock."""
     from django.core.exceptions import PermissionDenied
     from axon import views
+    from axon.channels.config_revision import expected
     from axon.models import Audit, Channel
     if "X-Chat-Token" in request.headers:
         raise PermissionDenied
     actor = views.member(request, tenant, admin=True)
-    if request.method == "GET":
-        return describe(tenant, Channel.objects.get(tenant=tenant, pk=channel_id))
     channel = Channel.objects.select_for_update().get(tenant=tenant, pk=channel_id)
-    keys(data, {"text"}, "greeting")
+    snapshot = describe(tenant, channel, actor)
+    if request.method == "GET":
+        return snapshot
+    keys(data, {"text"} | (data.keys() & {"expected_revision"}), "greeting")
+    expected(data, snapshot["revision"], "stale_channel_greeting")
     text = clean_greeting(data["text"])
-    change_allowed(text, current_text(tenant, channel.pk), _records(tenant, channel.pk).count())
-    Audit.objects.create(tenant=tenant, actor=actor, topic=TOPIC, payload={"channel": str(channel.pk), "text": text})
-    return describe(tenant, channel)
-
+    count = _records(tenant, channel.pk).count()
+    change_allowed(text, snapshot["text"], count)
+    Audit.objects.create(tenant=tenant, actor=actor, topic=TOPIC,
+                         payload={"channel": str(channel.pk), "text": text, "sequence": count + 1})
+    return describe(tenant, channel, actor)
 
 def _open_thread(tenant, channel, item):
     """The thread the core worker would use, or None when the core must handle this input itself."""

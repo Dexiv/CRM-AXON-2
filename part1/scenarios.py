@@ -82,7 +82,7 @@ def latest(tenant, code):
     from axon.models import Audit
     # Saves are serialized under the profile row lock, so the newest record is the current set.
     payload = (Audit.objects.filter(tenant=tenant, topic=TOPIC, payload__code=code)
-               .order_by("-created_at").values_list("payload", flat=True).first())
+               .order_by("-payload__version","-created_at","-pk").values_list("payload", flat=True).first())
     if payload is None:
         return {"version": 0, "scenarios": default_set(code), "confirmed": False}
     return {"version": payload["version"], "scenarios": payload["scenarios"], "confirmed": True}

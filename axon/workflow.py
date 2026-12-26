@@ -793,6 +793,20 @@ class Turn:
         if self.manual_reason:
             self.handoff(self.manual_reason)
             return None
+        if resolved is None and getattr(settings, "AXON_GUEST_AVAILABILITY", False):
+            from .guest_availability import process_turn
+            # Reviewed knowledge lookup uses exact normalized questions only, never semantic inference.
+            if (not self.actor and not self.origin and not self.reply_event
+                    and self.chat.version.profile.code == "hotel" and self.case.stage in ("intake","offered")):
+                answer=lookup(self.chat,text)
+                if answer:
+                    body,citation=answer
+                    self.trace["knowledge"]=citation
+                    self.extra["knowledge"]={"key":citation["key"],"number":citation["number"]}
+                    self.message("assistant",body)
+                    return None
+            if process_turn(self, text):
+                return None
         if context is not None and resolved is None:
             context["asked"] = self.asked(context)
             if not self.simulator:
@@ -1286,6 +1300,16 @@ class Turn:
         usage = self.trace.get("interpretation", {}).get("usage") or {}
         if any(check.get("code") == "output_limit" for check in usage.get("checks", [])):
             notice = "Не удалось проверить все детали. Сообщение в очереди. Ответ сотрудника появится в этом чате."
+        if (os.getenv("LAB_WEB_ONLY")=="1" and not self.external_channel and not self.actor
+                and reason in ("provider_error","verification_failed","invalid_response","model_disabled",
+                               "interpretation_timeout","model_handoff","inventory_delivery_stale")):
+            from .guest_availability import _language
+            locale=_language((self.data or {}).get("text",""),{"_locale":self.reply_language})
+            notice={
+                "ru":"Не удалось надёжно проверить ответ ассистента. Запрос в очереди. Сотрудник сможет проверить детали в этом чате.",
+                "en":"The assistant could not reliably verify an answer. Your request is in the queue for staff review in this chat.",
+                "ky":"Жардамчы жоопту ишенимдүү текшере алган жок. Өтүнүч кезекке өткөрүлдү. Кызматкер маалыматты ушул чатта тактай алат."
+            }[locale]
         self.extra["queue_notice"] = notice
         self.message("system", notice)
 

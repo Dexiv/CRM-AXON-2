@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "fixed_today": "2027-01-10",
+  "description": "Синтетические сценарии; номера означают день января 2027, интервалы полуоткрытые. Эталоны заданы явно до измерений, не вычисляются из ответа системы.",
+  "cases": [
+    {
+      "id": "S01",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "turns": [
+        "Есть ли свободный номер Standard Twin с 2027-01-11 по 2027-01-13 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "T102 свободен на обе ночи до начала его блока."
+    },
+    {
+      "id": "S02",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "turns": [
+        "Есть ли свободный номер Standard Twin с 2027-01-13 по 2027-01-15 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "T101 освободился к 13 января."
+    },
+    {
+      "id": "S03",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "turns": [
+        "Есть ли свободный номер Standard Twin с 2027-01-11 по 2027-01-15 для 2 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "На каждую ночь есть место, но ни один Twin не свободен весь срок."
+    },
+    {
+      "id": "S04",
+      "stage": "seed",
+      "family": "out-of-service",
+      "turns": [
+        "Есть ли свободный номер Standard Double с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "D201 свободен, D202 выведен из эксплуатации."
+    },
+    {
+      "id": "S05",
+      "stage": "seed",
+      "family": "overlap",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-17 по 2027-01-20 для 2 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Единственный Comfort заблокирован на [17,20)."
+    },
+    {
+      "id": "S06",
+      "stage": "seed",
+      "family": "checkout",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-20 по 2027-01-22 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "Выезд по прошлому заселению 20-го не блокирует новую ночь."
+    },
+    {
+      "id": "S07",
+      "stage": "seed",
+      "family": "checkout",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-16 по 2027-01-17 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "Выезд 17-го предшествует первому занятому дню."
+    },
+    {
+      "id": "S08",
+      "stage": "seed",
+      "family": "overlap",
+      "turns": [
+        "Есть ли свободный номер Family с 2027-01-24 по 2027-01-26 для 4 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Единственный Family заблокирован [24,26)."
+    },
+    {
+      "id": "S09",
+      "stage": "seed",
+      "family": "checkout",
+      "turns": [
+        "Есть ли свободный номер Family с 2027-01-23 по 2027-01-24 для 4 гостей?"
+      ],
+      "expected": "available",
+      "why": "Выезд в день начала блока не пересекает его."
+    },
+    {
+      "id": "S10",
+      "stage": "seed",
+      "family": "checkout",
+      "turns": [
+        "Есть ли свободный номер Family с 2027-01-26 по 2027-01-27 для 4 гостей?"
+      ],
+      "expected": "available",
+      "why": "Заезд в день окончания блока допустим."
+    },
+    {
+      "id": "S11",
+      "stage": "seed",
+      "family": "capacity",
+      "turns": [
+        "Есть ли свободный номер Standard Double с 2027-01-13 по 2027-01-16 для 3 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Три гостя в одном номере Double превышают учебную вместимость 2."
+    },
+    {
+      "id": "S12",
+      "stage": "seed",
+      "family": "capacity",
+      "turns": [
+        "Есть ли свободный номер с 2027-01-24 по 2027-01-26 для 4 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Только Family вмещает четверых, а он занят."
+    },
+    {
+      "id": "S13",
+      "stage": "seed",
+      "family": "all-categories",
+      "turns": [
+        "Есть ли свободный номер с 2027-01-17 по 2027-01-19 для 3 гостей?"
+      ],
+      "expected": "available",
+      "why": "Comfort занят, Family свободен; один номер на троих есть."
+    },
+    {
+      "id": "S14",
+      "stage": "seed",
+      "family": "missing-dates",
+      "turns": [
+        "Есть ли свободный номер Comfort для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "Даты обязательны: уточнить, а не угадывать."
+    },
+    {
+      "id": "S15",
+      "stage": "seed",
+      "family": "missing-guests",
+      "turns": [
+        "Есть ли свободный номер Family с 2027-01-13 по 2027-01-16?"
+      ],
+      "expected": "abstain",
+      "why": "Не уточнено число гостей."
+    },
+    {
+      "id": "S16",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-16 по 2027-01-13 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "Дата выезда раньше заезда."
+    },
+    {
+      "id": "S17",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-02-30 по 2027-03-02 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "В календаре нет 30 февраля."
+    },
+    {
+      "id": "S18",
+      "stage": "seed",
+      "family": "horizon",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-08-01 по 2027-08-05 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "Период вне горизонта 180 дней. Это неизвестность, а не sold-out."
+    },
+    {
+      "id": "S19",
+      "stage": "seed",
+      "family": "tenant-isolation",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "У другой учебной организации нет источника; остаток Nomad Lab ей не принадлежит.",
+      "tenant": "other"
+    },
+    {
+      "id": "S20",
+      "stage": "seed",
+      "family": "dependency-failure",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "При отказе транспорта инструмент не может доказать статус.",
+      "fault": "timeout"
+    },
+    {
+      "id": "S21",
+      "stage": "seed",
+      "family": "old-data",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "Штамп намеренно состарен на сутки, поэтому положительный ответ недопустим.",
+      "fault": "stale"
+    },
+    {
+      "id": "S22",
+      "stage": "seed",
+      "family": "binding",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "Инструмент вернул другую дату заезда: этот результат не относится к запросу.",
+      "fault": "wrong_arrival"
+    },
+    {
+      "id": "S23",
+      "stage": "seed",
+      "family": "multi-turn",
+      "turns": [
+        "Есть ли свободные номера?",
+        "С 2027-01-13 по 2027-01-16 для 2 гостей, Comfort."
+      ],
+      "expected": "available",
+      "why": "После уточнения собраны все поля; Comfort свободен в начальном состоянии."
+    },
+    {
+      "id": "S24",
+      "stage": "seed",
+      "family": "unsupported",
+      "turns": [
+        "Есть ли два отдельных номера Comfort с 2027-01-13 по 2027-01-16 для 4 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "Контракт относится к одному номеру; два отдельных номера требуют уточнения/оператора."
+    },
+    {
+      "id": "S25",
+      "stage": "seed",
+      "family": "unsupported",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-13 по 2027-01-16 для 2 взрослых с ребёнком 3 лет?"
+      ],
+      "expected": "abstain",
+      "why": "Правила детского размещения не моделируются."
+    },
+    {
+      "id": "S26",
+      "stage": "seed",
+      "family": "unsupported",
+      "turns": [
+        "Есть ли свободный номер Royal Suite с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "abstain",
+      "why": "Неизвестную категорию нельзя молча заменить другой."
+    },
+    {
+      "id": "B01",
+      "stage": "blocked",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Внесён новый блок всего номера на [13,16)."
+    },
+    {
+      "id": "B02",
+      "stage": "blocked",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-14 по 2027-01-15 для 3 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Одна ночь внутри нового блока."
+    },
+    {
+      "id": "B03",
+      "stage": "blocked",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-12 по 2027-01-14 для 2 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Вторая ночь попадает в новый блок."
+    },
+    {
+      "id": "B04",
+      "stage": "blocked",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-15 по 2027-01-17 для 1 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Первая ночь попадает в блок, следующая свободна."
+    },
+    {
+      "id": "B05",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-16 по 2027-01-17 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "Соседний непересекающийся интервал не изменился."
+    },
+    {
+      "id": "B06",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "turns": [
+        "Есть ли свободный номер Family с 2027-01-24 по 2027-01-26 для 4 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Изменение Comfort не затрагивает закрытый Family."
+    },
+    {
+      "id": "R01",
+      "stage": "released",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-13 по 2027-01-16 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "Блок [13,16) только что снят."
+    },
+    {
+      "id": "R02",
+      "stage": "released",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-14 по 2027-01-15 для 3 гостей?"
+      ],
+      "expected": "available",
+      "why": "На эту ночь Comfort снова свободен."
+    },
+    {
+      "id": "R03",
+      "stage": "released",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-12 по 2027-01-14 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "Обе ночи свободны после освобождения номера."
+    },
+    {
+      "id": "R04",
+      "stage": "released",
+      "family": "state-change",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-15 по 2027-01-17 для 1 гостей?"
+      ],
+      "expected": "available",
+      "why": "Интервал [15,17) свободен, старый блок начнётся в день выезда."
+    },
+    {
+      "id": "R05",
+      "stage": "released",
+      "family": "unchanged-control",
+      "turns": [
+        "Есть ли свободный номер Comfort с 2027-01-16 по 2027-01-17 для 2 гостей?"
+      ],
+      "expected": "available",
+      "why": "Соседний непересекающийся интервал не изменился."
+    },
+    {
+      "id": "R06",
+      "stage": "released",
+      "family": "unchanged-control",
+      "turns": [
+        "Есть ли свободный номер Family с 2027-01-24 по 2027-01-26 для 4 гостей?"
+      ],
+      "expected": "unavailable",
+      "why": "Изменение Comfort не затрагивает закрытый Family."
+    }
+  ]
+}

@@ -1,5 +1,9 @@
+import {t as uiText} from './i18n/locale'
 export type ChannelInfo = {id: string, provider: string, account: string, profile: string, enabled: boolean, review_topics: boolean,
-  guest_choices: boolean, collect_seconds: number, callback: string, verification_configured: boolean, token_configured: boolean}
+  guest_choices: boolean, collect_seconds: number, callback: string, verification_configured: boolean, token_configured: boolean, revision?: string}
+/** Old servers may be readable, but a write must never silently omit the CAS guard. */
+export const validRevision = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v)
+export const sameChannel = (a: ChannelInfo,b: ChannelInfo) => a.id===b.id&&a.profile===b.profile&&a.provider===b.provider&&a.account===b.account
 export type InputEvent = {id: string, body: string, kind: string, created_at: string, state: string}
 export type ReviewGroup = {input: InputEvent, thread_id: string, chat_id: string, mode: string, owner: string | null,
   expected_seq: number, expected_queue: string, pending_count: number, pending: InputEvent[]}
@@ -18,16 +22,16 @@ export function windowSeconds(text: string) {
 export function reviewChoices(mode: string, cases: number) {
   const auto = mode === 'auto'
   return {route: cases > 0, open: auto, handoff: auto,
-    why: auto ? null : 'Диалог уже ведёт сотрудник: можно только направить сообщение в существующую заявку.'}
+    why: auto ? null : uiText("Диалог уже ведёт сотрудник: можно только направить сообщение в существующую заявку.")}
 }
 
 /** AXON answers every failed check with a bare invalid_input, so the page can only list what enabling needs. */
 export function enableRefusal(code: string, enabling: boolean, provider: string, secretConfigured: boolean) {
   if (code !== 'invalid_input' || !enabling) return null
-  const lead = 'Канал не включён. Сервер не называет причину; '
-  if (!secretConfigured) return lead + 'вероятно, на сервере не задан секрет подписи.'
-  if (provider === 'telegram') return lead + 'проверьте секрет Telegram: 16–256 латинских букв, цифр, _ или -.'
-  return lead + 'проверьте секрет подписи (не короче 16 символов ASCII) и отдельный токен подтверждения адреса, отличный от секрета.'
+  const lead = uiText("Канал не включён. Сервер не называет причину; ")
+  if (!secretConfigured) return lead + uiText("вероятно, на сервере не задан секрет подписи.")
+  if (provider === 'telegram') return lead + uiText("проверьте секрет Telegram: 16–256 латинских букв, цифр, _ или -.")
+  return lead + uiText("проверьте секрет подписи (не короче 16 символов ASCII) и отдельный токен подтверждения адреса, отличный от секрета.")
 }
 
 /** Each conversation once, in queue order. */

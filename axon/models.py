@@ -213,6 +213,8 @@ class Channel(TenantRecord):
     guest_choices = models.BooleanField(default=False)
     choice_epoch = models.PositiveBigIntegerField(default=0)
     collect_seconds = models.PositiveSmallIntegerField(default=0)
+    # Database-generated on every configuration write (including a no-op).
+    config_revision = models.PositiveBigIntegerField(default=0, db_default=0, editable=False)
 
     class Meta:
         constraints = scoped(
@@ -541,3 +543,6 @@ class Outbox(TenantRecord):
             models.Index(fields=["tenant", "created_at", "id"], condition=Q(state="queued"),
                          name="axon_dispatch_ready")
         ]
+
+# Discover the isolated hotel room inventory models during Django app loading.
+from .inventory_models import InventoryHold, InventoryLedger, InventoryUnit  # noqa: E402,F401

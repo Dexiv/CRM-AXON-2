@@ -1,3 +1,5 @@
+import {systemText} from './i18n/system'
+import {t as uiText} from './i18n/locale'
 import {useLayoutEffect, useRef, useState, useEffect} from 'react'
 import {authorTitle, bubbleKind, channelLabel, deliveryText, DELIVERY_HINT, fullTime, MESSENGERS, modeBadge, stickToBottom} from './inboxRules'
 import type {InboxItem, Thread, ThreadMessage} from './inboxRules'
@@ -14,14 +16,14 @@ type Props = {item: InboxItem, thread: Thread | null, error: string, me: string,
 function Bubble({m, messenger}: {m: ThreadMessage, messenger: boolean}) {
   const kind = bubbleKind(m)
   const delivery = messenger && kind !== 'guest' && kind !== 'system' ? deliveryText(m.delivery) : null
-  if (kind === 'system') return <li className="bubble system"><span>— {m.body} —</span>
+  if (kind === 'system') return <li id={"thread-message-"+m.seq} tabIndex={-1} className="bubble system"><span>— {systemText(m.body)} —</span>
     <time className="meta" dateTime={m.created_at}>{fullTime(m.created_at)}</time></li>
-  return <li className={'bubble ' + kind + (m.greeting ? ' greeting' : '')}>
+  return <li id={"thread-message-"+m.seq} tabIndex={-1} className={'bubble ' + kind + (m.greeting ? ' greeting' : '')}>
     <span className="who">{kind === 'assistant' && <span aria-hidden="true">🤖 </span>}{authorTitle(m)}</span>
     <span className="body">{m.body}</span>
-    <span className="meta"><time dateTime={m.created_at}>{fullTime(m.created_at)}</time> · заявка №{m.case_number}
+    <span className="meta"><time dateTime={m.created_at}>{fullTime(m.created_at)}</time>{uiText(" · заявка №")}{m.case_number}
       {delivery && <span className={delivery.problem ? 'problem' : undefined}> · {delivery.text}</span>}</span>
-    {delivery?.problem && <span className="meta problem">{DELIVERY_HINT}</span>}
+    {delivery?.problem && <span className="meta problem">{uiText(DELIVERY_HINT)}</span>}
   </li>
 }
 
@@ -52,7 +54,7 @@ function useAnnouncement(messages: ThreadMessage[]) {
     if (last.current !== null && newest !== null && newest > last.current) {
       const fresh = messages.filter(m => m.seq > last.current!)
       const shown = fresh[fresh.length - 1]
-      setText((fresh.length > 1 ? `Новых сообщений: ${fresh.length}. Последнее — ` : 'Новое сообщение — ') + authorTitle(shown) + ': ' + shown.body.slice(0, 160))
+      setText((fresh.length > 1 ? `${uiText("Новых сообщений: ")}${fresh.length}${uiText(". Последнее — ")}` : uiText("Новое сообщение — ")) + authorTitle(shown) + ': ' + (bubbleKind(shown)==='system'?systemText(shown.body):shown.body).slice(0, 160))
     }
     if (newest !== null) last.current = Math.max(last.current ?? 0, newest)
   }, [messages])
@@ -71,19 +73,19 @@ export function DialogueThread({item, thread, error, me, role, run, older, refre
   return <section className="panel dialogue-thread" aria-labelledby="thread-title">
     <div className="spread"><h2 id="thread-title" tabIndex={-1}><span aria-hidden="true">{channel.icon} </span>{view.display_name}</h2>
       <span className={'badge mode-' + (view.closed_at ? 'closed' : view.mode)}>{modeBadge(view, me)}</span></div>
+    {view.profile&&<small className="operator-profile">{view.profile}</small>}
     {error && <p className="inline-error" role="alert">{error}</p>}
-    {!item.openable && !thread && <p>Содержимое скрыто: диалог не закреплён за вами. {item.mode === 'waiting'
-      ? 'Возьмите его, чтобы читать переписку и отвечать гостю.' : 'Его видит администратор и сотрудник, который ведёт диалог.'}</p>}
-    {item.openable && !thread && !error && <p>Загружаем переписку…</p>}
+    {!item.openable && !thread && <p>{uiText("Содержимое скрыто: диалог не закреплён за вами. ")}{item.mode === 'waiting'
+      ? uiText("Возьмите его, чтобы читать переписку и отвечать гостю.") : uiText("Его видит администратор и сотрудник, который ведёт диалог.")}</p>}
+    {item.openable && !thread && !error && <p>{uiText("Загружаем переписку…")}</p>}
     {thread && <>
-      {thread.more_before && <button type="button" onClick={() => { setOlderError(''); older().then(() => focusSoon(() => box.current), e => setOlderError(errorText(e))) }}>
-        Показать более ранние сообщения</button>}
+      {thread.more_before && <button type="button" onClick={() => { setOlderError(''); older().then(() => focusSoon(() => box.current), e => setOlderError(errorText(e))) }}>{uiText("Показать более ранние сообщения")}</button>}
       {olderError && <p className="inline-error" role="alert">{olderError}</p>}
-      <ol className="thread" ref={box} onScroll={onScroll} tabIndex={0} aria-label={'Переписка: ' + view.display_name}>
-        {!messages.length && <li className="bubble system">Сообщений пока нет.</li>}
+      <ol className="thread" ref={box} onScroll={onScroll} tabIndex={0} aria-label={uiText("Переписка: ") + view.display_name}>
+        {!messages.length && <li className="bubble system">{uiText("Сообщений пока нет.")}</li>}
         {messages.map(m => <Bubble key={m.seq} m={m} messenger={MESSENGERS.has(thread.channel)}/>)}
       </ol></>}
-    <p className="typing" aria-live="polite">{view.interpreting ? 'Ассистент готовит ответ…' : ''}</p>
+    <p className="typing" aria-live="polite">{view.interpreting ? uiText("Ассистент готовит ответ…") : ''}</p>
     <div className="sr-only" aria-live="polite">{announcement}</div>
     <DialogueComposer {...composer}/>
   </section>

@@ -4,6 +4,7 @@ from hashlib import sha256
 import re
 from secrets import compare_digest
 
+from django.conf import settings
 from django.core import signing
 from django.core.exceptions import PermissionDenied
 from django.db import connection
@@ -55,6 +56,8 @@ def _browser(digest, cookie):
 
 def start(tenant, data, cookie):
     keyed = "opening_key" in data
+    if getattr(settings,"AXON_REQUIRE_BROWSER_BOUND_GUEST",False):
+        require(keyed,"opening_key")
     expected = {"profile", "opening_key"} if keyed else {"profile"}
     if keyed and "remember_draft" in data:
         require(type(data["remember_draft"]) is bool, "remember_draft")
@@ -109,11 +112,19 @@ def guest_session(token, tenant, chat_id, *, recovery=False):
     return True
 
 
+def require_opening_browser(chat,cookie):
+    """Original keyed guest session: signed chat token plus the opening's CSRF browser.
+    No draft retention is required for this identity check.
+    """
+    if (not cookie or not chat.opening_digest or not chat.opening_browser
+            or not compare_digest(chat.opening_browser,_browser(bytes.fromhex(chat.opening_digest),cookie))):
+        raise PermissionDenied
+
+
 def require_browser(chat, cookie):
-    """Check the server-side grant under the chat lock on every resumed request."""
-    if (not cookie or not chat.opening_digest or not chat.draft_access_until
-            or not chat.created_at <= timezone.now() < chat.draft_access_until
-            or not compare_digest(chat.opening_browser, _browser(bytes.fromhex(chat.opening_digest), cookie))):
+    """Require the separate opt-in retention grant for resumed requests."""
+    require_opening_browser(chat,cookie)
+    if not chat.draft_access_until or not chat.created_at <= timezone.now() < chat.draft_access_until:
         raise PermissionDenied
 
 

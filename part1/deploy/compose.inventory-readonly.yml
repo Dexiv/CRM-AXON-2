@@ -1,0 +1,26 @@
+# Optional overlay. An authorized PMS exporter (managed separately) atomically writes
+# per-organization snapshots to this host directory. No credentials or network access
+# are provided to the application by this overlay.
+x-snapshot-env: &snapshot-env
+  AXON_INVENTORY_SNAPSHOT_DIR: /run/axon/inventory
+x-snapshot-mount: &snapshot-mount
+  type: bind
+  source: ${AXON_PMS_EXPORT_DIR:?set the absolute path of the existing authorized export directory}
+  target: /run/axon/inventory
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  app:
+    environment:
+      <<: *snapshot-env
+    volumes: [*snapshot-mount]
+  channel-worker:
+    environment:
+      <<: *snapshot-env
+    volumes: [*snapshot-mount]
+  delivery-worker:
+    environment:
+      <<: *snapshot-env
+    volumes: [*snapshot-mount]

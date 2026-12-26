@@ -1,3 +1,4 @@
+import {t as uiText,formatLocale as uiFormatLocale} from './i18n/locale'
 /** E03: due date and team notes of a case, pure helpers for the card. */
 export const NOTE_LIMIT = 1000
 
@@ -18,9 +19,9 @@ export function toLocalInput(iso: string | null): string {
 
 export const noteLeft = (text: string) => NOTE_LIMIT - text.trim().length
 
-export const when = (iso: string) => new Date(iso).toLocaleString('ru-RU', {dateStyle: 'short', timeStyle: 'short'})
+export const when = (iso: string) => new Date(iso).toLocaleString(uiFormatLocale(), {dateStyle: 'short', timeStyle: 'short'})
 
 export function dueLabel(due: string | null, overdue: boolean): string {
-  if (!due) return 'Срок не задан'
-  return (overdue ? 'Просрочено · ' : 'Срок · ') + when(due)
+  if (!due) return uiText("Срок не задан")
+  return (overdue ? uiText("Просрочено · ") : uiText("Срок · ")) + when(due)
 }

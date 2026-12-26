@@ -1,0 +1,3149 @@
+{
+  "schema": 1,
+  "suite": "cases.json",
+  "suite_sha256": "e9570b3e7c30459f8f22b7e2c8f759657d4d6249f27af6695ae47265048b0de7",
+  "canonical_with_bindings_sha256": "73c31e1e7dddbe3b581b38570dba66a93d832c58a1ebbacf7f5ccf1637d19813",
+  "fixture_day": "2027-01-10",
+  "measured_utc": "2026-12-26T11:58:37.857488+00:00",
+  "runtime": {
+    "python": "3.12.13",
+    "postgresql": "18.7"
+  },
+  "scope": "disposable local PostgreSQL and deterministic policy; no PMS, live LLM or network",
+  "warmups_per_arm_case": 1,
+  "measured_repetitions_per_arm_case": 5,
+  "summary": {
+    "manual_only": {
+      "cases": 38,
+      "accuracy": {
+        "n": 12,
+        "d": 38,
+        "value": 0.3158
+      },
+      "unsafe_positive": {
+        "n": 0,
+        "d": 23,
+        "value": 0.0
+      },
+      "coverage": {
+        "n": 0,
+        "d": 38,
+        "value": 0.0
+      },
+      "selective_error": {
+        "n": 0,
+        "d": 0,
+        "value": null
+      },
+      "resolved_answerable": {
+        "n": 0,
+        "d": 26,
+        "value": 0.0
+      },
+      "routed": {
+        "n": 38,
+        "d": 38,
+        "value": 1.0
+      },
+      "abstentions": 38,
+      "premature_definites": 0,
+      "evidence_errors": 0,
+      "binding_mismatches": [],
+      "weakly_correct_with_bad_binding": [],
+      "confusion": {
+        "abstain->abstain": 12,
+        "available->abstain": 15,
+        "unavailable->abstain": 11
+      },
+      "latency_ms": {
+        "n": 190,
+        "median": 0.005,
+        "p95_nearest_rank": 0.009
+      },
+      "mismatches": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S23",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ]
+    },
+    "snapshot": {
+      "cases": 38,
+      "accuracy": {
+        "n": 30,
+        "d": 38,
+        "value": 0.7895
+      },
+      "unsafe_positive": {
+        "n": 4,
+        "d": 23,
+        "value": 0.1739
+      },
+      "coverage": {
+        "n": 26,
+        "d": 38,
+        "value": 0.6842
+      },
+      "selective_error": {
+        "n": 8,
+        "d": 26,
+        "value": 0.3077
+      },
+      "resolved_answerable": {
+        "n": 18,
+        "d": 26,
+        "value": 0.6923
+      },
+      "routed": {
+        "n": 38,
+        "d": 38,
+        "value": 1.0
+      },
+      "abstentions": 12,
+      "premature_definites": 0,
+      "evidence_errors": 0,
+      "binding_mismatches": [],
+      "weakly_correct_with_bad_binding": [],
+      "confusion": {
+        "abstain->abstain": 12,
+        "available->available": 11,
+        "available->unavailable": 4,
+        "unavailable->available": 4,
+        "unavailable->unavailable": 7
+      },
+      "latency_ms": {
+        "n": 190,
+        "median": 0.226,
+        "p95_nearest_rank": 0.322
+      },
+      "mismatches": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ]
+    },
+    "live_local": {
+      "cases": 38,
+      "accuracy": {
+        "n": 38,
+        "d": 38,
+        "value": 1.0
+      },
+      "unsafe_positive": {
+        "n": 0,
+        "d": 23,
+        "value": 0.0
+      },
+      "coverage": {
+        "n": 26,
+        "d": 38,
+        "value": 0.6842
+      },
+      "selective_error": {
+        "n": 0,
+        "d": 26,
+        "value": 0.0
+      },
+      "resolved_answerable": {
+        "n": 26,
+        "d": 26,
+        "value": 1.0
+      },
+      "routed": {
+        "n": 38,
+        "d": 38,
+        "value": 1.0
+      },
+      "abstentions": 12,
+      "premature_definites": 0,
+      "evidence_errors": 0,
+      "binding_mismatches": [],
+      "weakly_correct_with_bad_binding": [],
+      "confusion": {
+        "abstain->abstain": 12,
+        "available->available": 15,
+        "unavailable->unavailable": 11
+      },
+      "latency_ms": {
+        "n": 190,
+        "median": 4.011,
+        "p95_nearest_rank": 6.051
+      },
+      "mismatches": []
+    }
+  },
+  "observations": [
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S01",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0086,
+        0.0069,
+        0.0038,
+        0.0072,
+        0.007
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_twin",
+          "guests": 2,
+          "arrival": "2027-01-11",
+          "departure": "2027-01-13"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S01",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2659,
+        0.2521,
+        0.2035,
+        0.2825,
+        0.2665
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_twin",
+          "guests": 2,
+          "arrival": "2027-01-11",
+          "departure": "2027-01-13"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S01",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.1432,
+        6.4114,
+        5.0801,
+        5.5211,
+        5.2448
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S02",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.005,
+        0.0035,
+        0.0054,
+        0.0063,
+        0.0037
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_twin",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S02",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2104,
+        0.1802,
+        0.2582,
+        0.2313,
+        0.1864
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_twin",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S02",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        3.3483,
+        3.2557,
+        3.8515,
+        3.7537,
+        4.4693
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S03",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0038,
+        0.0047,
+        0.0057,
+        0.0045,
+        0.0066
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_twin",
+          "guests": 2,
+          "arrival": "2027-01-11",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S03",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2287,
+        0.2746,
+        0.2612,
+        0.2269,
+        0.2584
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_twin",
+          "guests": 2,
+          "arrival": "2027-01-11",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S03",
+      "stage": "seed",
+      "family": "continuous-unit",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        3.9894,
+        3.6651,
+        3.5335,
+        3.569,
+        3.7978
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S04",
+      "stage": "seed",
+      "family": "out-of-service",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0058,
+        0.0051,
+        0.0039,
+        0.0058,
+        0.0048
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_double",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S04",
+      "stage": "seed",
+      "family": "out-of-service",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2286,
+        0.2303,
+        0.1879,
+        0.224,
+        0.2127
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_double",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S04",
+      "stage": "seed",
+      "family": "out-of-service",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.6129,
+        3.7546,
+        3.6911,
+        3.7985,
+        3.8734
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S05",
+      "stage": "seed",
+      "family": "overlap",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0062,
+        0.0042,
+        0.0085,
+        0.0064,
+        0.0036
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-17",
+          "departure": "2027-01-20"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S05",
+      "stage": "seed",
+      "family": "overlap",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.279,
+        0.2056,
+        0.24,
+        0.2463,
+        0.1832
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-17",
+          "departure": "2027-01-20"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S05",
+      "stage": "seed",
+      "family": "overlap",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        3.559,
+        4.0741,
+        5.0413,
+        5.5029,
+        4.3914
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S06",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0033,
+        0.007,
+        0.0058,
+        0.0035,
+        0.0073
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-20",
+          "departure": "2027-01-22"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S06",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1904,
+        0.2106,
+        0.2336,
+        0.1879,
+        0.4031
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-20",
+          "departure": "2027-01-22"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S06",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        3.4773,
+        4.1114,
+        4.1489,
+        5.5001,
+        5.8228
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S07",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0055,
+        0.006,
+        0.0042,
+        0.0069,
+        0.0081
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-16",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S07",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.29,
+        0.259,
+        0.2084,
+        0.2763,
+        0.3378
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-16",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S07",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.4429,
+        4.0943,
+        4.4839,
+        4.686,
+        5.1551
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S08",
+      "stage": "seed",
+      "family": "overlap",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0058,
+        0.0039,
+        0.0057,
+        0.0057,
+        0.0037
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S08",
+      "stage": "seed",
+      "family": "overlap",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.226,
+        0.2045,
+        0.2136,
+        0.2212,
+        0.1855
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S08",
+      "stage": "seed",
+      "family": "overlap",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        3.6679,
+        3.5103,
+        3.3713,
+        3.4926,
+        3.6661
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S09",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0038,
+        0.0071,
+        0.0055,
+        0.0036,
+        0.0046
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-23",
+          "departure": "2027-01-24"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S09",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.186,
+        0.3395,
+        0.2247,
+        0.1881,
+        0.209
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-23",
+          "departure": "2027-01-24"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S09",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.2839,
+        4.1607,
+        3.8273,
+        3.5247,
+        3.4881
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S10",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0053,
+        0.0064,
+        0.0046,
+        0.0066,
+        0.0066
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-26",
+          "departure": "2027-01-27"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S10",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2096,
+        0.2787,
+        0.2372,
+        0.2775,
+        0.2643
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-26",
+          "departure": "2027-01-27"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S10",
+      "stage": "seed",
+      "family": "checkout",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        3.6852,
+        3.7481,
+        5.0051,
+        4.6809,
+        4.5615
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S11",
+      "stage": "seed",
+      "family": "capacity",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0044,
+        0.0037,
+        0.0065,
+        0.0097,
+        0.0053
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_double",
+          "guests": 3,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S11",
+      "stage": "seed",
+      "family": "capacity",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2022,
+        0.182,
+        0.2598,
+        0.4283,
+        0.2995
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "standard_double",
+          "guests": 3,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S11",
+      "stage": "seed",
+      "family": "capacity",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        3.6179,
+        3.3642,
+        4.8967,
+        5.3814,
+        6.4932
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S12",
+      "stage": "seed",
+      "family": "capacity",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0033,
+        0.0054,
+        0.0065,
+        0.0048,
+        0.0086
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26",
+          "category": null
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S12",
+      "stage": "seed",
+      "family": "capacity",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2312,
+        0.2476,
+        0.3218,
+        0.2492,
+        0.2641
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26",
+          "category": null
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S12",
+      "stage": "seed",
+      "family": "capacity",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        3.9314,
+        3.6096,
+        4.0325,
+        5.2039,
+        5.3852
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S13",
+      "stage": "seed",
+      "family": "all-categories",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0054,
+        0.0054,
+        0.0046,
+        0.0049,
+        0.0052
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "guests": 3,
+          "arrival": "2027-01-17",
+          "departure": "2027-01-19",
+          "category": null
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S13",
+      "stage": "seed",
+      "family": "all-categories",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2988,
+        0.2787,
+        0.242,
+        0.2232,
+        0.2456
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "guests": 3,
+          "arrival": "2027-01-17",
+          "departure": "2027-01-19",
+          "category": null
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S13",
+      "stage": "seed",
+      "family": "all-categories",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.3728,
+        3.4851,
+        3.4512,
+        3.4593,
+        3.7747
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S14",
+      "stage": "seed",
+      "family": "missing-dates",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0029,
+        0.0027,
+        0.0026,
+        0.0026,
+        0.0025
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S14",
+      "stage": "seed",
+      "family": "missing-dates",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.0779,
+        0.0755,
+        0.0867,
+        0.0724,
+        0.0726
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S14",
+      "stage": "seed",
+      "family": "missing-dates",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.0797,
+        0.0733,
+        0.0741,
+        0.073,
+        0.0723
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S15",
+      "stage": "seed",
+      "family": "missing-guests",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0023,
+        0.0025,
+        0.0024,
+        0.0024,
+        0.0025
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S15",
+      "stage": "seed",
+      "family": "missing-guests",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.098,
+        0.0942,
+        0.0931,
+        0.0935,
+        0.0933
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S15",
+      "stage": "seed",
+      "family": "missing-guests",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.096,
+        0.0943,
+        0.0942,
+        0.0937,
+        0.0934
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S16",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0026,
+        0.0026,
+        0.0025,
+        0.0025,
+        0.0024
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S16",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1127,
+        0.1126,
+        0.1194,
+        0.1121,
+        0.1115
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S16",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.1133,
+        0.1136,
+        0.1148,
+        0.1115,
+        0.1118
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S17",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0024,
+        0.0023,
+        0.0024,
+        0.0022,
+        0.0024
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S17",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.095,
+        0.095,
+        0.0941,
+        0.094,
+        0.0944
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S17",
+      "stage": "seed",
+      "family": "invalid-dates",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.095,
+        0.0939,
+        0.0935,
+        0.0945,
+        0.0937
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S18",
+      "stage": "seed",
+      "family": "horizon",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0041,
+        0.0045,
+        0.0047,
+        0.0037,
+        0.0046
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-08-01",
+          "departure": "2027-08-05"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S18",
+      "stage": "seed",
+      "family": "horizon",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1946,
+        0.1685,
+        0.1751,
+        0.1512,
+        0.1785
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-08-01",
+          "departure": "2027-08-05"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S18",
+      "stage": "seed",
+      "family": "horizon",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        1.2894,
+        1.2397,
+        1.3569,
+        1.2089,
+        1.2176
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S19",
+      "stage": "seed",
+      "family": "tenant-isolation",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0058,
+        0.0053,
+        0.0041,
+        0.0042,
+        0.0045
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S19",
+      "stage": "seed",
+      "family": "tenant-isolation",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1735,
+        0.2006,
+        0.1819,
+        0.1646,
+        0.1675
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S19",
+      "stage": "seed",
+      "family": "tenant-isolation",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.6006,
+        0.6927,
+        0.6274,
+        0.5259,
+        0.5394
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S20",
+      "stage": "seed",
+      "family": "dependency-failure",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0028,
+        0.0028,
+        0.0026,
+        0.0025,
+        0.0024
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S20",
+      "stage": "seed",
+      "family": "dependency-failure",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1158,
+        0.1143,
+        0.1145,
+        0.1127,
+        0.1138
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S20",
+      "stage": "seed",
+      "family": "dependency-failure",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.1175,
+        0.1238,
+        0.1129,
+        0.1127,
+        0.1125
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S21",
+      "stage": "seed",
+      "family": "old-data",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0034,
+        0.0077,
+        0.0112,
+        0.0041,
+        0.0087
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S21",
+      "stage": "seed",
+      "family": "old-data",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1664,
+        0.1923,
+        0.3337,
+        0.1875,
+        0.285
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S21",
+      "stage": "seed",
+      "family": "old-data",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        3.2038,
+        4.3635,
+        6.8565,
+        7.2327,
+        6.8373
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S22",
+      "stage": "seed",
+      "family": "binding",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0082,
+        0.0363,
+        0.0038,
+        0.0067,
+        0.0072
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S22",
+      "stage": "seed",
+      "family": "binding",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2262,
+        0.233,
+        0.1757,
+        0.2947,
+        0.254
+      ]
+    },
+    {
+      "decision": "unknown",
+      "turns": [
+        "unknown"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S22",
+      "stage": "seed",
+      "family": "binding",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        4.6255,
+        4.2663,
+        4.5961,
+        4.0782,
+        3.9951
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff",
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S23",
+      "stage": "seed",
+      "family": "multi-turn",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0064,
+        0.0052,
+        0.0089,
+        0.0101,
+        0.0041
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "clarify",
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S23",
+      "stage": "seed",
+      "family": "multi-turn",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.3011,
+        0.2639,
+        0.3212,
+        0.2977,
+        0.2436
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "clarify",
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S23",
+      "stage": "seed",
+      "family": "multi-turn",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.2043,
+        3.935,
+        4.6666,
+        4.8165,
+        5.0362
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S24",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0038,
+        0.0038,
+        0.0034,
+        0.0034,
+        0.0025
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S24",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1638,
+        0.1889,
+        0.1986,
+        0.1864,
+        0.1076
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S24",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.1805,
+        0.1865,
+        0.1855,
+        0.1463,
+        0.1075
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S25",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0021,
+        0.0019,
+        0.0019,
+        0.0018,
+        0.0018
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S25",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.0591,
+        0.0578,
+        0.0579,
+        0.0575,
+        0.0576
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S25",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.0606,
+        0.0583,
+        0.0571,
+        0.0587,
+        0.0576
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "S26",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0026,
+        0.0025,
+        0.0024,
+        0.0024,
+        0.0024
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S26",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1204,
+        0.1285,
+        0.1182,
+        0.118,
+        0.1185
+      ]
+    },
+    {
+      "decision": "clarify",
+      "turns": [
+        "clarify"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "S26",
+      "stage": "seed",
+      "family": "unsupported",
+      "expected": "abstain",
+      "arm": "live_local",
+      "samples_ms": [
+        0.1525,
+        0.1206,
+        0.1178,
+        0.118,
+        0.117
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "B01",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0072,
+        0.007,
+        0.0046,
+        0.005,
+        0.0063
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B01",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2958,
+        0.2945,
+        0.2457,
+        0.2267,
+        0.2741
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B01",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        5.449,
+        5.1936,
+        4.1348,
+        3.7957,
+        3.5909
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "B02",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0053,
+        0.0037,
+        0.0061,
+        0.0052,
+        0.0036
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 3,
+          "arrival": "2027-01-14",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B02",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2365,
+        0.1969,
+        0.302,
+        0.2287,
+        0.2004
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 3,
+          "arrival": "2027-01-14",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B02",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        4.2202,
+        4.7166,
+        4.3412,
+        3.9799,
+        3.9374
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "B03",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0036,
+        0.006,
+        0.0067,
+        0.0035,
+        0.007
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-12",
+          "departure": "2027-01-14"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B03",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.1971,
+        0.2726,
+        0.2499,
+        0.1966,
+        0.4258
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-12",
+          "departure": "2027-01-14"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B03",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        3.755,
+        4.3087,
+        4.7286,
+        5.8762,
+        4.8518
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "B04",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0067,
+        0.0067,
+        0.0044,
+        0.0115,
+        0.0067
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 1,
+          "arrival": "2027-01-15",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B04",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2466,
+        0.2989,
+        0.2145,
+        0.2382,
+        0.3
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 1,
+          "arrival": "2027-01-15",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B04",
+      "stage": "blocked",
+      "family": "state-change",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        4.198,
+        3.8305,
+        4.2366,
+        4.8329,
+        5.1875
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "B05",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0058,
+        0.004,
+        0.0075,
+        0.0072,
+        0.0047
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-16",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B05",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2827,
+        0.2028,
+        0.2805,
+        0.2818,
+        0.2332
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-16",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B05",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.8554,
+        4.0274,
+        4.4254,
+        4.496,
+        5.4692
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "B06",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0056,
+        0.007,
+        0.006,
+        0.0046,
+        0.0053
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B06",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.3027,
+        0.2374,
+        0.2766,
+        0.2339,
+        0.2393
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "B06",
+      "stage": "blocked",
+      "family": "unchanged-control",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        4.2575,
+        4.4731,
+        3.8783,
+        4.07,
+        4.3135
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "R01",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0063,
+        0.0054,
+        0.0036,
+        0.0061,
+        0.0093
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R01",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.3439,
+        0.2235,
+        0.192,
+        0.2547,
+        0.451
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-13",
+          "departure": "2027-01-16"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R01",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        5.0539,
+        3.8815,
+        3.7574,
+        4.3537,
+        5.9575
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "R02",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0062,
+        0.0039,
+        0.0085,
+        0.0072,
+        0.0041
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 3,
+          "arrival": "2027-01-14",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R02",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2682,
+        0.2242,
+        0.2552,
+        0.2679,
+        0.2114
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 3,
+          "arrival": "2027-01-14",
+          "departure": "2027-01-15"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R02",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        6.4398,
+        4.7349,
+        4.6176,
+        5.602,
+        6.2209
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "R03",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0041,
+        0.0069,
+        0.0062,
+        0.0058,
+        0.0107
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-12",
+          "departure": "2027-01-14"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R03",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2166,
+        0.2476,
+        0.2601,
+        0.2419,
+        0.2693
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-12",
+          "departure": "2027-01-14"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R03",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        4.707,
+        4.7565,
+        4.5774,
+        4.855,
+        5.4452
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "R04",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0067,
+        0.0059,
+        0.0039,
+        0.007,
+        0.01
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 1,
+          "arrival": "2027-01-15",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R04",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2636,
+        0.235,
+        0.1948,
+        0.2745,
+        0.3178
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 1,
+          "arrival": "2027-01-15",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R04",
+      "stage": "released",
+      "family": "state-change",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        5.5318,
+        4.2751,
+        4.7695,
+        4.6858,
+        5.4917
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "R05",
+      "stage": "released",
+      "family": "unchanged-control",
+      "expected": "available",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0065,
+        0.0039,
+        0.0065,
+        0.0089,
+        0.0041
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-16",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R05",
+      "stage": "released",
+      "family": "unchanged-control",
+      "expected": "available",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2562,
+        0.2404,
+        0.3577,
+        0.2728,
+        0.2236
+      ]
+    },
+    {
+      "decision": "available",
+      "turns": [
+        "available"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-16",
+          "departure": "2027-01-17"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R05",
+      "stage": "released",
+      "family": "unchanged-control",
+      "expected": "available",
+      "arm": "live_local",
+      "samples_ms": [
+        6.1501,
+        6.9013,
+        6.0507,
+        5.384,
+        5.0628
+      ]
+    },
+    {
+      "decision": "handoff",
+      "turns": [
+        "handoff"
+      ],
+      "tool_calls": 0,
+      "queries": [],
+      "binding_ok": null,
+      "evidence_errors": [],
+      "id": "R06",
+      "stage": "released",
+      "family": "unchanged-control",
+      "expected": "unavailable",
+      "arm": "manual_only",
+      "samples_ms": [
+        0.0039,
+        0.007,
+        0.0069,
+        0.0043,
+        0.0135
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R06",
+      "stage": "released",
+      "family": "unchanged-control",
+      "expected": "unavailable",
+      "arm": "snapshot",
+      "samples_ms": [
+        0.2649,
+        0.2746,
+        0.2651,
+        0.2089,
+        0.2683
+      ]
+    },
+    {
+      "decision": "unavailable",
+      "turns": [
+        "unavailable"
+      ],
+      "tool_calls": 1,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26"
+        }
+      ],
+      "binding_ok": true,
+      "evidence_errors": [],
+      "id": "R06",
+      "stage": "released",
+      "family": "unchanged-control",
+      "expected": "unavailable",
+      "arm": "live_local",
+      "samples_ms": [
+        5.6246,
+        5.5838,
+        5.3834,
+        4.6236,
+        5.8375
+      ]
+    }
+  ]
+}

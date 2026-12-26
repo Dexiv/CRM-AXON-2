@@ -11,6 +11,8 @@ Status for the part 1 endpoint (`channels/<id>/runtime`, administrator only): ti
 codes, never message text or credentials.
 """
 import threading
+import re
+from datetime import datetime,timezone
 from dataclasses import dataclass
 
 from telegram_poll import Poller, StatusBox, hook_forwarder, now_iso
@@ -33,14 +35,18 @@ class LoopStatus:
 
 
 def error_code(error: Exception) -> str:
-    """A short code for the status: known core codes as they are, anything else by its type name."""
+    """Fixed categorical error only; never serialize arbitrary exception text."""
     from django.core.exceptions import ObjectDoesNotExist
-    text = str(error)
-    if isinstance(error, ObjectDoesNotExist):
+    from django.db import DatabaseError
+    if isinstance(error,ObjectDoesNotExist):
         return "channel_unavailable"
-    if isinstance(error, ValueError) and text in ("outbound_disabled", "no_profile"):
-        return text
-    return type(error).__name__
+    if isinstance(error,ValueError) and error.args and error.args[0] in ("outbound_disabled","no_profile"):
+        return error.args[0]
+    if isinstance(error,DatabaseError):
+        return "database_unavailable"
+    if isinstance(error,TimeoutError):
+        return "timeout"
+    return "worker_error"
 
 
 class ChannelLoop:
@@ -143,6 +149,59 @@ class ChannelRuntime:
                 "telegram": self.poller.status.as_dict() if self.poller else None}
 
 
+LOOP_STALE_SECONDS=90
+POLL_STALE_SECONDS=360  # long poll + capped provider Retry-After; errors still show immediately
+
+
+def _age(stamp,now):
+    if type(stamp) is not str:
+        return None
+    try:
+        value=datetime.fromisoformat(stamp)
+        if value.tzinfo is None:
+            return None
+        age=(now-value).total_seconds()
+        return max(0,int(age)) if age>=-5 else None
+    except (ValueError,OverflowError):
+        return None
+
+
+def process_observation(runtime, *, local, enabled, now=None):
+    """A registry entry is not a heartbeat. Outside the stand the web process
+    cannot observe external worker containers; never claim they are down."""
+    now=now or datetime.now(timezone.utc)
+    if not enabled:
+        return "disabled"
+    if runtime is None:
+        return "not_started" if local else "unobserved"
+    if runtime.stop_event.is_set() or not runtime.threads or not runtime.threads[0].is_alive():
+        return "stopped"
+    if runtime.poller and len(runtime.threads)>1 and not runtime.threads[1].is_alive():
+        return "degraded"
+    loop=runtime.loop.status.snapshot()
+    poll=runtime.poller.status.snapshot() if runtime.poller else None
+    if loop.last_error or (poll and poll.last_error):
+        return "degraded"
+    if not loop.running or (poll and not poll.running):
+        return "starting"
+    age=_age(loop.last_run_at,now)
+    poll_age=_age(poll.last_poll_at,now) if poll else None
+    if age is None or (poll and poll_age is None):
+        return "starting"
+    if age>LOOP_STALE_SECONDS or (poll and poll_age>POLL_STALE_SECONDS):
+        return "stale"
+    return "observed"
+
+
+def tenant_observation(tenant,channels,*,local):
+    """Only aggregate fixed states, never serialize bot identities or IDs."""
+    from collections import Counter
+    with _registry:
+        found={str(c["id"]):RUNTIMES.get(str(c["id"])) for c in channels}
+    counts=Counter(process_observation(found[str(c["id"])],local=local,enabled=c["enabled"]) for c in channels)
+    return {key:counts.get(key,0) for key in ("disabled","not_started","unobserved","stopped","starting","degraded","stale","observed")}
+
+
 def runtime_status(request, tenant, channel_id) -> dict:
     """GET channels/<id>/runtime: whether this stand runs the channel, and its counters. Administrator only."""
     import os
@@ -155,7 +214,22 @@ def runtime_status(request, tenant, channel_id) -> dict:
     channel = Channel.objects.get(tenant=tenant, pk=channel_id)
     with _registry:
         runtime = RUNTIMES.get(str(channel.pk))
-    model = os.environ.get("AXON_OPENAI_MODEL", "")
-    model_on = bool(model) and str(tenant.pk) in os.environ.get("AXON_MODEL_ORGS", "").split(",")
-    return {"channel_id": channel.pk, "running": runtime is not None, **(runtime.describe() if runtime else
-            {"loop": None, "telegram": None}), "model": {"enabled": model_on, "name": model if model_on else None}}
+    from django.conf import settings
+    from stand_channels import model_capability,model_observations
+    state=process_observation(runtime,local=settings.LOCAL,enabled=channel.enabled)
+    capability=model_capability(tenant)
+    observed=model_observations(tenant)
+    last=(observed or {}).get("last")
+    running=bool(runtime and not runtime.stop_event.is_set() and runtime.loop.status.snapshot().running
+                 and runtime.threads and runtime.threads[0].is_alive())
+    # Existing admin channel configuration view may display the operator-chosen
+    # model id, never one taken from an audit/provider payload. New aggregate
+    # operations status exposes only fixed provider/configuration buckets.
+    name=os.getenv("AXON_OPENAI_MODEL","")
+    if (capability["provider"]!="configured" or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.:/-]{0,127}",name)
+            or name.lower().startswith(("sk-","bearer","api_key")) or name==os.getenv("AXON_OPENAI_API_KEY")):
+        name=None
+    return {"channel_id": channel.pk, "running": running,"observation":state,"checked_at":now_iso(),
+            **(runtime.describe() if runtime else {"loop":None,"telegram":None}),
+            "model":{"enabled":capability["provider"]=="configured","name":name,
+                     "state":capability["provider"],"last_outcome":last["outcome"] if last else None}}

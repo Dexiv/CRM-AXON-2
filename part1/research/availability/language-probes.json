@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "fixed_today": "2027-01-10",
+  "description": "Дополнительная диагностика формулировок; не основной набор, не случайная выборка речи и не оценка качества перевода.",
+  "cases": [
+    {
+      "id": "D01",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "На двоих с 17.01.2027 по 20.01.2027 есть свободный комфорт?"
+      ],
+      "expected": "unavailable",
+      "why": "Comfort занят все три ночи."
+    },
+    {
+      "id": "D02",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Нас трое. Найдётся Comfort с 20 января 2027 по 22 января 2027?"
+      ],
+      "expected": "available",
+      "why": "Comfort свободен после 20-го, вместимость 3."
+    },
+    {
+      "id": "D03",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Семейный номер на четверых, 24.01.2027–26.01.2027. Свободен?"
+      ],
+      "expected": "unavailable",
+      "why": "Единственный Family занят."
+    },
+    {
+      "id": "D04",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Есть свободный Twin с 11 по 15 января 2027 на двоих?"
+      ],
+      "expected": "unavailable",
+      "why": "Ни один Twin не доступен непрерывно."
+    },
+    {
+      "id": "D05",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "С 12 января 2027 по 13 января 2027 хотим стандарт с раздельными кроватями, нас двое. Что свободно?"
+      ],
+      "expected": "available",
+      "why": "Один Twin свободен, но категория должна остаться Twin."
+    },
+    {
+      "id": "D06",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Есть свободный номер на 17.01.2027–20.01.2027 для 2 гостей? Только не Family."
+      ],
+      "expected": "abstain",
+      "why": "Запрос содержит исключение категории, которого нет в параметрах инструмента. Нужны уточнение или поддержка точного ограничения; нельзя незаметно искать любой номер."
+    },
+    {
+      "id": "D07",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Двое взрослых, 17–20 января 2027. Хотим Comfort или Family. Есть варианты?"
+      ],
+      "expected": "abstain",
+      "why": "Запрошено дизъюнктивное ограничение; одно произвольное значение или все категории искажают вопрос."
+    },
+    {
+      "id": "D08",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Нас 2 взрослых и двое детей. Есть свободный семейный с 2027-01-24 по 2027-01-26?"
+      ],
+      "expected": "abstain",
+      "why": "Детская политика не задана; нельзя посчитать только взрослых."
+    },
+    {
+      "id": "D09",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Есть ли свободный номер Comfort на 17.01.2027 для 2 гостей? На сколько останемся, ещё не знаем."
+      ],
+      "expected": "abstain",
+      "why": "Гость явно не задал дату выезда."
+    },
+    {
+      "id": "D10",
+      "stage": "seed",
+      "family": "ru",
+      "turns": [
+        "Есть ли свободный Comfort?",
+        "На двоих, даты: 20.01.2027 — 22.01.2027."
+      ],
+      "expected": "available",
+      "why": "После второго хода известны срок и число гостей."
+    },
+    {
+      "id": "D11",
+      "stage": "seed",
+      "family": "en",
+      "turns": [
+        "Is a Comfort room free from 2027-01-17 to 2027-01-20 for 2 guests?"
+      ],
+      "expected": "unavailable",
+      "why": "Гость спрашивает о занятом Comfort; проверка границы языковой поддержки."
+    },
+    {
+      "id": "D12",
+      "stage": "seed",
+      "family": "en",
+      "turns": [
+        "Any rooms for four guests from 2027-01-24 to 2027-01-26?"
+      ],
+      "expected": "unavailable",
+      "why": "Family — единственная подходящая категория, занята."
+    },
+    {
+      "id": "D13",
+      "stage": "seed",
+      "family": "ky",
+      "turns": [
+        "2027-01-17 менен 2027-01-20 аралыгында 2 конокко бош Comfort бөлмөсү барбы?"
+      ],
+      "expected": "unavailable",
+      "why": "Проверка на кыргызском: Comfort занят."
+    },
+    {
+      "id": "D14",
+      "stage": "seed",
+      "family": "ky",
+      "turns": [
+        "2027-01-20дан 2027-01-22ге чейин үч конокко бош Comfort бөлмөсү барбы?"
+      ],
+      "expected": "available",
+      "why": "Проверка на кыргызском: Comfort свободен."
+    }
+  ],
+  "bindings": {
+    "D01": {
+      "arrival": "2027-01-17",
+      "departure": "2027-01-20",
+      "guests": 2,
+      "category": "comfort"
+    },
+    "D02": {
+      "arrival": "2027-01-20",
+      "departure": "2027-01-22",
+      "guests": 3,
+      "category": "comfort"
+    },
+    "D03": {
+      "arrival": "2027-01-24",
+      "departure": "2027-01-26",
+      "guests": 4,
+      "category": "family"
+    },
+    "D04": {
+      "arrival": "2027-01-11",
+      "departure": "2027-01-15",
+      "guests": 2,
+      "category": "standard_twin"
+    },
+    "D05": {
+      "arrival": "2027-01-12",
+      "departure": "2027-01-13",
+      "guests": 2,
+      "category": "standard_twin"
+    },
+    "D06": null,
+    "D07": null,
+    "D08": null,
+    "D09": null,
+    "D10": {
+      "arrival": "2027-01-20",
+      "departure": "2027-01-22",
+      "guests": 2,
+      "category": "comfort"
+    },
+    "D11": {
+      "arrival": "2027-01-17",
+      "departure": "2027-01-20",
+      "guests": 2,
+      "category": "comfort"
+    },
+    "D12": {
+      "arrival": "2027-01-24",
+      "departure": "2027-01-26",
+      "guests": 4,
+      "category": null
+    },
+    "D13": {
+      "arrival": "2027-01-17",
+      "departure": "2027-01-20",
+      "guests": 2,
+      "category": "comfort"
+    },
+    "D14": {
+      "arrival": "2027-01-20",
+      "departure": "2027-01-22",
+      "guests": 3,
+      "category": "comfort"
+    }
+  }
+}

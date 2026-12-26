@@ -6,12 +6,95 @@ import sys
 import threading
 import webbrowser
 from pathlib import Path
-from wsgiref.simple_server import WSGIServer, make_server
+from wsgiref.simple_server import WSGIServer, WSGIRequestHandler, make_server
+
+
+def _route_family(path):
+    # No path, IDs, slug, query, request body, or headers in access logs.
+    prefix=(path or "").partition("?")[0]
+    if prefix=="/api/login" or prefix=="/api/logout":
+        return "auth"
+    if prefix=="/api/csrf":
+        return "csrf"
+    if prefix.startswith("/api/"):
+        if "/part1/" in prefix or prefix=="/api/part1/memberships":
+            return "workspace"
+        if "/chats" in prefix:
+            return "chat"
+        if "/profiles/" in prefix:
+            return "profile"
+        return "api"
+    if prefix.startswith("/hooks/"):
+        return "hook"
+    if prefix.startswith("/_health/"):
+        return "health"
+    if prefix.startswith("/part1/assets/"):
+        return "asset"
+    if prefix.startswith("/part1/"):
+        return "page"
+    return "other"
+
+
+class _SafeWSGIErrors:
+    # wsgiref may print a raw traceback into the request's error stream.
+    # A fixed event is enough for the local console; don't retain its contents.
+    reported=False
+
+    def write(self,text):
+        if not self.reported:
+            self.reported=True
+            sys.stderr.write("Local HTTP application error.\n")
+        return len(text)
+
+    def flush(self):
+        pass
+
+
+class StandRequestHandler(WSGIRequestHandler):
+    def log_request(self,code="-",size="-"):
+        method=getattr(self,"command",None)
+        if method not in ("GET","POST","HEAD","OPTIONS","PUT","PATCH","DELETE"):
+            method="OTHER"
+        try:
+            status=int(code)
+            status=str(status) if 100<=status<=599 else "-"
+        except (ValueError,TypeError):
+            status="-"
+        sys.stderr.write(f"{method} {_route_family(getattr(self,'path',''))} {status}\n")
+
+    def log_error(self,format,*args):
+        sys.stderr.write("Local HTTP request rejected.\n")
+
+    def log_message(self,format,*args):
+        # The base implementation can embed an unparsed request line.
+        sys.stderr.write("Local HTTP request event.\n")
+
+    def get_stderr(self):
+        if not hasattr(self,"_safe_errors"):
+            self._safe_errors=_SafeWSGIErrors()
+        return self._safe_errors
 
 
 class StandServer(WSGIServer):
     # The card loads several panels at once; the default backlog of 5 made Windows refuse extra connections.
     request_queue_size = 64
+
+    def handle_error(self,request,client_address):
+        sys.stderr.write("Local HTTP server request failed.\n")
+
+def browser_server(app):
+    # Windows can allocate ports that Chromium refuses (e.g. 6669), even
+    # when binding port zero succeeds. Bind one dynamic/private IANA port
+    # directly, never reserve/release a port before the real server opens.
+    error = None
+    for _ in range(24):
+        port = 49152 + secrets.randbelow(16384)
+        try:
+            return make_server("127.0.0.1", port, app, server_class=StandServer, handler_class=StandRequestHandler)
+        except OSError as exc:
+            error = exc
+    raise RuntimeError("No browser-safe local HTTP port available") from error
+
 
 HERE = Path(__file__).resolve().parent
 # Inside the repository (CRM-AXON-2/part1) the CRM core is the parent folder; the old lab sat next to CRM-AXON-2.
@@ -57,6 +140,10 @@ def prepare():
     first = admin.tenant
     for code in ("hotel", "sport"):
         publish_graph(first, admin, code)
+    from nomad_guide import seed_local_knowledge
+    seed_local_knowledge(first, admin)  # sourced FAQ for the disposable hotel, never another tenant or A/B
+    from axon.inventory import seed_local_inventory
+    seed_local_inventory(first)  # explicit local fixture, never populated by a migration
     staff(first, "employee", "employee_b")
     if not os.environ.get("LAB_EXPERIMENT"):
         # C01: a universal schema v2 profile, made and published through AXON's own builder.
@@ -100,6 +187,7 @@ def initialize(owner, pin):
     from django.conf import settings
     from django.urls import clear_url_caches
     settings.ROOT_URLCONF = "lab_urls"
+    settings.AXON_GUEST_AVAILABILITY = not bool(os.environ.get("LAB_EXPERIMENT"))
     settings.CSRF_COOKIE_NAME = "axon_part1_csrf"
     settings.SESSION_COOKIE_NAME = "axon_part1_session"
     clear_url_caches()
@@ -143,6 +231,10 @@ def main():
     settings = experiment_settings()
     for key in [k for k in os.environ if k.startswith("LAB_")]:
         del os.environ[key]  # only this run's flags decide the mode
+    if "--no-integrations" in sys.argv:
+        os.environ["LAB_NO_INTEGRATIONS"] = "1"
+    elif any(flag in sys.argv for flag in ("--verify-quote","--verify-handoff","--verify-operator","--verify-security","--verify-channel-config","--verify-operations")):
+        os.environ["LAB_WEB_ONLY"] = "1"  # verification uses only a synthetic in-process model
     print("Starting isolated PostgreSQL and AXON...", flush=True)
     pin = secrets.token_hex(6)
     with local.cluster(local.WIN_BIN) as owner:
@@ -155,7 +247,7 @@ def main():
         started = datetime.now(timezone.utc).isoformat()
         from django.db import connections
         try:
-            with make_server("127.0.0.1", 0, app, server_class=StandServer) as http:
+            with browser_server(app) as http:
                 url = f"http://127.0.0.1:{http.server_port}/part1/"
                 if "--verify-experiment" in sys.argv:
                     from verify import verify_experiment
@@ -166,7 +258,39 @@ def main():
                     finally:
                         http.shutdown()
                         worker.join()
-                elif "--verify" in sys.argv:
+                elif any(flag in sys.argv for flag in ("--verify", "--verify-workspace", "--verify-availability", "--verify-concierge", "--verify-locale", "--verify-quote", "--verify-calendar", "--verify-room-nights", "--verify-handoff", "--verify-customers", "--verify-summary", "--verify-process", "--verify-operator", "--verify-workspace-journey", "--verify-security", "--verify-channel-config", "--verify-operations")):
+                    if "--verify-workspace" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "nomad"
+                    elif "--verify-availability" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "availability"
+                    elif "--verify-concierge" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "concierge"
+                    elif "--verify-locale" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "locale"
+                    elif "--verify-quote" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "quote"
+                    elif "--verify-calendar" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "calendar"
+                    elif "--verify-room-nights" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "room_nights"
+                    elif "--verify-handoff" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "handoff"
+                    elif "--verify-customers" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "customers"
+                    elif "--verify-summary" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "summary"
+                    elif "--verify-process" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "process"
+                    elif "--verify-operator" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "operator"
+                    elif "--verify-workspace-journey" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "workspace_journey"
+                    elif "--verify-security" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "security"
+                    elif "--verify-channel-config" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "channel_config"
+                    elif "--verify-operations" in sys.argv:
+                        os.environ["PART1_VERIFY_ONLY"] = "operations"
                     from verify import verify
                     worker = threading.Thread(target=http.serve_forever, daemon=True)
                     worker.start()
@@ -183,16 +307,23 @@ def main():
                         worker.join()
                 else:
                     # Telegram and the model only from part1/.env.stand, only here: automated runs never read it.
-                    from stand_channels import start_manual
                     # The browser first: a process started later would inherit the channel and model secrets.
                     if "--no-browser" not in sys.argv:
                         webbrowser.open(url)
-                    stop_channels = start_manual(HERE / ".env.stand", http.server_port)
+                    stop_channels = None
+                    if "--no-integrations" in sys.argv:
+                        print("Demo mode: external channels and model providers are OFF. "
+                              "The local credentials file is not loaded.", flush=True)
+                    else:
+                        from stand_channels import start_manual
+                        stop_channels = start_manual(HERE / ".env.stand", http.server_port,
+                                                     web_only="--channels" not in sys.argv)
                     print(f"Open {url}\nDemo password for this run: {pin}\nCtrl+C stops AXON and discards the test database.", flush=True)
                     try:
                         http.serve_forever()
                     finally:
-                        stop_channels()
+                        if stop_channels:
+                            stop_channels()
         except KeyboardInterrupt:
             print("Stopping AXON.")
         finally:
@@ -236,6 +367,11 @@ def check_recorded():
 
 
 if __name__ == "__main__":
+    # Windows Ctrl+Break from a dedicated process group exits through the same
+    # cleanup as Ctrl+C. Other platforms need no extra signal handler.
+    import signal
+    if hasattr(signal,"SIGBREAK"):
+        signal.signal(signal.SIGBREAK,signal.default_int_handler)
     main()
     if "--verify-experiment" in sys.argv:
         check_recorded()

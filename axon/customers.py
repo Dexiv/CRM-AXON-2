@@ -72,6 +72,7 @@ def detail(request, data, tenant, customer_id):
         owner=F("conversation__owner_id"), created_at=F("conversation__created_at"),
         closed_at=F("conversation__channel_thread__closed_at"),
         profile=F("conversation__version__profile__code"), version=F("conversation__version__number"),
+        pinned_pipeline=F("conversation__version__config__pipeline"),
     )[offset:offset + limit + 1])
     chats = {}
     cases = []
@@ -83,7 +84,14 @@ def detail(request, data, tenant, customer_id):
                 summary["owner"] = row["owner"]
             chats[chat_id] = summary
         url = reverse(chat, kwargs={"slug": tenant.slug, "chat_id": chat_id})
+        # Read the label from this conversation's immutable published version,
+        # not the currently active profile. No profile config is returned to the client.
+        graph = row.get("pinned_pipeline")
+        stages = graph.get("stages", []) if isinstance(graph, dict) else []
+        title = next((item.get("title") for item in stages if isinstance(item, dict)
+                      and item.get("id") == row["deal_stage"]), None)
         cases.append({"case_id": row["case_id"], "case_number": row["number"], "stage": row["stage"],
+                      "profile": row["profile"], "stage_title": title if isinstance(title, str) else None,
                       "deal_stage": row["deal_stage"], "deal_review": row["deal_review"],
                       "assignee": row["assignee_id"], "updated_at": row["updated_at"],
                       "chat_id": chat_id, "chat_url": f"{url}?case_id={row['case_id']}"})

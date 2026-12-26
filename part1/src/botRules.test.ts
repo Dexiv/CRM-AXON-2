@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest'
-import {greetingProblem, runtimeError, staleGreeting} from './botRules'
+import {greetingProblem, runtimeError, validGreeting} from './botRules'
 
 describe('runtimeError', () => {
   it('explains the short codes of the poller and the channel loop in Russian', () => {
@@ -21,10 +21,13 @@ describe('greetingProblem', () => {
   })
 })
 
-describe('staleGreeting', () => {
-  it('notices that another administrator changed the greeting after it was loaded', () => {
-    expect(staleGreeting({updated_at: null}, {updated_at: null})).toBe(false)
-    expect(staleGreeting({updated_at: '2026-12-26T10:00:00Z'}, {updated_at: '2026-12-26T10:00:00Z'})).toBe(false)
-    expect(staleGreeting({updated_at: null}, {updated_at: '2026-12-26T10:00:00Z'})).toBe(true)
+describe('validGreeting', () => {
+  it('requires a matching channel and an actual CAS token; timestamps alone are not sufficient', () => {
+    const g={channel_id:'c1',text:'Hello',default:false,placeholder:'{организация}',preview:'Hello',limit:1000,updated_at:'2026-12-26T10:00:00Z',author:'demo'}
+    expect(validGreeting(g,'c1')).toBe(false)
+    expect(validGreeting({...g,revision:'a'.repeat(64)},'c1')).toBe(true)
+    expect(validGreeting({...g,revision:'b'.repeat(64)},'c1')).toBe(true)
+    expect(validGreeting({...g,revision:'z'.repeat(64)},'c1')).toBe(false)
+    expect(validGreeting({...g,revision:'a'.repeat(64)},'c2')).toBe(false)
   })
 })

@@ -179,7 +179,7 @@ def describe(tenant, case) -> dict:
     entries = [{**entry, "author": r.actor.user.username if r.actor_id else None, "created_at": r.created_at}
                for entry, r in zip(state["entries"], rows)]
     return {**state, "entries": entries, "fields": fields, "case_id": case.pk, "staff": True, "chat_id": first.payload["chat"],
-            "source": first.payload["source"], "source_title": SOURCES[first.payload["source"]],
+            "source": first.payload["source"], "source_title": ("Веб-чат" if first.payload.get("origin")=="web_dialogue" else SOURCES[first.payload["source"]]),
             "author": first.actor.user.username if first.actor_id else None, "created_at": first.created_at,
             "customer_new": first.payload["customer_new"], "profile": first.payload["profile"]}
 

@@ -7,7 +7,7 @@ from django.core.exceptions import PermissionDenied
 from django.utils import timezone
 
 from architecture.profiles.validator import keys, require
-from . import aftercare_state, opening, workflow
+from . import aftercare_state, http_security, opening, workflow
 from .confirmations import LockedCase, reviewer
 from .core.common import Conflict, digest
 from .models import Audit, Case, Conversation, Message, Outbox
@@ -124,10 +124,14 @@ def preference_values(chat, case):
 def preference(request, data, tenant, chat_id):
     # Only a signed suggestion of public choices. Never an identifier, retrieval
     # key, published offer, proof of payment, or right to read the source case.
+    http_security.guest_write(request)
     token = request.headers.get("X-Chat-Token")
     if not token or signing.loads(token,salt=opening.SALT,max_age=opening.MAX_AGE)!=[str(tenant.pk),str(chat_id)]:
         raise PermissionDenied
     chat = Conversation.objects.select_for_update().get(tenant=tenant,pk=chat_id)
+    if getattr(settings,"AXON_REQUIRE_BROWSER_BOUND_GUEST",False):
+        opening.require_opening_browser(chat,request.COOKIES.get(settings.CSRF_COOKIE_NAME))
+    http_security.guest_write(request,chat.pk)
     if chat.guest_reset_digest:
         raise PermissionDenied
     if chat.mode!="auto" or chat.pending_input or getattr(chat,"channel_thread",None):

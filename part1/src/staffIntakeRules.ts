@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 /** E01: pure helpers of the staff intake form and of the staff record in the case card. */
 export type IntakeField = {id: string, title: string, type: string, values?: string[], min?: number, max?: number, max_length?: number, private?: boolean}
 export type FormValues = Record<string, string | boolean>
@@ -9,26 +10,26 @@ export type IntakeRecord = {case_id: string, staff: false} | {case_id: string, s
   /** Fields of the version the conversation is pinned to: a correction is validated against them. */
   fields: IntakeField[]}
 
-export const SOURCES: Record<string, string> = {phone: 'Телефон', visit: 'Визит', channel: 'Канал'}
+export const SOURCES: Record<string, string> = {get phone(){return uiText("Телефон")}, get visit(){return uiText("Визит")}, get channel(){return uiText("Канал")}}
 const TEXT_LIMIT = 500
 
 function typed(field: IntakeField, raw: string): {value?: string | number, error?: string} {
   const text = raw.trim()
   if (field.type === 'number') {
-    if (!/^-?\d+$/.test(text)) return {error: field.title + ': целое число.'}
+    if (!/^-?\d+$/.test(text)) return {error: field.title + uiText(": целое число.")}
     const n = Number(text)
     if ((field.min !== undefined && n < field.min) || (field.max !== undefined && n > field.max))
-      return {error: `${field.title}: от ${field.min} до ${field.max}.`}
+      return {error: `${field.title}${uiText(": от ")}${field.min}${uiText(" до ")}${field.max}.`}
     return {value: n}
   }
-  if (field.type === 'choice') return field.values?.includes(text) ? {value: text} : {error: field.title + ': выберите значение из списка.'}
+  if (field.type === 'choice') return field.values?.includes(text) ? {value: text} : {error: field.title + uiText(": выберите значение из списка.")}
   if (field.type === 'datetime') {
     const moment = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(text) ? new Date(text) : null
-    return moment && !isNaN(moment.getTime()) ? {value: moment.toISOString()} : {error: field.title + ': дата и время.'}
+    return moment && !isNaN(moment.getTime()) ? {value: moment.toISOString()} : {error: field.title + uiText(": дата и время.")}
   }
-  if (field.type === 'date') return /^\d{4}-\d{2}-\d{2}$/.test(text) ? {value: text} : {error: field.title + ': дата в формате ГГГГ-ММ-ДД.'}
+  if (field.type === 'date') return /^\d{4}-\d{2}-\d{2}$/.test(text) ? {value: text} : {error: field.title + uiText(": дата в формате ГГГГ-ММ-ДД.")}
   const limit = field.max_length ?? TEXT_LIMIT
-  return text.length <= limit ? {value: text} : {error: `${field.title}: не длиннее ${limit} символов.`}
+  return text.length <= limit ? {value: text} : {error: `${field.title}${uiText(": не длиннее ")}${limit}${uiText(" символов.")}`}
 }
 
 /** Typed facts for the server; an empty field or an unchecked box is left out. The first error names its field. */
@@ -63,6 +64,6 @@ export function formFromFacts(fields: IntakeField[], facts: Facts): FormValues {
 
 export function intakeStatus(r: {revision: number, submitted_revision: number, needs_resubmission: boolean}) {
   return r.needs_resubmission
-    ? `Изменено после подачи: текущая редакция ${r.revision}, подана редакция ${r.submitted_revision} — нужна новая подача`
-    : `Подана редакция ${r.submitted_revision} · подтверждения гостя нет`
+    ? `${uiText("Изменено после подачи: текущая редакция ")}${r.revision}${uiText(", подана редакция ")}${r.submitted_revision}${uiText(" — нужна новая подача")}`
+    : `${uiText("Подана редакция ")}${r.submitted_revision}${uiText(" · подтверждения гостя нет")}`
 }

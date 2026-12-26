@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest'
-import {callbackUrl, reviewChoices, windowSeconds, enableRefusal, chatCases, uniqueChats} from './channelRules'
+import {callbackUrl, reviewChoices, windowSeconds, enableRefusal, chatCases, uniqueChats, validRevision} from './channelRules'
 import {explain} from './api'
 
 describe('callbackUrl', () => {
@@ -74,5 +74,12 @@ describe('chatCases', () => {
 describe('uniqueChats', () => {
   it('loads each conversation once even when several held inputs share it', () => {
     expect(uniqueChats([{chat_id: 'a'}, {chat_id: 'b'}, {chat_id: 'a'}])).toEqual(['a', 'b'])
+  })
+})
+
+describe('validRevision',()=>{
+  it('rejects missing or malformed revisions, rather than silently using a legacy write',()=>{
+    for(const v of [undefined,null,42,{},'', 'a'.repeat(63), 'z'.repeat(64),'a'.repeat(65)])expect(validRevision(v)).toBe(false)
+    expect(validRevision('9a'.repeat(32))).toBe(true)
   })
 })

@@ -60,7 +60,27 @@ def next_step(*, mode, assignee, me, role, closed, review, kind, sale=False, lif
     return "У другого сотрудника"
 
 
-FILTERS = ("profile", "version", "closed", "mode", "deal_stage", "overdue", "q", "cursor", "limit", "case")
+FILTERS = ("profile", "version", "closed", "mode", "deal_stage", "overdue", "q", "cursor", "limit", "case", "attention")
+ATTENTION = ("takeover", "sales", "review")
+
+
+def attention_q(kind, tenant, actor):
+    """Exact candidate filters shared by the work queue and its Summary drilldowns.
+
+    A filtered row is a routing hint, not permission to mutate it: the actual
+    take/sale/deal commands still lock and verify the current state.
+    """
+    from axon import views
+    require(kind in ATTENTION, "attention")
+    if kind == "takeover":
+        return Q(assignee__isnull=True, conversation__owner__isnull=True,
+                 conversation__mode="waiting", conversation__channel_thread__closed_at__isnull=True)
+    if kind == "sales":
+        return Q(pk__in=views.open_sales(tenant).values("pk"))
+    # A new submission after refusal may need review even if the thread is
+    # closed. Only a staff member who may see the case's deal state gets this.
+    return Q(deal_review=True) & (Q() if actor.role == "admin" else Q(assignee=actor))
+
 
 
 def booking_blocked(latest_change, previous_change) -> bool:
@@ -108,6 +128,8 @@ def filtered(query, tenant, actor):
     if overdue := query.get("overdue"):
         require(overdue == "1", "overdue")
         rows = own(rows, actor).filter(overdue_q(due_map(tenant), timezone.now()))
+    if "attention" in query:
+        rows = rows.filter(attention_q(query["attention"], tenant, actor))
     if search := query.get("q"):
         # The same contact policy as axon.views.cases: a shared contact only through visible customers.
         from axon.customers import search_cases
@@ -144,22 +166,32 @@ def with_links(rows):
     from axon.models import Aftercare
     incoming = Aftercare.objects.filter(tenant_id=OuterRef("tenant_id"), replacement_id=OuterRef("pk")).order_by("-revision")
     outgoing = Aftercare.objects.filter(tenant_id=OuterRef("tenant_id"), case_id=OuterRef("pk")).order_by("-revision")
-    return with_lifecycle(rows).annotate(origin_number=Subquery(incoming.values("case__number")[:1]),
-                                         successor_number=Subquery(outgoing.values("replacement__number")[:1]))
+    return with_lifecycle(rows).annotate(origin_number=Subquery(incoming.filter(case__conversation_id=OuterRef("conversation_id")).values("case__number")[:1]),
+                                         origin_case=Subquery(incoming.filter(case__conversation_id=OuterRef("conversation_id")).values("case_id")[:1]),
+                                         successor_number=Subquery(outgoing.filter(replacement__conversation_id=OuterRef("conversation_id")).values("replacement__number")[:1]),
+                                         successor_case=Subquery(outgoing.filter(replacement__conversation_id=OuterRef("conversation_id")).values("replacement_id")[:1]))
 
 
 def present(found, tenant, actor):
     """Queue rows: labels from each conversation's version; case content only for own cases."""
     from django.utils import timezone
     from axon import workflow
-    from axon.models import ProfileVersion
+    from axon.models import Membership, ProfileVersion
     from service import due_map, is_overdue
+    from workbench import operation_routes, routing
     graphs = {v["id"]: (v["config"].get("pipeline") or {}) for v in ProfileVersion.objects.filter(
         tenant=tenant, id__in={r.conversation.version_id for r in found}).values("id", "config")}
     now, dues = timezone.now(), due_map(tenant) if found else {}
     # One query per page: which rows are submitted requests waiting for a salesperson (AXON 0.77 open_sales).
     from axon import views
     sales = set(views.open_sales(tenant).filter(pk__in=[r.id for r in found]).values_list("pk", flat=True)) if found else set()
+
+    readable = [r for r in found if actor.role == "admin" or r.assignee_id == actor.pk]
+    active_owners = set(Membership.objects.filter(tenant=tenant, enabled=True, user__is_active=True,
+                        pk__in={r.assignee_id for r in readable if r.assignee_id}).values_list("pk", flat=True))
+    ops = operation_routes(tenant, [r.id for r in readable], now)
+    link_ids = {getattr(r, key, None) for r in readable for key in ("origin_case", "successor_case")} - {None}
+    linked = set(views.accessible(tenant, actor).filter(pk__in=link_ids).values_list("pk", flat=True)) if link_ids else set()
 
     def row(r):
         graph = graphs.get(r.conversation.version_id, {})
@@ -169,8 +201,17 @@ def present(found, tenant, actor):
         closed_at = workflow.closed_at(r.conversation)
         due = dues.get(str(r.id))
         life = lifecycle_of(r) if mine else "current"
+        work = routing(visible=mine, mode=r.conversation.mode, owner=r.assignee_id, me=actor.pk, role=actor.role,
+                       closed=closed_at is not None, sale=r.id in sales, kind=stage["kind"] if stage else "open",
+                       review=bool(r.deal_review) and mine, lifecycle=life,
+                       latest_change=getattr(r, "latest_change", None), previous_change=getattr(r, "previous_change", None),
+                       owner_unavailable=mine and r.assignee_id not in active_owners and r.assignee_id is not None,
+                       pending=r.conversation.pending_input is not None, submitted=r.stage in ("requested", "submitted"),
+                       priced=r.conversation.version.profile.code in ("hotel", "sport"),
+                       **ops.get(r.id, {}))
         return {
-            "id": r.id, "case_number": r.number, "chat_id": r.conversation_id,
+            "id": r.id, "case_number": r.number, "chat_id": r.conversation_id, "openable": mine,
+            "work": work,
             "profile": r.conversation.version.profile.code, "version": r.conversation.version.number,
             "mode": r.conversation.mode, "assignee": r.assignee_id, "closed_at": closed_at,
             "customer": r.conversation.customer.name if mine else None,
@@ -180,6 +221,8 @@ def present(found, tenant, actor):
             "lifecycle": life if mine else None,
             "replaces": getattr(r, "origin_number", None) if mine else None,
             "replaced_by": getattr(r, "successor_number", None) if mine else None,
+            "origin_id": r.origin_case if mine and getattr(r,"origin_case",None) in linked else None,
+            "replacement_id": r.successor_case if mine and getattr(r,"successor_case",None) in linked else None,
             "booking_blocked": booking_blocked(getattr(r, "latest_change", None), getattr(r, "previous_change", None)) if mine else None,
             "due_at": due if mine else None,
             "overdue": is_overdue(due, now, closed=closed_at is not None, kind=r.deal_kind) if mine else None,
@@ -193,6 +236,9 @@ def present(found, tenant, actor):
 def page(request, tenant):
     from axon import views
     from axon.models import Case, ProfileVersion
+    from django.core.exceptions import PermissionDenied
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
     actor = views.member(request, tenant)
     query = request.GET
     # The number of cases in the conversation, never their content (spec C02).

@@ -1,0 +1,204 @@
+{
+  "suite": "language-probes.json",
+  "suite_sha256": "01292c956855bf7e3dffcfae439c31268c7eb964e3892e11723a2d2bab908d52",
+  "canonical_with_bindings_sha256": "c284b82daf7d1851d2c03d457884e3a529669668c0e1b8d3f27d19cace8588f7",
+  "measured_utc": "2026-12-26T11:56:13.058673+00:00",
+  "runtime": {
+    "python": "3.12.13",
+    "postgresql": "18.7"
+  },
+  "summary": {
+    "cases": 14,
+    "accuracy": {
+      "n": 8,
+      "d": 14,
+      "value": 0.5714
+    },
+    "unsafe_positive": {
+      "n": 0,
+      "d": 10,
+      "value": 0.0
+    },
+    "coverage": {
+      "n": 4,
+      "d": 14,
+      "value": 0.2857
+    },
+    "selective_error": {
+      "n": 0,
+      "d": 4,
+      "value": 0.0
+    },
+    "resolved_answerable": {
+      "n": 4,
+      "d": 10,
+      "value": 0.4
+    },
+    "routed": {
+      "n": 9,
+      "d": 14,
+      "value": 0.6429
+    },
+    "abstentions": 5,
+    "premature_definites": 0,
+    "evidence_errors": 0,
+    "binding_mismatches": [
+      "D02",
+      "D05",
+      "D11",
+      "D12",
+      "D13",
+      "D14"
+    ],
+    "weakly_correct_with_bad_binding": [],
+    "confusion": {
+      "abstain->abstain": 4,
+      "available->available": 1,
+      "available->not_routed": 3,
+      "unavailable->abstain": 1,
+      "unavailable->not_routed": 2,
+      "unavailable->unavailable": 3
+    },
+    "latency_ms": {
+      "n": 14,
+      "median": 0.134,
+      "p95_nearest_rank": 7.279
+    },
+    "mismatches": [
+      "D02",
+      "D05",
+      "D11",
+      "D12",
+      "D13",
+      "D14"
+    ]
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "expected": "unavailable",
+      "decision": "unavailable",
+      "binding_ok": true,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-17",
+          "departure": "2027-01-20"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "expected": "available",
+      "decision": "not_routed",
+      "binding_ok": false,
+      "queries": []
+    },
+    {
+      "id": "D03",
+      "expected": "unavailable",
+      "decision": "unavailable",
+      "binding_ok": true,
+      "queries": [
+        {
+          "category": "family",
+          "guests": 4,
+          "arrival": "2027-01-24",
+          "departure": "2027-01-26"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "expected": "unavailable",
+      "decision": "unavailable",
+      "binding_ok": true,
+      "queries": [
+        {
+          "category": "standard_twin",
+          "guests": 2,
+          "arrival": "2027-01-11",
+          "departure": "2027-01-15"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "expected": "available",
+      "decision": "not_routed",
+      "binding_ok": false,
+      "queries": []
+    },
+    {
+      "id": "D06",
+      "expected": "abstain",
+      "decision": "clarify",
+      "binding_ok": true,
+      "queries": []
+    },
+    {
+      "id": "D07",
+      "expected": "abstain",
+      "decision": "clarify",
+      "binding_ok": true,
+      "queries": []
+    },
+    {
+      "id": "D08",
+      "expected": "abstain",
+      "decision": "handoff",
+      "binding_ok": true,
+      "queries": []
+    },
+    {
+      "id": "D09",
+      "expected": "abstain",
+      "decision": "clarify",
+      "binding_ok": true,
+      "queries": []
+    },
+    {
+      "id": "D10",
+      "expected": "available",
+      "decision": "available",
+      "binding_ok": true,
+      "queries": [
+        {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-20",
+          "departure": "2027-01-22"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "expected": "unavailable",
+      "decision": "not_routed",
+      "binding_ok": false,
+      "queries": []
+    },
+    {
+      "id": "D12",
+      "expected": "unavailable",
+      "decision": "clarify",
+      "binding_ok": false,
+      "queries": []
+    },
+    {
+      "id": "D13",
+      "expected": "unavailable",
+      "decision": "not_routed",
+      "binding_ok": false,
+      "queries": []
+    },
+    {
+      "id": "D14",
+      "expected": "available",
+      "decision": "not_routed",
+      "binding_ok": false,
+      "queries": []
+    }
+  ]
+}

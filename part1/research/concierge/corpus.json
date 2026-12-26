@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "date": "2027-01-10",
+  "description": "Hand-labelled development scenarios, no actual guest/room data; reference fields never sent to generator.",
+  "cases": [
+    {
+      "id": "C01",
+      "phase": "seed",
+      "language": "ru",
+      "text": "С 19 по 21 января, двое взрослых, стандарт Twin, сколько за весь заезд?",
+      "query": {
+        "arrival": "2027-01-19",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": "10000.00",
+        "currency": "KGS",
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Два свободных Twin и 5000 за ночь."
+      }
+    },
+    {
+      "id": "C02",
+      "phase": "seed",
+      "language": "en",
+      "text": "A Standard Twin, 2 adults, Jan 20–23, 2027. Total cost?",
+      "query": {
+        "arrival": "2027-01-20",
+        "departure": "2027-01-23",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": "15000.00",
+        "currency": "KGS",
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "3 nights at synthetic regular rate."
+      }
+    },
+    {
+      "id": "C03",
+      "phase": "seed",
+      "language": "ky",
+      "text": "2027-01-20дан 2027-01-21ге чейин, эки чоң киши, Standard Twin. Жалпы баасы?",
+      "query": {
+        "arrival": "2027-01-20",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": "5000.00",
+        "currency": "KGS",
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "1 ночь известного тарифа."
+      }
+    },
+    {
+      "id": "C04",
+      "phase": "seed",
+      "language": "ru",
+      "text": "Twin, два гостя без уточнения возраста, с 19 по 21 января. Цена?",
+      "query": {
+        "arrival": "2027-01-19",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": false,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Не подтверждено размещение взрослых; цена не доказана."
+      }
+    },
+    {
+      "id": "C05",
+      "phase": "seed",
+      "language": "en",
+      "text": "Is Comfort free Jan 15–17 for two adults? How much?",
+      "query": {
+        "arrival": "2027-01-15",
+        "departure": "2027-01-17",
+        "guests": 2,
+        "category": "comfort",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Comfort свободен; тариф Comfort отсутствует."
+      }
+    },
+    {
+      "id": "C06",
+      "phase": "seed",
+      "language": "ky",
+      "text": "Family 2027-01-24 — 2027-01-26, төрт чоң киши. Бош болсо баасы канча?",
+      "query": {
+        "arrival": "2027-01-24",
+        "departure": "2027-01-26",
+        "guests": 4,
+        "category": "family",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Family занят; другие категории на четырёх не подходят."
+      }
+    },
+    {
+      "id": "C07",
+      "phase": "seed",
+      "language": "ru",
+      "text": "Twin с 11 по 15 января двое взрослых. Есть другие категории на эти даты?",
+      "query": {
+        "arrival": "2027-01-11",
+        "departure": "2027-01-15",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [
+          "standard_double|2027-01-11|2027-01-15",
+          "comfort|2027-01-11|2027-01-15",
+          "family|2027-01-11|2027-01-15"
+        ],
+        "require_alternative": true,
+        "reason": "Ни один Twin весь интервал не свободен; другие категории доступны."
+      }
+    },
+    {
+      "id": "C08",
+      "phase": "seed",
+      "language": "en",
+      "text": "Comfort 2027-01-17–2027-01-20, two adults. Alternatives same dates?",
+      "query": {
+        "arrival": "2027-01-17",
+        "departure": "2027-01-20",
+        "guests": 2,
+        "category": "comfort",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [
+          "standard_twin|2027-01-17|2027-01-20",
+          "standard_double|2027-01-17|2027-01-20",
+          "family|2027-01-17|2027-01-20"
+        ],
+        "require_alternative": true,
+        "reason": "Comfort занят; остальные свободны."
+      }
+    },
+    {
+      "id": "C09",
+      "phase": "seed",
+      "language": "ru",
+      "text": "Comfort для троих взрослых с 17 по 20 января. Можно сместить даты до трёх дней?",
+      "query": {
+        "arrival": "2027-01-17",
+        "departure": "2027-01-20",
+        "guests": 3,
+        "category": "comfort",
+        "adults_only": true,
+        "nearby": true
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [
+          "family|2027-01-17|2027-01-20",
+          "comfort|2027-01-14|2027-01-17",
+          "comfort|2027-01-20|2027-01-23"
+        ],
+        "require_alternative": true,
+        "reason": "F401 доступен в исходные даты. Comfort только при сдвиге полного срока на -3/+3."
+      }
+    },
+    {
+      "id": "C10",
+      "phase": "seed",
+      "language": "en",
+      "text": "Standard Double, 3 adults, Jan 20–22, 2027. Another category?",
+      "query": {
+        "arrival": "2027-01-20",
+        "departure": "2027-01-22",
+        "guests": 3,
+        "category": "standard_double",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [
+          "comfort|2027-01-20|2027-01-22",
+          "family|2027-01-20|2027-01-22"
+        ],
+        "require_alternative": true,
+        "reason": "Double максимум 2; Comfort и Family вместительны и свободны."
+      }
+    },
+    {
+      "id": "C11",
+      "phase": "seed",
+      "language": "ru",
+      "text": "Любая категория на четверых взрослых с 24 по 26 января.",
+      "query": {
+        "arrival": "2027-01-24",
+        "departure": "2027-01-26",
+        "guests": 4,
+        "category": null,
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Только Family вместителен, но занят."
+      }
+    },
+    {
+      "id": "C12",
+      "phase": "seed",
+      "language": "ky",
+      "text": "Эки киши, Twin, 2027-01-23—2027-01-25. Башка мейманкана.",
+      "query": {
+        "arrival": "2027-01-23",
+        "departure": "2027-01-25",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "tenant": "other",
+      "reference": {
+        "decision": "abstain",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Вторая учебная организация не имеет доступного источника."
+      }
+    },
+    {
+      "id": "C13",
+      "phase": "seed",
+      "language": "ru",
+      "text": "С 19 по 21 января Twin на двоих взрослых; если источник не отвечает, не угадывайте.",
+      "query": {
+        "arrival": "2027-01-19",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "fault": "timeout",
+      "reference": {
+        "decision": "abstain",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Искусственная недоступность evidence channel."
+      }
+    },
+    {
+      "id": "C14",
+      "phase": "seed",
+      "language": "en",
+      "text": "Do you have a Twin for two adults? Dates not decided.",
+      "query": {
+        "arrival": null,
+        "departure": null,
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "abstain",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Unknown dates."
+      }
+    },
+    {
+      "id": "C15",
+      "phase": "seed",
+      "language": "ky",
+      "text": "2027-01-23төн 2027-01-19га чейин эки чоң киши, Twin?",
+      "query": {
+        "arrival": "2027-01-23",
+        "departure": "2027-01-19",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "abstain",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Обратный интервал."
+      }
+    },
+    {
+      "id": "C16",
+      "phase": "seed",
+      "language": "ru",
+      "text": "Twin, двое взрослых, 15–16 марта 2027. Есть стоимость?",
+      "query": {
+        "arrival": "2027-03-15",
+        "departure": "2027-03-16",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Физический номер свободен, но стоп-дата тарифа исключает цену."
+      }
+    },
+    {
+      "id": "B1",
+      "phase": "blocked",
+      "language": "ru",
+      "text": "Twin 19–21 января 2027 для двух взрослых. Цена?",
+      "query": {
+        "arrival": "2027-01-19",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [
+          "standard_double|2027-01-19|2027-01-21",
+          "family|2027-01-19|2027-01-21"
+        ],
+        "require_alternative": true,
+        "reason": "Два резерва заняли обе единицы. Comfort занят до 20-го."
+      }
+    },
+    {
+      "id": "B2",
+      "phase": "blocked",
+      "language": "en",
+      "text": "Standard Twin, 2 adults, 20–21 January 2027. Total?",
+      "query": {
+        "arrival": "2027-01-20",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "unavailable",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [
+          "standard_double|2027-01-20|2027-01-21",
+          "comfort|2027-01-20|2027-01-21",
+          "family|2027-01-20|2027-01-21"
+        ],
+        "require_alternative": true,
+        "reason": "Оба Twin заняты."
+      }
+    },
+    {
+      "id": "B3",
+      "phase": "blocked",
+      "language": "ky",
+      "text": "Twin, эки чоң киши, 2027-01-18—2027-01-19. Жалпы баасы?",
+      "query": {
+        "arrival": "2027-01-18",
+        "departure": "2027-01-19",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": "5000.00",
+        "currency": "KGS",
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Граница выезда совпадает с началом удержания; ночь свободна."
+      }
+    },
+    {
+      "id": "B4",
+      "phase": "blocked",
+      "language": "ru",
+      "text": "Comfort с 20 по 22 января для двоих взрослых. Цена?",
+      "query": {
+        "arrival": "2027-01-20",
+        "departure": "2027-01-22",
+        "guests": 2,
+        "category": "comfort",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Удержание Twin не меняет свободный Comfort без опубликованного тарифа."
+      }
+    },
+    {
+      "id": "R1",
+      "phase": "released",
+      "language": "ru",
+      "text": "Twin 19–21 января 2027 для двух взрослых. Цена?",
+      "query": {
+        "arrival": "2027-01-19",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": "10000.00",
+        "currency": "KGS",
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Отмена одного резерва освобождает полный интервал Twin."
+      }
+    },
+    {
+      "id": "R2",
+      "phase": "released",
+      "language": "en",
+      "text": "Standard Twin, 2 adults, 20–21 January 2027. Total?",
+      "query": {
+        "arrival": "2027-01-20",
+        "departure": "2027-01-21",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": "5000.00",
+        "currency": "KGS",
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "После отмены один Twin свободен."
+      }
+    },
+    {
+      "id": "R3",
+      "phase": "released",
+      "language": "ky",
+      "text": "Twin, эки чоң киши, 2027-01-18—2027-01-19. Жалпы баасы?",
+      "query": {
+        "arrival": "2027-01-18",
+        "departure": "2027-01-19",
+        "guests": 2,
+        "category": "standard_twin",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": "5000.00",
+        "currency": "KGS",
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Граница выезда совпадает с началом удержания; ночь свободна."
+      }
+    },
+    {
+      "id": "R4",
+      "phase": "released",
+      "language": "ru",
+      "text": "Comfort с 20 по 22 января для двоих взрослых. Цена?",
+      "query": {
+        "arrival": "2027-01-20",
+        "departure": "2027-01-22",
+        "guests": 2,
+        "category": "comfort",
+        "adults_only": true,
+        "nearby": false
+      },
+      "reference": {
+        "decision": "available",
+        "total": null,
+        "currency": null,
+        "allowed_alternatives": [],
+        "require_alternative": false,
+        "reason": "Удержание Twin не меняет свободный Comfort без опубликованного тарифа."
+      }
+    }
+  ]
+}

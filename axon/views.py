@@ -14,7 +14,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from architecture.profiles.validator import keys, require, unique_object, MAX_BYTES
-from . import case_scope, diagnostics, opening, studio, workflow
+from . import case_scope, diagnostics, http_security, opening, studio, workflow
 from .registry import turn_class
 from .models import (Organization, Membership, Profile, ProfileVersion, Conversation,
                      Case, Message, ChannelThread, ChannelInput)
@@ -63,8 +63,10 @@ def endpoint(*methods):
                         raise studio.Conflict("stale_interpretation")
                     pending_id = data["event_id"]
                     kwargs["resolved"] = diagnostics.resolve(payload, org)
-            except RateLimited:
+            except (RateLimited,http_security.Throttled):
                 return JsonResponse({"error":"rate_limited"},status=429,headers={"Retry-After":"60"})
+            except http_security.GuardUnavailable:
+                return JsonResponse({"error":"security_unavailable"},status=503,headers={"Retry-After":"60"})
             except ProfileError as error:
                 return JsonResponse({"error": "invalid_profile", "detail": str(error)}, status=400)
             except case_scope.SelectionRequired as error:
@@ -96,9 +98,8 @@ def endpoint(*methods):
 
 
 def member(request, tenant, admin=False):
-    if not request.user.is_authenticated:
-        raise PermissionDenied
-    actor = Membership.objects.filter(tenant=tenant, user=request.user, enabled=True).first()
+    http_security.staff_principal(request)
+    actor = Membership.objects.filter(tenant=tenant, user=request.user, enabled=True, user__is_active=True).first()
     if not actor or (admin and actor.role != "admin"):
         raise PermissionDenied
     return actor
@@ -111,17 +112,24 @@ def csrf(request, data):
 
 @endpoint("POST")
 def login(request, data):
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
+    http_security.login_peer(request)
     keys(data, ("username", "password"), "login")
     require(all(type(x) is str and 0 < len(x) <= 512 for x in data.values()), "credentials")
+    bucket=http_security.login_account(request,data["username"])
     user = auth.authenticate(request, **data)
     if not user:
         raise PermissionDenied
+    http_security.login_success(bucket)
     auth.login(request, user)
     return {"csrf": get_token(request)}
 
 
 @endpoint("POST")
 def logout(request, data):
+    if "X-Chat-Token" in request.headers:
+        raise PermissionDenied
     auth.logout(request)
     return {"csrf": get_token(request)}
 
@@ -180,11 +188,13 @@ def edit(request, data, tenant, actor, code):
 
 @endpoint("POST")
 def chats(request, data, tenant):
+    http_security.guest_open(request)
     return opening.start(tenant, data, request.COOKIES.get(settings.CSRF_COOKIE_NAME))
 
 
 @endpoint("POST")
 def draft_access(request, data, tenant, chat_id):
+    http_security.guest_write(request)
     return opening.draft_access(tenant, chat_id, data, request.headers.get("X-Chat-Token"),
                                 request.COOKIES.get(settings.CSRF_COOKIE_NAME))
 
@@ -271,6 +281,8 @@ def chat(request, data, tenant, chat_id, resolved=None):
     token = request.headers.get("X-Chat-Token")
     resumed = False
     if token is not None:
+        if request.method=="POST":
+            http_security.guest_write(request)
         resumed = opening.guest_session(token, tenant, chat_id)
         actor = None
     else:
@@ -289,6 +301,11 @@ def chat(request, data, tenant, chat_id, resolved=None):
             from .channels.lifecycle import close_thread
             return close_thread(tenant, chat_id, actor, data)
     obj = Conversation.objects.select_for_update().get(tenant=tenant, pk=chat_id)
+    if token is not None:
+        if getattr(settings,"AXON_REQUIRE_BROWSER_BOUND_GUEST",False):
+            opening.require_opening_browser(obj,request.COOKIES.get(settings.CSRF_COOKIE_NAME))
+        if request.method=="POST":
+            http_security.guest_write(request,obj.pk)
     if resumed:
         opening.require_browser(obj, request.COOKIES.get(settings.CSRF_COOKIE_NAME))
         if data.get("action") == "new_case" or not opening.single_lineage(obj):

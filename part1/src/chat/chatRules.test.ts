@@ -115,8 +115,8 @@ describe('consent card', () => {
   it('explains a quote without an offer', () => {
     const offer = {id: 'o', total: '1', currency: 'KGS', expires_at: '2027-01-01T00:00:00Z'}
     expect(quoteOutcome({offer})).toEqual({offer})
-    expect(quoteOutcome({reason: 'package_dates'})).toEqual({error: 'На эти даты действует пакет. Выберите другие даты заезда и выезда.'})
-    expect(quoteOutcome({reason: 'sales_closed'})).toEqual({error: 'Продажи на эти даты закрыты. Измените даты.'})
+    expect(quoteOutcome({reason: 'package_dates'})).toEqual({error: 'Условия пакета требуют проверки. Можно оставить даты и уточнить варианты в чате.'})
+    expect(quoteOutcome({reason: 'sales_closed'})).toEqual({error: 'Продажа этого варианта не подтверждена. Уточните варианты на те же даты.'})
     expect(quoteOutcome({})).toEqual({error: 'Предложение не найдено. Проверьте даты и число гостей или напишите вопрос в чат.'})
   })
 })

@@ -1,8 +1,9 @@
+import {t as uiText,formatLocale as uiFormatLocale} from './i18n/locale'
 /** «Диалоги»: pure rules of the conversation list, the thread and the composer (API: part1/inbox.py). */
 import type {Role} from './api'
 
-export type CaseBrief = {id: string, case_number: number, stage: string, request: boolean}
-export type InboxItem = {chat_id: string, channel: string, display_name: string, mode: string, interpreting: boolean,
+export type CaseBrief = {id:string,case_number:number,stage:string|null,request:boolean|null,sale?:boolean}
+export type InboxItem = {chat_id: string, profile?:string,owner_unavailable?:boolean,channel: string, display_name: string, mode: string, interpreting: boolean,
   owner: string | null, owner_name: string | null, epoch: number, closed_at: string | null, created_at: string,
   openable: boolean, preview: string | null, last_author: string | null, last_at: string | null, cases: CaseBrief[]}
 export type InboxPage = {conversations: InboxItem[], next: string | null}
@@ -10,25 +11,25 @@ export type ThreadMessage = {seq: number, author: string, body: string, created_
   author_name: string | null, greeting: boolean, delivery: string | null}
 export type ThreadState = {mode: string, owner: string | null, owner_name: string | null, closed_at: string | null,
   can_takeover: boolean, can_take: boolean, can_reply: boolean}
-export type Thread = ThreadState & {chat_id: string, channel: string, display_name: string, interpreting: boolean, epoch: number,
+export type Thread = ThreadState & {chat_id: string, profile?:string,owner_unavailable?:boolean,channel: string, display_name: string, interpreting: boolean, epoch: number,
   created_at: string, cases: CaseBrief[], can_request: boolean, reply_limit: number, last_seq: number,
   more_before: boolean | null, messages: ThreadMessage[]}
 export type Filter = 'all' | 'assistant' | 'waiting' | 'mine'
 
 const CHANNELS: Record<string, {icon: string, title: string}> = {telegram: {icon: '✈', title: 'Telegram'},
-  web: {icon: '💬', title: 'Веб-чат'}, staff: {icon: '📞', title: 'Обращение сотрудника'},
+  web: {icon: '💬', get title(){return uiText("Веб-чат")}}, staff: {icon: '📞', get title(){return uiText("Обращение сотрудника")}},
   whatsapp: {icon: '🟢', title: 'WhatsApp'}, instagram: {icon: '📷', title: 'Instagram'}}
 /** Providers whose messages go out through a channel delivery (the others are read in the browser). */
 export const MESSENGERS = new Set(['telegram', 'whatsapp', 'instagram'])
 
-export const channelLabel = (kind: string) => CHANNELS[kind] ?? {icon: '🔗', title: 'Канал ' + kind}
+export const channelLabel = (kind: string) => CHANNELS[kind] ?? {icon: '🔗', title: uiText("Канал ") + kind}
 
 export function modeBadge(c: {mode: string, owner: string | null, owner_name: string | null, closed_at: string | null}, me = ''): string {
-  if (c.closed_at) return 'Закрыт'
-  if (c.mode === 'auto') return 'Ведёт ассистент'
-  if (c.mode === 'waiting') return 'Ждёт сотрудника'
-  if (c.owner && c.owner === me) return 'Ведёте вы'
-  return 'Ведёт ' + (c.owner_name ?? 'сотрудник')
+  if (c.closed_at) return uiText("Закрыт")
+  if (c.mode === 'auto') return uiText("Ведёт ассистент")
+  if (c.mode === 'waiting') return uiText("Ждёт сотрудника")
+  if (c.owner && c.owner === me) return uiText("Ведёте вы")
+  return uiText("Ведёт ") + (c.owner_name ?? uiText("сотрудник"))
 }
 
 export type Bubble = 'guest' | 'assistant' | 'staff' | 'system'
@@ -37,20 +38,20 @@ export const bubbleKind = (m: ThreadMessage): Bubble => BUBBLES[m.author] ?? 'sy
 
 export function authorTitle(m: ThreadMessage): string {
   const kind = bubbleKind(m)
-  if (kind === 'guest') return 'Гость'
-  if (kind === 'assistant') return 'ИИ-ассистент' + (m.greeting ? ' · приветствие' : '')
-  if (kind === 'staff') return m.author_name ?? 'Сотрудник'
-  return 'Система'
+  if (kind === 'guest') return uiText("Гость")
+  if (kind === 'assistant') return uiText("ИИ-ассистент") + (m.greeting ? uiText(" · приветствие") : '')
+  if (kind === 'staff') return m.author_name ?? uiText("Сотрудник")
+  return uiText("Система")
 }
 
-const DELIVERY: Record<string, {text: string, problem: boolean}> = {sent: {text: 'отправлено', problem: false},
-  queued: {text: 'в очереди', problem: false}, sending: {text: 'отправляется', problem: false},
-  failed: {text: 'ошибка отправки', problem: true}, unknown: {text: 'результат неизвестен', problem: true},
-  cancelled: {text: 'снято с отправки', problem: false}}
+const DELIVERY: Record<string, {text: string, problem: boolean}> = {sent: {get text(){return uiText("отправлено")}, problem: false},
+  queued: {get text(){return uiText("в очереди")}, problem: false}, sending: {get text(){return uiText("отправляется")}, problem: false},
+  failed: {get text(){return uiText("ошибка отправки")}, problem: true}, unknown: {get text(){return uiText("результат неизвестен")}, problem: true},
+  cancelled: {get text(){return uiText("снято с отправки")}, problem: false}}
 /** The delivery of a message sent into a channel; null when the message is not delivered through one. */
 export function deliveryText(state: string | null): {text: string, problem: boolean} | null {
   if (state === null) return null
-  return DELIVERY[state] ?? {text: 'неизвестно', problem: true}
+  return DELIVERY[state] ?? {text: uiText("неизвестно"), problem: true}
 }
 export const DELIVERY_HINT = 'Проверьте и сверьте отправку во вкладке «Каналы», блок «Доставка сообщений».'
 
@@ -63,11 +64,11 @@ export function timeLabel(iso: string | null, now = new Date()): string {
   if (isNaN(d.getTime())) return ''
   const days = Math.round((dayStart(now) - dayStart(d)) / 86400000)
   if (days === 0) return pad(d.getHours()) + ':' + pad(d.getMinutes())
-  if (days === 1) return 'вчера'
+  if (days === 1) return uiText("вчера")
   const day = pad(d.getDate()) + '.' + pad(d.getMonth() + 1)
   return d.getFullYear() === now.getFullYear() ? day : day + '.' + d.getFullYear()
 }
-export const fullTime = (iso: string | null) => iso ? new Date(iso).toLocaleString('ru-RU', {dateStyle: 'short', timeStyle: 'short'}) : ''
+export const fullTime = (iso: string | null) => iso ? new Date(iso).toLocaleString(uiFormatLocale(), {dateStyle: 'short', timeStyle: 'short'}) : ''
 
 /** Known messages with the newer copies of re-read ones (delivery states change), in history order. */
 export function mergeMessages(current: ThreadMessage[], incoming: ThreadMessage[]): ThreadMessage[] {
@@ -131,7 +132,7 @@ export const isUnread = (c: InboxItem, seen: Seen) => c.openable && !!c.last_at 
 export function matches(c: InboxItem, query: string): boolean {
   const q = query.trim().toLowerCase().replace(/\s+/g, '')
   if (!q) return true
-  const text = [c.display_name, c.preview ?? '', channelLabel(c.channel).title, ...c.cases.map(k => '№' + k.case_number)].join(' ')
+  const text = [c.display_name, c.profile??'', c.preview ?? '', channelLabel(c.channel).title, ...c.cases.map(k => '№' + k.case_number)].join(' ')
   return text.toLowerCase().replace(/\s+/g, '').includes(q)
 }
 
@@ -141,29 +142,29 @@ export const filtersFor = (role: Role) => FILTERS.filter(([id]) => role === 'adm
 
 export type Composer = {kind: 'takeover' | 'take' | 'reply'} | {kind: 'none', why: string}
 export function composerState(t: ThreadState): Composer {
-  if (t.closed_at) return {kind: 'none', why: 'Разговор закрыт: отвечать в нём нельзя.'}
+  if (t.closed_at) return {kind: 'none', why: uiText("Разговор закрыт: отвечать в нём нельзя.")}
   if (t.can_takeover) return {kind: 'takeover'}
   if (t.can_take) return {kind: 'take'}
   if (t.can_reply) return {kind: 'reply'}
-  if (t.mode === 'auto') return {kind: 'none', why: 'Диалог ведёт ИИ-ассистент. Перехватить его может администратор.'}
-  return {kind: 'none', why: 'Диалог ведёт ' + (t.owner_name ?? 'другой сотрудник') + ': отвечает он.'}
+  if (t.mode === 'auto') return {kind: 'none', why: uiText("Диалог ведёт ИИ-ассистент. Перехватить его может администратор.")}
+  return {kind: 'none', why: uiText("Диалог ведёт ") + (t.owner_name ?? uiText("другой сотрудник")) + uiText(": отвечает он.")}
 }
 
 export function replyProblem(text: string, limit: number): string | null {
   const value = text.trim()
-  if (!value) return 'Введите текст ответа.'
-  if (value.length > limit) return `Не длиннее ${limit} символов: сейчас ${value.length}.`
+  if (!value) return uiText("Введите текст ответа.")
+  if (value.length > limit) return `${uiText("Не длиннее ")}${limit}${uiText(" символов: сейчас ")}${value.length}.`
   return null
 }
 
 const REASONS: Record<string, string> = {
-  assistant_leads: 'Диалог ведёт ассистент: сначала перехватите его или возьмите из очереди «Ждут сотрудника».',
-  already_staff_intake: 'Заявка из этого диалога уже оформлена: исправляйте её данные в карточке заявки.',
-  not_channel_dialogue: 'Оформить заявку из диалога можно только для диалога из мессенджера.',
-  thread_closed: 'Разговор закрыт.'}
+  get assistant_leads(){return uiText("Диалог ведёт ассистент: сначала перехватите его или возьмите из очереди «Ждут сотрудника».")},
+  get already_staff_intake(){return uiText("Заявка из этого диалога уже оформлена: исправляйте её данные в карточке заявки.")},
+  get not_channel_dialogue(){return uiText("Оформить заявку из диалога можно только для диалога из мессенджера.")},
+  get thread_closed(){return uiText("Разговор закрыт.")}}
 export function requestReason(code: string | null): string | null {
   if (!code) return null
-  return REASONS[code] ?? `Оформить заявку сейчас нельзя (${code}).`
+  return REASONS[code] ?? `${uiText("Оформить заявку сейчас нельзя (")}${code}).`
 }
 
 /** The reader is at the bottom (within a small margin): new messages scroll into view, else the position stays. */

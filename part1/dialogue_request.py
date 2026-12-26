@@ -71,12 +71,42 @@ def _locked(tenant, actor, case_id):
     return case, chat, thread
 
 
-def _state(tenant, case, chat, thread) -> dict:
+def _web_refusal(tenant, actor, case, chat, staff):
+    """Only a transferred, explicitly taken local web concierge case may be recorded by staff."""
+    from nomad_guide import fixture_enabled,is_case_study
+    from axon.models import Audit,Submission,Operation
+    from axon.workflow import closed_at
+    from handoff_context import party_fields
+    if not is_case_study(tenant.slug,chat.version.profile.code,fixture=fixture_enabled()):
+        return "not_channel_dialogue"
+    if closed_at(chat) is not None:
+        return "thread_closed"
+    if staff:
+        return "already_staff_intake"
+    if (case.stage in ("requested","submitted") or Submission.objects.filter(tenant=tenant,case=case).exists()
+            or Operation.objects.filter(tenant=tenant,case=case,kind="request").exists()):
+        return "guest_request_exists"
+    if chat.mode!="human" or chat.owner_id!=actor.pk or case.assignee_id!=actor.pk:
+        return "web_owner_required"
+    audit=Audit.objects.filter(tenant=tenant,topic="case.command",payload__case=str(case.pk))
+    if not audit.filter(payload__handoff_reason__isnull=False).exists():
+        return "web_handoff_required"
+    if not (audit.filter(payload__availability__isnull=False).exists()
+            or party_fields(chat.version.config["profile"],case.fields)):
+        return "web_handoff_context_required"
+    return None
+
+
+def _state(tenant, actor, case, chat, thread) -> dict:
     from axon.workflow import closed_at
     from staff_intake import describe
     staff = describe(tenant, case)
-    reason = refusal(mode=chat.mode, closed=closed_at(chat) is not None, staff=staff["staff"], channel=thread is not None)
-    return {"staff_record": staff, "allowed": reason is None, "reason": reason}
+    if thread:
+        reason=refusal(mode=chat.mode, closed=closed_at(chat) is not None, staff=staff["staff"], channel=True)
+    else:
+        reason=_web_refusal(tenant,actor,case,chat,staff["staff"])
+    return {"staff_record": staff, "allowed": reason is None, "reason": reason,
+            "origin":"dialogue" if thread else "web_dialogue"}
 
 
 def form(tenant, actor, case_id) -> dict:
@@ -90,7 +120,7 @@ def form(tenant, actor, case_id) -> dict:
     fields = fields_of(config, private=set(form_of(config)["private"]))
     thread = ChannelThread.objects.filter(tenant=tenant, conversation=chat).first()
     return {"case_id": case.pk, "case_number": case.number, "fields": fields,
-            "facts": prefill(config["profile"]["fields"], case.fields), **_state(tenant, case, chat, thread)}
+            "facts": prefill(config["profile"]["fields"], case.fields), **_state(tenant, actor, case, chat, thread)}
 
 
 def create(tenant, actor, case_id, data) -> dict:
@@ -101,10 +131,11 @@ def create(tenant, actor, case_id, data) -> dict:
     from staff_intake import TOPIC, _replay, clean_facts, describe, signature
     request = parse(data)
     case, chat, thread = _locked(tenant, actor, case_id)
-    sign = signature(actor.pk, {**data, "case": str(case.pk), "origin": "dialogue"})
+    origin="dialogue" if thread else "web_dialogue"
+    sign = signature(actor.pk, {**data, "case": str(case.pk), "origin": origin})
     if _replay(tenant, actor, request["event"], sign, "created"):
         return {**describe(tenant, case), "case_number": case.number, "duplicate": True}
-    reason = _state(tenant, case, chat, thread)["reason"]
+    reason = _state(tenant, actor, case, chat, thread)["reason"]
     if reason:
         raise Conflict(reason)
     guard_input_event(chat, request["event"])
@@ -114,11 +145,11 @@ def create(tenant, actor, case_id, data) -> dict:
     Audit.objects.create(tenant=tenant, actor=actor, topic="case.command", payload={
         "case": str(case.pk), "case_number": case.number, "event": request["event"], "action": "staff_intake",
         "from": case.stage, "to": case.stage, "mode": chat.mode, "source": "channel", "chat": str(chat.pk),
-        "origin": "dialogue"})
+        "origin": origin})
     Audit.objects.create(tenant=tenant, actor=actor, topic=TOPIC, payload={
         "kind": "created", "case": str(case.pk), "chat": str(chat.pk), "event": request["event"], "digest": sign,
         "revision": 1, "source": "channel", "facts": facts, "comment": request["comment"], "customer_new": False,
-        "profile": chat.version.profile.code, "origin": "dialogue"})
+        "profile": chat.version.profile.code, "origin": origin})
     turn = turn_class(chat.version.config)(chat, actor, {"action": "staff_request", "event_id": request["event"]},
                                            case=case)
     turn.event_id, turn.action = request["event"], "staff_request"

@@ -16,6 +16,7 @@ from axon.channels import deliveries, http as channel_http, review, routing
 from axon.models import Audit, Membership, Profile, ProfileVersion
 from django.core.exceptions import PermissionDenied
 from comparison import snapshot
+from process_rehearsal import rehearse, review_guard
 from scenarios import NOTE, STATE, evaluate, latest, save as save_scenarios
 from experiment import TASKS
 from queue_view import page as queue_page
@@ -28,15 +29,20 @@ import booking
 import channel_greeting
 import channel_loop
 import dialogue_request
+import handoff_context
 import directory
 import inbox
 import report
+import operations_status
+from runtime_health import live, ready
+import room_nights
 import service
 import staff_intake
 import takeover
 import team_admin
 import transfer
 import web_chat
+from axon import inventory_http
 
 DIST = Path(__file__).parent / "dist"
 
@@ -49,14 +55,15 @@ def compatibility(config):
     return check
 
 
-def guard_publication(obj, tenant, note, candidate):
+def guard_publication(obj, tenant, note, candidate, review=None):
     """Server-side re-check of the saved scenario set, inside the publishing transaction.
 
     Publication and rollback share it: both put a new configuration in front of clients.
     """
+    state = latest(tenant, obj.code)
+    review_guard(obj,state,review)
     if candidate == obj.active.config:
         raise studio.Conflict("unchanged")
-    state = latest(tenant, obj.code)
     if not state["confirmed"]:
         raise studio.Conflict("scenarios_unconfirmed")
     # A version without a workflow fails the required success scenarios instead of crashing.
@@ -77,13 +84,14 @@ def profile_editor(request, data, tenant, code):
     try:
         published = None
         if request.method == "POST":
-            require(data.get("action") in ("save", "publish", "check", "rollback"), "action")
+            require(data.get("action") in ("save", "publish", "check", "rollback", "rehearse_process"), "action")
             obj = Profile.objects.select_for_update().get(tenant=tenant, code=code)
             if type(data.get("revision")) is not int or data["revision"] != obj.draft_revision:
                 raise studio.Conflict("stale_draft")
             if data["action"] in ("publish", "rollback"):
                 rollback = data["action"] == "rollback"
-                require(data.keys() <= {"action", "revision", "note"} | ({"number"} if rollback else set()), "body")
+                require(data.keys() <= {"action", "revision", "note", "review"} | ({"number"} if rollback else set()), "body")
+                require("review" not in data or type(data["review"]) is dict,"review")
                 note = data.get("note")
                 require(note is None or (type(note) is str and 0 < len(note.strip()) <= 500), "note")
                 if rollback:
@@ -92,10 +100,16 @@ def profile_editor(request, data, tenant, code):
                     candidate = studio.script_on_terms(old, obj.active)
                 else:
                     candidate = obj.draft
-                published = (note.strip() if note else None, *guard_publication(obj, tenant, note, candidate),
+                published = (note.strip() if note else None, *guard_publication(obj, tenant, note, candidate, data.get("review")),
                              data.get("number"))
                 data = {key: data[key] for key in ("action", "revision", "number") if key in data}
             else:
+                if data["action"]=="rehearse_process":
+                    require(not os.getenv("LAB_EXPERIMENT"),"experiment")
+                    keys(data,{"action","revision","config","example"},"body")
+                    result=rehearse(code,obj.draft,data["config"],data["example"],
+                                    validate=studio.validate,service=studio.service)
+                    return {**result,"revision":obj.draft_revision,"active":obj.active.number}
                 keys(data, {"action", "revision", "config"}, "body")
                 if data["action"] == "check":
                     # Dry run: the same validation as save; only the outcome goes to the audit log.
@@ -134,9 +148,9 @@ def context(request, data, tenant):
 @views.endpoint("GET")
 def memberships(request, data):
     """The signed-in user's organizations. The membership registry is read without a tenant context."""
-    if not request.user.is_authenticated:
-        raise PermissionDenied
-    rows = (Membership.objects.filter(user=request.user, enabled=True, tenant__enabled=True)
+    from axon.http_security import staff_principal
+    staff_principal(request)
+    rows = (Membership.objects.filter(user=request.user, enabled=True, tenant__enabled=True,user__is_active=True)
             .select_related("tenant").order_by("tenant__name"))
     return {"name": request.user.username,
             "memberships": [{"slug": m.tenant.slug, "name": m.tenant.name, "role": m.role} for m in rows]}
@@ -400,6 +414,8 @@ def chat_page(request):
 
 
 urlpatterns = [
+    path("_health/live", live),
+    path("_health/ready", ready),
     path("part1/", index),
     path("part1/chat.html", chat_page),
     path("part1/assets/<str:path>", serve, {"document_root": DIST / "assets"}),
@@ -409,13 +425,21 @@ urlpatterns = [
     path("api/<slug:slug>/part1/<slug:code>/scenarios", scenario_set),
     path("api/<slug:slug>/part1/<slug:code>/versions", versions),
     path("api/<slug:slug>/part1/queue", queue),
+    path("api/<slug:slug>/part1/inventory", inventory_http.availability),
+    path("api/<slug:slug>/part1/inventory/holds", inventory_http.holds),
+    path("api/<slug:slug>/part1/inventory/calendar", inventory_http.calendar),
+    path("api/<slug:slug>/part1/room-nights", room_nights.summary),
+    path("api/<slug:slug>/part1/availability/ask", views.endpoint("POST")(web_chat.availability_preview)),
     path("api/<slug:slug>/part1/chats/<uuid:chat_id>/form", chat_form),
+    path("api/<slug:slug>/part1/cases/<uuid:case_id>/handoff-context", views.endpoint("GET")(handoff_context.context)),
     path("api/<slug:slug>/part1/cases/<uuid:case_id>/service", case_service),
     path("api/<slug:slug>/part1/cases/<uuid:case_id>/booking", case_booking),
     path("api/<slug:slug>/part1/notifications", notifications),
     path("api/<slug:slug>/part1/transfers", transfers),
     path("api/<slug:slug>/part1/team", team),
     path("api/<slug:slug>/part1/summary", summary),
+    path("api/<slug:slug>/part1/operations", operations_status.status),
+    path("api/<slug:slug>/diagnostics", views.summary),
     path("api/<slug:slug>/part1/export/queue", export_queue),
     path("api/<slug:slug>/part1/journal", journal),
     path("api/<slug:slug>/part1/intake", intake),

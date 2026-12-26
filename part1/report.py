@@ -37,7 +37,7 @@ def safe_cell(value) -> str:
         return "да" if value else "нет"
     text = str(value)
     # A spreadsheet skips leading blanks before it decides that a cell is a formula.
-    return "'" + text if text.startswith(FORMULA) or text.lstrip(" \t\r\n").startswith(FORMULA) else text
+    return "'" + text if text.startswith(FORMULA) or text.lstrip().startswith(FORMULA) else text
 
 
 def csv_text(columns: list, rows: list, *, header: bool = True) -> str:
@@ -131,7 +131,8 @@ def money(rows, tenant):
     as_text = lambda totals: {k: str(v) for k, v in sorted(totals.items())}  # noqa: E731
     return {"offered": {"count": count, "totals": as_text(offered)},
             "confirmed": {"count": confirmed_count, "totals": as_text(confirmed), "unverifiable": unverifiable,
-                          "truncated": len(candidates) > CONFIRM_LIMIT},
+                          "truncated": len(candidates) > CONFIRM_LIMIT, "verification_limit": CONFIRM_LIMIT,
+                          "checked_count": min(len(candidates), CONFIRM_LIMIT)},
             "booked": {"count": booked}}
 
 
@@ -155,17 +156,73 @@ def stage_titles(tenant, code):
     return {s["id"]: s["title"] for s in graph.get("stages", [])}
 
 
+def pinned_stage_groups(rows, tenant):
+    """Historical stage titles come from the case's immutable profile version.
+
+    Unlike legacy by_stage (grouped by ID), two renamed stages in different
+    versions remain distinct and never get a label from the currently active graph.
+    """
+    from django.db.models import Count
+    from axon.models import ProfileVersion
+    keys = ("conversation__version_id", "conversation__version__number",
+            "conversation__version__profile__code", "deal_stage")
+    found = list(rows.order_by().values(*keys).annotate(count=Count("pk")).order_by(keys[2], "-"+keys[1], keys[3], keys[0]))
+    graphs = {r["id"]: (r["config"].get("pipeline") or {})
+              for r in ProfileVersion.objects.filter(tenant=tenant, id__in={v[keys[0]] for v in found})
+                                             .values("id", "config")}
+    result = []
+    for row in found:
+        version_id, version, profile, stage = (row[k] for k in keys)
+        configured = next((st for st in graphs.get(version_id, {}).get("stages", []) if st["id"] == stage), None)
+        result.append({"profile": profile, "version": version, "stage": stage,
+                       "title": configured["title"] if configured else None,
+                       "count": row["count"]})
+    return result
+
+
+def action_counts(profile, tenant, actor, late):
+    """One independent profile-wide action panel, exact queue drilldown predicates.
+
+    These are case counts, can overlap, and do not promise a command will still
+    succeed. The main summary's closed/version/search filters do not alter this
+    explicitly labelled dashboard (links open the matching whole preset).
+    """
+    from django.db.models import Count, Q
+    from django.http import QueryDict
+    from queue_view import attention_q, filtered
+    query = QueryDict(mutable=True)
+    query["closed"] = "all"
+    if profile:
+        query["profile"] = profile
+    rows = filtered(query, tenant, actor)
+    own_filter = Q() if actor.role == "admin" else Q(assignee=actor)
+    return rows.aggregate(takeover=Count("pk", filter=attention_q("takeover", tenant, actor)),
+                          sales=Count("pk", filter=attention_q("sales", tenant, actor)),
+                          review=Count("pk", filter=attention_q("review", tenant, actor)),
+                          late=Count("pk", filter=own_filter & late))
+
+
 def summary(request, tenant):
     from django.utils import timezone
     from queue_view import filtered, own
-    from service import due_map, overdue_q
+    from service import due_map, overdue_q, open_q
     actor = _actor(request, tenant)
     rows = filtered(request.GET, tenant, actor)
     mine = own(rows, actor)
-    titles = stage_titles(tenant, request.GET.get("profile", ""))
+    profile = request.GET.get("profile", "")
+    titles = stage_titles(tenant, profile)
     stages = _counts(mine, "deal_stage")
-    late = overdue_q(due_map(tenant), timezone.now())  # one pass over the due records for the whole summary
-    return {"total": rows.count(), "role": actor.role,
+    now = timezone.now()
+    late = overdue_q(due_map(tenant), now)  # one pass over the due records for the whole summary
+    from django.db.models import Count
+    from django.db.models import Q
+    own_filter = Q() if actor.role == "admin" else Q(assignee=actor)
+    scope = rows.aggregate(visible=Count("pk"), details=Count("pk", filter=own_filter),
+                           active_details=Count("pk", filter=own_filter & open_q()))
+    return {"total": scope["visible"], "role": actor.role,
+            "scope": scope, "actions": action_counts(profile, tenant, actor, late),
+            "stage_groups": pinned_stage_groups(mine, tenant), "actual_revenue": None,
+            "checked_at": now.isoformat(), "source": "crm_ledger",
             "by_stage": [{"stage": k, "title": titles.get(k, k) if k else "Без воронки", "count": n}
                          for k, n in sorted(stages.items(), key=lambda kv: (kv[0] is None, kv[0] or ""))],
             "by_mode": _counts(rows, "conversation__mode"),
@@ -182,7 +239,7 @@ def export_queue(request, tenant):
     found, after = slice_page(with_links(filtered(request.GET, tenant, actor)), request.GET, CSV_PAGE)
     lines = [[r["id"], r["case_number"], r["chat_id"], r["profile"], r["version"], r["mode"],
               r["stage_title"] or r["deal_stage"], r["customer"], r["due_at"].isoformat() if r["due_at"] else None,
-              r["overdue"], r["next"], r["closed_at"].isoformat() if r["closed_at"] else None, r["updated_at"].isoformat()]
+              r["overdue"], (r.get("work") or {}).get("label",r["next"]), r["closed_at"].isoformat() if r["closed_at"] else None, r["updated_at"].isoformat()]
              for r in present(found, tenant, actor)]
     return {"csv": csv_text(HEADER, lines, header="cursor" not in request.GET), "rows": len(lines), "next": after}
 

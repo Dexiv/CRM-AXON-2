@@ -35,7 +35,30 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 300_000
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = not LOCAL
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_HTTPONLY = True  # UI uses the masked /api/csrf token, not document.cookie.
+CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_FAILURE_VIEW = "axon.http_security.csrf_failure"
 SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+X_FRAME_OPTIONS = "DENY"
+# Defense in depth, not a shared cross-process or distributed rate limiter.
+AXON_HTTP_GUARDS = not OFFLINE
+AXON_REQUIRE_BROWSER_BOUND_GUEST = False  # production Part 1 enables it explicitly
+AXON_TRUST_PROXY_CLIENT_IP = False
+CACHES = {
+    "default": {"BACKEND":"django.core.cache.backends.locmem.LocMemCache","LOCATION":"axon-app"},
+    "http_guard": {"BACKEND":"django.core.cache.backends.locmem.LocMemCache","LOCATION":"axon-http-guard",
+                   "OPTIONS":{"MAX_ENTRIES":20000,"CULL_FREQUENCY":3}},
+}
+# Framework request/security logs are categorical. Django's ordinary security
+# warnings can include attacker-controlled Origin/Host/Referer or DB details.
+LOGGING = {
+    "version":1,"disable_existing_loggers":False,
+    "filters":{"safe_http":{"()":"axon.http_security.SafeHTTPLog"}},
+    "handlers":{"safe_http_console":{"class":"logging.StreamHandler","filters":["safe_http"]}},
+    "loggers":{name:{"handlers":["safe_http_console"],"level":"WARNING","propagate":False}
+               for name in ("django.request","django.server","django.security")},
+}
 AXON_FIXTURES = LOCAL and os.getenv("AXON_FIXTURES") == "1"
 AXON_SIMULATOR = LOCAL and os.getenv("AXON_SIMULATOR") == "1"
 # Bound the number of event streams replayed during an atomic staff takeover.

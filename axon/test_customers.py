@@ -60,6 +60,32 @@ class CustomerTests(Lab, TestCase):
                 self.assertEqual(row["stage"], "requested")
                 self.assertEqual(row["chat_id"], str(self.chat.pk))
 
+    def test_customer_history_uses_each_pinned_profile_stage_title(self):
+        from . import studio
+        from .test_api import HOTEL
+        from .test_deal_commands import pipeline
+        config = self.admin.get(HOTEL).json()["config"]
+        graph = pipeline()
+        self.configure({**config, "pipeline": graph})
+        old = Profile.objects.get(tenant=self.org, code="hotel").active
+        old_chat = Conversation.objects.create(tenant=self.org, customer=self.customer, version=old)
+        old_case = Case.objects.create(tenant=self.org, conversation=old_chat)
+        graph["stages"][0]["title"] = "Новый заголовок"
+        profile = Profile.objects.get(tenant=self.org, code="hotel")
+        saved = studio.change(self.org, self.actor, "hotel",
+                             {"action":"save", "config":{**config, "pipeline":graph}, "revision":profile.draft_revision})
+        studio.change(self.org, self.actor, "hotel", {"action":"publish","revision":saved.draft_revision})
+        current = Profile.objects.get(tenant=self.org, code="hotel").active
+        new_chat = Conversation.objects.create(tenant=self.org, customer=self.customer, version=current)
+        new_case = Case.objects.create(tenant=self.org, conversation=new_chat)
+        sport_case = self.other_chat(self.customer)
+        card = self.admin.get(self.url).json()
+        rows = {row["case_id"]:row for row in card["cases"]}
+        self.assertEqual(rows[str(old_case.pk)]["stage_title"], "Новая")
+        self.assertEqual(rows[str(new_case.pk)]["stage_title"], "Новый заголовок")
+        self.assertEqual(rows[str(sport_case.pk)]["profile"], "sport")
+        self.assertEqual(rows[str(self.first.pk)]["profile"], "hotel")
+
     def test_links_reopen_the_right_case_in_the_same_web_chat(self):
         created = self.send(command("new_case"))
         rows = self.admin.get(self.url).json()["cases"]

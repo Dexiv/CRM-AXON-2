@@ -43,7 +43,7 @@ class Diagnostics(General, TestCase):
         self.assertEqual(report["handoffs"], {"human_requested": 1})
         self.assertEqual(report["commands"], 3)
         usage = report["remote"]
-        self.assertEqual(usage["models"], {"mock-model": 1})
+        self.assertEqual(usage["models"], {"configured": 1})
         self.assertEqual((usage["calls"], usage["input_tokens"], usage["output_tokens"]), (1, 45, 7))
         self.assertIsNone(usage["cost"])
         self.assertEqual(usage["p50_turn_ms"], usage["p95_turn_ms"])
@@ -67,3 +67,28 @@ class Diagnostics(General, TestCase):
         self.assertIsNone(data["input_tokens"])
         self.assertIsNone(data["output_tokens"])
         self.assertEqual(data["outcomes"], {"provider_error": 1})
+
+
+class MalformedDiagnostics(TestCase):
+    def test_arbitrary_payloads_never_become_metric_keys(self):
+        from .diagnostics import summarize
+        from django.utils import timezone
+        stamp=timezone.now()
+        private="SYNTHETIC-SECRET-AND-CONTACT"
+        rows=[
+          {"topic":"model.usage","created_at":stamp,"payload":{"outcome":private,
+              "elapsed_ms":10**400,"calls":[{"model":private,"input_tokens":private},private]}},
+          {"topic":"model.usage","created_at":stamp,"payload":{"outcome":"provider_error","elapsed_ms":11,
+              "calls":[{"model":"configured","input_tokens":3,"output_tokens":5}]}},
+          {"topic":"case.command","created_at":stamp,"payload":{"handoff_reason":private,
+              "interpretation":{"intent":private,"usage":{"checks":[private,{"code":private}]}}}},
+          {"topic":"case.command","created_at":stamp,"payload":[private]},
+        ]
+        result=summarize(rows,4,configured_model="configured")
+        self.assertNotIn(private,str(result))
+        self.assertGreaterEqual(result["sample"]["invalid"],2)
+        self.assertEqual(result["remote"]["p50_turn_ms"],11)
+        self.assertEqual(result["remote"]["models"],{"other":1,"configured":1})
+        self.assertTrue(result["remote"]["partial"])
+        self.assertIsNone(result["remote"]["input_tokens"])
+        self.assertEqual(result["handoffs"],{"other":1})

@@ -15,7 +15,7 @@ class Cell(unittest.TestCase):
 
     def test_hidden_formula_prefixes_are_neutralized(self):
         # Spreadsheets skip leading spaces and line breaks, and some read full-width signs as formulas.
-        for value in (" =1+1", "\n=cmd", "  @SUM(A1)", "＝1+1", "＋7", "－5", "＠A1"):
+        for value in (" =1+1", "\n=cmd", "  @SUM(A1)", "＝1+1", "＋7", "－5", "＠A1", "\u00a0=cmd", "\u2003+1"):
             with self.subTest(value=value):
                 self.assertEqual(safe_cell(value), "'" + value)
 

@@ -1,0 +1,114 @@
+/* The queue and reporting workspace. Keep these rules local: other profile editors share basic components. */
+.ops-screen {
+  --ops-ink: var(--ink, #18322d);
+  --ops-muted: var(--muted, #485e57);
+  --ops-accent: var(--green, #21604f);
+  --ops-wash: var(--mint, #e8f1e9);
+  --ops-paper: var(--paper, #fff);
+  --ops-line: var(--line, #d6e0d8);
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  color: var(--ops-ink);
+}
+.ops-screen .ops-heading { align-items: end; gap: .85rem 1.5rem; margin-bottom: .25rem }
+.ops-screen .ops-heading h1 { margin: .18rem 0; line-height: 1.1 }
+.ops-screen .ops-heading p { max-width: 48rem; margin: .45rem 0 0 }
+.ops-screen .ops-kicker { display: block; font-size: .72rem; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; color: var(--ops-accent) }
+.ops-screen .ops-tools, .ops-screen .ops-report-filter {
+  border: 1px solid var(--ops-line); background: var(--ops-paper); border-radius: 1rem; padding: clamp(.85rem, 2vw, 1.4rem);
+}
+.ops-screen .ops-tools { display: grid; gap: .9rem; grid-template-columns: minmax(13rem, 1.1fr) minmax(0, 1.4fr) }
+.ops-screen .ops-presets { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: .35rem }
+.ops-screen .ops-presets button {
+  padding: .38rem .8rem; min-height: 40px; border: 1px solid var(--ops-line); border-radius: 999px;
+  color: var(--ops-muted); background: var(--ops-paper); font-size: .86rem;
+}
+.ops-screen .ops-presets button[aria-pressed="true"] { border-color: var(--ops-accent); background: var(--ops-wash); color: var(--ops-accent) }
+.ops-screen .ops-search, .ops-screen .ops-selects, .ops-screen .ops-report-filter { display: flex; gap: .5rem; align-items: flex-end; flex-wrap: wrap }
+.ops-screen .ops-search > label { flex: 1 1 9rem }
+.ops-screen .ops-selects > label { flex: 1 1 6.5rem }
+.ops-screen .ops-tools label, .ops-screen .ops-report-filter label { font-size: .82rem; gap: .3rem }
+.ops-screen .ops-tools :is(input,select), .ops-screen .ops-report-filter select { width: 100%; min-height: 44px; font-size: .94rem }
+.ops-screen .ops-search > button { min-height: 44px }
+.ops-screen .ops-applied { display: flex; flex-wrap: wrap; grid-column: 1/-1; gap: .45rem 1rem; align-items: center; border-top: 1px solid var(--ops-line); padding-top: .65rem }
+.ops-screen .ops-applied span { font-size: .85rem; color: var(--ops-muted) }
+.ops-screen .ops-applied button { background: none; border-color: transparent; color: var(--ops-accent); padding: .3rem .25rem; min-height: 36px; text-decoration: underline; text-underline-offset: .2em; font-size: .85rem }
+.ops-screen .notifications { background: var(--ops-wash); margin: 0; padding: .9rem 1.15rem; border: 1px solid var(--ops-line); border-radius: .9rem; gap: .75rem 1.5rem; box-shadow: none }
+.ops-screen .notifications .ops-notification-title { display: grid; gap: .1rem; margin-right: auto }
+.ops-screen .ops-notification-title small { font-size: .78rem }
+.ops-screen .notifications > span { font-size: .9rem }
+.ops-screen .notifications > span b { font-variant-numeric: tabular-nums }
+.ops-screen .ops-rule { font-size: .85rem; margin: 0 }
+.ops-screen .ops-results { color: var(--ops-muted); font-size: .86rem; font-weight: 600; padding-top: .15rem }
+.ops-screen .ops-columns { align-items: start; margin: 0; gap: 1rem; grid-template-columns: minmax(0, .94fr) minmax(0, 1.35fr) }
+.ops-screen .ops-columns--board { grid-template-columns: minmax(0,1fr) }
+.ops-screen .ops-list { gap: .5rem }
+.ops-screen .ops-list > h2 { margin: 0 0 .3rem; font-size: 1.15rem }
+.ops-screen .ops-case {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .9rem; border: 1px solid var(--ops-line);
+  border-radius: .85rem; background: var(--ops-paper); box-shadow: none;
+}
+.ops-screen .ops-case--active { border-color: var(--ops-accent); box-shadow: inset 3px 0 var(--ops-accent); background: var(--ops-wash) }
+.ops-screen .ops-case > .ops-case__body { flex: 1 1 11rem; display: grid; gap: .25rem }
+.ops-screen .ops-case__title { font-size: 1.02rem; font-weight: 680; line-height: 1.3 }
+.ops-screen .ops-case small { font-size: .82rem }
+.ops-screen .ops-case > button { font-size: .85rem }
+.ops-screen .ops-badges { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; margin-bottom: .15rem }
+.ops-screen .ops-id, .ops-screen .ops-pill { display: inline-block; font-size: .74rem; font-weight: 650; line-height: 1.5 }
+.ops-screen .ops-id { color: var(--ops-muted); font-variant-numeric: tabular-nums }
+.ops-screen .ops-pill { color: var(--ops-muted); border-radius: 999px; background: var(--mist,#f2f5f1); border: 1px solid var(--ops-line); padding: .04rem .48rem }
+.ops-screen .ops-mode-human { color: var(--ops-accent); background: var(--ops-wash) }
+.ops-screen .ops-warn, .ops-screen .ops-mode-waiting { color: #79501e; background: #fcf2df; border-color: #e9d6b4 }
+.ops-screen .ops-next { font-weight: 600; color: var(--ops-ink); margin-top: .15rem }
+.ops-screen .ops-case label.inline { font-size: .8rem; margin-top: .15rem }
+.ops-screen .ops-board { margin: 0; padding: .15rem .1rem .55rem; overscroll-behavior-inline: contain; grid-auto-columns: minmax(15rem, 1fr); scroll-snap-type: x proximity }
+.ops-screen .ops-board .column { align-self: start; scroll-snap-align: start; background: var(--mist,#f5f7f3); box-shadow: none; gap: .55rem; padding: .7rem }
+.ops-screen .ops-column-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+.ops-screen .ops-column-heading > span { padding: .05rem .5rem; background: var(--ops-paper); border: 1px solid var(--ops-line); border-radius: 999px; font-size: .78rem; font-variant-numeric: tabular-nums }
+.ops-screen .ops-empty { display: grid; gap: .45rem; text-align: left; padding: 1.15rem; background: var(--mist,#f3f5f0); border: 1px dashed var(--ops-line); border-radius: .85rem; color: var(--ops-muted) }
+.ops-screen .ops-empty strong { color: var(--ops-ink); font-size: 1rem }
+.ops-screen .ops-card-hint { align-self: start; padding: clamp(1rem,3vw,2rem) }
+.ops-screen .ops-card-hint .ops-kicker { margin-bottom: .25rem }
+.ops-screen .ops-detail { scroll-margin: 3rem; min-width: 0 }
+.ops-screen .ops-detail > .facts { border-block: 1px solid var(--ops-line); padding: .85rem 0; row-gap: .42rem }
+.ops-screen .ops-report-filter { gap: .75rem 1rem; align-items: center }
+.ops-screen .ops-report-filter > label { min-width: 10rem }
+.ops-screen .ops-report-filter > small { flex: 1 1 15rem; color: var(--ops-muted) }
+.ops-screen .ops-stats { display: grid; gap: .8rem; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.ops-screen .ops-stat { display: grid; gap: .25rem; align-content: start; padding: clamp(.9rem,2vw,1.4rem); background: var(--ops-paper); border: 1px solid var(--ops-line); border-radius: .9rem }
+.ops-screen .ops-stat > small { color: var(--ops-muted); font-weight: 650 }
+.ops-screen .ops-stat > strong { color: var(--ops-ink); font-size: clamp(1.7rem,3.5vw,2.8rem); line-height: 1.1; letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+.ops-screen .ops-stat > span { color: var(--ops-muted); font-size: .82rem }
+.ops-screen .ops-stat--warn { border-color: #dfbcb5; background: #fff9f6 }
+.ops-screen .ops-stat--warn > strong { color: var(--danger,#9e3931) }
+.ops-screen .ops-report-grid { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: .9rem; align-items: start }
+.ops-screen.ops-report .panel { min-width: 0; gap: .75rem }
+.ops-screen.ops-report table { table-layout: fixed; width: 100%; font-variant-numeric: tabular-nums }
+.ops-screen.ops-report caption { font-size: 1.05rem; text-align: left; font-weight: 700; margin-bottom: .6rem }
+.ops-screen.ops-report :is(th,td) { padding: .65rem .4rem; font-size: .9rem; white-space: normal; overflow-wrap: anywhere }
+.ops-screen.ops-report tbody td:last-child, .ops-screen.ops-report thead th:last-child { text-align: right }
+.ops-screen.ops-report tbody th { font-weight: 550 }
+.ops-screen.ops-report tbody td[colspan] { text-align: left; color: var(--ops-muted) }
+.ops-screen .ops-stage-scale { display: inline-block; width: min(4rem,40%); height: .35rem; border-radius: .35rem; overflow: hidden; vertical-align: middle; background: var(--ops-line); margin-right: .5rem }
+.ops-screen .ops-stage-scale > span { display: block; height: 100%; background: var(--ops-accent) }
+@media (max-width: 900px) {
+  .ops-screen .ops-tools { grid-template-columns: minmax(0, 1fr) }
+  .ops-screen .ops-columns { grid-template-columns: minmax(0,1fr) }
+  .ops-screen .ops-card-hint { display: none }
+}
+@media (max-width: 620px) {
+  .ops-screen { gap: .8rem }
+  .ops-screen .ops-heading { align-items: start }
+  .ops-screen .ops-tools { padding: .8rem }
+  .ops-screen .ops-presets button { min-height: 44px }
+  .ops-screen .ops-selects { align-items: start }
+  .ops-screen .ops-report-grid { grid-template-columns: minmax(0,1fr) }
+  .ops-screen .ops-stats { grid-template-columns: minmax(0,1fr); gap: .45rem }
+  .ops-screen .ops-stat { grid-template-columns: minmax(0,1fr) auto; align-items: center; padding: .7rem 1rem }
+  .ops-screen .ops-stat > strong { grid-row: 1/3; grid-column: 2 }
+  .ops-screen .ops-stat > span { grid-column: 1 }
+  .ops-screen .ops-board { grid-auto-columns: min(84%,17rem) }
+  .ops-screen .notifications { gap: .5rem .85rem }
+  .ops-screen .notifications .ops-notification-title { flex-basis: 100% }
+}

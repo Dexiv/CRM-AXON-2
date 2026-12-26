@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "as_of": "2027-01-10T10:00:00+06:00",
+  "description": "Frozen SYNTHETIC document bank of the initial fixture; independently specified from fixture contract, not generated from benchmark labels or actual query results. Only date intervals/tariff facts; not precomputed QA.",
+  "documents": [
+    {
+      "id": "twin",
+      "tenant": "nomad-lab",
+      "kind": "category",
+      "terms": "standard_twin standard twin twin раздельные кровати стандарт эки",
+      "category": "standard_twin",
+      "capacity": 2,
+      "units": [
+        {
+          "in_service": true,
+          "occupied": [
+            [
+              "2027-01-11",
+              "2027-01-13"
+            ]
+          ]
+        },
+        {
+          "in_service": true,
+          "occupied": [
+            [
+              "2027-01-13",
+              "2027-01-15"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "tenant": "nomad-lab",
+      "kind": "category",
+      "terms": "standard_double standard double стандарт двуспальная",
+      "category": "standard_double",
+      "capacity": 2,
+      "units": [
+        {
+          "in_service": true,
+          "occupied": []
+        },
+        {
+          "in_service": false,
+          "occupied": []
+        }
+      ]
+    },
+    {
+      "id": "comfort",
+      "tenant": "nomad-lab",
+      "kind": "category",
+      "terms": "comfort комфорт удобный",
+      "category": "comfort",
+      "capacity": 3,
+      "units": [
+        {
+          "in_service": true,
+          "occupied": [
+            [
+              "2027-01-17",
+              "2027-01-20"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "tenant": "nomad-lab",
+      "kind": "category",
+      "terms": "family семейный үй-бүлө",
+      "category": "family",
+      "capacity": 4,
+      "units": [
+        {
+          "in_service": true,
+          "occupied": [
+            [
+              "2027-01-24",
+              "2027-01-26"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rate-regular",
+      "tenant": "nomad-lab",
+      "kind": "rate",
+      "terms": "тариф цена стоимость total price amount баасы KGS twin standard_twin",
+      "category": "standard_twin",
+      "adults": 2,
+      "nightly": "5000.00",
+      "currency": "KGS",
+      "blocked_days": [
+        "2027-03-15"
+      ],
+      "valid_from": "2027-01-04",
+      "valid_until": "2027-07-09"
+    },
+    {
+      "id": "calendar-policy",
+      "tenant": "nomad-lab",
+      "kind": "policy",
+      "terms": "availability booking eligible даты дата ночей guests конок номер периоды",
+      "horizon": [
+        "2027-01-10",
+        "2027-07-09"
+      ],
+      "stay_max": 30,
+      "one_unit": true
+    },
+    {
+      "id": "pool-info",
+      "tenant": "nomad-lab",
+      "kind": "guide",
+      "terms": "pool swimming бассейн спорт",
+      "text": "Учебная карточка бассейна; не содержит остатков или тарифов."
+    },
+    {
+      "id": "cafe-info",
+      "tenant": "nomad-lab",
+      "kind": "guide",
+      "terms": "еда café cafe завтрак breakfast",
+      "text": "Учебная карточка кафе; не содержит остатков или тарифов."
+    },
+    {
+      "id": "other-cafe",
+      "tenant": "research-empty",
+      "kind": "guide",
+      "terms": "rooms hotel cafe гостиница",
+      "text": "Справочная запись второй организации; нет сведений об остатках."
+    }
+  ]
+}

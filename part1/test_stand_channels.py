@@ -93,6 +93,19 @@ class Names(unittest.TestCase):
 
 
 class OpenRouter(unittest.TestCase):
+    def test_legacy_explicit_adapter_does_not_log_provider_error_text(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        def exchange(*args):
+            raise ValueError("PROVIDER-DETAIL-DO-NOT-LOG")
+        post=make_openrouter_post("nvidia/model:free",exchange=exchange)
+        out=StringIO()
+        with redirect_stdout(out), self.assertRaises(ValueError):
+            post(b'{"input":"synthetic"}',"synthetic-key")
+        self.assertIn("provider_unavailable",out.getvalue())
+        self.assertNotIn("PROVIDER-DETAIL",out.getvalue())
+        self.assertNotIn("synthetic-key",out.getvalue())
+
     def test_posts_the_core_body_to_openrouter_with_the_real_model(self):
         calls = []
 
@@ -135,7 +148,7 @@ class Gemini(unittest.TestCase):
         self.assertEqual(wire["generationConfig"]["responseJsonSchema"], self.schema)
         self.assertEqual(wire["generationConfig"]["responseMimeType"], "application/json")
         self.assertEqual(wire["generationConfig"]["maxOutputTokens"], 1024)
-        self.assertEqual(wire["generationConfig"]["thinkingConfig"], {"thinkingLevel": "low"})
+        self.assertEqual(wire["generationConfig"]["thinkingConfig"], {"thinkingLevel": "minimal"})
         self.assertEqual(wire["generationConfig"]["temperature"], 0)
 
     def test_older_models_get_no_thinking_budget(self):
@@ -169,6 +182,52 @@ class Gemini(unittest.TestCase):
         for bad in ({}, {"candidates": []}, {"candidates": [{"finishReason": "SAFETY", "content": {"parts": []}}]}):
             with self.subTest(bad=bad):
                 self.assertEqual(gemini_response(bad)["status"], "failed")
+        arbitrary={"candidates":[{"finishReason":"PROVIDER-DETAIL-DO-NOT-LOG","content":{"parts":[]}}]}
+        safe=gemini_response(arbitrary)
+        self.assertEqual(safe["error"],{"message":"gemini_failed"})
+        self.assertNotIn("PROVIDER-DETAIL",json.dumps(safe))
+
+    def test_web_only_loads_no_other_settings_or_starts_channels(self):
+        from unittest.mock import patch
+        from stand_channels import start_manual, TRACE
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/".env.stand"
+            path.write_text("GEMINI_API_KEY=synthetic-test-key\nTELEGRAM_BOT_TOKEN=invalid\nOPENROUTER_MODEL=invalid\nMODEL_TRACE=1\n")
+            with patch("stand_channels.configure_model",return_value=lambda:None) as model, patch("stand_channels.start_telegram") as telegram:
+                stop=start_manual(path,0,web_only=True,max_model_requests=3)
+                try:
+                    config=model.call_args.args[0]
+                    self.assertEqual(config.gemini_key,"synthetic-test-key")
+                    self.assertIsNone(config.token)
+                    self.assertIsNone(config.key)
+                    self.assertFalse(TRACE["on"])
+                    self.assertEqual(model.call_args.kwargs["max_model_requests"],3)
+                    telegram.assert_not_called()
+                finally:
+                    stop()
+
+    def test_wire_errors_are_categorical_and_budget_never_retries(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from stand_channels import make_gemini_post,ModelBudget,GeminiUnavailable,LAST_MODEL_CALL
+        for status,want in ((401,"auth"),(403,"auth"),(404,"model_not_found"),(429,"quota"),(503,"upstream"),(400,"invalid_request")):
+            calls=[]
+            def exchange(*args):
+                calls.append(1)
+                return status,b'{"error":{"message":"SECRET-LIKE-PROVIDER-DETAIL"}}'
+            budget=ModelBudget(1)
+            send=make_gemini_post("gemini-3.5-flash-lite",exchange=exchange,budget=budget)
+            out=StringIO()
+            with redirect_stdout(out):
+                with self.assertRaisesRegex(GeminiUnavailable,want):
+                    send(json.dumps(self.body).encode(),"fake-secret")
+                self.assertEqual(LAST_MODEL_CALL["outcome"],want)
+                with self.assertRaisesRegex(GeminiUnavailable,want if want in ("auth","model_not_found","quota") else "budget"):
+                    send(json.dumps(self.body).encode(),"fake-secret")
+            self.assertEqual(calls,[1])
+            self.assertEqual(budget.attempts,1)
+            self.assertNotIn("SECRET-LIKE",out.getvalue())
+            self.assertNotIn("fake-secret",out.getvalue())
 
     def test_gemini_key_is_read_and_preferred(self):
         from stand_channels import settings_of

@@ -63,13 +63,22 @@ def _number(value, name: str, low: int, high: int) -> int:
 
 def parse_list_query(query) -> dict:
     from queue_view import decode_cursor
-    require(set(query.keys()) <= {"filter", "limit", "cursor"}, "query")
+    require(set(query.keys()) <= {"filter", "limit", "cursor", "chat"}, "query")
     name = _single(query, "filter") or "all"
     require(name in FILTERS, "filter")
     limit = _single(query, "limit")
     cursor = _single(query, "cursor")
-    return {"filter": name, "limit": _number(limit, "limit", 1, PAGE) if limit is not None else PAGE,
+    spec = {"filter": name, "limit": _number(limit, "limit", 1, PAGE) if limit is not None else PAGE,
             "cursor": decode_cursor(cursor) if cursor is not None else None}
+    if chat := _single(query, "chat"):
+        require(name == "all" and limit is None and cursor is None, "chat")
+        try:
+            spec["chat"] = UUID(chat)
+        except ValueError:
+            raise ValueError("chat") from None
+    elif "chat" in query:
+        raise ValueError("chat")
+    return spec
 
 
 def parse_messages_query(query) -> dict:
@@ -111,10 +120,13 @@ def _rows(tenant, actor, spec):
             "mine": rows.filter(owner=actor)}[spec["filter"]]
     last = Message.objects.filter(tenant_id=OuterRef("tenant_id"), conversation_id=OuterRef("pk")).order_by("-seq")
     rows = rows.annotate(activity=Coalesce(Subquery(last.values("created_at")[:1]), F("created_at")))
+    if "chat" in spec:
+        rows = rows.filter(pk=spec["chat"])
     if spec["cursor"]:
         when, key = spec["cursor"]
         rows = rows.filter(Q(activity__lt=when) | Q(activity=when, id__gt=key))
-    return rows.select_related("customer", "channel_thread").order_by("-activity", "id")
+    return rows.select_related("customer", "channel_thread", "version__profile").defer(
+        "version__config", "version__profile__draft").order_by("-activity", "id")
 
 
 def _openable(tenant, actor, chat_ids) -> dict:
@@ -143,13 +155,14 @@ def _last_messages(tenant, openable) -> dict:
 def _context(tenant, chats) -> dict:
     """Threads, staff-made conversations, cases with a staff request, queued channel input and owner names."""
     from axon.models import Audit, ChannelInput, ChannelThread, Membership
+    from axon import views
     from staff_intake import TOPIC
     ids = [c.pk for c in chats]
     threads = {t.conversation_id: t for t in ChannelThread.objects.filter(tenant=tenant, conversation_id__in=ids)
                .select_related("channel")}
     records = Audit.objects.filter(tenant=tenant, topic=TOPIC, payload__kind="created",
-                                   payload__chat__in=[str(i) for i in ids]).values_list("payload__chat", "payload__case")
-    staff, requests = {UUID(chat) for chat, _ in records}, {UUID(case) for _, case in records}
+                                   payload__chat__in=[str(i) for i in ids]).values_list("payload__chat", "payload__case", "payload__origin")
+    staff, requests = {UUID(chat) for chat, _, origin in records if origin not in ("dialogue","web_dialogue")}, {UUID(case) for _, case, _ in records}
     waiting = set()
     if threads:
         pairs = {(t.channel_id, t.sender) for t in threads.values()}
@@ -158,7 +171,11 @@ def _context(tenant, chats) -> dict:
             channel_id__in={p[0] for p in pairs}, sender__in={p[1] for p in pairs}).values_list("channel_id", "sender").distinct())
     owners = dict(Membership.objects.filter(tenant=tenant, pk__in={c.owner_id for c in chats if c.owner_id})
                   .values_list("pk", "user__username"))
-    return {"threads": threads, "staff": staff, "requests": requests, "waiting": waiting, "owners": owners}
+    active = set(Membership.objects.filter(tenant=tenant, pk__in=owners, enabled=True, user__is_active=True)
+                 .values_list("pk", flat=True))
+    sales = set(views.open_sales(tenant).filter(conversation_id__in=ids).values_list("pk", flat=True))
+    return {"threads": threads, "staff": staff, "requests": requests, "waiting": waiting, "owners": owners,
+            "active": active, "sales": sales}
 
 
 def _header(chat, ctx, *, visible: bool) -> dict:
@@ -167,17 +184,20 @@ def _header(chat, ctx, *, visible: bool) -> dict:
     kind = channel_kind(thread.channel.provider if thread else None, staff=chat.pk in ctx["staff"])
     closed = closed_at(chat)
     queued = bool(thread) and closed is None and (thread.channel_id, thread.sender) in ctx["waiting"]
-    return {"chat_id": chat.pk, "channel": kind,
+    return {"chat_id": chat.pk, "profile": chat.version.profile.code, "channel": kind,
             "display_name": display_name(kind, thread.sender if thread else None, visible=visible,
                                          customer=chat.customer.name),
             "mode": chat.mode, "interpreting": chat.mode == "auto" and (chat.pending_input is not None or queued),
             "owner": chat.owner_id, "owner_name": ctx["owners"].get(chat.owner_id), "epoch": chat.epoch,
+            "owner_unavailable": chat.mode == "human" and chat.owner_id not in ctx["active"],
             "closed_at": closed, "created_at": chat.created_at}
 
 
-def _cases(rows, ctx) -> list:
-    return [{"id": r["id"], "case_number": r["number"], "stage": r["stage"], "request": r["id"] in ctx["requests"]}
-            for r in sorted(rows, key=lambda r: r["number"])]
+def _cases(rows, ctx, readable=None) -> list:
+    return [{"id": r["id"], "case_number": r["number"],
+             "stage": r["stage"] if readable is None or r["number"] in readable else None,
+             "request": r["id"] in ctx["requests"] if readable is None or r["number"] in readable else None,
+             "sale": r["id"] in ctx["sales"]} for r in sorted(rows, key=lambda r: r["number"])]
 
 
 def listing(request, tenant) -> dict:
@@ -203,7 +223,7 @@ def listing(request, tenant) -> dict:
         return {**_header(chat, ctx, visible=chat.pk in openable), "openable": chat.pk in openable,
                 "preview": preview(message["body"]) if message else None,
                 "last_author": message["author"] if message else None, "last_at": chat.activity,
-                "cases": _cases(cases.get(chat.pk, []), ctx)}
+                "cases": _cases(cases.get(chat.pk, []), ctx, openable.get(chat.pk, set()))}
     return {"conversations": [item(c) for c in found],
             "next": encode_cursor(found[-1].activity, found[-1].pk) if more else None}
 
@@ -231,7 +251,8 @@ def messages(request, tenant, chat_id) -> dict:
     numbers = _openable(tenant, actor, [chat_id]).get(chat_id)
     if not numbers:
         raise ObjectDoesNotExist
-    chat = Conversation.objects.select_related("customer").get(tenant=tenant, pk=chat_id)
+    chat = Conversation.objects.select_related("customer", "version__profile").defer(
+        "version__config", "version__profile__draft").get(tenant=tenant, pk=chat_id)
     ctx = _context(tenant, [chat])
     rows = Message.objects.filter(tenant=tenant, conversation=chat, case_number__in=numbers)
     page, more_before = _page(rows.select_related("employee__user"), spec)

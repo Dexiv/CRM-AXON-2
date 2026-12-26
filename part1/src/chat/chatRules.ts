@@ -31,7 +31,7 @@ export function parseParams(search: string): ChatParams | null {
 }
 
 /** The link from the staff UI to the organization's web chat page. */
-export const staffChatUrl = (org: string) => '/part1/chat.html?org=' + encodeURIComponent(org) + '&profile=hotel'
+export const staffChatUrl = (org:string,profile:ChatProfile='hotel')=>'/part1/chat.html?org='+encodeURIComponent(org)+'&profile='+encodeURIComponent(profile)
 
 export type BubbleKind = 'guest' | 'assistant' | 'staff' | 'system'
 const BUBBLES: Record<string, {kind: BubbleKind, label: string}> = {
@@ -106,8 +106,8 @@ export function quoteFields(code: ChatProfile, c: CardState, choices: Record<str
 
 export function quoteOutcome(reply: {offer?: Offer, reason?: string}): {offer: Offer} | {error: string} {
   if (reply.offer) return {offer: reply.offer}
-  if (reply.reason === 'package_dates') return {error: 'На эти даты действует пакет. Выберите другие даты заезда и выезда.'}
-  if (reply.reason === 'sales_closed') return {error: 'Продажи на эти даты закрыты. Измените даты.'}
+  if (reply.reason === 'package_dates') return {error: 'Условия пакета требуют проверки. Можно оставить даты и уточнить варианты в чате.'}
+  if (reply.reason === 'sales_closed') return {error: 'Продажа этого варианта не подтверждена. Уточните варианты на те же даты.'}
   return {error: 'Предложение не найдено. Проверьте даты и число гостей или напишите вопрос в чат.'}
 }
 

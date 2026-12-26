@@ -1,10 +1,19 @@
-# AXON part 1 in production: PostgreSQL 18, app server, channel and delivery workers, recovery, nginx with HTTPS.
-# From the repository root (CRM-AXON-2):
-#   cp part1/deploy/.env.example part1/deploy/.env        # then fill every value
-#   docker compose -f part1/deploy/docker-compose.yml up -d --build
-#   docker compose -f part1/deploy/docker-compose.yml --profile channels up -d   # once a channel is connected
-# Compose refuses to start while a required variable (${NAME:?...}) is empty.
+# AXON production layout; run only with operator-provided files and credentials.
+# From repository root:
+# docker compose --env-file part1/deploy/.env -f part1/deploy/docker-compose.yml config --quiet
+# docker compose --env-file part1/deploy/.env -f part1/deploy/docker-compose.yml up -d --build
 name: axon
+
+x-log: &bounded-log
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+# Used only where provider/channel processing or webhook verification needs these values.
+x-channel-env: &channel-env
+  - path: ./.env.channels
+    required: false
 
 x-runtime-env: &runtime-env
   AXON_SECRET_KEY: ${AXON_SECRET_KEY:?set AXON_SECRET_KEY in .env (50+ random characters)}
@@ -15,7 +24,9 @@ x-runtime-env: &runtime-env
   AXON_PORT: "5432"
   AXON_USER: axon_runtime
   AXON_PASSWORD: ${AXON_RUNTIME_PASSWORD:?set AXON_RUNTIME_PASSWORD in .env}
-  # Assistant model (part 2). Empty values keep the model route off.
+
+# Empty values keep the optional direct model route off. Migrations/recovery don't receive model keys.
+x-model-env: &model-env
   AXON_OPENAI_API_KEY: ${AXON_OPENAI_API_KEY:-}
   AXON_OPENAI_MODEL: ${AXON_OPENAI_MODEL:-}
   AXON_MODEL_ORGS: ${AXON_MODEL_ORGS:-}
@@ -27,10 +38,10 @@ x-app: &app
     target: app
   image: axon-app:local
   restart: unless-stopped
-  # Channel credentials have names derived from ids (AXON_CHANNEL_<id>_SECRET ...): example: channels.env.example, real file .env.channels (git-ignored).
-  env_file:
-    - path: ./.env.channels
-      required: false
+  init: true
+  stop_grace_period: 45s
+  logging: *bounded-log
+  networks: [data]
   environment:
     <<: *runtime-env
   depends_on:
@@ -41,6 +52,8 @@ services:
   db:
     image: postgres:18
     restart: unless-stopped
+    logging: *bounded-log
+    networks: [data]
     environment:
       POSTGRES_USER: axon_owner
       POSTGRES_PASSWORD: ${AXON_OWNER_PASSWORD:?set AXON_OWNER_PASSWORD in .env}
@@ -54,7 +67,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
-    # No published port: only the containers of this project reach the database.
+    # No published port. The direct edge proxy is not on the database network.
 
   migrate:
     <<: *app
@@ -64,7 +77,7 @@ services:
       <<: *runtime-env
       AXON_OWNER_USER: axon_owner
       AXON_OWNER_PASSWORD: ${AXON_OWNER_PASSWORD:?set AXON_OWNER_PASSWORD in .env}
-      # Used only by "docker compose run --rm migrate bootstrap"; remove the password from .env afterwards.
+      # Used only by "docker compose run --rm migrate bootstrap"; remove the password afterwards.
       BOOTSTRAP_ORG_SLUG: ${AXON_ORG_SLUG:?set AXON_ORG_SLUG in .env}
       BOOTSTRAP_ORG_NAME: ${AXON_ORG_NAME:-}
       BOOTSTRAP_ADMIN: ${AXON_BOOTSTRAP_ADMIN:-}
@@ -77,20 +90,27 @@ services:
   app:
     <<: *app
     command: ["web"]
+    networks: [edge, data]
+    env_file: *channel-env
+    environment:
+      <<: [*runtime-env, *model-env]
     expose:
       - "8000"
     healthcheck:
-      test: ["CMD", "python", "-c", "import os, urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/api/csrf', headers={'Host': os.environ['AXON_HOSTS'].split(',')[0], 'X-Forwarded-Proto': 'https'}), timeout=3)"]
+      test: ["CMD", "python", "-c", "import os, urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/_health/ready', headers={'Host': os.environ['AXON_HOSTS'].split(',')[0], 'X-Forwarded-Proto': 'https'}), timeout=6)"]
       interval: 15s
-      timeout: 5s
+      timeout: 7s
       retries: 5
+      start_period: 15s
 
   channel-worker:
     <<: *app
     profiles: ["channels"]
     command: ["channel-worker"]
+    networks: [data, egress]
+    env_file: *channel-env
     environment:
-      <<: *runtime-env
+      <<: [*runtime-env, *model-env]
       AXON_WORKER_ORG: ${AXON_ORG_SLUG:?set AXON_ORG_SLUG in .env}
       AXON_WORKER_CHANNEL: ${AXON_WORKER_CHANNEL:-}
 
@@ -98,8 +118,10 @@ services:
     <<: *app
     profiles: ["channels"]
     command: ["delivery-worker"]
+    networks: [data, egress]
+    env_file: *channel-env
     environment:
-      <<: *runtime-env
+      <<: [*runtime-env, *model-env]
       AXON_WORKER_ORG: ${AXON_ORG_SLUG:?set AXON_ORG_SLUG in .env}
       AXON_WORKER_CHANNEL: ${AXON_WORKER_CHANNEL:-}
 
@@ -117,12 +139,24 @@ services:
       target: proxy
     image: axon-proxy:local
     restart: unless-stopped
+    logging: *bounded-log
+    networks: [edge]
     environment:
       AXON_DOMAIN: ${AXON_DOMAIN:?set AXON_DOMAIN in .env}
       NGINX_ENVSUBST_FILTER: "^AXON_DOMAIN$$"
     volumes:
-      - ./nginx/axon.conf.template:/etc/nginx/templates/axon.conf.template:ro
-      - ./certs:/etc/nginx/certs:ro
+      - type: bind
+        source: ./nginx/axon.conf.template
+        target: /etc/nginx/templates/axon.conf.template
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./certs
+        target: /etc/nginx/certs
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - "80:80"
       - "443:443"
@@ -130,5 +164,12 @@ services:
       app:
         condition: service_healthy
 
+networks:
+  edge: {}
+  data:
+    internal: true
+  egress: {}
+
 volumes:
   pgdata:
+

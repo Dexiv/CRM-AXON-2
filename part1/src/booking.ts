@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 /** AXON 0.77 booking of a case: a supplier reserve or a staff confirmation, apart from the guest's submission. */
 export type BookingOp = {id: string, kind: string, state: string, created_at: string, stalled: boolean}
 export type Booking = {status: 'none' | 'confirmed' | 'unresolved' | 'failed', source: 'staff' | 'supplier' | null,
@@ -5,13 +6,13 @@ export type Booking = {status: 'none' | 'confirmed' | 'unresolved' | 'failed', s
 
 export function bookingLabel(b: Booking): string {
   if (b.status === 'confirmed') {
-    const who = b.source === 'staff' ? 'Подтверждена сотрудником' : 'Подтверждена у поставщика'
+    const who = b.source === 'staff' ? uiText("Подтверждена сотрудником") : uiText("Подтверждена у поставщика")
     return [who, b.reference ? '№ ' + b.reference : null, b.source === 'staff' ? b.by : null,
-      b.system === 'fixture' ? 'имитация стенда' : null].filter(Boolean).join(' · ')
+      b.system === 'fixture' ? uiText("имитация стенда") : null].filter(Boolean).join(' · ')
   }
-  if (b.status === 'unresolved') return 'Резерв у поставщика без результата — нужна сверка'
-  if (b.status === 'failed') return 'Резерв не удался — бронь не подтверждена'
-  return 'Бронь не подтверждена'
+  if (b.status === 'unresolved') return uiText("Резерв у поставщика без результата — нужна сверка")
+  if (b.status === 'failed') return uiText("Резерв не удался — бронь не подтверждена")
+  return uiText("Бронь не подтверждена")
 }
 
 export type OpAction = BookingOp & {action: 'mark_unknown' | 'resolve' | null}

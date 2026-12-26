@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 /**
  * Editing operations for the staff workflow graph.
  *
@@ -197,26 +198,26 @@ export type Step = 'catalog' | 'fields' | 'stages' | 'transitions' | 'rights'
 export type Explained = {step: Step | null, text: string, stage?: string, stages?: string[], transition?: number, field?: number}
 
 const CATALOG_TEXT: Record<string, string> = {
-  supply_price: 'цена должна быть больше нуля и записана как 1234.00.',
-  stock: 'остаток — целое число от 0 до 10000.',
-  stop_dates: 'даты остановки продаж не должны повторяться.',
-  supply_date: 'дата записана неверно.',
-  packages: 'у пакета должна быть хотя бы одна цена.',
-  nights: 'число ночей пакета — от 1 до 100.',
-  description: 'название и условия тарифа не должны быть пустыми.',
-  missing_package_price: 'для акции на фиксированный срок нужна цена пакета на это число ночей.',
-  catalog_rates: 'набор тарифов должен совпадать с тарифами политики продаж.',
-  session_id: 'у занятия должен быть код сеанса.',
-  membership: 'у абонемента не бывает кода сеанса.',
-  hotel_fields: 'у тарифа должна быть цена за ночь либо цены пакетов.',
-  sport_fields: 'у тарифа не хватает обязательных сведений.',
-  rate: 'у тарифа не хватает обязательных сведений.', rate_id: 'недопустимый код тарифа.', catalog: 'в каталоге должно быть от 1 до 100 тарифов.',
-  adults: 'число взрослых — от 1 до 12.', stay_dates: 'срок проживания — от 1 до 100 ночей.', package_terms: 'описания пакетов должны совпадать с их ценами.',
+  get supply_price(){return uiText("цена должна быть больше нуля и записана как 1234.00.")},
+  get stock(){return uiText("остаток — целое число от 0 до 10000.")},
+  get stop_dates(){return uiText("даты остановки продаж не должны повторяться.")},
+  get supply_date(){return uiText("дата записана неверно.")},
+  get packages(){return uiText("у пакета должна быть хотя бы одна цена.")},
+  get nights(){return uiText("число ночей пакета — от 1 до 100.")},
+  get description(){return uiText("название и условия тарифа не должны быть пустыми.")},
+  get missing_package_price(){return uiText("для акции на фиксированный срок нужна цена пакета на это число ночей.")},
+  get catalog_rates(){return uiText("набор тарифов должен совпадать с тарифами политики продаж.")},
+  get session_id(){return uiText("у занятия должен быть код сеанса.")},
+  get membership(){return uiText("у абонемента не бывает кода сеанса.")},
+  get hotel_fields(){return uiText("у тарифа должна быть цена за ночь либо цены пакетов.")},
+  get sport_fields(){return uiText("у тарифа не хватает обязательных сведений.")},
+  get rate(){return uiText("у тарифа не хватает обязательных сведений.")}, get rate_id(){return uiText("недопустимый код тарифа.")}, get catalog(){return uiText("в каталоге должно быть от 1 до 100 тарифов.")},
+  get adults(){return uiText("число взрослых — от 1 до 12.")}, get stay_dates(){return uiText("срок проживания — от 1 до 100 ночей.")}, get package_terms(){return uiText("описания пакетов должны совпадать с их ценами.")},
 }
 const FIELD_TEXT: Record<string, string> = {
-  category: 'это значение категории используется тарифом каталога. Сначала уберите его из тарифа.',
-  service: 'список услуг не согласован с каталогом.', kind: 'вид услуги — только занятие или абонемент.',
-  profile_fields: 'поля профиля повреждены.', 'Отсутствует поле адаптера': 'системное поле адаптера нельзя удалять.',
+  get category(){return uiText("это значение категории используется тарифом каталога. Сначала уберите его из тарифа.")},
+  get service(){return uiText("список услуг не согласован с каталогом.")}, get kind(){return uiText("вид услуги — только занятие или абонемент.")},
+  get profile_fields(){return uiText("поля профиля повреждены.")}, 'Отсутствует поле адаптера': 'системное поле адаптера нельзя удалять.',
   'От 1 до 100 полей': 'полей должно быть от 1 до 100.',
 }
 const FIELD_ISSUE: [RegExp, string][] = [
@@ -230,19 +231,19 @@ const FIELD_ISSUE: [RegExp, string][] = [
 ]
 
 const STAGE_TEXT: Record<string, string> = {
-  duplicate: 'такое название или код уже есть. Названия этапов не должны повторяться.',
-  title: 'название пустое или содержит недопустимые символы.',
-  id: 'недопустимый код этапа.',
-  kind: 'выберите тип: рабочий, завершение или отказ.',
+  get duplicate(){return uiText("такое название или код уже есть. Названия этапов не должны повторяться.")},
+  get title(){return uiText("название пустое или содержит недопустимые символы.")},
+  get id(){return uiText("недопустимый код этапа.")},
+  get kind(){return uiText("выберите тип: рабочий, завершение или отказ.")},
 }
 const EDGE_TEXT: Record<string, string> = {
-  reference: 'ссылается на этап, которого больше нет.',
-  duplicate: 'такой переход уже есть или он ведёт в тот же этап.',
-  roles: 'выберите хотя бы одну роль.',
-  fields: 'обязательное поле недоступно или указано дважды.',
-  evidence: 'для завершения нужна подача гостя.',
-  reason_required: 'для отказа нужна причина.',
-  reopen: 'возврат из завершённого этапа делает только администратор, с причиной и в рабочий этап.',
+  get reference(){return uiText("ссылается на этап, которого больше нет.")},
+  get duplicate(){return uiText("такой переход уже есть или он ведёт в тот же этап.")},
+  get roles(){return uiText("выберите хотя бы одну роль.")},
+  get fields(){return uiText("обязательное поле недоступно или указано дважды.")},
+  get evidence(){return uiText("для завершения нужна подача гостя.")},
+  get reason_required(){return uiText("для отказа нужна причина.")},
+  get reopen(){return uiText("возврат из завершённого этапа делает только администратор, с причиной и в рабочий этап.")},
   'when.field': 'условие ссылается на поле, которое нельзя проверять.',
   'when.equals': 'значение условия не подходит к полю.',
 }
@@ -253,17 +254,17 @@ function names(g: Graph, ids: string[]): string {
 
 export function explainError(result: {error: string, stages: string[]}, g: Graph): Explained {
   const {error, stages} = result
-  if (error in CATALOG_TEXT) return {step: 'catalog', text: 'Каталог: ' + CATALOG_TEXT[error]}
-  if (error in FIELD_TEXT) return {step: 'fields', text: 'Поля: ' + FIELD_TEXT[error]}
+  if (error in CATALOG_TEXT) return {step: 'catalog', text: uiText("Каталог: ") + CATALOG_TEXT[error]}
+  if (error in FIELD_TEXT) return {step: 'fields', text: uiText("Поля: ") + uiText(FIELD_TEXT[error])}
   const field = /^fields\[(\d+)\]/.exec(error)
   if (field) {
-    const reason = FIELD_ISSUE.find(([pattern]) => pattern.test(error))?.[1] ?? 'проверьте настройки поля.'
-    return {step: 'fields', field: +field[1], text: 'Поле № ' + (+field[1] + 1) + ': ' + reason}
+    const reason = FIELD_ISSUE.find(([pattern]) => pattern.test(error))?.[1] ?? uiText("проверьте настройки поля.")
+    return {step: 'fields', field: +field[1], text: uiText("Поле № ") + (+field[1] + 1) + ': ' + uiText(reason)}
   }
   let m = /^pipeline\.stages\[(\d+)\]\.(.+)$/.exec(error)
   if (m) {
     const stage = g.stages[+m[1]]
-    return {step: 'stages', stage: stage?.id, text: 'Этап ' + names(g, stage ? [stage.id] : []) + ': ' + (STAGE_TEXT[m[2]] ?? 'проверьте настройки этапа.')}
+    return {step: 'stages', stage: stage?.id, text: uiText("Этап ") + names(g, stage ? [stage.id] : []) + ': ' + (STAGE_TEXT[m[2]] ?? uiText("проверьте настройки этапа."))}
   }
   m = /^pipeline\.transitions\[(\d+)\]\.?(.*)$/.exec(error)
   if (m) {
@@ -271,23 +272,23 @@ export function explainError(result: {error: string, stages: string[]}, g: Graph
     const e = g.transitions[index]
     const label = e ? names(g, [e.from]) + ' → ' + names(g, [e.to]) : ''
     return {step: m[2] === 'roles' ? 'rights' : 'transitions', transition: index,
-      text: 'Переход ' + label + ': ' + (EDGE_TEXT[m[2]] ?? 'проверьте настройки перехода.')}
+      text: uiText("Переход ") + label + ': ' + uiText(EDGE_TEXT[m[2]] ?? "проверьте настройки перехода.")}
   }
   switch (error) {
     case 'pipeline.unreachable':
-      return {step: 'stages', stages, text: 'До этапов ' + names(g, stages) + ' нельзя дойти из начального. Добавьте переход к ним или удалите их.'}
+      return {step: 'stages', stages, text: uiText("До этапов ") + names(g, stages) + uiText(" нельзя дойти из начального. Добавьте переход к ним или удалите их.")}
     case 'pipeline.no_outcome':
-      return {step: 'stages', stages, text: 'Из этапов ' + names(g, stages) + ' нельзя дойти ни до завершения, ни до отказа. Добавьте переход дальше.'}
+      return {step: 'stages', stages, text: uiText("Из этапов ") + names(g, stages) + uiText(" нельзя дойти ни до завершения, ни до отказа. Добавьте переход дальше.")}
     case 'pipeline.initial':
-      return {step: 'stages', text: 'Начальный этап должен быть рабочим, не завершением и не отказом.'}
+      return {step: 'stages', text: uiText("Начальный этап должен быть рабочим, не завершением и не отказом.")}
     case 'pipeline.stages':
-      return {step: 'stages', text: 'В процессе должно быть от 2 до 32 этапов.'}
+      return {step: 'stages', text: uiText("В процессе должно быть от 2 до 32 этапов.")}
     case 'pipeline.transitions':
-      return {step: 'transitions', text: 'Нужен хотя бы один переход, всего не больше 128.'}
+      return {step: 'transitions', text: uiText("Нужен хотя бы один переход, всего не больше 128.")}
     case 'funnel.hidden':
-      return {step: null, text: 'Изменения затрагивают не только процесс. Загрузите сохранённый черновик.'}
+      return {step: null, text: uiText("Изменения затрагивают не только процесс. Загрузите сохранённый черновик.")}
     default:
-      return {step: null, text: 'Проверьте правила процесса.'}
+      return {step: null, text: uiText("Проверьте правила процесса.")}
   }
 }
 

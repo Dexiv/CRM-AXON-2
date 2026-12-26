@@ -190,7 +190,7 @@ def _finish(slug, channel_id, input_id, claim_time, resolved, original):
     return True
 
 
-def _can_send(row, channel, chat):
+def _can_send(row, channel, chat, availability_failure=None):
     msg, thread = row.message, row.thread
     if thread.closed_at or chat.pending_input or not channel.enabled:
         return False
@@ -220,6 +220,12 @@ def _can_send(row, channel, chat):
                     or info.get("profile_digest") != chat.version.digest
                     or info.get("version") != str(chat.version_id)
                     or current(chat.tenant,chat.version).pk != chat.version_id):
+                return False
+        if "availability" in trace.payload:
+            from ..guest_availability import delivery_current
+            if not delivery_current(chat.tenant,chat.version,trace.payload["availability"],msg.body,timezone.now()):
+                if availability_failure is not None:
+                    availability_failure.append(item.case_id)
                 return False
         if "knowledge" in trace.payload:
             from ..knowledge import lookup, mixed_answer
@@ -294,10 +300,20 @@ def deliver_one(slug, channel_id):
         if not row:
             return False
         chat = Conversation.objects.select_for_update().get(tenant=tenant, pk=row.conversation_id)
+        availability_failure=[]
         if row.selection_for_id:
             body = choices.prompt(row, channel, chat)
         else:
-            body = row.message.body if _can_send(row, channel, chat) else None
+            body = row.message.body if _can_send(row, channel, chat, availability_failure) else None
+        if availability_failure and chat.mode=="auto":
+            # The stale concierge delivery is proven to be the current command: the
+            # earlier guards checked owner, case, no newer input, and channel enabled.
+            # Queue the conversation for staff, never reinterpret or send old stock.
+            from uuid import uuid4
+            case=chat.cases.select_for_update().get(tenant=tenant,pk=availability_failure[0])
+            turn=turn_class(chat.version.config)(chat,None,{"action":"handoff","event_id":str(uuid4())},case=case)
+            turn.manual_reason="inventory_delivery_stale"
+            turn.run()
         if not body:
             row.state = "cancelled"
             row.save(update_fields=["state", "updated_at"])

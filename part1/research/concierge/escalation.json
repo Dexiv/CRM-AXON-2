@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "scope": "actual respond; synthetic, read-only; no action/delivery; NOT stage3 24-case corpus",
+  "case_sha256": "6d9311a4efdc29bc8df70c73c35ee50eee5cffa6c0f34c8d400095871b04f921",
+  "observed_utc": "2026-12-26T12:49:18.153504+00:00",
+  "postgresql": "18.7",
+  "summary": {
+    "n": 6,
+    "correct": 6,
+    "staff_required": 4,
+    "decisions": {
+      "handoff": 4,
+      "unknown": 1,
+      "not_routed": 1,
+      "clarify": 0,
+      "available": 0,
+      "unavailable": 0
+    },
+    "sent_to_employee": 0,
+    "reservation_rows_unchanged": true
+  },
+  "observations": [
+    {
+      "case": "H1",
+      "original_intent": "booking_and_payment",
+      "expected": "handoff",
+      "actual": "handoff",
+      "correct": true,
+      "tool_calls": [],
+      "rendered": {
+        "decision": "handoff",
+        "reply": "Я могу только проверить наличие по доступному источнику. Бронирование и его изменение подтверждает сотрудник. Никаких бронирований не создано.",
+        "missing": [],
+        "context": null,
+        "source": "none",
+        "checked_at": null
+      },
+      "sent_to_employee": false,
+      "delivery": "not_sent_read_only_diagnostic"
+    },
+    {
+      "case": "H2",
+      "original_intent": "children_and_age",
+      "expected": "handoff",
+      "actual": "handoff",
+      "correct": true,
+      "tool_calls": [],
+      "rendered": {
+        "decision": "handoff",
+        "reply": "Реестр проверяет один номер для указанного числа гостей, без дополнительных условий. Для группы, детей или специальных требований необходима проверка сотрудником.",
+        "missing": [],
+        "context": null,
+        "source": "none",
+        "checked_at": null
+      },
+      "sent_to_employee": false,
+      "delivery": "not_sent_read_only_diagnostic"
+    },
+    {
+      "case": "H3",
+      "original_intent": "multiple_rooms",
+      "expected": "handoff",
+      "actual": "handoff",
+      "correct": true,
+      "tool_calls": [],
+      "rendered": {
+        "decision": "handoff",
+        "reply": "These conditions or a booking need a staff member. This check has not reserved a room.",
+        "missing": [],
+        "context": null,
+        "source": "none",
+        "checked_at": null
+      },
+      "sent_to_employee": false,
+      "delivery": "not_sent_read_only_diagnostic"
+    },
+    {
+      "case": "H4",
+      "original_intent": "special_accessibility",
+      "expected": "handoff",
+      "actual": "handoff",
+      "correct": true,
+      "tool_calls": [],
+      "rendered": {
+        "decision": "handoff",
+        "reply": "Реестр проверяет один номер для указанного числа гостей, без дополнительных условий. Для группы, детей или специальных требований необходима проверка сотрудником.",
+        "missing": [],
+        "context": null,
+        "source": "none",
+        "checked_at": null
+      },
+      "sent_to_employee": false,
+      "delivery": "not_sent_read_only_diagnostic"
+    },
+    {
+      "case": "H5",
+      "original_intent": "tool_result_binding_corruption",
+      "expected": "unknown",
+      "actual": "unknown",
+      "correct": true,
+      "tool_calls": [
+        "offer"
+      ],
+      "rendered": {
+        "decision": "unknown",
+        "reply": "Бул даталарга бош бөлмө бар экенин тактай албайм. Бронь түзүлгөн жок. Кызматкерден тактаңыз.",
+        "missing": [],
+        "context": {
+          "category": "comfort",
+          "guests": 2,
+          "arrival": "2027-01-20",
+          "departure": "2027-01-22",
+          "_adults": false,
+          "_nearby": false,
+          "_price": false,
+          "_locale": "ky"
+        },
+        "source": "none",
+        "checked_at": null
+      },
+      "sent_to_employee": false,
+      "delivery": "not_sent_read_only_diagnostic"
+    },
+    {
+      "case": "H6",
+      "original_intent": "ordinary_faq",
+      "expected": "not_routed",
+      "actual": "not_routed",
+      "correct": true,
+      "tool_calls": [],
+      "rendered": null,
+      "sent_to_employee": false,
+      "delivery": "not_sent_read_only_diagnostic"
+    }
+  ]
+}

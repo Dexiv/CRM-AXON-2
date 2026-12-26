@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 /** D06: delivery reconciliation rules of AXON (axon/channels/deliveries.py) as the page needs them. */
 
 export type DeliveryState = 'queued' | 'sending' | 'unknown' | 'sent' | 'failed' | 'cancelled'
@@ -7,11 +8,11 @@ export type QueueSnapshot = {digest: string, employee_ids: string[], automatic_c
 export type Outcome = 'sent' | 'failed'
 export type Business = {case_number: number, stage: string, revision: number, mode: string, deal: string}
 
-export const STATE_NAMES: Record<DeliveryState, string> = {queued: 'В очереди', sending: 'Отправляется', unknown: 'Результат неизвестен',
-  sent: 'Доставлено', failed: 'Не доставлено', cancelled: 'Снято с отправки'}
+export const STATE_NAMES: Record<DeliveryState, string> = {get queued(){return uiText("В очереди")}, get sending(){return uiText("Отправляется")}, get unknown(){return uiText("Результат неизвестен")},
+  get sent(){return uiText("Доставлено")}, get failed(){return uiText("Не доставлено")}, get cancelled(){return uiText("Снято с отправки")}}
 export const OUTCOMES: Record<Outcome, {title: string, basis: string, evidence: string}> = {
-  sent: {title: 'Доставлено', basis: 'provider_receipt', evidence: 'квитанция провайдера'},
-  failed: {title: 'Не доставлено', basis: 'provider_rejection', evidence: 'отказ провайдера'}}
+  sent: {get title(){return uiText("Доставлено")}, basis: 'provider_receipt', get evidence(){return uiText("квитанция провайдера")}},
+  failed: {get title(){return uiText("Не доставлено")}, basis: 'provider_rejection', get evidence(){return uiText("отказ провайдера")}}}
 
 /** Only a send stuck in sending can be marked unknown; only an unknown one is reconciled by a person. */
 export const deliveryActions = (state: DeliveryState) => ({markUnknown: state === 'sending', reconcile: state === 'unknown'})
@@ -23,7 +24,7 @@ export function reconcileBody(outcome: Outcome, queue: QueueSnapshot, provider: 
   if (outcome === 'failed') return {body}
   const key = external.trim()
   const valid = provider === 'telegram' ? /^[1-9][0-9]{0,18}$/.test(key) : /^[A-Za-z0-9_.:=+/-]{1,256}$/.test(key) && !key.includes('://')
-  if (!valid) return {error: provider === 'telegram' ? 'Номер сообщения Telegram: от 1 до 19 цифр.' : 'Номер квитанции: латинские буквы, цифры и знаки _.:=+/- без ссылки.'}
+  if (!valid) return {error: provider === 'telegram' ? uiText("Номер сообщения Telegram: от 1 до 19 цифр.") : uiText("Номер квитанции: латинские буквы, цифры и знаки _.:=+/- без ссылки.")}
   return {body: {...body, external_id: key}}
 }
 

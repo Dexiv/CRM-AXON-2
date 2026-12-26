@@ -17,6 +17,19 @@ from verify_p6 import run_p6
 def verify(url, pin, owner_sql):
     out = Path(__file__).resolve().parent / "checks"
     out.mkdir(exist_ok=True)
+    # The process verifier owns its own Playwright sync context. Start before the
+    # shared historical context so the selector is reproducible in check_all.
+    if os.environ.get("PART1_VERIFY_ONLY") == "process":
+        from verify_process_editor_ui import run_ui
+        run_ui(url, pin, str(out / "stage7-process-rehearsal.png"))
+        return
+    if os.environ.get("PART1_VERIFY_ONLY") == "channel_config":
+        from unittest.mock import patch
+        from axon.channels import http
+        from verify_channel_config_ui import run_ui
+        with patch.object(http, "setting", return_value=""):
+            run_ui(url, pin, str(out / "stage8-channel-config-conflict.png"))
+        return
     exe = next((Path(os.environ["LOCALAPPDATA"]) / "ms-playwright").glob(
         "chromium_headless_shell-*/*/chrome-headless-shell.exe"))
     with sync_playwright() as pw:
@@ -58,9 +71,38 @@ def verify(url, pin, owner_sql):
             has("Действует v2")
             base = url.split("/part1/")[0]
             only = os.environ.get("PART1_VERIFY_ONLY")
-            if only in ("p3", "p4", "p5", "p6"):
+            if only in ("p3", "p4", "p5", "p6", "nomad", "availability", "concierge", "locale", "quote", "calendar", "room_nights", "handoff", "customers", "summary", "operator", "workspace_journey", "security", "operations"):
                 # Debugging shortcut for the last blocks; check_all.py and the full run never set it.
-                block = {"p3": run_p3, "p4": run_p4, "p5": run_p5, "p6": run_p6}[only]
+                from verify_workspace_ui import run_nomad
+                from verify_availability_ui import run as run_availability
+                from verify_concierge_ui import run as run_concierge
+                from verify_locale_ui import run_locale
+                from verify_quote_ux import run_quote_ux
+                if only in ("calendar", "room_nights", "handoff", "customers", "summary", "operator", "workspace_journey", "security", "operations"):
+                    if only == "calendar":
+                        from verify_calendar_ui import run as run_stage6
+                    elif only == "room_nights":
+                        from verify_room_nights_ui import run as run_stage6
+                    elif only == "handoff":
+                        from verify_handoff_ui import run as run_stage6
+                    elif only == "customers":
+                        from verify_customer_journey import run as run_stage6
+                    elif only == "summary":
+                        from verify_summary_actions import run as run_stage6
+                    elif only=="operator":
+                        from verify_operator_ui import run as run_stage6
+                    elif only=="security":
+                        from verify_security_ui import run as run_stage6
+                    elif only=="operations":
+                        from verify_operations_ui import run as run_stage6
+                    else:
+                        from verify_workspace_journey import run as run_stage6
+                    run_stage6(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click,
+                                       has=has, login=login, owner_sql=owner_sql, channel_id=""))
+                    assert not errors, errors
+                    return
+                block = {"p3": run_p3, "p4": run_p4, "p5": run_p5, "p6": run_p6,
+                         "nomad": run_nomad, "availability": run_availability, "concierge": run_concierge, "locale": run_locale, "quote": run_quote_ux}[only]
                 block(Stand(page=page, context=context, url=url, api_url=api_url, base=base, post=post, click=click,
                             has=has, login=login, owner_sql=owner_sql, channel_id=""))
                 assert not errors, errors
@@ -255,6 +297,12 @@ def verify(url, pin, owner_sql):
                 expect(page.locator(".line").filter(has_text=version).first).to_be_visible()
             page.locator(".line").filter(has_text="v3").get_by_role("button", name="Взять диалог").click()
             has("Подача подтверждена")
+            # Next-step shortcuts only focus the existing transition; they must
+            # neither execute it nor masquerade as the actual transition button.
+            shortcut = page.get_by_role("region", name="Следующий шаг").get_by_role("button", name="К переходу: В работе", exact=True)
+            shortcut.click()
+            expect(page.locator("#case-transition-work")).to_be_focused()
+            expect(page.locator("article h2")).not_to_have_text("В работе")
             for dest in ("В работе", "Ожидание", "Обработаны"):
                 click(dest)
                 click("Подтвердить переход")
@@ -324,18 +372,42 @@ def verify(url, pin, owner_sql):
             assert after["published_config"]["catalog"] == terms_before, "catalog must stay current"
             to_v1 = post("profiles/hotel", {"action": "rollback", "revision": after["revision"], "number": 1, "note": "без воронки"})
             assert to_v1.status == 409 and to_v1.json()["error"] == "required_route", to_v1.text()
-            created = [post("chats", {"profile": "sport"}).json()["case_id"] for _ in range(150)]
-            seen, cursor = [], None
-            while True:
-                query = "part1/queue?profile=sport&closed=all&limit=50" + (f"&cursor={quote(cursor)}" if cursor else "")
-                body = page.request.get(api_url + query).json()
-                seen += [c["id"] for c in body["cases"]]
-                if cursor is None:
-                    for _ in range(5):
-                        post("chats", {"profile": "sport"})
-                cursor = body["next"]
-                if cursor is None:
-                    break
+            # This old cursor test intentionally creates 155 synthetic requests
+            # in under a minute, exceeding the real per-peer opening budget.
+            # Elevate ONLY that bucket while populating the disposable loopback
+            # fixture; all permission checks, other guards and HTTP writes remain.
+            # Dedicated HTTP security tests exercise the real 429 policy.
+            from django.conf import settings
+            from django.core.cache import caches
+            from django.test import override_settings
+            from axon import http_security
+            assert settings.LOCAL and settings.AXON_FIXTURES and not settings.AXON_TRUST_PROXY_CLIENT_IP
+            assert base.startswith("http://127.0.0.1:") and settings.AXON_HTTP_GUARDS
+            limits = getattr(settings, "AXON_HTTP_GUARD_LIMITS", {})
+            bucket = http_security._key("guest_open", ("127.0.0.1",))
+            def open_synthetic_case():
+                reply = post("chats", {"profile": "sport"})
+                assert reply.status == 200, ("synthetic cursor fixture", reply.status)
+                return reply.json()["case_id"]
+            try:
+                with override_settings(AXON_HTTP_GUARD_LIMITS={**limits, "guest_open": 500}):
+                    created = [open_synthetic_case() for _ in range(150)]
+                    seen, cursor = [], None
+                    while True:
+                        query = "part1/queue?profile=sport&closed=all&limit=50" + (f"&cursor={quote(cursor)}" if cursor else "")
+                        body = page.request.get(api_url + query).json()
+                        seen += [c["id"] for c in body["cases"]]
+                        if cursor is None:
+                            for _ in range(5):
+                                open_synthetic_case()
+                        cursor = body["next"]
+                        if cursor is None:
+                            break
+            finally:
+                # Discard only this disposable fixture's local bucket, not any
+                # other rate-limit/cache state; override_settings restores policy.
+                caches["http_guard"].delete(bucket)
+            assert getattr(settings, "AXON_HTTP_GUARD_LIMITS", {}) == limits
             assert set(created) <= set(seen) and len(seen) == len(set(seen)), (len(created), len(seen))
             draft = page.request.get(api_url + "profiles/hotel").json()
             renamed = deepcopy(draft["config"])
@@ -429,7 +501,7 @@ def verify(url, pin, owner_sql):
             click("Выйти")
             login("employee_b")
             expect(page.get_by_role("button", name="Выйти")).to_be_visible()
-            has("Заявки")
+            expect(page.get_by_role("heading", name="Заявки", exact=True)).to_be_visible()
             assert page.request.get(api_url + "part1/queue?closed=all&q=shared-d04").json()["cases"] == []
             assert page.request.get(api_url + f"customers/{customer_id}").status == 404
             # Positive control: once the case is hers, the same search and card open, so the empty result above is the policy.

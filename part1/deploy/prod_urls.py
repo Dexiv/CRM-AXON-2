@@ -7,10 +7,13 @@ required-scenario check of part 1 (see part1/README.md, "Границы инте
 from django.urls import path
 
 from axon import views
+from runtime_health import live, ready
 from axon.channels import deliveries, http
 from lab_urls import urlpatterns as part1_patterns
 
 OPERATIONS = [
+    path("_health/live", live),
+    path("_health/ready", ready),
     path("api/<slug:slug>/diagnostics", views.summary),
     path("api/<slug:slug>/profiles/<slug:code>/knowledge", views.knowledge),
     path("api/<slug:slug>/channels/<uuid:channel_id>/sources", http.sources),

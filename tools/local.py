@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WIN_BIN = Path(r"C:\Program Files\PostgreSQL\18\bin")
 PERMISSIONS = """
     GRANT USAGE ON SCHEMA public TO axon_runtime;
+    GRANT SELECT ON axon_inventoryledger, axon_inventoryunit TO axon_runtime;
+    GRANT SELECT, INSERT ON axon_inventoryhold TO axon_runtime;
+    GRANT UPDATE(state) ON axon_inventoryhold TO axon_runtime;
     GRANT SELECT ON axon_organization, axon_membership, auth_user, django_migrations TO axon_runtime;
     GRANT UPDATE(last_login) ON auth_user TO axon_runtime;
     GRANT SELECT, INSERT, UPDATE, DELETE ON django_session TO axon_runtime;

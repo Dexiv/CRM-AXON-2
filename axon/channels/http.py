@@ -23,6 +23,7 @@ from ..core.limits import MESSAGE_CHARS
 from ..models import (Audit, Channel, ChannelInput, ChannelSource,
                       Organization, Profile)
 from ..views import endpoint, member, read_json
+from .config_revision import expected, settings_token
 
 
 PROVIDERS = ("instagram", "telegram", "whatsapp")
@@ -41,11 +42,12 @@ def scope(slug):
     return org
 
 
-def describe(channel, tenant):
+def describe(channel, tenant, actor):
     return {"id": channel.pk, "provider": channel.provider, "account": channel.account,
             "profile": channel.profile.code, "enabled": channel.enabled,
             "review_topics": channel.review_topics, "guest_choices": channel.guest_choices,
             "collect_seconds": channel.collect_seconds,
+            "revision": settings_token(channel, actor),
             "callback": reverse("channel_hook", args=[tenant.slug, channel.pk]),
             "verification_configured": bool(setting(channel, "SECRET")),
             "token_configured": bool(setting(channel, "TOKEN"))}
@@ -64,7 +66,7 @@ def _audit_settings(actor, channel, topic):
 def channels(request, data, tenant):
     actor = member(request, tenant, admin=True)
     if request.method == "GET":
-        return {"channels": [describe(ch, tenant) for ch in
+        return {"channels": [describe(ch, tenant, actor) for ch in
                              Channel.objects.filter(tenant=tenant).select_related("profile")]}
     keys(data, ("provider", "account", "profile"), "channel")
     require(data["provider"] in PROVIDERS and type(data["account"]) is str and
@@ -82,19 +84,23 @@ def channels(request, data, tenant):
     except IntegrityError:
         raise Conflict("account_unavailable") from None
     _audit_settings(actor, row, "channel.created")
-    return describe(row, tenant)
+    return describe(row, tenant, actor)
 
 
 @endpoint("POST")
 def toggle(request, data, tenant, channel_id):
     actor = member(request, tenant, admin=True)
-    keys(data, {"enabled"} | (data.keys() & {"review_topics", "guest_choices", "collect_seconds"}), "enabled")
+    keys(data, {"enabled"} | (data.keys() & {"review_topics", "guest_choices", "collect_seconds",
+                                               "expected_revision"}), "enabled")
     for name, value in data.items():
+        if name == "expected_revision":
+            continue
         if name == "collect_seconds":
             require(type(value) is int and 0 <= value <= 5, name)
         else:
             require(type(value) is bool, name)
     row = Channel.objects.select_for_update().get(tenant=tenant, id=channel_id)
+    expected(data, settings_token(row, actor), "stale_channel_config")
     if data["enabled"]:
         secret = setting(row, "SECRET")
         require(len(secret) >= 16 and secret.isascii(), "missing_credentials")
@@ -113,7 +119,8 @@ def toggle(request, data, tenant, channel_id):
     row.collect_seconds = data.get("collect_seconds", row.collect_seconds)
     row.save(update_fields=["enabled", "review_topics", "guest_choices", "choice_epoch", "collect_seconds"])
     _audit_settings(actor, row, "channel.enabled")
-    return describe(row, tenant)
+    row.refresh_from_db(fields=["config_revision"])  # trigger-generated in this transaction
+    return describe(row, tenant, actor)
 
 
 @endpoint("GET", "POST")

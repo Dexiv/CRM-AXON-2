@@ -10,7 +10,7 @@ from django.utils import timezone
 from architecture import gate
 from architecture.memory import reducer
 from architecture.profiles.validator import guest_count_conflict, require, valid_value
-from .. import aftercare_state, studio
+from .. import aftercare_state, studio, quote_policy
 from ..core.common import Conflict
 from ..core.reply_style import amount
 from ..models import Audit, CaseEvent, Customer, Offer, Operation
@@ -67,8 +67,11 @@ def check_current(locked, offer):
     active = studio.current(locked.tenant, locked.chat.version)
     customer = Customer.objects.select_for_update().get(tenant=locked.tenant, pk=locked.chat.customer_id)
     now = timezone.now()
-    rates, _ = sales.options(studio.live_config(locked.chat.version, active), locked.case.fields,
-                             sales.confirmed(active, customer, locked.chat), timezone.localdate(now).isoformat())
+    config=studio.live_config(locked.chat.version, active)
+    rates, _ = quote_policy.guard_rates(locked.tenant,config,locked.case.fields,
+                    sales.confirmed(active,customer,locked.chat),timezone.localdate(now).isoformat(),sales.options,force=offer.evidence.get("inventory_scope")=="local_demo")
+    if quote_policy.standard_preference(locked.tenant,locked.case) or offer.evidence.get("rate_preference")=="standard":
+        rates,_=quote_policy.regular_only(config,rates,"no_match",locked.case.fields)
     if (now >= offer.expires_at or not verified(offer, active, rates, locked.case.fields)):
         raise Conflict("recheck_required")
 
@@ -684,10 +687,14 @@ class SalesTurn(Turn):
             _, terms = hotel_voice.published(evidence, self.active, self.reply_language)
         self.message("assistant", hotel_voice.preview_text(calculation, cost, terms, self.reply_language))
 
-    def rates(self):
-        return sales.options(studio.live_config(self.chat.version, self.active),
-                              values(self.state), sales.confirmed(self.active, self.customer, self.chat),
-                              timezone.localdate(self.now).isoformat())
+    def rates(self,*,evidence=None,force_inventory=False):
+        config=studio.live_config(self.chat.version,self.active)
+        facts=values(self.state)
+        rates,reason=quote_policy.guard_rates(self.tenant,config,facts,sales.confirmed(self.active,self.customer,self.chat),
+                        timezone.localdate(self.now).isoformat(),sales.options,evidence=evidence,force=force_inventory)
+        if self.state.adapter=="exely" and quote_policy.standard_preference(self.tenant,self.case):
+            return quote_policy.regular_only(config,rates,reason,facts)
+        return rates,reason
 
     def choose_displayed(self, agreed):
         """Resolve after the network round trip without stranding a pending input."""
@@ -818,7 +825,11 @@ class SalesTurn(Turn):
         recheck = self.case.focus.get("recheck")
         expected_total = self.case.focus.get("party_total")
         unread = self.unread_offer()
+        standard = self.state.adapter=="exely" and quote_policy.standard_preference(self.tenant,self.case)
+        preference=self.case.focus.get("stay_rate_preference") if standard else None
         self.case.focus = {"required_choice": required} if required and required not in self.state.fields else {}
+        if standard:
+            self.case.focus["stay_rate_preference"]=preference or {"value":"standard","stay":{}}
         if unread:
             self.case.focus["unread_offer"] = str(self.state.offer_id)
         if selection is not None:
@@ -874,13 +885,60 @@ class SalesTurn(Turn):
         if self.external_channel:
             self.handoff("pricing_unavailable")
             return
-        stage = sales.quote_stage(self.profile, values(self.state))
-        rates, reason = self.rates()
+        facts = values(self.state)
+        stage = sales.quote_stage(self.profile, facts)
+        local = quote_policy.local_read(self.tenant,facts) if self.state.adapter=="exely" else None
+        config = studio.live_config(self.chat.version,self.active)
+        metadata = quote_policy.public_evidence(self.tenant,config,facts,evidence=local) if self.state.adapter=="exely" else {}
+        if metadata:
+            self.extra.update(metadata,rate_preference="standard" if standard else "any")
+        rates, reason = self.rates(evidence=local)
         chosen = selection.get("id") if selection is not None else None
+        if standard:
+            self.extra["rate_preference"]="standard"
+            if chosen and chosen not in config["policy"]["regular_rates"]:
+                # No explicit package selection until a separate affirmative reset
+                # of the guest's standard-only preference.
+                rates={}
+                reason="mandatory_package" if metadata.get("package_policy")=="mandatory" else "standard_rate_unavailable"
         if not rates or (selection is not None and chosen not in rates):
             if reason in ("source_unavailable", "campaign_conflict"):
                 self.extra["reason"] = "source_unavailable"
                 self.handoff(reason)
+                return
+            if reason=="capacity_mismatch" and metadata:
+                self.extra["reason"]="capacity_mismatch"
+                maximum,guests=metadata["capacity_max"],metadata["guests"]
+                text={"en":f"The local room capacity is {maximum}, but the request has {guests} guests. "
+                           "Keep your dates and check a larger room or ask staff about multiple rooms. No booking was made.",
+                      "ky":f"Окуу фондунда бөлмөгө {maximum} конок батат, сурамда {guests} конок. "
+                           "Күндөрдү өзгөртпөй чоңураак бөлмөнү текшериңиз же кызматкерден бир нече бөлмөнү сураңыз. Бронь жок.",
+                      "ru":f"В учебном фонде выбранный номер вмещает до {maximum} гостей, а в запросе {guests}. "
+                           "Не меняя даты, проверьте более вместительную категорию или уточните у сотрудника размещение в нескольких номерах. Бронь не создана."}
+                suffix={"ru":" В учебном фонде на те же даты подходит: ","en":" The demo inventory has a suitable category on the same dates: ",
+                        "ky":" Ошол эле күндөргө окуу фондунда ылайыктуу түр: "}
+                names=", ".join(row["label"] for row in metadata.get("same_stay_alternatives",[]))
+                self.message("assistant",text.get(self.reply_language,text["ru"])+(suffix.get(self.reply_language,suffix["ru"])+names+"." if names else ""))
+                return
+            if metadata.get("package_policy")=="mandatory" and (standard or reason in ("package_dates","sales_closed","mandatory_package") or chosen in config["policy"]["regular_rates"]):
+                self.extra["reason"]=reason if reason in ("package_dates","sales_closed") else "mandatory_package"
+                text={"ru":"На эти даты в опубликованном учебном тарифе действует обязательный пакет. "
+                           "Обычный тариф не подтверждён. Реальные условия Nomad Camp неизвестны; сотрудник может уточнить размещение на те же даты.",
+                      "ky":"Бул күндөргө жарыяланган окуу тарифинде милдеттүү пакет каралган. Кадимки тариф ырасталган жок. "
+                           "Nomad Camp мейманканасынын чыныгы шарттары белгисиз; ошол күндөргө кызматкерден тактаңыз.",
+                      "en":"The published demo rate has a mandatory package for these dates. The regular rate is not verified. "
+                           "Actual Nomad Camp terms are unknown; ask staff about your original dates."}
+                self.message("assistant",text.get(self.reply_language,text["ru"]))
+                return
+            if standard:
+                self.extra["reason"]="standard_rate_unavailable"
+                text={"ru":"Обычный тариф по этому запросу не подтверждён. Пакет не выбран. "
+                           "Сохраните параметры или уточните условия у сотрудника.",
+                      "en":"A regular rate is not verified for this request. No package was selected. "
+                           "Keep the details or ask staff about the terms.",
+                      "ky":"Бул сурамга кадимки тариф ырасталган жок. Пакет тандалган жок. "
+                           "Параметрлерди сактаңыз же кызматкерден шарттарды тактаңыз."}
+                self.message("assistant",text.get(self.reply_language,text["ru"]))
                 return
             self.extra["reason"] = reason if reason in ("package_dates", "sales_closed") else "no_match"
             if reason == "stay_unavailable" and selection is None:
@@ -920,7 +978,9 @@ class SalesTurn(Turn):
                                                "campaign": rule.get("id"), "grant": rule.get("entitlement"),
                                                "calculation": calculation,
                                                "digest": self.active.digest, "item": item, "rate_id": chosen,
-                                               "based_on": self.state.seq, "observed": self.now.isoformat()})
+                                               "based_on": self.state.seq, "observed": self.now.isoformat(),
+                                               **({"inventory_scope":"local_demo"} if local is not None else {}),
+                                               **({"rate_preference":"standard"} if standard else {})})
         self.event("offer", {"offer_id": str(offer.id), "based_on": self.state.seq,
                              "expires_at": int(offer.expires_at.timestamp())})
         self.case.stage = stage
@@ -940,7 +1000,7 @@ class SalesTurn(Turn):
             raise Conflict("offer_expired_or_replaced")
         require(not reducer.missing(self.state, "request"), "missing_fields")
         offer = Offer.objects.get(tenant=self.tenant, case=self.case, pk=oid)
-        rates, _ = self.rates()
+        rates, _ = self.rates(force_inventory=offer.evidence.get("inventory_scope")=="local_demo")
         if not verified(offer, self.active, rates, values(self.state)):
             raise Conflict("recheck_required")
         self.event("consent", {"offer_id": oid})

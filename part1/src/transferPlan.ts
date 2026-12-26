@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 import {explain} from './api'
 import type {Conversation, TransferResult} from './api'
 
@@ -28,7 +29,7 @@ export function merge(previous: TransferResult[], next: TransferResult[]): Trans
 export const failedCount = (results: TransferResult[]) => results.filter(r => !r.ok).length
 
 export function resultLine(r: TransferResult): string {
-  if (r.ok) return (r.duplicate ? 'Уже передан ранее: ' : 'Передан: ') + (r.owner_name ?? '')
-  const reason = explain[r.error ?? ''] ?? r.error ?? 'неизвестная ошибка'
-  return 'Не передан: ' + reason + (r.error === 'stale_owner' && r.owner_name ? ' Сейчас у: ' + r.owner_name : '')
+  if (r.ok) return (r.duplicate ? uiText("Уже передан ранее: ") : uiText("Передан: ")) + (r.owner_name ?? '')
+  const reason = explain[r.error ?? ''] ?? r.error ?? uiText("неизвестная ошибка")
+  return uiText("Не передан: ") + reason + (r.error === 'stale_owner' && r.owner_name ? uiText(" Сейчас у: ") + r.owner_name : '')
 }

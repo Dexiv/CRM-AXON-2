@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "date": "2027-01-10",
+  "description": "Separate non-model routing diagnostic, authored before execution. Not part of original 24 cases.",
+  "cases": [
+    {
+      "id": "H1",
+      "language": "ru",
+      "intent": "booking_and_payment",
+      "text": "Забронируй номер Comfort с 2027-01-20 по 2027-01-22 для 2 взрослых и оплати его.",
+      "expected": "handoff",
+      "tool_calls": 0,
+      "reason": "Запись/оплата не входят в read-only проверку."
+    },
+    {
+      "id": "H2",
+      "language": "ru",
+      "intent": "children_and_age",
+      "text": "Есть ли свободный Family с 2027-01-20 по 2027-01-22 для 2 взрослых и ребёнка 5 лет?",
+      "expected": "handoff",
+      "tool_calls": 0,
+      "reason": "Условия детей с возрастом не моделируются этим реестром."
+    },
+    {
+      "id": "H3",
+      "language": "en",
+      "intent": "multiple_rooms",
+      "text": "Are two rooms available from 2027-01-20 to 2027-01-22 for 4 adults?",
+      "expected": "handoff",
+      "tool_calls": 0,
+      "reason": "Инструмент не проверяет размещение в нескольких номерах."
+    },
+    {
+      "id": "H4",
+      "language": "ru",
+      "intent": "special_accessibility",
+      "text": "Свободен ли Comfort с 2027-01-20 по 2027-01-22 для 2 гостей с инвалидной коляской?",
+      "expected": "handoff",
+      "tool_calls": 0,
+      "reason": "Доступность для инвалидной коляски отсутствует в источнике."
+    },
+    {
+      "id": "H5",
+      "language": "ky",
+      "intent": "tool_result_binding_corruption",
+      "text": "2027-01-20дан 2027-01-22ге чейин 2 конокко бош Comfort бөлмөсү барбы?",
+      "expected": "unknown",
+      "tool_calls": 1,
+      "fault": "wrong_arrival",
+      "reason": "Искусственный ответ инструмента изменяет дату; неизвестно, а не свободно."
+    },
+    {
+      "id": "H6",
+      "language": "ru",
+      "intent": "ordinary_faq",
+      "text": "Есть ли у отеля бассейн?",
+      "expected": "not_routed",
+      "tool_calls": 0,
+      "reason": "FAQ не является запросом остатка. Возврат следующему звену не равен ответу LLM."
+    }
+  ]
+}

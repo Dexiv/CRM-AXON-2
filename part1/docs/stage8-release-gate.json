@@ -1,0 +1,870 @@
+{
+  "schema": 1,
+  "scope": "parallel_local_synthetic_gate_aggregate",
+  "base_commit": "af3304333b2edb295eb3b2569293529473c3ab78",
+  "branch": "aito",
+  "verified_utc": "2026-12-26T17:13:55.975643+00:00",
+  "total_steps": 62,
+  "passed_steps": 62,
+  "failed_steps_after_retest": 0,
+  "local_release_checks_pass": true,
+  "plan_sha256": "58b9f2ef296c7173a922ab9d88c3fadba048414e6a7995e9606369a4b35ba002",
+  "frozen_source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0",
+  "final_source_sha256": "19ad05a51fc0f3c2fc9a346777586baf99a400770110f8b6b3bada5ed98a456e",
+  "source_path_delta": [
+    "part1/verify.py"
+  ],
+  "fixture_change": "Only the historical test verifier scoped the bulk fixture guest_open limit to 500 in LOCAL+FIXTURES loopback and reset only the test bucket. Production and runtime code, dist, other selectors and separate HTTP guard tests unchanged. Step06 rerun passed on final verifier; other 61 proven on byte-identical product code.",
+  "old_verifier_failure": {
+    "number": 6,
+    "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0",
+    "exit_code": 1,
+    "reason": "Intended guest_open limit 120/60s returned HTTP 429 during old synthetic 150-opening cursor fixture; KeyError case_id. Product guard working."
+  },
+  "partition_digests": [
+    {
+      "lane": "lead",
+      "report": "release-gate-20261226T170200Z-c5a9499c.json",
+      "sha256": "12e54f96d182f4506e3ab3025b2ac50e10ee704aadcc8e1b286409efd0978913",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0",
+      "started_utc": "2026-12-26T17:02:00.118373+00:00",
+      "finished_utc": "2026-12-26T17:13:46.291765+00:00",
+      "steps": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        22,
+        28,
+        30,
+        36,
+        41,
+        48
+      ]
+    },
+    {
+      "lane": "inventory",
+      "report": "release-gate-20261226T170203Z-975af82d.json",
+      "sha256": "a9876296539f2a6178665e2d2f06b3bd7a4a2a7dcd8f779025ce0ab5ab1c72f7",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0",
+      "started_utc": "2026-12-26T17:02:03.869627+00:00",
+      "finished_utc": "2026-12-26T17:07:54.339502+00:00",
+      "steps": [
+        13,
+        14,
+        15,
+        16,
+        31,
+        32,
+        35,
+        37,
+        38,
+        39,
+        40,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "lane": "grounded",
+      "report": "release-gate-20261226T170211Z-16abf88d.json",
+      "sha256": "4d52438c9d1655e6d41e95fb0e2ce48a33992aceeb9989580be946e80513b881",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0",
+      "started_utc": "2026-12-26T17:02:11.283065+00:00",
+      "finished_utc": "2026-12-26T17:07:53.646993+00:00",
+      "steps": [
+        8,
+        9,
+        18,
+        19,
+        20,
+        21,
+        26,
+        27,
+        29,
+        33,
+        34,
+        43,
+        55,
+        56
+      ]
+    },
+    {
+      "lane": "design",
+      "report": "release-gate-20261226T170154Z-28f7c859.json",
+      "sha256": "91867d7965fd81c34e0f53bb002a714ceb99d8ed5e2729c0f4c5f6a55e23d349",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0",
+      "started_utc": "2026-12-26T17:01:54.895684+00:00",
+      "finished_utc": "2026-12-26T17:05:52.035751+00:00",
+      "steps": [
+        5,
+        6,
+        25,
+        51,
+        59,
+        61,
+        62
+      ]
+    },
+    {
+      "lane": "design",
+      "report": "release-gate-20261226T170730Z-ea1d7935.json",
+      "sha256": "d3a6a648773f922bea8c5577d831a7c7ee6d670a2a6426089ef9a061e0d33d6e",
+      "source_sha256": "19ad05a51fc0f3c2fc9a346777586baf99a400770110f8b6b3bada5ed98a456e",
+      "started_utc": "2026-12-26T17:07:30.363826+00:00",
+      "finished_utc": "2026-12-26T17:13:37.753488+00:00",
+      "steps": [
+        6
+      ]
+    },
+    {
+      "lane": "evaluation",
+      "report": "release-gate-20261226T170304Z-8a6e4f35.json",
+      "sha256": "32a8641ded498866fd363328545ad4ee12f2b0da81086c52e954b8d687537102",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0",
+      "started_utc": "2026-12-26T17:03:04.996904+00:00",
+      "finished_utc": "2026-12-26T17:09:45.752682+00:00",
+      "steps": [
+        7,
+        10,
+        17,
+        23,
+        24,
+        42,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        57,
+        58,
+        60
+      ]
+    }
+  ],
+  "dist_sha256": {
+    "assets/chat-DefogR7c.css": "2e4c6eb66f214dc0fde287fe09640f41d58e9c087d9a1d4c12ffddf51f23bc5f",
+    "assets/chat-DeTJE_V-.js": "7af17e715e4fc7a1c0a7087fa1c276632cb73f75258749f79c179a7073957f82",
+    "assets/dialogueHooks-bWV7fdwG.css": "e994a1977a639c37e177cd0e7c9d01414e46561dbd45f94a1c1067ba90b590ba",
+    "assets/dialogueHooks-Vhdfi9z4.js": "d96e36c6b08c7d1a51a8ee5867a8d6f7d7b91c38180cff025fabfeae976f4744",
+    "assets/main-CvfNsmog.css": "a2bbdbf2a9c3e5e2199ae490c3c670f7726964cff4c61a8ca077da4eebb0df96",
+    "assets/main-D65cHzUh.js": "afd83ab957bb3ddcf86334a23fe65bc2038c2807eab7ba3a9ae73adab4a5ed84",
+    "chat.html": "98dafa045aa93978d7a4af60191460c0cb259abfdc3ecab06a11d811429059ed",
+    "index.html": "b27ef5915cfb567971d9b36b5fdcace2eac3e4ceabe4640dd80f9e7bc9e07a4d"
+  },
+  "steps": [
+    {
+      "number": 1,
+      "name": "Все локальные модульные тесты Python",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 2.422,
+      "test_counts": {
+        "unittest_ran": 330
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 2,
+      "name": "Модульные тесты справочника",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 1.531,
+      "test_counts": {
+        "unittest_ran": 7
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 3,
+      "name": "Модульные тесты интерфейса",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 3.438,
+      "test_counts": {
+        "vitest_passed": 295
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 4,
+      "name": "Типы и сборка интерфейса",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 7.672,
+      "test_counts": {},
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 5,
+      "name": "Штатные Start-Demo.cmd и Start.cmd: synthetic, без внешних запросов",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 41.485,
+      "test_counts": {},
+      "lane": "design",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 6,
+      "name": "Сквозной сценарий в браузере",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 366.688,
+      "test_counts": {},
+      "lane": "design",
+      "source_sha256": "19ad05a51fc0f3c2fc9a346777586baf99a400770110f8b6b3bada5ed98a456e"
+    },
+    {
+      "number": 7,
+      "name": "Справочник и FAQ на временной базе",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 19.953,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 8,
+      "name": "Новая оболочка, очередь и гостевой интерфейс",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 26.546,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 9,
+      "name": "Автономный справочник без ИИ",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 24.25,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 10,
+      "name": "Гостевой обработчик, снимок PMS и готовность API",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 2.172,
+      "test_counts": {
+        "unittest_ran": 37
+      },
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 11,
+      "name": "Миграции и тесты ядра на временной PostgreSQL",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 689.25,
+      "test_counts": {
+        "unittest_ran": 1966
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 12,
+      "name": "Протокол измерения и разметка",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 0.406,
+      "test_counts": {
+        "unittest_ran": 6
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 13,
+      "name": "Фиксированный опыт доступности",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 18.0,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 14,
+      "name": "Учёт номерного фонда: PostgreSQL и роли",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 19.719,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 15,
+      "name": "Гостевой ассистент: заявки о наличии без внешней модели",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 18.156,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 16,
+      "name": "Номерной фонд в Chromium",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 29.5,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 17,
+      "name": "Production-конфигурация: синтетический источник",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 20.953,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 18,
+      "name": "Администратор RU/KY/EN: запросы, альтернативы, точный FAQ",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 19.829,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 19,
+      "name": "Безопасный локальный порт, многоязычная маршрутизация",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 0.86,
+      "test_counts": {
+        "unittest_ran": 13
+      },
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 20,
+      "name": "Тестовый канал: отказ от отправки устаревшей цены",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 20.39,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 21,
+      "name": "Администратор RU/KY/EN в Chromium",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 27.078,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 22,
+      "name": "Сравнение источников: тесты протокола",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 0.36,
+      "test_counts": {
+        "unittest_ran": 8
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 23,
+      "name": "Сравнение источников: воспроизводимый опыт без LLM",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 16.515,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 24,
+      "name": "Решения об эскалации в сложных формулировках",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 17.078,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 25,
+      "name": "Глобальная локализация в браузере",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 31.609,
+      "test_counts": {},
+      "lane": "design",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 26,
+      "name": "Web-only режим, три языка и отказ провайдера",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 20.141,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 27,
+      "name": "Отказы провайдера, изоляция и защита от подмены",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 20.062,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 28,
+      "name": "Границы тестовых вызовов модели",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 0.687,
+      "test_counts": {
+        "unittest_ran": 4
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 29,
+      "name": "Диалог с подставной моделью в веб-чате",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 26.235,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 30,
+      "name": "Пакетный тариф, намерение без пакета и границы ingress",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 0.219,
+      "test_counts": {
+        "unittest_ran": 11
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 31,
+      "name": "29.12–02.01: фиксированная матрица политики и вместимости",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 16.375,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 32,
+      "name": "Сохранение дат и состава в обычном чате, без модели",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 20.359,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 33,
+      "name": "Форма расчёта и обычный гостевой чат (подставная модель)",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 31.14,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 34,
+      "name": "Форма расчёта и локальный помощник без модели",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 33.813,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 35,
+      "name": "Ограниченная локальная нагрузка и конкурентность",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 20.969,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 36,
+      "name": "Плановые номероночи: формулы и неполный источник",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 0.172,
+      "test_counts": {
+        "unittest_ran": 5
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 37,
+      "name": "Номероночи: локальный снимок и конкурирующие переносы",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 19.219,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 38,
+      "name": "Миграция 0023→0024 с заполненным фондом и восстановление",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 25.437,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 39,
+      "name": "Календарь номерного фонда и изменение резерва в Chromium",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 38.0,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 40,
+      "name": "Номероночи в сводке: действующие планы, перенос и роли",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 36.594,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 41,
+      "name": "Очистка и изоляция контекста передачи",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 0.203,
+      "test_counts": {
+        "unittest_ran": 7
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 42,
+      "name": "Контекст передачи сотруднику и права доступа",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 21.813,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 43,
+      "name": "Контекст и локальное оформление из гостевого веб-чата",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 37.672,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 44,
+      "name": "Редактор процесса: пробный переход, версия проверки и гонка сценариев",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 23.937,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 45,
+      "name": "Редактор процесса в Chromium: проверка до публикации",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 29.36,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 46,
+      "name": "История клиента, профиль заявки и конфликт редактирования",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 47.312,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 47,
+      "name": "Сводка и действия: область доступа, pinned stages и переход к очереди",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 51.516,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 48,
+      "name": "Рабочее место оператора: правила следующего действия",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 1.125,
+      "test_counts": {
+        "unittest_ran": 6
+      },
+      "lane": "lead",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 49,
+      "name": "Рабочее место оператора: role/tenant и серверные решения",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 27.141,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 50,
+      "name": "Оператор в Chromium: точные переходы диалог/заявка",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 41.312,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 51,
+      "name": "Рабочее пространство: вход, профиль, каналы, роли и отзыв доступа",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 32.391,
+      "test_counts": {},
+      "lane": "design",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 52,
+      "name": "Атомарная конфигурация канала и приветствия: concurrent PostgreSQL",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 27.156,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 53,
+      "name": "Миграция config revision и восстановление",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 32.25,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 54,
+      "name": "Конфликты конфигурации и приветствия в Chromium",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 30.079,
+      "test_counts": {},
+      "lane": "inventory",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 55,
+      "name": "HTTP auth, CSRF, proxy and guest boundary",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 25.984,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 56,
+      "name": "Безопасный guest route в Chromium",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 29.656,
+      "test_counts": {},
+      "lane": "grounded",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 57,
+      "name": "Готовность, bounded operations, diagnostics, восстановление PostgreSQL",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 29.813,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 58,
+      "name": "Операционная диагностика в Сводке",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 28.062,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 59,
+      "name": "Режим эксперимента",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 27.187,
+      "test_counts": {},
+      "lane": "design",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 60,
+      "name": "Роль, RLS и восстановление копии",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 25.094,
+      "test_counts": {},
+      "lane": "evaluation",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 61,
+      "name": "Compose base/overlay, синтетические настройки без контейнеров",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 1.0,
+      "test_counts": {},
+      "lane": "design",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    },
+    {
+      "number": 62,
+      "name": "Реальный локальный HTTP: bounded sample, права и отсутствие побочных записей",
+      "ok": true,
+      "exit_code": 0,
+      "error_type": null,
+      "seconds": 35.391,
+      "test_counts": {},
+      "lane": "design",
+      "source_sha256": "9b9ea80a88a9edfad29bb8b49a4b63ba6b41dd72cd441173326b79cb247842b0"
+    }
+  ],
+  "notes": "Every selected check exited 0 after the documented fixture retest. Partitions were intentionally partial, synthetic-only. This is not a claim of production deployment, real PMS/availability, real LLM/channel delivery or SLA. No raw subprocess output or live-provider records included."
+}

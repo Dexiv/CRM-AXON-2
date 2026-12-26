@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 /** «Диалоги»: polling hooks, the open thread and local error handling (errors are shown next to their source). */
 import {useEffect, useRef, useState} from 'react'
 import {api, ApiError, root} from './api'
@@ -11,7 +12,7 @@ export const LIST_SECONDS = 5
 export const THREAD_SECONDS = 2
 
 const aborted = (e: unknown) => e instanceof Error && e.name === 'AbortError'
-export const message = (e: unknown) => e instanceof Error ? e.message : 'Проверьте соединение.'
+export const message = (e: unknown) => e instanceof Error ? e.message : uiText("Проверьте соединение.")
 
 /** Polls `task` every `seconds` (first round at once), paused while the page is hidden, restarted when `key` changes,
  *  stopped on unmount. Returns a function that asks for a round now (after a command). */
@@ -55,13 +56,13 @@ export function useEventKey() {
  *  previous conversation is returned while the new one loads. */
 export function useThread(chatId: string | null, enabled: boolean) {
   const [thread, setThread] = useState<Thread | null>(null)
-  const [error, setError] = useState<{chat: string | null, text: string}>({chat: null, text: ''})
+  const [error, setError] = useState<{chat: string | null, text: string,revoked?:boolean}>({chat: null, text: ''})
   const current = useRef(chatId)
   const latest = useRef<Thread | null>(null)
   current.current = chatId
 
   function keep(next: Thread | null) { latest.current = next; setThread(next) }
-  useEffect(() => { keep(null) }, [chatId])
+  useEffect(() => { keep(null) }, [chatId,enabled])
 
   async function poll() {
     const id = current.current
@@ -76,10 +77,10 @@ export function useThread(chatId: string | null, enabled: boolean) {
       setError({chat: id, text: ''})
     } catch (e) {
       if (current.current !== id || aborted(e)) return
-      if (e instanceof ApiError && e.code === 'not_found') {
+      if (e instanceof ApiError && ['not_found','denied'].includes(e.code)) {
         keep(null)
-        setError({chat: id, text: 'Диалог вам больше недоступен: его передали другому сотруднику или доступ изменился.'})
-      } else setError({chat: id, text: 'Не удалось обновить диалог: ' + message(e)})
+        setError({chat:id,revoked:true,text:uiText("Диалог вам больше недоступен: его передали другому сотруднику или доступ изменился.")})
+      } else setError({chat: id, text: uiText("Не удалось обновить диалог: ") + message(e)})
     }
   }
   const refresh = usePolling(poll, THREAD_SECONDS, chatId, enabled && !!chatId)
@@ -93,12 +94,12 @@ export function useThread(chatId: string | null, enabled: boolean) {
     if (current.current !== id || !now || now.chat_id !== id) return
     keep({...now, messages: mergeMessages(now.messages, data.messages), more_before: data.more_before})
   }
-  return {thread: thread?.chat_id === chatId ? thread : null, error: error.chat === chatId ? error.text : '', refresh, older}
+  return {thread:enabled&&thread?.chat_id===chatId?thread:null,error:error.chat===chatId?error.text:'',revoked:error.chat===chatId&&!!error.revoked,refresh,older}
 }
 
 /** The conversation list of one filter: the first page every 5 s merged with pages loaded by «Показать ещё».
  *  invalidate() drops answers to requests sent before a command and asks for a fresh round. */
-export function useInbox(run: Run, onFresh: (items: InboxItem[]) => void) {
+export function useInbox(run: Run, onFresh: (items:InboxItem[],revoked?:boolean)=>void) {
   const [filter, setFilter] = useState<Filter>('all')
   const [items, setItems] = useState<InboxItem[]>([])
   const [next, setNext] = useState<string | null>(null)
@@ -120,7 +121,10 @@ export function useInbox(run: Run, onFresh: (items: InboxItem[]) => void) {
       setItems(merged.items); setNext(merged.next); setLoaded(true); setError('')
       fresh.current(merged.items)
     } catch (e) {
-      if (shown.current.filter === asked && !aborted(e)) setError('Не удалось обновить список: ' + message(e))
+      if(shown.current.filter===asked&&!aborted(e)){
+        if(e instanceof ApiError&&['denied','not_found'].includes(e.code)){setItems([]);setNext(null);setLoaded(true);fresh.current([],true)}
+        setError(uiText("Не удалось обновить список: ")+message(e))
+      }
     }
   }
   const refresh = usePolling(poll, LIST_SECONDS, filter)

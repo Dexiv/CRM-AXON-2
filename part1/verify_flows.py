@@ -179,7 +179,7 @@ def check_employee_v2(s, general, chat):
     """C01 end and C03 (c): the employee takes the v2 case; before that the server gives nothing of it."""
     page, has, click = s.page, s.has, s.click
     relogin(s, "employee_b")
-    has("Заявки")
+    expect(page.get_by_role("heading", name="Заявки", exact=True)).to_be_visible()
     case_url = s.api_url + f"chats/{chat['id']}?case_id={chat['case_id']}"
     form_url = s.api_url + f"part1/chats/{chat['id']}/form"
     assert page.request.get(case_url).status == 404 and page.request.get(form_url).status == 404

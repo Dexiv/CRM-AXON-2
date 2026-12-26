@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest'
-import {contactLine, caseRow, unconfirmedContact} from './contacts'
+import {contactLine, caseRow, caseStageTitle, unconfirmedContact} from './contacts'
 
 describe('contactLine', () => {
   it('names a contact taken from an accepted request as the request contact', () => {
@@ -46,7 +46,17 @@ describe('caseRow', () => {
   it('builds a queue row from a customer card case and its chat, so the case opens in the same card', () => {
     const row = caseRow(item, [chat], 'Веб-гость')
     expect(row).toMatchObject({id: 'k1', chat_id: 'c1', case_number: 2, version: 2, mode: 'human', assignee: 'm1',
-      deal_stage: 'work', customer: 'Веб-гость', closed_at: null})
+      deal_stage: 'work', customer: 'Веб-гость', closed_at: null, profile: 'sport'})
+  })
+
+  it('uses pinned title, and never guesses a renamed stage from the current profile', () => {
+    expect(caseStageTitle({...item, stage_title:'Старое название'})).toBe('Старое название')
+    expect(caseStageTitle(item)).toBe('work')
+    expect(caseStageTitle({...item, deal_stage:null})).toBe('без этапа')
+  })
+
+  it('refuses a case whose returned profile disagrees with its conversation', () => {
+    expect(caseRow({...item,profile:'hotel'},[chat],'Guest')).toBeNull()
   })
 
   it('refuses a case whose chat the page did not return', () => {

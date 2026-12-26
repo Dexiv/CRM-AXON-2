@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 import {useEffect, useRef, useState} from 'react'
 import {api, ApiError, root} from './api'
 import type {CaseService as Service} from './api'
@@ -25,7 +26,7 @@ export function CaseService({caseId, run, fetch, note, changed}: Props) {
       if (e instanceof ApiError && e.code === 'stale_due') { show(await api<Service>(url)) }
       throw e
     }
-    note(value ? 'Срок сохранён.' : 'Срок снят.')
+    note(value ? uiText("Срок сохранён.") : uiText("Срок снят."))
     await changed()
   }
   async function addNote() {
@@ -33,30 +34,30 @@ export function CaseService({caseId, run, fetch, note, changed}: Props) {
     // The same key for a resend of the same text: a lost answer cannot add the note twice.
     if (key.current?.text !== body) key.current = {text: body, id: crypto.randomUUID()}
     show(await api<Service>(url, {action: 'note', text: body, event_id: key.current.id}))
-    key.current = null; setText(''); note('Заметка добавлена. Гость её не видит.')
+    key.current = null; setText(''); note(uiText("Заметка добавлена. Гость её не видит."))
   }
 
   if (!data) return null
   const left = noteLeft(text)
   const typed = fromLocalInput(due)
-  return <section className="confirm" aria-label="Срок и заметки команды">
+  return <section id="case-service" tabIndex={-1} className="confirm" aria-label={uiText("Срок и заметки команды")}>
     <b className={data.overdue ? 'overdue' : undefined}>{dueLabel(data.due, data.overdue)}</b>
-    {data.due && data.due_by && <small>Срок задал: {data.due_by}</small>}
+    {data.due && data.due_by && <small>{uiText("Срок задал: ")}{data.due_by}</small>}
     <form className="row" onSubmit={e => { e.preventDefault(); if (typed) run(() => saveDue(typed)) }}>
-      <label>Срок заявки<input type="datetime-local" value={due} onChange={e => setDue(e.target.value)}/></label>
-      <button disabled={!typed}>Сохранить срок</button>
-      {data.due && <button type="button" onClick={() => run(() => saveDue(null))}>Снять срок</button>}
+      <label>{uiText("Срок заявки")}<input type="datetime-local" value={due} onChange={e => setDue(e.target.value)}/></label>
+      <button disabled={!typed}>{uiText("Сохранить срок")}</button>
+      {data.due && <button type="button" onClick={() => run(() => saveDue(null))}>{uiText("Снять срок")}</button>}
     </form>
-    <small>Закрытая, завершённая или отказная заявка не считается просроченной.</small>
+    <small>{uiText("Закрытая, завершённая или отказная заявка не считается просроченной.")}</small>
     <form onSubmit={e => { e.preventDefault(); run(addNote) }}>
-      <label>Заметка для команды<textarea maxLength={NOTE_LIMIT + 20} value={text} onChange={e => setText(e.target.value)}
+      <label>{uiText("Заметка для команды")}<textarea maxLength={NOTE_LIMIT + 20} value={text} onChange={e => setText(e.target.value)}
         aria-describedby="note-left"/></label>
-      <div className="row"><small id="note-left">{left >= 0 ? `Осталось символов: ${left}` : `Слишком длинно на ${-left}`}</small>
-        <button disabled={!text.trim() || left < 0}>Добавить заметку</button></div>
+      <div className="row"><small id="note-left">{left >= 0 ? `${uiText("Осталось символов: ")}${left}` : `${uiText("Слишком длинно на ")}${-left}`}</small>
+        <button disabled={!text.trim() || left < 0}>{uiText("Добавить заметку")}</button></div>
     </form>
-    <div aria-label="Заметки команды">
-      {!data.notes.length && <small>Заметок пока нет. Их видят только сотрудники, которым доступна заявка.</small>}
-      {data.notes.map(n => <p key={n.id} className="note"><small>{n.author ?? 'система'} · {when(n.created_at)}</small><br/>{n.text}</p>)}
+    <div aria-label={uiText("Заметки команды")}>
+      {!data.notes.length && <small>{uiText("Заметок пока нет. Их видят только сотрудники, которым доступна заявка.")}</small>}
+      {data.notes.map(n => <p key={n.id} className="note"><small>{n.author ?? uiText("система")} · {when(n.created_at)}</small><br/>{n.text}</p>)}
     </div>
   </section>
 }

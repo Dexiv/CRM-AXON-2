@@ -1,0 +1,11 @@
+# Optional, existing operator-controlled HTTP-01 webroot; no certificate account or write access in nginx.
+services:
+  proxy:
+    volumes:
+      - type: bind
+        source: ${AXON_ACME_WEBROOT:?set the existing absolute authorized renewal webroot}
+        target: /var/www/certbot
+        read_only: true
+        bind:
+          create_host_path: false
+

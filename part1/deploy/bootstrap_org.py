@@ -5,13 +5,14 @@ AXON templates and then receive the stand's workflow (part1/pipeline.json), publ
 """
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
 import django
 
 MIN_PASSWORD = 12
-PIPELINE = Path("/app/part1/pipeline.json")
+PIPELINE = Path(__file__).resolve().parents[1] / "pipeline.json"
 
 
 def main() -> None:
@@ -24,9 +25,15 @@ def main() -> None:
     slug, name = os.environ["BOOTSTRAP_ORG_SLUG"], os.environ["BOOTSTRAP_ORG_NAME"]
     username, password = os.environ["BOOTSTRAP_ADMIN"], os.environ["BOOTSTRAP_ADMIN_PASSWORD"]
     codes = [c.strip() for c in os.getenv("BOOTSTRAP_PROFILES", "hotel").split(",") if c.strip()]
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", slug):
+        sys.exit("BOOTSTRAP_ORG_SLUG: a valid slug up to 100 characters")
+    if not name.strip() or len(name) > 200:
+        sys.exit("BOOTSTRAP_ORG_NAME: nonempty name up to 200 characters")
+    if not re.fullmatch(r"[A-Za-z0-9_.@+-]{1,150}", username):
+        sys.exit("BOOTSTRAP_ADMIN: valid operator-manageable login")
     if len(password) < MIN_PASSWORD:
         sys.exit(f"BOOTSTRAP_ADMIN_PASSWORD: at least {MIN_PASSWORD} characters")
-    if not set(codes) <= {"hotel", "sport"}:
+    if not codes or len(codes) != len(set(codes)) or not set(codes) <= {"hotel", "sport"}:
         sys.exit("BOOTSTRAP_PROFILES: hotel and/or sport (the profiles part 1 edits)")
     graph = json.loads(PIPELINE.read_text(encoding="utf-8-sig"))
     with transaction.atomic():

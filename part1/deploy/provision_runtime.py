@@ -22,8 +22,8 @@ def owner_env() -> dict[str, str]:
 def provision(owner: dict[str, str], runtime_password: str) -> None:
     with local.connect(owner) as db:
         exists = db.execute("SELECT 1 FROM pg_roles WHERE rolname = 'axon_runtime'").fetchone()
-        statement = ("ALTER ROLE axon_runtime LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD {}" if exists
-                     else "CREATE ROLE axon_runtime LOGIN PASSWORD {}")
+        statement = ("ALTER ROLE axon_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION NOINHERIT PASSWORD {}" if exists
+                     else "CREATE ROLE axon_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION NOINHERIT PASSWORD {}")
         db.execute(sql.SQL(statement).format(sql.Literal(runtime_password)))
         db.execute(PERMISSIONS)
 

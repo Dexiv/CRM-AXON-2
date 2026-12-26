@@ -1,3 +1,4 @@
+import {t as uiText} from './i18n/locale'
 import {useState} from 'react'
 import {api, root} from './api'
 import type {Config, Graph} from './api'
@@ -17,8 +18,8 @@ const FILE_ERRORS: Record<string, string> = {
 
 function explainFile(p: Preview, draft: Config): string {
   if (!p.error) return ''
-  if (p.error in FILE_ERRORS) return FILE_ERRORS[p.error]
-  if (p.error.startsWith('exchange')) return 'Файл не в формате AXON или содержит лишние данные, например идентификатор чужой организации.'
+  if (p.error in FILE_ERRORS) return uiText(FILE_ERRORS[p.error])
+  if (p.error.startsWith('exchange')) return uiText("Файл не в формате AXON или содержит лишние данные, например идентификатор чужой организации.")
   return explainError({error: p.error, stages: p.stages ?? []}, p.editable?.pipeline ?? draft.pipeline).text
 }
 
@@ -43,7 +44,7 @@ export function ExchangePanel({code, draft, revision, published, run, onImported
     setPreview(await api<Preview>(url + '/import', {revision, file: content, apply: false}))
   }
   async function apply() {
-    if (dirty && !confirm('Несохранённые правки будут заменены импортом. Продолжить?')) return
+    if (dirty && !confirm(uiText("Несохранённые правки будут заменены импортом. Продолжить?"))) return
     await api<Preview>(url + '/import', {revision, file, apply: true})
     setFile(undefined); setPreview(undefined)
     await onImported()
@@ -53,30 +54,30 @@ export function ExchangePanel({code, draft, revision, published, run, onImported
     if (!chosen) return
     run(async () => {
       let content: unknown
-      try { content = JSON.parse(await chosen.text()) } catch { throw Error('Файл не читается как JSON.') }
+      try { content = JSON.parse(await chosen.text()) } catch { throw Error(uiText("Файл не читается как JSON.")) }
       await check(content)
     })
   }
   const incoming = preview?.editable
   const rates = incoming ? catalogChanges(draft.catalog, incoming.catalog) : []
   const fields = incoming ? fieldChanges(draft.profile.fields, incoming.fields) : null
-  return <section className="group" aria-label="Обмен профилями">
-    <h3>Обмен профилями</h3>
-    <small>В файл попадают только воронка, каталог и поля опубликованной версии: без данных организации и ассистента.</small>
+  return <section className="group" aria-label={uiText("Обмен профилями")}>
+    <h3>{uiText("Обмен профилями")}</h3>
+    <small>{uiText("В файл попадают только воронка, каталог и поля опубликованной версии: без данных организации и ассистента.")}</small>
     <div className="row">
-      <button type="button" disabled={!published} onClick={() => run(download)}>Скачать опубликованную версию</button>
-      <label>Файл профиля<input type="file" accept="application/json,.json" onChange={e => read(e.currentTarget)}/></label>
+      <button type="button" disabled={!published} onClick={() => run(download)}>{uiText("Скачать опубликованную версию")}</button>
+      <label>{uiText("Файл профиля")}<input type="file" accept="application/json,.json" onChange={e => read(e.currentTarget)}/></label>
     </div>
     {preview && <div className="confirm" role="status">
-      {preview.ok ? <b className="ok">Проверка пройдена</b> : <b className="bad">Файл не подходит: {explainFile(preview, draft)}</b>}
-      {incoming && <><small>Чем черновик станет отличаться от сохранённого:</small>
+      {preview.ok ? <b className="ok">{uiText("Проверка пройдена")}</b> : <b className="bad">{uiText("Файл не подходит: ")}{explainFile(preview, draft)}</b>}
+      {incoming && <><small>{uiText("Чем черновик станет отличаться от сохранённого:")}</small>
         <Changes d={diff(draft.pipeline, incoming.pipeline)} before={draft.pipeline} after={incoming.pipeline}/>
-        {rates.length > 0 && <small>Изменятся тарифы: {rates.join(', ')}</small>}
+        {rates.length > 0 && <small>{uiText("Изменятся тарифы: ")}{rates.join(', ')}</small>}
         {fields && (fields.added.length + fields.removed.length + fields.changed.length > 0) &&
-          <small>Поля: новых {fields.added.length}, удалённых {fields.removed.length}, изменённых {fields.changed.length}</small>}</>}
+          <small>{uiText("Поля: новых ")}{fields.added.length}{uiText(", удалённых ")}{fields.removed.length}{uiText(", изменённых ")}{fields.changed.length}</small>}</>}
       {preview.ok && <div className="row">
-        <button type="button" className="primary" onClick={() => run(apply)}>Импортировать в черновик</button>
-        <button type="button" onClick={() => setPreview(undefined)}>Отмена</button></div>}
+        <button type="button" className="primary" onClick={() => run(apply)}>{uiText("Импортировать в черновик")}</button>
+        <button type="button" onClick={() => setPreview(undefined)}>{uiText("Отмена")}</button></div>}
     </div>}
   </section>
 }
